@@ -173,9 +173,16 @@
     $$('.seg [data-inst]').forEach(function (b) { b.onclick = function () { S.inst = b.dataset.inst; ss('inst', S.inst); T.lock = -1; route(); }; });
   }
 
+  // ---------- capa ----------
+  function pgCapa() {
+    document.body.classList.add('com-capa');
+    view.innerHTML = '<section class="capa"><img src="img/capa.jpg" alt="Violino e saxofone dourados sobre uma mesa de mármore preto, com os nomes Herminio Coragem e Paulo Moleiro gravados"><div class="shade"></div><div class="txt"><span class="kicker">Violino · Saxofone</span><h1>Notas de Ouro</h1><p>Aprende a tocar de graça, passo a passo, mesmo sem saber música.</p><button class="btn gold full" id="entrar">Entrar</button></div></section>';
+    $('#entrar').onclick = function () { try { sessionStorage.setItem('capa', '1'); } catch (e) {} location.hash = '#home'; };
+  }
+
   // ---------- início ----------
   function pgInicio() {
-    view.innerHTML = '<section class="hero"><img src="img/capa.jpg" alt="Violino dourado sobre uma mesa de mármore preto"><div class="shade"></div><div class="txt"><span class="kicker">Aprende de graça</span><h1>Notas de Ouro</h1><p>Violino e saxofone, do zero, passo a passo, mesmo sem saber música.</p><button class="btn gold full" id="comecar">Começar</button></div></section>' +
+    view.innerHTML = '<section class="hero"><img src="img/capa.jpg" alt="Violino e saxofone dourados sobre uma mesa de mármore preto, com os nomes Herminio Coragem e Paulo Moleiro gravados"><div class="shade"></div><div class="txt"><span class="kicker">Aprende de graça</span><h1>Notas de Ouro</h1><p>Violino e saxofone, do zero, passo a passo, mesmo sem saber música.</p><button class="btn gold full" id="comecar">Começar</button></div></section>' +
       '<div class="stack" id="instrumentos" style="margin-top:26px"><h2>Escolhe o instrumento</h2>' +
       '<div class="card photo"><img src="img/violino.jpg" alt="Violino dourado com o nome Herminio Coragem gravado"><div class="body"><span class="kicker">Violino</span><h2>Herminio Coragem</h2><div class="row"><a class="btn" href="#tuner" data-set="violino">Afinar</a><a class="btn ghost" href="#lessons" data-set="violino">Lições</a></div></div></div>' +
       '<div class="card photo"><img class="sq" src="img/saxofone.jpg" alt="Saxofone dourado com o nome Paulo Moleiro gravado"><div class="body"><span class="kicker">Saxofone</span><h2>Paulo Moleiro</h2><div class="row"><a class="btn" href="#tuner" data-set="saxofone">Afinar</a><a class="btn ghost" href="#lessons" data-set="saxofone">Lições</a></div></div></div>' +
@@ -266,6 +273,9 @@
   // ---------- rotas ----------
   function route() {
     pararMic(); pararMetro();
+    var vista = false; try { vista = !!sessionStorage.getItem('capa'); } catch (e) {}
+    if (!location.hash && !vista) { pgCapa(); window.scrollTo(0, 0); return; }
+    document.body.classList.remove('com-capa');
     var h = (location.hash || '#home').replace(/^#/, ''), p = h.split('/');
     var nav = p[0] === 'tuner' ? 'tuner' : (p[0] === 'lessons' || p[0] === 'lesson') ? 'lessons' : p[0] === 'metro' ? 'metro' : 'home';
     $$('#nav a').forEach(function (a) { if (a.dataset.n === nav) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
