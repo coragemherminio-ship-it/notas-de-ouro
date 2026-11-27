@@ -33,11 +33,12 @@
       '<form id="f" class="stack" novalidate>' +
       (cria ? '<label class="small" for="nm">Nome que aparece aos outros</label><input id="nm" class="inp" maxlength="40" autocomplete="nickname"><label class="small" for="in">O que tocas</label><select id="in" class="inp"><option value="violino">Violino</option><option value="saxofone">Saxofone</option><option value="outro">Outro</option></select>' : '') +
       '<label class="small" for="em">Email</label><input id="em" type="email" class="inp" autocomplete="email" inputmode="email">' +
-      '<label class="small" for="pw">Palavra-passe' + (cria ? ' (mínimo 8 caracteres)' : '') + '</label><input id="pw" type="password" class="inp" autocomplete="' + (cria ? 'new-password' : 'current-password') + '">' +
+      '<label class="small" for="pw">Palavra-passe' + (cria ? ' (mínimo 8 caracteres)' : '') + '</label><div class="pwbox"><input id="pw" type="password" class="inp" autocomplete="' + (cria ? 'new-password' : 'current-password') + '"><button type="button" class="ver" id="ver" aria-pressed="false">Ver</button></div>' +
       (cria ? '<label class="chk"><input type="checkbox" id="ok"><span>Tenho 13 anos ou mais e aceito os <a href="#legal/termos">Termos de Utilização</a> e a <a href="#legal/privacidade">Política de Privacidade</a>.</span></label>' : '') +
       '<button class="btn full" id="go" type="submit">' + (cria ? 'Criar conta' : 'Entrar') + '</button>' +
       (cria ? '' : '<button class="btn ghost full" type="button" id="esq">Esqueci a palavra-passe</button>') +
       '<p id="msg" class="fb" hidden></p></form></div>';
+    verSenha();
     $$('[data-m]').forEach(function (b) { b.onclick = function () { modo = b.dataset.m; pgEntrar(); }; });
     var f = $('#f'), msg = $('#msg');
     f.onsubmit = async function (ev) {
@@ -63,9 +64,11 @@
       try { await N.recuperar(em); aviso(msg, 'Se esse email tiver conta, enviámos uma ligação para criares uma palavra-passe nova.', true); } catch (e) { aviso(msg, N.msg(e)); }
     };
   }
+  function verSenha() { var b = $('#ver'), i = $('#pw'); if (!b) return; b.onclick = function () { var v = i.type === 'password'; i.type = v ? 'text' : 'password'; b.textContent = v ? 'Esconder' : 'Ver'; b.setAttribute('aria-pressed', String(v)); }; }
   async function pgNovaSenha() {
     await N.espera;
-    view.innerHTML = '<div class="stack"><div><span class="kicker">Conta</span><h1>Nova palavra-passe</h1></div><form id="f" class="stack"><label class="small" for="pw">Nova palavra-passe (mínimo 8 caracteres)</label><input id="pw" type="password" class="inp" autocomplete="new-password"><button class="btn full" type="submit">Guardar</button><p id="msg" class="fb" hidden></p></form></div>';
+    view.innerHTML = '<div class="stack"><div><span class="kicker">Conta</span><h1>Nova palavra-passe</h1></div><form id="f" class="stack"><label class="small" for="pw">Nova palavra-passe (mínimo 8 caracteres)</label><div class="pwbox"><input id="pw" type="password" class="inp" autocomplete="new-password"><button type="button" class="ver" id="ver" aria-pressed="false">Ver</button></div><button class="btn full" type="submit">Guardar</button><p id="msg" class="fb" hidden></p></form></div>';
+    verSenha();
     $('#f').onsubmit = async function (ev) { ev.preventDefault(); var pw = $('#pw').value; if (pw.length < 8) return aviso($('#msg'), 'Mínimo 8 caracteres.'); try { await N.novaSenha(pw); aviso($('#msg'), 'Palavra-passe alterada.', true); setTimeout(function () { location.hash = '#profile'; }, 900); } catch (e) { aviso($('#msg'), N.msg(e)); } };
   }
 

@@ -159,3 +159,7 @@ body.com-capa .rodape{display:none}
 .rodape{margin-top:0}
 #view{padding-bottom:20px}
 .rodape{width:100%;box-sizing:border-box}.rodape div{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 4px}.rodape a{margin:0 4px}
+
+.pwbox{position:relative}.pwbox .inp{padding-right:92px}
+.ver{position:absolute;right:6px;top:50%;transform:translateY(-50%);min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--accent);font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.rodape .links{gap:8px}.rodape .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;margin:0;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
