@@ -478,6 +478,7 @@
     else if (p[0] === 'about') pgSobre();
     else if (p[0] === 'metro') pgRitmo();
     else pgInicio();
+    var at = document.querySelector('#nav a[aria-current=page]'); if (at && at.scrollIntoView) { try { at.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) {} }
     window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', route);
