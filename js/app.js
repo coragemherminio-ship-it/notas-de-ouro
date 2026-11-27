@@ -1,45 +1,30 @@
 (function () {
   'use strict';
-  var P = window.Pitch, LIC = window.LICOES;
+  var P = window.Pitch, ST = window.Store, SOM = window.Som, PT = window.Partitura, CU = window.CURSO, MUS = window.MUSICAS || [];
   var view = document.getElementById('view');
   var INST = {
     violino: { nome: 'Violino', aluno: 'Herminio Coragem' },
     saxofone: { nome: 'Saxofone', aluno: 'Paulo Moleiro' }
   };
   var VCORDAS = [
-    { nome: 'Sol', letra: 'G', f: 196.0 }, { nome: 'Ré', letra: 'D', f: 293.66 },
-    { nome: 'Lá', letra: 'A', f: 440.0 }, { nome: 'Mi', letra: 'E', f: 659.25 }];
+    { nome: 'Sol', letra: 'G', f: 196.0, m: 55 }, { nome: 'Ré', letra: 'D', f: 293.66, m: 62 },
+    { nome: 'Lá', letra: 'A', f: 440.0, m: 69 }, { nome: 'Mi', letra: 'E', f: 659.25, m: 76 }];
   var BEMOL = ['Dó', 'Ré♭', 'Ré', 'Mi♭', 'Mi', 'Fá', 'Sol♭', 'Sol', 'Lá♭', 'Lá', 'Si♭', 'Si'];
-  var SI_BEMOL_3 = 233.08; // Si♭ de afinação (soa igual no alto e no tenor)
+  var NIVEIS = ['Primeiros passos', 'Fundamentos', 'Intermédio', 'Avançado', 'Profissional'];
 
-  // ---------- armazenamento ----------
   function ls(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
   function ss(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-  var S = { inst: ls('inst', 'violino'), sax: ls('sax', 'alto'), done: ls('done', { violino: [], saxofone: [] }), bpm: ls('bpm', 60), beats: ls('beats', 4) };
+  var S = { inst: ls('inst', 'violino'), sax: ls('sax', 'tenor'), bpm: ls('bpm', 60), beats: ls('beats', 4) };
   function hz(f) { return f.toFixed(1).replace('.', ','); }
   function nm(midi) { return BEMOL[((midi % 12) + 12) % 12]; }
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
-
-  // ---------- áudio comum ----------
-  var tonCtx = null, tonOsc = null;
-  function tocarNota(freq, seg) {
-    try {
-      var AC = window.AudioContext || window.webkitAudioContext;
-      tonCtx = tonCtx || new AC();
-      if (tonCtx.resume) tonCtx.resume();
-      if (tonOsc) { try { tonOsc.stop(); } catch (e) {} }
-      var t = tonCtx.currentTime, o = tonCtx.createOscillator(), o2 = tonCtx.createOscillator();
-      var g = tonCtx.createGain(), lp = tonCtx.createBiquadFilter();
-      o.type = 'triangle'; o.frequency.value = freq; o2.type = 'sine'; o2.frequency.value = freq * 2;
-      lp.type = 'lowpass'; lp.frequency.value = 2500;
-      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.35, t + 0.05);
-      g.gain.setValueAtTime(0.35, t + seg - 0.4); g.gain.exponentialRampToValueAtTime(0.0001, t + seg);
-      var g2 = tonCtx.createGain(); g2.gain.value = 0.25;
-      o.connect(lp); o2.connect(g2); g2.connect(lp); lp.connect(g); g.connect(tonCtx.destination);
-      o.start(t); o2.start(t); o.stop(t + seg); o2.stop(t + seg); tonOsc = o;
-    } catch (e) {}
-  }
+  function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function voz() { return S.inst === 'violino' ? 'violino' : (S.sax === 'tenor' ? 'tenor' : 'alto'); }
+  function sync() { var p = ST.atual(); if (p) { S.inst = p.inst; S.sax = p.sax; } }
+  function setInst(k) { S.inst = k; ss('inst', k); var p = ST.atual(); if (p) { p.inst = k; ST.guardar(); } }
+  function setSax(k) { S.sax = k; ss('sax', k); var p = ST.atual(); if (p) { p.sax = k; ST.guardar(); } }
+  function tocar(m, seg) { try { SOM.parar(); SOM.tocar(voz(), m, seg || 2.5); } catch (e) {} }
 
   // ---------- afinador ----------
   var T = { ctx: null, stream: null, an: null, buf: null, timer: null, hist: [], last: 0, lock: -1, on: false };
@@ -151,15 +136,15 @@
     h += '<button id="mic" class="btn full">Começar a ouvir</button><button id="ouvir" class="btn ghost full"></button></div>';
     view.innerHTML = h;
     ligaSeg();
-    $$('[data-sax]').forEach(function (b) { b.onclick = function () { S.sax = b.dataset.sax; ss('sax', S.sax); pgAfinador(); }; });
+    $$('[data-sax]').forEach(function (b) { b.onclick = function () { setSax(b.dataset.sax); pgAfinador(); }; });
     $$('[data-corda]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.corda; T.lock = T.lock === i ? -1 : i; $$('[data-corda]').forEach(function (x, k) { x.setAttribute('aria-pressed', String(T.lock === k)); }); rotuloOuvir(); }; });
     $('#mic').onclick = function () { if (T.on) { pararMic(); mostrar(null); estado('Carrega em "Começar a ouvir".', 'idle'); botaoMic(); } else ligarMic(); };
-    $('#ouvir').onclick = function () { var a = alvoTom(); tocarNota(a.f, 3); };
+    $('#ouvir').onclick = function () { tocar(alvoTom().m, 3); };
     rotuloOuvir();
   }
   function alvoTom() {
-    if (S.inst === 'saxofone') return { f: SI_BEMOL_3, n: 'Si♭ de afinação' };
-    var c = VCORDAS[T.lock >= 0 ? T.lock : 2]; return { f: c.f, n: c.nome };
+    if (S.inst === 'saxofone') return { m: 58, n: 'Si♭ de afinação' };
+    var c = VCORDAS[T.lock >= 0 ? T.lock : 2]; return { m: c.m, n: c.nome };
   }
   function rotuloOuvir() { var b = $('#ouvir'); if (b) b.textContent = 'Ouvir a nota: ' + alvoTom().n; }
 
@@ -170,7 +155,7 @@
     }).join('') + '</div>';
   }
   function ligaSeg() {
-    $$('.seg [data-inst]').forEach(function (b) { b.onclick = function () { S.inst = b.dataset.inst; ss('inst', S.inst); T.lock = -1; route(); }; });
+    $$('.seg [data-inst]').forEach(function (b) { b.onclick = function () { setInst(b.dataset.inst); T.lock = -1; route(); }; });
   }
 
   // ---------- capa ----------
@@ -181,48 +166,247 @@
   }
 
   // ---------- início ----------
+  function proxima() {
+    var tec = CU[S.inst] || [], todas = tec.concat(CU.teoria || []);
+    for (var i = 0; i < todas.length; i++) if (!ST.feita(todas[i].id)) return todas[i];
+    return null;
+  }
+  function blocoPerfil() {
+    var p = ST.atual();
+    if (!p) return '<div class="card"><h3>Guarda o que fazes</h3><span class="muted">Cria um perfil para guardares as lições concluídas, as músicas que já sabes e o tempo que praticas. Fica guardado neste aparelho.</span>' +
+      '<button class="btn full" data-rapido="Herminio Coragem|violino|alto">Herminio · Violino</button>' +
+      '<button class="btn full" data-rapido="Paulo Moleiro|saxofone|tenor">Paulo · Saxofone</button>' +
+      '<a class="btn ghost full" href="#profile">Outro perfil</a></div>';
+    var n = proxima();
+    return '<div class="card"><span class="kicker">Olá, ' + esc(p.nome.split(' ')[0]) + '</span><h3>' + ST.minutosHoje() + ' min hoje · ' + ST.sequencia() + ' dia(s) seguido(s)</h3>' +
+      (n ? '<a class="btn full" href="#lesson/' + n.id + '">Continuar: ' + n.titulo + '</a>' : '<span class="muted">Concluíste todas as lições disponíveis. Mais níveis a caminho.</span>') +
+      '<a class="btn ghost full" href="#profile">O meu perfil</a></div>';
+  }
   function pgInicio() {
     view.innerHTML = '<section class="hero"><img src="img/capa.jpg?v=3" alt="Violino e saxofone dourados sobre uma mesa de mármore preto, com os nomes Herminio Coragem e Paulo Moleiro gravados"><div class="shade"></div><div class="txt"><span class="kicker">Aprende de graça</span><h1>Notas de Ouro</h1><p>Violino e saxofone, do zero, passo a passo, mesmo sem saber música.</p><button class="btn gold full" id="comecar">Começar</button></div></section>' +
-      '<div class="stack" id="instrumentos" style="margin-top:26px"><h2>Escolhe o instrumento</h2>' +
-      '<div class="card photo"><img src="img/violino.jpg" alt="Violino dourado com o nome Herminio Coragem gravado"><div class="body"><span class="kicker">Violino</span><h2>Herminio Coragem</h2><div class="row"><a class="btn" href="#tuner" data-set="violino">Afinar</a><a class="btn ghost" href="#lessons" data-set="violino">Lições</a></div></div></div>' +
-      '<div class="card photo"><img class="sq" src="img/saxofone.jpg" alt="Saxofone dourado com o nome Paulo Moleiro gravado"><div class="body"><span class="kicker">Saxofone</span><h2>Paulo Moleiro</h2><div class="row"><a class="btn" href="#tuner" data-set="saxofone">Afinar</a><a class="btn ghost" href="#lessons" data-set="saxofone">Lições</a></div></div></div>' +
-      '<a class="card" href="#metro" style="text-decoration:none;color:inherit"><h3>Ritmo</h3><span class="muted">Metrónomo com som, para treinares o tempo.</span></a></div>';
+      '<div class="stack" id="instrumentos" style="margin-top:26px">' + blocoPerfil() + '<h2>Escolhe o instrumento</h2>' +
+      '<div class="card photo"><img src="img/violino.jpg" alt="Violino dourado com o nome Herminio Coragem gravado"><div class="body"><span class="kicker">Violino</span><h2>Herminio Coragem</h2><div class="row"><a class="btn" href="#tuner" data-set="violino">Afinar</a><a class="btn ghost" href="#learn" data-set="violino">Aprender</a><a class="btn ghost" href="#songs" data-set="violino">Músicas</a></div></div></div>' +
+      '<div class="card photo"><img class="sq" src="img/saxofone.jpg" alt="Saxofone dourado com o nome Paulo Moleiro gravado"><div class="body"><span class="kicker">Saxofone</span><h2>Paulo Moleiro</h2><div class="row"><a class="btn" href="#tuner" data-set="saxofone">Afinar</a><a class="btn ghost" href="#learn" data-set="saxofone">Aprender</a><a class="btn ghost" href="#songs" data-set="saxofone">Músicas</a></div></div></div>' +
+      '<div class="grid2"><a class="card" href="#train" style="text-decoration:none;color:inherit"><h3>Treino</h3><span class="muted">Ler notas e treinar o ouvido.</span></a><a class="card" href="#metro" style="text-decoration:none;color:inherit"><h3>Ritmo</h3><span class="muted">Metrónomo com som.</span></a></div>' +
+      '<a class="small" href="#about" style="text-align:center">Sobre e créditos</a></div>';
     $('#comecar').onclick = function () { $('#instrumentos').scrollIntoView({ behavior: 'smooth' }); };
-    $$('[data-set]').forEach(function (a) { a.addEventListener('click', function () { S.inst = a.dataset.set; ss('inst', S.inst); T.lock = -1; }); });
+    $$('[data-set]').forEach(function (a) { a.addEventListener('click', function () { setInst(a.dataset.set); T.lock = -1; }); });
+    $$('[data-rapido]').forEach(function (b) { b.onclick = function () { var q = b.dataset.rapido.split('|'); ST.criar(q[0], q[1], q[2], 1); sync(); route(); }; });
   }
 
-  // ---------- lições ----------
-  function feitas() { return S.done[S.inst] || []; }
-  function pgLicoes() {
-    var L = LIC[S.inst], f = feitas();
-    view.innerHTML = '<div class="stack"><div><span class="kicker">Lições</span><h1>' + INST[S.inst].nome + '</h1></div>' + segInst() +
-      '<p class="muted" style="margin:0">' + f.length + ' de ' + L.length + ' lições concluídas</p>' +
-      L.map(function (l, i) { return '<a class="lesson" href="#lesson/' + S.inst + '/' + i + '"><span class="n">' + (i + 1) + '</span><span class="t"><b>' + l.titulo + '</b><span>' + l.sub + ' · ' + l.min + ' min</span></span>' + (f.indexOf(i) >= 0 ? '<span class="ck">Feita</span>' : '') + '</a>'; }).join('') + '</div>';
+  // ---------- aprender ----------
+  var CURSO_ABERTO = null;
+  function lessonById(id) {
+    var ks = ['teoria', 'violino', 'saxofone'];
+    for (var k = 0; k < ks.length; k++) { var a = CU[ks[k]] || []; for (var i = 0; i < a.length; i++) if (a[i].id === id) return { l: a[i], arr: a, i: i, curso: ks[k] }; }
+    return null;
+  }
+  function listaNiveis(arr) {
+    var h = '';
+    for (var n = 1; n <= 5; n++) {
+      var ls_ = arr.filter(function (l) { return l.nivel === n; });
+      h += '<h3 class="nivel">Nível ' + n + ' · ' + NIVEIS[n - 1] + '</h3>';
+      if (!ls_.length) { h += '<div class="soon">Em preparação.</div>'; continue; }
+      h += ls_.map(function (l) {
+        var f = ST.feita(l.id);
+        return '<a class="lesson" href="#lesson/' + l.id + '"><span class="t"><b>' + l.titulo + '</b><span>' + l.sub + ' · ' + l.min + ' min</span></span>' + (f ? '<span class="ck">Feita</span>' : '') + '</a>';
+      }).join('');
+    }
+    return h;
+  }
+  function feitasDe(arr) { return arr.filter(function (l) { return ST.feita(l.id); }).length; }
+  function pgAprender() {
+    var tec = CU[S.inst] || [], teo = CU.teoria || [], nx = proxima();
+    var aviso = ST.atual() ? '' : '<div class="tip">Cria um <a href="#profile">perfil</a> para guardares o teu progresso.</div>';
+    view.innerHTML = '<div class="stack"><div><span class="kicker">Aprender</span><h1>Do zero ao profissional</h1></div>' + segInst() + aviso +
+      (nx ? '<a class="btn full" href="#lesson/' + nx.id + '">Próxima lição: ' + nx.titulo + '</a>' : '') +
+      '<details class="curso" ' + (CURSO_ABERTO !== 'teo' ? 'open' : '') + ' data-c="tec"><summary><b>Técnica do ' + INST[S.inst].nome.toLowerCase() + '</b><span>' + feitasDe(tec) + ' de ' + tec.length + '</span></summary>' + listaNiveis(tec) + '</details>' +
+      '<details class="curso" ' + (CURSO_ABERTO === 'teo' ? 'open' : '') + ' data-c="teo"><summary><b>Teoria e partituras</b><span>' + feitasDe(teo) + ' de ' + teo.length + '</span></summary>' + listaNiveis(teo) + '</details>' +
+      '<div class="grid2"><a class="card" href="#songs" style="text-decoration:none;color:inherit"><h3>Músicas</h3><span class="muted">Partituras para tocar.</span></a><a class="card" href="#train" style="text-decoration:none;color:inherit"><h3>Treino</h3><span class="muted">Notas e ouvido.</span></a></div></div>';
     ligaSeg();
+    $$('details.curso').forEach(function (d) { d.addEventListener('toggle', function () { if (d.open) CURSO_ABERTO = d.dataset.c; }); });
   }
+
+  // ---------- blocos de lição ----------
+  var TAB_CORDAS = {
+    G: { n: 'Sol', notas: [['ao ar', 'Sol', 55], ['dedo 1', 'Lá', 57], ['dedo 2', 'Si', 59], ['dedo 3', 'Dó', 60], ['dedo 4', 'Ré', 62]] },
+    D: { n: 'Ré', notas: [['ao ar', 'Ré', 62], ['dedo 1', 'Mi', 64], ['dedo 2', 'Fá♯', 66], ['dedo 3', 'Sol', 67], ['dedo 4', 'Lá', 69]] },
+    A: { n: 'Lá', notas: [['ao ar', 'Lá', 69], ['dedo 1', 'Si', 71], ['dedo 2', 'Dó♯', 73], ['dedo 3', 'Ré', 74], ['dedo 4', 'Mi', 76]] },
+    E: { n: 'Mi', notas: [['ao ar', 'Mi', 76], ['dedo 1', 'Fá♯', 78], ['dedo 2', 'Sol♯', 80], ['dedo 3', 'Lá', 81], ['dedo 4', 'Si', 83]] }
+  };
+  var MIDI_ESCRITA = { 'Si': 71, 'Lá': 69, 'Sol': 67, 'Fá': 65, 'Mi': 64, 'Ré': 62, 'Dó agudo': 72, 'Dó grave': 60, 'Fá♯': 66, 'Si♭': 70 };
+  var TRANS_SOA = { violino: 0, alto: -9, tenor: -14 };
   function circ(x, on) { return '<circle cx="' + x + '" cy="15" r="10" fill="' + (on ? '#A63F18' : '#fff') + '" stroke="#A63F18" stroke-width="2"/>'; }
-  function tabelaDedos(ate) {
-    var rows = window.DEDOS_SAX.slice(0, ate).map(function (r) {
-      var xs = [14, 48, 76, 104, 144, 172, 200], svg = '<svg viewBox="0 0 216 30" width="216" height="30" role="img" aria-label="Dedos para ' + r[0] + '">';
-      for (var i = 0; i < 7; i++) svg += circ(xs[i], !!r[i + 1]);
-      return '<div class="nm">' + r[0] + '</div>' + svg + '</svg>';
+  function blocoDedos(notas) {
+    var xs = [14, 48, 76, 104, 144, 172, 200];
+    var rows = notas.map(function (n) {
+      var r = window.DEDOS_SAX[n]; if (!r) return '';
+      var svg = '<svg viewBox="0 0 216 30" width="216" height="30" role="img" aria-label="Dedos para ' + n + '">';
+      for (var i = 0; i < 7; i++) svg += circ(xs[i], !!r.d[i]);
+      return '<div class="nm">' + n + '</div><div>' + svg + '</svg>' + (r.extra ? '<div class="small">' + r.extra + '</div>' : '') + '</div><button class="mini" data-ouve="' + n + '" aria-label="Ouvir ' + n + '">▶</button>';
     }).join('');
-    return '<div class="card"><h3>Tabela de dedos</h3><div class="fing">' + rows + '</div><p class="muted" style="margin:6px 0 0;font-size:14px">Círculo cheio = tapa. Da esquerda para a direita: polegar esquerdo (botão da oitava), 3 dedos da mão esquerda, 3 dedos da mão direita. Vale para o alto e para o tenor.</p></div>';
+    return '<div class="card"><h3>Tabela de dedos</h3><div class="fing3">' + rows + '</div><p class="muted small" style="margin:6px 0 0">Círculo cheio = tapa. Da esquerda para a direita: polegar esquerdo (chave da oitava), 3 dedos da mão esquerda, 3 dedos da mão direita. Vale para o alto e para o tenor.</p></div>';
   }
-  function pgLicao(inst, i) {
-    S.inst = inst; ss('inst', inst);
-    var l = (LIC[inst] || [])[i];
-    if (!l) { location.hash = '#lessons'; return; }
-    var f = feitas(), feita = f.indexOf(i) >= 0, ultimo = i === LIC[inst].length - 1;
-    var h = '<div class="stack"><a class="back" href="#lessons">‹ Voltar às lições</a><div><span class="kicker">' + INST[inst].nome + ' · Lição ' + (i + 1) + ' · ' + l.min + ' min</span><h1 style="margin-top:6px">' + l.titulo + '</h1></div>' +
-      l.passos.map(function (p, k) { return '<div class="step"><span class="n">' + (k + 1) + '</span><span>' + p + '</span></div>'; }).join('');
-    if (inst === 'saxofone' && i >= 2) h += tabelaDedos(i === 2 ? 1 : i === 3 ? 3 : 6);
-    if (inst === 'violino' && i === 3) h += '<div class="card"><h3>Corda Lá</h3><div class="chips"><span class="chip">ao ar: Lá</span><span class="chip">dedo 1: Si</span><span class="chip">dedo 2: Dó♯</span><span class="chip">dedo 3: Ré</span><span class="chip">dedo 4: Mi</span></div></div>';
-    h += '<div class="tip"><b>Dica:</b> ' + l.dica + '</div><div class="row"><a class="btn ghost" href="#tuner">Abrir o Afinador</a>' + (i >= 1 ? '<a class="btn ghost" href="#metro">Abrir o Ritmo</a>' : '') + '</div>' +
-      '<button class="btn ' + (feita ? 'ok' : '') + ' full" id="fim">' + (feita ? 'Lição concluída (tocar para desfazer)' : 'Concluir lição') + '</button>' +
-      (!ultimo ? '<a class="btn ghost full" href="#lesson/' + inst + '/' + (i + 1) + '">Próxima lição ›</a>' : '') + '</div>';
+  function blocoCordas(c) {
+    var t = TAB_CORDAS[c]; if (!t) return '';
+    return '<div class="card"><h3>Corda ' + t.n + '</h3><div class="chips">' + t.notas.map(function (x) { return '<button class="chip" data-m="' + x[2] + '">' + x[0] + ': ' + x[1] + ' ▶</button>'; }).join('') + '</div></div>';
+  }
+  function blocoQuiz(b, k) {
+    return '<div class="quiz" data-k="' + k + '"><p><b>' + b.q + '</b></p><div class="opts">' + b.o.map(function (o, j) { return '<button data-j="' + j + '">' + o + '</button>'; }).join('') + '</div><p class="fb" hidden></p></div>';
+  }
+  function pgLicao(id) {
+    var r = lessonById(id);
+    if (!r) { location.hash = '#learn'; return; }
+    var l = r.l, feita = ST.feita(id), v = r.curso === 'violino' ? 'violino' : voz();
+    var h = '<div class="stack"><a class="back" href="#learn">‹ Voltar às lições</a><div><span class="kicker">Nível ' + l.nivel + ' · ' + l.min + ' min</span><h1 style="margin-top:6px">' + l.titulo + '</h1></div>' +
+      '<div class="tip"><b>Objetivo:</b> ' + l.obj + '</div>';
+    l.corpo.forEach(function (b, k) {
+      if (b.t === 'p') h += '<p class="par">' + b.x + '</p>';
+      else if (b.t === 'l') h += '<ul class="lst">' + b.x.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
+      else if (b.t === 'passos') h += b.x.map(function (p, i) { return '<div class="step"><span class="n">' + (i + 1) + '</span><span>' + p + '</span></div>'; }).join('');
+      else if (b.t === 'dica') h += '<div class="tip"><b>Dica:</b> ' + b.x + '</div>';
+      else if (b.t === 'abc') h += '<figure class="fig"><div class="abc" data-k="' + k + '"></div>' + (b.leg ? '<figcaption>' + b.leg + '</figcaption>' : '') + '</figure>';
+      else if (b.t === 'quiz') h += blocoQuiz(b, k);
+      else if (b.t === 'link') h += '<a class="btn ghost full" href="' + b.a + '">' + b.x + '</a>';
+      else if (b.t === 'dedos') h += blocoDedos(b.notas);
+      else if (b.t === 'cordas') h += blocoCordas(b.corda);
+    });
+    var arr = r.arr, prox = arr[r.i + 1];
+    h += '<button class="btn ' + (feita ? 'ok' : '') + ' full" id="fim">' + (feita ? 'Lição concluída (tocar para desfazer)' : 'Concluir lição') + '</button>' +
+      (prox ? '<a class="btn ghost full" href="#lesson/' + prox.id + '">Próxima lição ›</a>' : '') + '</div>';
     view.innerHTML = h;
-    $('#fim').onclick = function () { var a = S.done[inst] || []; var k = a.indexOf(i); if (k >= 0) a.splice(k, 1); else a.push(i); S.done[inst] = a; ss('done', S.done); pgLicao(inst, i); };
+    $$('.abc').forEach(function (box) {
+      var b = l.corpo[+box.dataset.k];
+      PT.montar(box, PT.abc(b.s, v), v);
+    });
+    $$('.quiz').forEach(function (q) {
+      var b = l.corpo[+q.dataset.k], feito = false;
+      $$('button', q).forEach(function (bt) {
+        bt.onclick = function () {
+          var j = +bt.dataset.j, ok = j === b.c;
+          if (!feito) { feito = true; ST.treino('quiz', ok); }
+          $$('button', q).forEach(function (x, i) { x.classList.toggle('certo', i === b.c); x.classList.toggle('errado', i === j && !ok); });
+          var fb = $('.fb', q); fb.hidden = false; fb.innerHTML = (ok ? '<b>Certo!</b> ' : '<b>Ainda não.</b> ') + b.e;
+        };
+      });
+    });
+    $$('[data-m]').forEach(function (c) { c.onclick = function () { SOM.parar(); SOM.tocar('violino', +c.dataset.m, 2.5); }; });
+    $$('[data-ouve]').forEach(function (c) { c.onclick = function () { var vz = voz(); SOM.parar(); SOM.tocar(vz, MIDI_ESCRITA[c.dataset.ouve] + TRANS_SOA[vz], 2.5); }; });
+    $('#fim').onclick = function () {
+      if (!ST.atual()) { location.hash = '#profile'; return; }
+      var novo = !ST.feita(id); ST.marcar(id, novo); ST.praticar(novo ? l.min : -l.min); pgLicao(id);
+    };
+  }
+
+  // ---------- músicas ----------
+  function pgMusicas() {
+    var k = S.inst === 'violino' ? 'v' : 's';
+    var lst = MUS.filter(function (m) { return m[k]; });
+    var h = '<div class="stack"><div><span class="kicker">Músicas</span><h1>Para tocar</h1></div>' + segInst() +
+      '<p class="muted" style="margin:0">Partituras com som real. Podes abrandar, repetir e ouvir a contagem. Só melodias de domínio público.</p>';
+    for (var n = 1; n <= 5; n++) {
+      var g = lst.filter(function (m) { return m.nv[k] === n; });
+      if (!g.length) continue;
+      h += '<h3 class="nivel">Nível ' + n + ' · ' + NIVEIS[n - 1] + '</h3>' + g.map(function (m) {
+        return '<a class="lesson" href="#song/' + m.id + '"><span class="t"><b>' + m.titulo + '</b><span>' + m.autor + '</span></span>' + (ST.sei(m.id) ? '<span class="ck">Sei</span>' : '') + '</a>';
+      }).join('');
+    }
+    h += '<div class="soon">Mais músicas a caminho.</div></div>';
+    view.innerHTML = h; ligaSeg();
+  }
+  function pgMusica(id) {
+    var m = MUS.filter(function (x) { return x.id === id; })[0];
+    if (!m) { location.hash = '#songs'; return; }
+    var k = S.inst === 'violino' ? 'v' : 's', fonte = m[k] || m.v, vz = m[k] ? voz() : 'violino', sei = ST.sei(id);
+    view.innerHTML = '<div class="stack"><a class="back" href="#songs">‹ Voltar às músicas</a><div><span class="kicker">' + INST[S.inst].nome + ' · ' + m.autor + '</span><h1 style="margin-top:6px">' + m.titulo + '</h1></div>' +
+      '<figure class="fig"><div class="abc" id="pauta"></div></figure><p class="par">' + m.hist + '</p><div class="tip"><b>Dica:</b> ' + m.dica + '</div>' +
+      '<button class="btn ' + (sei ? 'ok' : 'ghost') + ' full" id="sei">' + (sei ? 'Já sei tocar (tocar para desfazer)' : 'Marcar como "já sei tocar"') + '</button></div>';
+    PT.montar($('#pauta'), PT.abc(Object.assign({ titulo: m.titulo, compositor: m.autor }, fonte), vz), vz);
+    $('#sei').onclick = function () { if (!ST.atual()) { location.hash = '#profile'; return; } ST.marcarMusica(id, !ST.sei(id)); pgMusica(id); };
+  }
+
+  // ---------- treino ----------
+  var TR = { modo: 'ler', ac: 0, tot: 0, q: null };
+  var LETRAS = ['C', 'D', 'E', 'F', 'G', 'A', 'B', 'c', 'd', 'e', 'f', 'g'], MIDI_L = [60, 62, 64, 65, 67, 69, 71, 72, 74, 76, 77, 79];
+  var NOMES7 = ['Dó', 'Ré', 'Mi', 'Fá', 'Sol', 'Lá', 'Si'];
+  var INTERV = [{ n: '2.ª', s: 2 }, { n: '3.ª', s: 4 }, { n: '4.ª', s: 5 }, { n: '5.ª', s: 7 }, { n: 'Oitava', s: 12 }];
+  function rnd(n) { return Math.floor(Math.random() * n); }
+  function embaralha(a) { return a.sort(function () { return Math.random() - 0.5; }); }
+  function pgTreino() {
+    var q = TR.q;
+    var h = '<div class="stack"><div><span class="kicker">Treino</span><h1>' + (TR.modo === 'ler' ? 'Ler notas' : 'Treinar o ouvido') + '</h1></div>' +
+      '<div class="seg sm" role="group"><button data-modo="ler" aria-pressed="' + (TR.modo === 'ler') + '">Ler notas</button><button data-modo="ouvido" aria-pressed="' + (TR.modo === 'ouvido') + '">Ouvido</button></div>' +
+      '<p class="muted" style="margin:0">' + TR.ac + ' certas em ' + TR.tot + ' nesta sessão</p>';
+    if (TR.modo === 'ler') {
+      var vio = S.inst === 'violino', ini = vio ? 1 : 0;
+      if (!q || q.modo !== 'ler') { var i = ini + rnd(LETRAS.length - ini), certo = NOMES7[[0, 1, 2, 3, 4, 5, 6][i % 7]]; q = TR.q = { modo: 'ler', i: i, certo: certo, resp: null }; }
+      var op = embaralha([q.certo].concat(embaralha(NOMES7.filter(function (x) { return x !== q.certo; })).slice(0, 3)));
+      q.op = q.op || op;
+      h += '<p class="par">Que nota é esta?</p><figure class="fig"><div class="abc" id="nota"></div></figure><div class="opts">' + q.op.map(function (o) { return '<button data-o="' + o + '">' + o + '</button>'; }).join('') + '</div><p class="fb" id="fb" hidden></p><div class="row"><button class="btn ghost" id="ouve">Ouvir</button><button class="btn" id="seg">Outra nota</button></div></div>';
+      view.innerHTML = h; ligaTreino();
+      PT.desenhar($('#nota'), 'X:1\nM:4/4\nL:1/1\nK:C\n' + LETRAS[q.i] + ' |]', { staffwidth: 120, scale: 1.3 });
+      $('#ouve').onclick = function () { var vz = voz(); SOM.parar(); SOM.tocar(vz, MIDI_L[q.i] + TRANS_SOA[vz], 2); };
+      $$('.opts button').forEach(function (b) { b.onclick = function () { resp(b.dataset.o === q.certo, b.dataset.o, q.certo, 'ler'); }; });
+    } else {
+      var base = { violino: 60, alto: 55, tenor: 48 }[voz()];
+      if (!q || q.modo !== 'ouvido') q = TR.q = { modo: 'ouvido', root: base + rnd(8), it: INTERV[rnd(INTERV.length)], resp: null };
+      h += '<p class="par">Ouve as duas notas. Qual é o salto (intervalo) de subida?</p><button class="btn full" id="ouve">Ouvir</button><div class="opts">' + INTERV.map(function (o) { return '<button data-o="' + o.n + '">' + o.n + '</button>'; }).join('') + '</div><p class="fb" id="fb" hidden></p><button class="btn ghost full" id="seg">Outro intervalo</button></div>';
+      view.innerHTML = h; ligaTreino();
+      var toca = function () { SOM.sequencia(voz(), [{ m: q.root, d: 1.1 }, { m: q.root + q.it.s, d: 1.6 }]); };
+      $('#ouve').onclick = toca;
+      $$('.opts button').forEach(function (b) { b.onclick = function () { resp(b.dataset.o === q.it.n, b.dataset.o, q.it.n, 'ouvido'); }; });
+    }
+    function resp(ok, esc_, certo, tipo) {
+      if (q.resp !== null) return; q.resp = esc_; TR.tot++; if (ok) TR.ac++; ST.treino(tipo, ok);
+      $$('.opts button').forEach(function (b) { b.classList.toggle('certo', b.dataset.o === certo); b.classList.toggle('errado', b.dataset.o === esc_ && !ok); });
+      var fb = $('#fb'); fb.hidden = false; fb.innerHTML = ok ? '<b>Certo!</b>' : '<b>Ainda não.</b> Era ' + certo + '.';
+      if (tipo === 'ouvido' && q) SOM.sequencia(voz(), [{ m: q.root, d: 1.1 }, { m: q.root + q.it.s, d: 1.6 }]);
+    }
+  }
+  function ligaTreino() {
+    $$('[data-modo]').forEach(function (b) { b.onclick = function () { TR.modo = b.dataset.modo; TR.q = null; pgTreino(); }; });
+    $('#seg').onclick = function () { TR.q = null; pgTreino(); };
+  }
+
+  // ---------- perfil ----------
+  function pgPerfil() {
+    var p = ST.atual(), ps = ST.perfis(), h = '<div class="stack"><div><span class="kicker">Perfil</span><h1>' + (p ? esc(p.nome) : 'Cria o teu perfil') + '</h1></div>';
+    if (p) {
+      var f = Object.keys(p.feitas).length, ms = Object.keys(p.musicas).length, tl = p.treino.ler || { ok: 0, total: 0 }, to = p.treino.ouvido || { ok: 0, total: 0 };
+      h += '<div class="grid2"><div class="card stat"><b>' + ST.minutosHoje() + '</b><span>min hoje</span></div><div class="card stat"><b>' + ST.minutosSemana() + '</b><span>min na semana</span></div>' +
+        '<div class="card stat"><b>' + ST.sequencia() + '</b><span>dias seguidos</span></div><div class="card stat"><b>' + ST.minutosTotal() + '</b><span>min no total</span></div>' +
+        '<div class="card stat"><b>' + f + '</b><span>lições feitas</span></div><div class="card stat"><b>' + ms + '</b><span>músicas que sei</span></div></div>' +
+        '<div class="card"><h3>Treino</h3><span class="muted">Ler notas: ' + tl.ok + ' de ' + tl.total + ' · Ouvido: ' + to.ok + ' de ' + to.total + '</span></div>' +
+        '<div class="card"><h3>Estudei hoje</h3><span class="muted">Acrescenta o tempo que praticaste com o instrumento.</span><div class="row"><button class="btn ghost" data-min="5">+5 min</button><button class="btn ghost" data-min="10">+10</button><button class="btn ghost" data-min="15">+15</button><button class="btn ghost" data-min="-5">−5</button></div></div>';
+    }
+    if (ps.length > 1 || (ps.length === 1 && !p)) h += '<div class="card"><h3>Perfis neste aparelho</h3>' + ps.map(function (x) { return '<button class="btn ' + (p && x.id === p.id ? '' : 'ghost') + ' full" data-perfil="' + x.id + '">' + esc(x.nome) + ' · ' + INST[x.inst].nome + '</button>'; }).join('') + '</div>';
+    h += '<div class="card"><h3>' + (ps.length ? 'Novo perfil' : 'Criar perfil') + '</h3><label class="small" for="pn">O teu nome</label><input id="pn" class="inp" autocomplete="off" maxlength="40">' +
+      '<div class="seg" id="pi"><button data-pinst="violino" aria-pressed="true">Violino</button><button data-pinst="saxofone" aria-pressed="false">Saxofone</button></div>' +
+      '<div class="seg sm" id="ps" hidden><button data-psax="alto" aria-pressed="false">Alto</button><button data-psax="tenor" aria-pressed="true">Tenor</button></div>' +
+      '<button class="btn full" id="cria">Criar perfil</button></div>';
+    if (p) h += '<div class="card"><h3>Guardar e passar para outro aparelho</h3><span class="muted small">O progresso fica só neste telemóvel. Copia este texto para o guardares, e cola-o noutro aparelho.</span><textarea class="inp" id="exp" rows="3" readonly></textarea><button class="btn ghost full" id="copia">Copiar</button><textarea class="inp" id="imp" rows="3" placeholder="Cola aqui para importar"></textarea><button class="btn ghost full" id="importa">Importar</button><p class="fb" id="msg" hidden></p>' +
+      '<button class="btn ghost full" id="apaga" style="color:#7A2A0C;border-color:#7A2A0C">Apagar este perfil</button></div>';
+    h += '</div>'; view.innerHTML = h;
+    var inst = 'violino', sax = 'tenor';
+    $$('[data-pinst]').forEach(function (b) { b.onclick = function () { inst = b.dataset.pinst; $$('[data-pinst]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); $('#ps').hidden = inst !== 'saxofone'; }; });
+    $$('[data-psax]').forEach(function (b) { b.onclick = function () { sax = b.dataset.psax; $$('[data-psax]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); }; });
+    $('#cria').onclick = function () { var n = $('#pn').value.trim(); if (!n) { $('#pn').focus(); return; } ST.criar(n, inst, sax, 1); sync(); pgPerfil(); };
+    $$('[data-perfil]').forEach(function (b) { b.onclick = function () { ST.escolher(b.dataset.perfil); sync(); pgPerfil(); }; });
+    $$('[data-min]').forEach(function (b) { b.onclick = function () { ST.praticar(+b.dataset.min); pgPerfil(); }; });
+    if (p) {
+      $('#exp').value = ST.exportar();
+      $('#copia').onclick = function () { var e = $('#exp'); e.select(); try { document.execCommand('copy'); } catch (x) {} if (navigator.clipboard) navigator.clipboard.writeText(e.value).catch(function () {}); var m = $('#msg'); m.hidden = false; m.textContent = 'Copiado.'; };
+      $('#importa').onclick = function () { var ok = ST.importar($('#imp').value.trim()), m = $('#msg'); m.hidden = false; if (ok) { sync(); pgPerfil(); } else m.textContent = 'Esse texto não é válido.'; };
+      $('#apaga').onclick = function () { if (confirm('Apagar o perfil de ' + p.nome + '? Não dá para desfazer.')) { ST.apagar(p.id); sync(); pgPerfil(); } };
+    }
+  }
+
+  // ---------- sobre ----------
+  function pgSobre() {
+    view.innerHTML = '<div class="stack"><a class="back" href="#home">‹ Início</a><div><span class="kicker">Sobre</span><h1>Notas de Ouro</h1></div>' +
+      '<p class="par">Um site gratuito para aprender violino e saxofone, do zero. Feito com carinho por Herminio Coragem.</p>' +
+      '<div class="card"><h3>Créditos</h3><p class="small" style="margin:0"><b>Sons:</b> amostras FluidR3_GM de Frank Wen, licença Creative Commons Atribuição 3.0 (CC BY 3.0), em formato mp3 do projeto midi-js-soundfonts.</p><p class="small" style="margin:0"><b>Partituras:</b> abcjs, licença MIT.</p><p class="small" style="margin:0"><b>Músicas:</b> melodias tradicionais e de domínio público.</p></div>' +
+      '<p class="muted small">Um site não substitui um professor. Para chegar ao nível profissional, as aulas presenciais e muitas horas de prática são essenciais.</p></div>';
   }
 
   // ---------- metrónomo ----------
@@ -273,15 +457,22 @@
   // ---------- rotas ----------
   function route() {
     pararMic(); pararMetro();
+    try { PT.parar(); SOM.parar(); } catch (e) {}
+    sync();
     var vista = false; try { vista = !!sessionStorage.getItem('capa'); } catch (e) {}
     if (!location.hash && !vista) { pgCapa(); window.scrollTo(0, 0); return; }
     document.body.classList.remove('com-capa');
     var h = (location.hash || '#home').replace(/^#/, ''), p = h.split('/');
-    var nav = p[0] === 'tuner' ? 'tuner' : (p[0] === 'lessons' || p[0] === 'lesson') ? 'lessons' : p[0] === 'metro' ? 'metro' : 'home';
+    var nav = { tuner: 'tuner', learn: 'learn', lesson: 'learn', train: 'learn', songs: 'songs', song: 'songs', profile: 'profile' }[p[0]] || (p[0] === 'metro' ? '' : 'home');
     $$('#nav a').forEach(function (a) { if (a.dataset.n === nav) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     if (p[0] === 'tuner') pgAfinador();
-    else if (p[0] === 'lessons') pgLicoes();
-    else if (p[0] === 'lesson') pgLicao(p[1], parseInt(p[2], 10) || 0);
+    else if (p[0] === 'learn') pgAprender();
+    else if (p[0] === 'lesson') pgLicao(p[1]);
+    else if (p[0] === 'songs') pgMusicas();
+    else if (p[0] === 'song') pgMusica(p[1]);
+    else if (p[0] === 'train') pgTreino();
+    else if (p[0] === 'profile') pgPerfil();
+    else if (p[0] === 'about') pgSobre();
     else if (p[0] === 'metro') pgRitmo();
     else pgInicio();
     window.scrollTo(0, 0);

@@ -1,0 +1,118 @@
+/* Partituras (abcjs) com leitor: acompanha a nota que toca, tempo ajustável, repetição e contagem inicial. */
+(function () {
+  'use strict';
+  var PROG = { violino: 40, alto: 65, tenor: 66 };   // programas General MIDI
+  var TRANS = { violino: 0, alto: -9, tenor: -14 };   // do escrito para o que soa
+  var cur = null;                                       // reprodutor ativo
+
+  // Monta o texto ABC completo. s = { id, titulo, compositor, compasso, unidade, tempo, tom, corpo, clave }
+  function abc(s, voz) {
+    var v = voz || 'violino';
+    var h = 'X:1\nT:' + (s.titulo || '') + '\n' + (s.compositor ? 'C:' + s.compositor + '\n' : '') +
+      'M:' + (s.compasso || '4/4') + '\nL:' + (s.unidade || '1/4') + '\nQ:' + (/^(6|9|12)\/8$/.test(s.compasso || '') ? '3/8' : '1/4') + '=' + (s.tempo || 80) + '\n' +
+      '%%MIDI program ' + PROG[v] + '\nK:' + (s.tom || 'C') + (s.clave ? ' clave=' + s.clave : '') + '\n';
+    return h + s.corpo;
+  }
+
+  function parar() {
+    if (!cur) return;
+    try { cur.synth.stop(); } catch (e) {}
+    try { cur.tc.stop(); } catch (e) {}
+    if (cur.timer) clearTimeout(cur.timer);
+    cur.limpa(); cur.ui(false); cur = null;
+  }
+
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+
+  // Desenha só a pauta (sem leitor)
+  function desenhar(dest, texto, opcoes) {
+    var larg = Math.max(280, Math.min(720, dest.clientWidth || 340));
+    return window.ABCJS.renderAbc(dest, texto, Object.assign({
+      responsive: 'resize', add_classes: true, staffwidth: larg - 8, scale: 1.0,
+      paddingtop: 6, paddingbottom: 6, paddingleft: 4, paddingright: 4,
+      wrap: { minSpacing: 1.5, maxSpacing: 2.8, preferredMeasuresPerLine: 4 }
+    }, opcoes || {}))[0];
+  }
+
+  // Monta o cartão completo: partitura + leitor. voz = 'violino' | 'alto' | 'tenor'
+  function montar(caixa, texto, voz, opcoes) {
+    opcoes = opcoes || {};
+    caixa.innerHTML = '';
+    var pauta = el('div', 'pauta'), ctl = el('div', 'leitor');
+    caixa.appendChild(pauta); caixa.appendChild(ctl);
+    var vo = desenhar(pauta, texto);
+    if (!vo) return;
+    var tempo0 = Math.round(vo.metaText && vo.metaText.tempo && vo.metaText.tempo.bpm ? vo.metaText.tempo.bpm : (opcoes.tempo || 80));
+    var tempo = opcoes.tempo || tempo0, repetir = false, contagem = true, tocando = false;
+
+    var bPlay = el('button', 'btn', 'Ouvir'), bRep = el('button', 'btn ghost sm', 'Repetir: não'), bCont = el('button', 'btn ghost sm', 'Contagem: sim');
+    var linha = el('div', 'tempo');
+    var rg = el('input'); rg.type = 'range'; rg.min = 40; rg.max = 200; rg.value = tempo; rg.setAttribute('aria-label', 'Velocidade em batidas por minuto');
+    var lab = el('span', 'tl', tempo + ' bpm');
+    linha.appendChild(el('span', 'tl', 'Devagar')); linha.appendChild(rg); linha.appendChild(el('span', 'tl', 'Depressa'));
+    var linha2 = el('div', 'row'); linha2.appendChild(bRep); linha2.appendChild(bCont);
+    var estado = el('p', 'muted small', '');
+    ctl.appendChild(bPlay); ctl.appendChild(lab); ctl.appendChild(linha); ctl.appendChild(linha2); ctl.appendChild(estado);
+    bPlay.className = 'btn full';
+
+    function limpa() { Array.prototype.forEach.call(pauta.querySelectorAll('.hl'), function (n) { n.classList.remove('hl'); }); }
+    function ui(on) { tocando = on; bPlay.textContent = on ? 'Parar' : 'Ouvir'; bPlay.className = 'btn ' + (on ? 'ghost ' : '') + 'full'; }
+
+    rg.oninput = function () { tempo = +rg.value; lab.textContent = tempo + ' bpm'; };
+    bRep.onclick = function () { repetir = !repetir; bRep.textContent = 'Repetir: ' + (repetir ? 'sim' : 'não'); };
+    bCont.onclick = function () { contagem = !contagem; bCont.textContent = 'Contagem: ' + (contagem ? 'sim' : 'não'); };
+
+    function contar(n, bpm, depois) {
+      var c = window.Som.ctx(), t = c.currentTime + 0.05, seg = 60 / bpm;
+      for (var i = 0; i < n; i++) {
+        (function (k) {
+          var o = c.createOscillator(), g = c.createGain(), tt = t + k * seg;
+          o.frequency.value = k === 0 ? 1400 : 900;
+          g.gain.setValueAtTime(0.0001, tt); g.gain.exponentialRampToValueAtTime(0.6, tt + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, tt + 0.07);
+          o.connect(g); g.connect(c.destination); o.start(tt); o.stop(tt + 0.09);
+        })(i);
+      }
+      return setTimeout(depois, n * seg * 1000);
+    }
+
+    function arrancar() {
+      var c = window.Som.ctx();
+      estado.textContent = 'A carregar o som…';
+      var synth = new window.ABCJS.synth.CreateSynth();
+      var meta = vo.getMeterFraction ? vo.getMeterFraction() : { num: 4 };
+      var comp = !!(meta.num && meta.den === 8 && meta.num % 3 === 0 && meta.num > 3), fator = comp ? 1.5 : 1;
+      var params = { soundFontUrl: window.Som.base, soundFontVolumeMultiplier: 2.5, qpm: tempo * fator, midiTranspose: TRANS[voz] };
+      var batidas = meta.num && meta.den && (meta.num % 3 === 0 && meta.den === 8 && meta.num > 3) ? meta.num / 3 : (meta.num || 4);
+      synth.init({ audioContext: c, visualObj: vo, options: params }).then(function () { return synth.prime(); }).then(function () {
+        estado.textContent = '';
+        var tc = new window.ABCJS.TimingCallbacks(vo, {
+          qpm: tempo * fator,
+          eventCallback: function (ev) {
+            limpa();
+            if (!ev) return null;
+            (ev.elements || []).forEach(function (grupo) { (grupo || []).forEach(function (n) { n.classList.add('hl'); }); });
+          }
+        });
+        cur = { synth: synth, tc: tc, limpa: limpa, ui: ui, timer: null };
+        ui(true);
+        var iniciar = function () {
+          if (!cur) return;
+          synth.start(); tc.start();
+          var dur = synth.getDuration ? synth.getDuration() : 0;
+          cur.timer = setTimeout(function () {
+            var again = repetir && cur; parar(); if (again) arrancar();
+          }, (dur || 4) * 1000 + 350);
+        };
+        if (contagem) cur.timer = contar(batidas, tempo, iniciar); else iniciar();
+      }).catch(function () { estado.textContent = 'Não consegui carregar o som. Verifica a ligação à internet e tenta outra vez.'; ui(false); });
+    }
+
+    bPlay.onclick = function () {
+      if (tocando) { parar(); return; }
+      parar(); window.Som.parar(); arrancar();
+    };
+    caixa._parar = parar;
+  }
+
+  window.Partitura = { abc: abc, montar: montar, desenhar: desenhar, parar: parar };
+})();
