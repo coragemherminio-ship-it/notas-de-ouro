@@ -1,4 +1,4 @@
-const V='notas-de-ouro-v5';
+const V='notas-de-ouro-v6';
 const FILES=['./','index.html','css/style.css','js/abcjs.min.js','js/pitch.js','js/store.js','js/som.js','js/partitura.js','js/curso-teoria.js','js/curso-violino.js','js/curso-saxofone.js','js/musicas.js','js/app.js','js/supabase.min.js','js/legal.js','js/nuvem.js','js/comunidade.js','fonts/inter-latin-400-normal.woff2','fonts/inter-latin-500-normal.woff2','fonts/inter-latin-600-normal.woff2','fonts/fraunces-latin-600-normal.woff2','fonts/fraunces-latin-700-normal.woff2','img/capa.jpg','img/violino.jpg','img/saxofone.jpg','manifest.webmanifest'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(FILES.map(f=>c.add(f).catch(()=>{})))).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()));});

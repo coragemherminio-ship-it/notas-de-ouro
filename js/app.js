@@ -172,21 +172,19 @@
     return null;
   }
   function blocoPerfil() {
-    var p = ST.atual();
-    if (!p) return '<div class="card"><h3>Guarda o que fazes</h3><span class="muted">Cria um perfil para guardares as lições concluídas, as músicas que já sabes e o tempo que praticas. Fica guardado neste aparelho.</span>' +
-      '<button class="btn full" data-rapido="Herminio Coragem|violino|alto">Herminio · Violino</button>' +
-      '<button class="btn full" data-rapido="Paulo Moleiro|saxofone|tenor">Paulo · Saxofone</button>' +
-      '<a class="btn ghost full" href="#profile">Outro perfil</a></div>';
-    var n = proxima();
-    return '<div class="card"><span class="kicker">Olá, ' + esc(p.nome.split(' ')[0]) + '</span><h3>' + ST.minutosHoje() + ' min hoje · ' + ST.sequencia() + ' dia(s) seguido(s)</h3>' +
+    var N = window.Nuvem, dentro = N && N.dentro && N.dentro();
+    if (!dentro) return '<div class="card"><h3>Guarda o teu progresso</h3><span class="muted">Cria a tua conta gratuita para guardares as lições, as músicas que sabes e o tempo que praticas, e para usares o fórum e o estúdio.</span>' +
+      '<a class="btn full" href="#entrar">Entrar ou criar conta</a></div>';
+    var p = ST.atual(), nome = (N.perfil && N.perfil.nome) || (p && p.nome) || '', n = proxima();
+    return '<div class="card"><span class="kicker">Olá' + (nome ? ', ' + esc(nome.split(' ')[0]) : '') + '</span><h3>' + ST.minutosHoje() + ' min hoje · ' + ST.sequencia() + ' dia(s) seguido(s)</h3>' +
       (n ? '<a class="btn full" href="#lesson/' + n.id + '">Continuar: ' + n.titulo + '</a>' : '<span class="muted">Concluíste todas as lições disponíveis. Mais níveis a caminho.</span>') +
       '<a class="btn ghost full" href="#profile">O meu perfil</a></div>';
   }
   function pgInicio() {
     view.innerHTML = '<section class="hero"><img src="img/capa.jpg?v=3" alt="Violino e saxofone dourados sobre uma mesa de mármore preto, com os nomes Herminio Coragem e Paulo Moleiro gravados"><div class="shade"></div><div class="txt"><span class="kicker">Aprende de graça</span><h1>Notas de Ouro</h1><p>Violino e saxofone, do zero, passo a passo, mesmo sem saber música.</p><button class="btn gold full" id="comecar">Começar</button></div></section>' +
       '<div class="stack" id="instrumentos" style="margin-top:26px">' + blocoPerfil() + '<h2>Escolhe o instrumento</h2>' +
-      '<div class="card photo"><img src="img/violino.jpg" alt="Violino dourado com o nome Herminio Coragem gravado"><div class="body"><span class="kicker">Violino</span><h2>Herminio Coragem</h2><div class="row"><a class="btn" href="#tuner" data-set="violino">Afinar</a><a class="btn ghost" href="#learn" data-set="violino">Aprender</a><a class="btn ghost" href="#songs" data-set="violino">Músicas</a></div></div></div>' +
-      '<div class="card photo"><img class="sq" src="img/saxofone.jpg" alt="Saxofone dourado com o nome Paulo Moleiro gravado"><div class="body"><span class="kicker">Saxofone</span><h2>Paulo Moleiro</h2><div class="row"><a class="btn" href="#tuner" data-set="saxofone">Afinar</a><a class="btn ghost" href="#learn" data-set="saxofone">Aprender</a><a class="btn ghost" href="#songs" data-set="saxofone">Músicas</a></div></div></div>' +
+      '<div class="card photo"><img src="img/violino.jpg" alt="Violino dourado com o nome Herminio Coragem gravado"><div class="body"><span class="kicker">Cordas</span><h2>Violino</h2><div class="row"><a class="btn" href="#tuner" data-set="violino">Afinar</a><a class="btn ghost" href="#learn" data-set="violino">Aprender</a><a class="btn ghost" href="#songs" data-set="violino">Músicas</a></div></div></div>' +
+      '<div class="card photo"><img class="sq" src="img/saxofone.jpg" alt="Saxofone dourado com o nome Paulo Moleiro gravado"><div class="body"><span class="kicker">Sopro</span><h2>Saxofone</h2><div class="row"><a class="btn" href="#tuner" data-set="saxofone">Afinar</a><a class="btn ghost" href="#learn" data-set="saxofone">Aprender</a><a class="btn ghost" href="#songs" data-set="saxofone">Músicas</a></div></div></div>' +
       '<div class="grid2"><a class="card" href="#train" style="text-decoration:none;color:inherit"><h3>Treino</h3><span class="muted">Ler notas e treinar o ouvido.</span></a><a class="card" href="#metro" style="text-decoration:none;color:inherit"><h3>Ritmo</h3><span class="muted">Metrónomo com som.</span></a></div>' +
       '<a class="small" href="#about" style="text-align:center">Sobre e créditos</a></div>';
     $('#comecar').onclick = function () { $('#instrumentos').scrollIntoView({ behavior: 'smooth' }); };
@@ -370,7 +368,7 @@
 
   // ---------- perfil ----------
   function pgPerfil() {
-    var p = ST.atual(), ps = ST.perfis(), h = '<div class="stack"><div><span class="kicker">Perfil</span><h1>' + (p ? esc(p.nome) : 'Cria o teu perfil') + '</h1></div>';
+    var p = ST.atual(), ps = ST.perfis(), h = '<div class="stack"><div><span class="kicker">Perfil</span><h1>' + (window.Nuvem && window.Nuvem.sb ? 'O meu perfil' : (p ? esc(p.nome) : 'Cria o teu perfil')) + '</h1></div>';
     if (p) {
       var f = Object.keys(p.feitas).length, ms = Object.keys(p.musicas).length, tl = p.treino.ler || { ok: 0, total: 0 }, to = p.treino.ouvido || { ok: 0, total: 0 };
       h += '<div class="grid2"><div class="card stat"><b>' + ST.minutosHoje() + '</b><span>min hoje</span></div><div class="card stat"><b>' + ST.minutosSemana() + '</b><span>min na semana</span></div>' +
@@ -379,33 +377,34 @@
         '<div class="card"><h3>Treino</h3><span class="muted">Ler notas: ' + tl.ok + ' de ' + tl.total + ' · Ouvido: ' + to.ok + ' de ' + to.total + '</span></div>' +
         '<div class="card"><h3>Estudei hoje</h3><span class="muted">Acrescenta o tempo que praticaste com o instrumento.</span><div class="row"><button class="btn ghost" data-min="5">+5 min</button><button class="btn ghost" data-min="10">+10</button><button class="btn ghost" data-min="15">+15</button><button class="btn ghost" data-min="-5">−5</button></div></div>';
     }
-    if (ps.length > 1 || (ps.length === 1 && !p)) h += '<div class="card"><h3>Perfis neste aparelho</h3>' + ps.map(function (x) { return '<button class="btn ' + (p && x.id === p.id ? '' : 'ghost') + ' full" data-perfil="' + x.id + '">' + esc(x.nome) + ' · ' + INST[x.inst].nome + '</button>'; }).join('') + '</div>';
-    h += '<div class="card"><h3>' + (ps.length ? 'Novo perfil' : 'Criar perfil') + '</h3><label class="small" for="pn">O teu nome</label><input id="pn" class="inp" autocomplete="off" maxlength="40">' +
+    var nuvem = !!(window.Nuvem && window.Nuvem.sb);
+    if (!nuvem && (ps.length > 1 || (ps.length === 1 && !p))) h += '<div class="card"><h3>Perfis neste aparelho</h3>' + ps.map(function (x) { return '<button class="btn ' + (p && x.id === p.id ? '' : 'ghost') + ' full" data-perfil="' + x.id + '">' + esc(x.nome) + ' · ' + INST[x.inst].nome + '</button>'; }).join('') + '</div>';
+    if (!nuvem) h += '<div class="card"><h3>' + (ps.length ? 'Novo perfil' : 'Criar perfil') + '</h3><label class="small" for="pn">O teu nome</label><input id="pn" class="inp" autocomplete="off" maxlength="40">' +
       '<div class="seg" id="pi"><button data-pinst="violino" aria-pressed="true">Violino</button><button data-pinst="saxofone" aria-pressed="false">Saxofone</button></div>' +
       '<div class="seg sm" id="ps" hidden><button data-psax="alto" aria-pressed="false">Alto</button><button data-psax="tenor" aria-pressed="true">Tenor</button></div>' +
       '<button class="btn full" id="cria">Criar perfil</button></div>';
-    if (p) h += '<div class="card"><h3>Guardar e passar para outro aparelho</h3><span class="muted small">O progresso fica só neste telemóvel. Copia este texto para o guardares, e cola-o noutro aparelho.</span><textarea class="inp" id="exp" rows="3" readonly></textarea><button class="btn ghost full" id="copia">Copiar</button><textarea class="inp" id="imp" rows="3" placeholder="Cola aqui para importar"></textarea><button class="btn ghost full" id="importa">Importar</button><p class="fb" id="msg" hidden></p>' +
+    if (p && !nuvem) h += '<div class="card"><h3>Guardar e passar para outro aparelho</h3><span class="muted small">O progresso fica só neste telemóvel. Copia este texto para o guardares, e cola-o noutro aparelho.</span><textarea class="inp" id="exp" rows="3" readonly></textarea><button class="btn ghost full" id="copia">Copiar</button><textarea class="inp" id="imp" rows="3" placeholder="Cola aqui para importar"></textarea><button class="btn ghost full" id="importa">Importar</button><p class="fb" id="msg" hidden></p>' +
       '<button class="btn ghost full" id="apaga" style="color:#7A2A0C;border-color:#7A2A0C">Apagar este perfil</button></div>';
     h += '</div>'; view.innerHTML = h;
     if (window.NDO_CONTA) window.NDO_CONTA(view.firstChild);
     var inst = 'violino', sax = 'tenor';
     $$('[data-pinst]').forEach(function (b) { b.onclick = function () { inst = b.dataset.pinst; $$('[data-pinst]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); $('#ps').hidden = inst !== 'saxofone'; }; });
     $$('[data-psax]').forEach(function (b) { b.onclick = function () { sax = b.dataset.psax; $$('[data-psax]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); }; });
-    $('#cria').onclick = function () { var n = $('#pn').value.trim(); if (!n) { $('#pn').focus(); return; } ST.criar(n, inst, sax, 1); sync(); pgPerfil(); };
+    if ($('#cria')) $('#cria').onclick = function () { var n = $('#pn').value.trim(); if (!n) { $('#pn').focus(); return; } ST.criar(n, inst, sax, 1); sync(); pgPerfil(); };
     $$('[data-perfil]').forEach(function (b) { b.onclick = function () { ST.escolher(b.dataset.perfil); sync(); pgPerfil(); }; });
     $$('[data-min]').forEach(function (b) { b.onclick = function () { ST.praticar(+b.dataset.min); pgPerfil(); }; });
-    if (p) {
+    if (p && $('#exp')) {
       $('#exp').value = ST.exportar();
       $('#copia').onclick = function () { var e = $('#exp'); e.select(); try { document.execCommand('copy'); } catch (x) {} if (navigator.clipboard) navigator.clipboard.writeText(e.value).catch(function () {}); var m = $('#msg'); m.hidden = false; m.textContent = 'Copiado.'; };
       $('#importa').onclick = function () { var ok = ST.importar($('#imp').value.trim()), m = $('#msg'); m.hidden = false; if (ok) { sync(); pgPerfil(); } else m.textContent = 'Esse texto não é válido.'; };
-      $('#apaga').onclick = function () { if (confirm('Apagar o perfil de ' + p.nome + '? Não dá para desfazer.')) { ST.apagar(p.id); sync(); pgPerfil(); } };
+      if ($('#apaga')) $('#apaga').onclick = function () { if (confirm('Apagar o perfil de ' + p.nome + '? Não dá para desfazer.')) { ST.apagar(p.id); sync(); pgPerfil(); } };
     }
   }
 
   // ---------- sobre ----------
   function pgSobre() {
     view.innerHTML = '<div class="stack"><a class="back" href="#home">‹ Início</a><div><span class="kicker">Sobre</span><h1>Notas de Ouro</h1></div>' +
-      '<p class="par">Um site gratuito para aprender violino e saxofone, do zero. Feito com carinho por Herminio Coragem.</p>' +
+      '<p class="par">Um site gratuito para aprender violino e saxofone, do zero. Feito com carinho por Herminio Coragem e Paulo Moleiro.</p>' +
       '<div class="card"><h3>Créditos</h3><p class="small" style="margin:0"><b>Sons:</b> amostras FluidR3_GM de Frank Wen, licença Creative Commons Atribuição 3.0 (CC BY 3.0), em formato mp3 do projeto midi-js-soundfonts.</p><p class="small" style="margin:0"><b>Partituras:</b> abcjs, licença MIT.</p><p class="small" style="margin:0"><b>Músicas:</b> melodias tradicionais e de domínio público.</p></div>' +
       '<p class="muted small">Um site não substitui um professor. Para chegar ao nível profissional, as aulas presenciais e muitas horas de prática são essenciais.</p></div>';
   }
@@ -484,6 +483,7 @@
   window.addEventListener('hashchange', route);
   window.addEventListener('pagehide', function () { pararMic(); pararMetro(); });
   document.addEventListener('visibilitychange', function () { if (document.hidden) { pararMic(); pararMetro(); var m = $('#mic'); if (m) botaoMic(); } });
+  if (!ST.atual() && window.Nuvem && window.Nuvem.sb) { ST.criar('Visitante', 'violino', 'tenor', 1); }
   window.__app = { S: S, route: route };
   window.NDO = { view: view, $: $, $$: $$, esc: esc, voz: voz, route: route };
   route();
