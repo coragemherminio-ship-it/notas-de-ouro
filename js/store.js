@@ -6,10 +6,11 @@
   function hoje(d) { d = d || new Date(); return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); }
   function load() { try { var v = JSON.parse(localStorage.getItem(K)); if (v && v.perfis) return v; } catch (e) {} return { perfis: [], atual: null }; }
   var D = load();
-  function save() { try { localStorage.setItem(K, JSON.stringify(D)); } catch (e) {} }
+  function save() { try { localStorage.setItem(K, JSON.stringify(D)); } catch (e) {} if (Store.aoGuardar) { try { Store.aoGuardar(); } catch (e) {} } }
   function atual() { for (var i = 0; i < D.perfis.length; i++) if (D.perfis[i].id === D.atual) return D.perfis[i]; return null; }
 
   var Store = {
+    aoGuardar: null,
     hoje: hoje,
     perfis: function () { return D.perfis; },
     atual: atual,

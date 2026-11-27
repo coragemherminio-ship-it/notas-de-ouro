@@ -387,6 +387,7 @@
     if (p) h += '<div class="card"><h3>Guardar e passar para outro aparelho</h3><span class="muted small">O progresso fica só neste telemóvel. Copia este texto para o guardares, e cola-o noutro aparelho.</span><textarea class="inp" id="exp" rows="3" readonly></textarea><button class="btn ghost full" id="copia">Copiar</button><textarea class="inp" id="imp" rows="3" placeholder="Cola aqui para importar"></textarea><button class="btn ghost full" id="importa">Importar</button><p class="fb" id="msg" hidden></p>' +
       '<button class="btn ghost full" id="apaga" style="color:#7A2A0C;border-color:#7A2A0C">Apagar este perfil</button></div>';
     h += '</div>'; view.innerHTML = h;
+    if (window.NDO_CONTA) window.NDO_CONTA(view.firstChild);
     var inst = 'violino', sax = 'tenor';
     $$('[data-pinst]').forEach(function (b) { b.onclick = function () { inst = b.dataset.pinst; $$('[data-pinst]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); $('#ps').hidden = inst !== 'saxofone'; }; });
     $$('[data-psax]').forEach(function (b) { b.onclick = function () { sax = b.dataset.psax; $$('[data-psax]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); }; });
@@ -463,9 +464,12 @@
     if (!location.hash && !vista) { pgCapa(); window.scrollTo(0, 0); return; }
     document.body.classList.remove('com-capa');
     var h = (location.hash || '#home').replace(/^#/, ''), p = h.split('/');
-    var nav = { tuner: 'tuner', learn: 'learn', lesson: 'learn', train: 'learn', songs: 'songs', song: 'songs', profile: 'profile' }[p[0]] || (p[0] === 'metro' ? '' : 'home');
+    var nav = { tuner: 'tuner', learn: 'learn', lesson: 'learn', train: 'learn', songs: 'songs', song: 'songs', profile: 'profile' }[p[0]];
+    if (nav === undefined && window.NDO_NAV && window.NDO_NAV[p[0]] !== undefined) nav = window.NDO_NAV[p[0]];
+    if (nav === undefined) nav = p[0] === 'metro' ? '' : 'home';
     $$('#nav a').forEach(function (a) { if (a.dataset.n === nav) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-    if (p[0] === 'tuner') pgAfinador();
+    if (window.NDO_ROTAS && window.NDO_ROTAS[p[0]]) window.NDO_ROTAS[p[0]](p);
+    else if (p[0] === 'tuner') pgAfinador();
     else if (p[0] === 'learn') pgAprender();
     else if (p[0] === 'lesson') pgLicao(p[1]);
     else if (p[0] === 'songs') pgMusicas();
@@ -481,6 +485,7 @@
   window.addEventListener('pagehide', function () { pararMic(); pararMetro(); });
   document.addEventListener('visibilitychange', function () { if (document.hidden) { pararMic(); pararMetro(); var m = $('#mic'); if (m) botaoMic(); } });
   window.__app = { S: S, route: route };
+  window.NDO = { view: view, $: $, $$: $$, esc: esc, voz: voz, route: route };
   route();
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(function () {});
 })();
