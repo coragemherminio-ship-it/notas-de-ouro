@@ -286,4 +286,49 @@
     if (v) v.corpo.splice(3, 0, F('arco'));
     if (x) x.corpo.splice(2, 0, F('boq'));
   })();
+  /* imagens repetidas em todas as lições onde fazem falta */
+  function pos(arr, id, k, leg) {
+    for (var i = 0; i < arr.length; i++) if (arr[i].id === id) {
+      var a = FOTO[k], l = arr[i];
+      if (l.corpo.some(function (b) { return b.t === 'foto' && b.f === a[0]; })) return;
+      l.corpo.splice(Math.min(1, l.corpo.length), 0, FT(a[0], leg || a[1], a[2])); return;
+    }
+  }
+  var VL = {
+    'vio-0-1': ['vl', 'O violino de frente: é este o instrumento de que vais precisar.'],
+    'vio-0-2': ['vl', 'O violino de frente. Hoje só tens de o conhecer e pegar nele.'],
+    'vio-1-2': ['vl', 'Repara na queixeira (onde descansa o queixo) e no braço, onde pões a mão esquerda.'],
+    'vio-1-4': ['vl', 'As quatro cordas, do grave ao agudo: Sol, Ré, Lá, Mi.'],
+    'vio-1-5': ['vv', 'As cravelhas, na cabeça do violino, servem para afinar. Empurra-as um pouco para dentro enquanto rodas.'],
+    'vio-1-6': ['vl', 'No pizzicato, dedilhas as cordas com o dedo, entre o fim da escala e o cavalete.'],
+    'vio-1-7': ['vl', 'Os dedos pousam nas cordas, no braço do violino (a escala).'],
+    'vio-p-1': ['arco', 'Antes de tocar, aperta o arco: o parafuso fica no talão.'],
+    'vio-p-2': ['vv', 'Cravelhas: afinação grossa. Os afinadores finos ficam no cordal, em baixo.'],
+    'vio-p-3': ['arco', 'Depois de tocar, afrouxa o parafuso do arco.'],
+    'vio-p-4': ['vl', 'O arco passa entre o cavalete e o fim da escala.'],
+    'vio-p-6': ['vl', 'Se o som chia, verifica o arco, o breu e a posição do arco entre o cavalete e a escala.'],
+    'vio-p-8': ['vl', 'O teu violino. Todos os dias, um pouco.'],
+    'vio-2-2': ['arco', 'O arco: as arcadas fazem-se do talão à ponta.'],
+    'vio-2-3': ['arco', 'A dinâmica (forte e fraco) controla-se com o peso e a velocidade do arco.']
+  };
+  Object.keys(VL).forEach(function (id) { pos(V, id, VL[id][0], VL[id][1]); });
+  var SX = {
+    'sax-0-1': ['sax', 'O saxofone alto, de frente.'],
+    'sax-0-2': ['sax', 'O saxofone alto. Hoje só tens de o conhecer.'],
+    'sax-1-2': ['sax', 'Monta de baixo para cima: corpo, pescoço, boquilha com palheta e braçadeira, e por fim a correia.'],
+    'sax-1-3': ['sax', 'O saxofone fica pendurado na correia, ao lado do corpo, para as mãos ficarem livres.'],
+    'sax-1-4': ['boq', 'A boquilha: a palheta fica por baixo, do lado do lábio de baixo.'],
+    'sax-1-5': ['sax', 'A mão esquerda fica nas chaves de cima, e o polegar atrás.'],
+    'sax-1-6': ['sax', 'A mão direita fica nas chaves de baixo.'],
+    'sax-1-7': ['boq', 'A língua toca a ponta da palheta para começar cada nota.'],
+    'sax-2-2': ['sax', 'A chave da oitava fica no pescoço e é carregada com o polegar esquerdo.'],
+    'sax-2-7': ['sax', 'Para afinar, a boquilha desliza no pescoço.'],
+    'sax-p-2': ['boq', 'Afina deslizando a boquilha na cortiça do pescoço.'],
+    'sax-p-3': ['sax', 'Depois de tocar: tira a palheta, limpa a boquilha e passa o esfregão.'],
+    'sax-p-4': ['boq', 'A palheta fica presa à boquilha pela braçadeira. Troca-a quando estiver lascada.'],
+    'sax-p-5': ['sax', 'O ar vai da boca, pela boquilha, até à campana.'],
+    'sax-p-6': ['sax', 'O teu saxofone. Todos os dias, um pouco.'],
+    'sax-p-7': ['boq', 'Muitos problemas de som começam na palheta e na boquilha.']
+  };
+  Object.keys(SX).forEach(function (id) { pos(X, id, SX[id][0], SX[id][1]); });
 })();
