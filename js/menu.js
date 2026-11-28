@@ -68,9 +68,10 @@
     h += '<nav class="g-nav" aria-label="Secções do site">';
     GAVETA.forEach(function (g) { h += '<div class="g-sec">' + g[0] + '</div>'; g[1].forEach(function (x) { h += item(x[0], x[1], x[2], a); }); });
     h += '<div class="g-sec">Conta</div>' + (dentro ? item('perfil', 'O meu perfil', '#profile', hash0() === 'profile' ? 'perfil' : '') : item('perfil', 'Entrar ou criar conta', '#entrar', '')) + (N && N.mod && N.mod() ? item('mod', 'Administração', '#admin', hash0() === 'admin' ? 'mod' : '') : '');
-    h += '<div class="g-sec">Informação</div>';
+    var emLegal = /^(legal|about)/.test(hash0());
+    h += '<details class="g-leg"' + (emLegal ? ' open' : '') + '><summary><span>Informação legal</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>';
     LEGAL.forEach(function (l) { h += '<a href="#legal/' + l[1] + '" data-k="legal-' + l[1] + '">' + I.legal + '<span>' + l[0] + '</span></a>'; });
-    h += item('sobre', 'Sobre', '#about', '') + '</nav>' + (window.NDO_I18N ? window.NDO_I18N.fila() : '') + '<div class="g-fim">© Notas de Ouro<br>Hermínio Coragem e Paulo Moleiro</div>';
+    h += item('sobre', 'Sobre', '#about', '') + '</details></nav>' + (window.NDO_I18N ? window.NDO_I18N.fila() : '') + '<div class="g-fim">© Notas de Ouro<br>Hermínio Coragem e Paulo Moleiro</div>';
     gav.innerHTML = h;
     document.getElementById('gfecha').onclick = fecha;
     gav.querySelectorAll('a').forEach(function (x) { x.addEventListener('click', function () { setTimeout(fecha, 0); }); });

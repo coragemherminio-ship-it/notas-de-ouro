@@ -266,6 +266,7 @@
       else if (b.t === 'abc') h += '<figure class="fig"><div class="abc" data-k="' + k + '"></div>' + (b.leg ? '<figcaption>' + b.leg + '</figcaption>' : '') + '</figure>';
       else if (b.t === 'quiz') h += blocoQuiz(b, k);
       else if (b.t === 'link') h += '<a class="btn ghost full" href="' + b.a + '">' + b.x + '</a>';
+      else if (b.t === 'fig') h += '<figure class="fig fig-svg">' + (window.NDO_FIG ? window.NDO_FIG(b.n) : '') + (b.leg ? '<figcaption>' + b.leg + '</figcaption>' : '') + '</figure>';
       else if (b.t === 'dedos') h += blocoDedos(b.notas);
       else if (b.t === 'cordas') h += blocoCordas(b.corda);
     });

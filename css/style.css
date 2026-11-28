@@ -378,3 +378,12 @@ a{color:var(--accent)}
 .tbtn.rec{display:inline-flex;grid-template-columns:none;gap:8px;margin:0;padding:0 10px;border-radius:999px}
 /* Início: a imagem cabe no ecrã e o botão Começar fica sempre visível */
 .hero img{height:max(250px,calc(100svh - 250px));object-fit:cover;object-position:center 35%}
+
+/* Menu: informação legal recolhida */
+#gaveta .g-leg{margin-top:6px;border-top:1px solid var(--line)}
+#gaveta .g-leg>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:0 20px;cursor:pointer;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
+#gaveta .g-leg>summary::-webkit-details-marker{display:none}
+#gaveta .g-leg>summary svg{transition:transform .2s}
+#gaveta .g-leg[open]>summary svg{transform:rotate(180deg)}
+
+.fig-svg svg{display:block;max-width:420px;margin:0 auto}
