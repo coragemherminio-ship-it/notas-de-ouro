@@ -60,8 +60,8 @@
   }
 
   /* ---------- casca ---------- */
-  var PAGS = [['painel', 'Painel', pgPainel], ['utilizadores', 'Utilizadores', pgUtilizadores], ['moderacao', 'Moderação', pgModeracao], ['professores', 'Professores', pgProf], ['planos', 'Planos', pgPlanos], ['subscricoes', 'Subscrições', pgSubs], ['pagamentos', 'Pagamentos', pgPag], ['anuncios', 'Anúncios', pgAnuncios], ['definicoes', 'Definições', pgDef], ['auditoria', 'Auditoria', pgAud], ['seguranca', 'Segurança', pgSeg], ['sistema', 'Sistema', pgSis]];
-  var MOD_OK = ['moderacao', 'professores', 'seguranca'];
+  var PAGS = [['painel', 'Painel', pgPainel], ['utilizadores', 'Utilizadores', pgUtilizadores], ['moderacao', 'Moderação', pgModeracao], ['professores', 'Professores', pgProf], ['salas', 'Salas de vídeo', pgSalas], ['planos', 'Planos', pgPlanos], ['subscricoes', 'Subscrições', pgSubs], ['pagamentos', 'Pagamentos', pgPag], ['anuncios', 'Anúncios', pgAnuncios], ['definicoes', 'Definições', pgDef], ['auditoria', 'Auditoria', pgAud], ['seguranca', 'Segurança', pgSeg], ['sistema', 'Sistema', pgSis]];
+  var MOD_OK = ['moderacao', 'professores', 'salas', 'seguranca'];
   function paginas() { return E.perfil.papel === 'admin' ? PAGS : PAGS.filter(function (p) { return MOD_OK.indexOf(p[0]) >= 0; }); }
   function casca() {
     raiz.innerHTML = '<div class="app"><nav class="lado" id="lado"><div class="marca">Notas de Ouro<br><span class="small muted">' + (E.perfil.papel === 'admin' ? 'Administração' : 'Moderação') + '</span></div>' +
@@ -187,6 +187,25 @@
     $('#fe').onchange = function () { fe = this.value; lista(); }; lista();
   }
 
+
+  /* ---------- salas de vídeo ---------- */
+  async function pgSalas(c) {
+    var r = await sb.from('salas').select('*, profiles(nome)').order('criado', { ascending: false }).limit(150);
+    if (r.error) { c.innerHTML = SQLAV.replace('admin2.sql', 'salas.sql'); return; }
+    var d = await sb.from('sala_denuncias').select('*').eq('tratada', false).order('criado', { ascending: true }).limit(100), ds = d.data || [], ls = r.data || [];
+    var nomes = {}; ls.forEach(function (s) { nomes[s.id] = s; });
+    var h = '<h2 style="margin:0 0 10px">Denúncias de salas (' + ds.length + ')</h2>' + (ds.map(function (x) {
+      var s = nomes[x.sala];
+      return '<div class="cartao"><p class="small muted" style="margin:0 0 6px">' + dat(x.criado, 1) + ' · sala: <b>' + esc(s ? s.titulo : x.sala) + '</b>' + (s ? ' (' + esc((s.profiles || {}).nome || '') + ', ' + esc(s.estado) + ')' : '') + '</p><p style="margin:0 0 10px">' + esc(x.motivo) + '</p><div class="barra" style="margin:0">' + (s ? '<button class="btn r sm" data-e="oculta" data-s="' + esc(s.id) + '" data-d="' + x.id + '">Ocultar e encerrar sala</button>' : '') + '<button class="btn g sm" data-t="' + x.id + '">Marcar como tratada</button></div></div>';
+    }).join('') || '<p class="muted">Nenhuma denúncia por tratar.</p>');
+    h += '<h2 style="margin:18px 0 10px">Salas recentes</h2><div class="tabw"><table class="tab"><thead><tr><th>Título</th><th>Tipo</th><th>Criada por</th><th>Início</th><th>Estado</th><th></th></tr></thead><tbody>' + (ls.map(function (s) {
+      return '<tr><td>' + esc(s.titulo) + '</td><td>' + esc(s.tipo) + '</td><td>' + esc((s.profiles || {}).nome || '') + '</td><td>' + dat(s.inicio, 1) + '</td><td><span class="pil ' + (s.estado === 'aberta' ? 'ok' : 'er') + '">' + esc(s.estado) + '</span></td><td>' + (s.estado === 'aberta' ? '<button class="btn r sm" data-e="oculta" data-s="' + esc(s.id) + '">Ocultar</button>' : '') + '</td></tr>';
+    }).join('') || '<tr><td colspan="6" class="muted">Ainda sem salas.</td></tr>') + '</tbody></table></div>';
+    c.innerHTML = h;
+    $$('[data-e]', c).forEach(function (b) { b.onclick = async function () { if (!confirm('Ocultar e encerrar esta sala?')) return; var q = await sb.from('salas').update({ estado: 'oculta' }).eq('id', b.dataset.s); if (q.error) { toast(erro(q.error), 1); return; } if (b.dataset.d) await sb.from('sala_denuncias').update({ tratada: true }).eq('id', +b.dataset.d); await log('ocultar_sala', b.dataset.s); toast('Sala ocultada.'); vai(); }; });
+    $$('[data-t]', c).forEach(function (b) { b.onclick = async function () { await sb.from('sala_denuncias').update({ tratada: true }).eq('id', +b.dataset.t); await log('tratar_denuncia_sala', b.dataset.t); vai(); }; });
+  }
+
   /* ---------- planos ---------- */
   async function pgPlanos(c) {
     var ps = await planos(true); $('#ac').innerHTML = '<button class="btn sm" id="np">Novo plano</button>'; $('#np').onclick = function () { formPlano(null); };
@@ -292,7 +311,7 @@
 
   /* ---------- sistema ---------- */
   async function pgSis(c) {
-    var T = ['profiles', 'progresso', 'topicos', 'respostas', 'composicoes', 'denuncias', 'planos', 'subscricoes', 'pagamentos', 'anuncios', 'config_site', 'auditoria'], h = '<div class="cartao"><h3>Base de dados</h3><table class="tab"><tbody>';
+    var T = ['profiles', 'progresso', 'topicos', 'respostas', 'composicoes', 'denuncias', 'planos', 'subscricoes', 'pagamentos', 'anuncios', 'config_site', 'auditoria', 'salas'], h = '<div class="cartao"><h3>Base de dados</h3><table class="tab"><tbody>';
     for (var i = 0; i < T.length; i++) { var r = await sb.from(T[i]).select('*', { count: 'exact', head: true }); h += '<tr><td>' + T[i] + '</td><td>' + (r.error ? '<span class="pil er">falta</span>' : '<span class="pil ok">ok</span> ' + (r.count == null ? '' : r.count + ' linhas')) + '</td></tr>'; }
     h += '</tbody></table><p class="muted small">Se alguma estiver "em falta", corre <code>supabase/schema.sql</code>, <code>supabase/admin.sql</code> e <code>supabase/admin2.sql</code> no SQL Editor.</p></div>' +
       '<div class="cartao"><h3>Ligações</h3><div class="barra"><a class="btn g sm" target="_blank" rel="noopener noreferrer" href="https://supabase.com/dashboard/project/nddhbdbbtroiincgvcea">Base de dados</a><a class="btn g sm" target="_blank" rel="noopener noreferrer" href="https://dash.cloudflare.com">Domínio e email</a><a class="btn g sm" target="_blank" rel="noopener noreferrer" href="https://github.com/coragemherminio-ship-it/notas-de-ouro">Código</a><a class="btn g sm" target="_blank" rel="noopener noreferrer" href="../">Abrir o site</a></div></div>';
