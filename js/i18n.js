@@ -76,23 +76,31 @@
   var ATTR = ['aria-label', 'placeholder', 'title', 'alt'];
   var SKIP = /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|CODE)$/;
   var obs = null;
+  var ORIG = (typeof WeakMap !== 'undefined') ? new WeakMap() : null;
   function textNode(n) {
     var p = n.parentNode; if (!p || SKIP.test(p.nodeName)) return;
     if (p.closest && p.closest('.abc,.pauta,[data-i18n-skip]')) return;
     var v = n.nodeValue; if (!v || !/\S/.test(v)) return;
-    var r = trad(v, IDX[lang]); if (r == null) return;
-    var m = /^(\s*)[\s\S]*?(\s*)$/.exec(v);
-    var nv = m[1] + r + m[2]; if (nv !== v) n.nodeValue = nv;
+    var o = ORIG && ORIG.get(n);
+    if (!o || o.out !== v) { o = { pt: v, out: v }; if (ORIG) ORIG.set(n, o); }
+    if (lang === 'pt') { if (o.out !== o.pt) { n.nodeValue = o.pt; o.out = o.pt; } return; }
+    var r = trad(o.pt, IDX[lang]); if (r == null) { if (o.out !== o.pt) { n.nodeValue = o.pt; o.out = o.pt; } return; }
+    var m = /^(\s*)[\s\S]*?(\s*)$/.exec(o.pt);
+    var nv = m[1] + r + m[2]; if (nv !== n.nodeValue) n.nodeValue = nv; o.out = nv;
   }
   function attrs(el) {
     if (!el.getAttribute) return;
     ATTR.forEach(function (a) {
       var v = el.getAttribute(a); if (!v) return;
-      var r = trad(v, IDX[lang]); if (r != null && r !== v) el.setAttribute(a, r);
+      var k = 'data-i18n-o-' + a, o = el.getAttribute(k), out = el.getAttribute(k + 'o');
+      if (o === null || out !== v) { o = v; el.setAttribute(k, v); }
+      var r = lang === 'pt' ? o : trad(o, IDX[lang]); if (r == null) r = o;
+      if (r !== v) el.setAttribute(a, r);
+      el.setAttribute(k + 'o', r);
     });
   }
   function varre(raiz) {
-    if (lang === 'pt' || !raiz) return;
+    if (!raiz) return;
     if (raiz.nodeType === 3) { textNode(raiz); return; }
     if (raiz.nodeType !== 1 || (raiz.closest && raiz.closest('.abc,.pauta,[data-i18n-skip]'))) return;
     attrs(raiz);
@@ -128,7 +136,7 @@
   }
   function processa() {
     agenda = false; var l = pend; pend = [];
-    if (lang === 'pt') return;
+    if (lang === 'pt' && !l.length) return;
     obs.disconnect();
     try { l.forEach(function (n) { if (n.nodeType === 2) return; if (document.body.contains(n)) varre(n); }); nota(); } catch (e) {}
     obs.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTR });
