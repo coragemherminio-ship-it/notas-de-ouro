@@ -259,6 +259,19 @@
   function blocoQuiz(b, k) {
     return '<div class="quiz" data-k="' + k + '"><p><b>' + b.q + '</b></p><div class="opts">' + b.o.map(function (o, j) { return '<button data-j="' + j + '">' + o + '</button>'; }).join('') + '</div><p class="fb" hidden></p></div>';
   }
+  // Símbolos desenhados (pauta pequena) para ver cada coisa em vez de só a ler.
+  function simAbc(b, clef, metro) {
+    return 'X:1\nL:1/4\nM:' + (metro || 'none') + '\n%%leftmargin 2\n%%rightmargin 2\nK:C' + (clef ? ' clef=' + clef : '') + '\n' + b;
+  }
+  function simCelula(s) {
+    return '<div class="sim"><div class="sim-abc" data-abc="' + encodeURIComponent(simAbc(s[0], s[3], s[4])) + '" aria-hidden="true"></div><b>' + s[1] + '</b><span>' + (s[2] || '') + '</span></div>';
+  }
+  function simRender(root) {
+    Array.prototype.forEach.call((root || document).querySelectorAll('.sim-abc:not([data-ok])'), function (el) {
+      el.dataset.ok = 1;
+      try { PT.desenhar(el, decodeURIComponent(el.dataset.abc), { staffwidth: 110, scale: 1.15, paddingtop: 2, paddingbottom: 2, paddingleft: 0, paddingright: 0, responsive: undefined }); } catch (e) {}
+    });
+  }
   function pgLicao(id) {
     var r = lessonById(id);
     if (!r) { location.hash = '#learn'; return; }
@@ -277,6 +290,7 @@
       else if (b.t === 'dedos') h += blocoDedos(b.notas);
       else if (b.t === 'cordas') h += blocoCordas(b.corda);
       else if (b.t === 'html') h += b.x;
+      else if (b.t === 'sim') h += '<div class="simg">' + b.x.map(simCelula).join('') + '</div>';
     });
     var yq = encodeURIComponent((r.curso === 'partituras' ? 'ler partituras ' : r.curso === 'teoria' ? 'teoria musical ' : (r.curso === 'violino' ? 'violino ' : 'saxofone ')) + l.titulo + ' aula iniciante');
     h += '<div class="card"><h3>Ver em vídeo</h3><p class="muted small" style="margin:0 0 8px">Aulas de vídeo sobre este tema, no YouTube. Abre noutro separador.</p><a class="btn ghost full" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=' + yq + '">Procurar vídeos desta lição</a></div>';
@@ -284,6 +298,7 @@
     h += '<button class="btn ' + (feita ? 'ok' : '') + ' full" id="fim">' + (feita ? 'Lição concluída (tocar para desfazer)' : 'Concluir lição') + '</button>' +
       (prox ? '<a class="btn ghost full" href="#lesson/' + prox.id + '">Próxima lição ›</a>' : '') + '</div>';
     view.innerHTML = h;
+    simRender(view);
     $$('.abc').forEach(function (box) {
       var b = l.corpo[+box.dataset.k];
       PT.montar(box, PT.abc(b.s, v), v);
@@ -534,7 +549,7 @@
   document.addEventListener('visibilitychange', function () { if (document.hidden) { pararMic(); pararMetro(); var m = $('#mic'); if (m) botaoMic(); } });
   if (!ST.atual() && window.Nuvem && window.Nuvem.sb) { ST.criar('Visitante', 'violino', 'tenor', 1); }
   window.__app = { S: S, route: route };
-  window.NDO = { view: view, $: $, $$: $$, esc: esc, voz: voz, route: route };
+  window.NDO = { simCelula: simCelula, simRender: simRender, view: view, $: $, $$: $$, esc: esc, voz: voz, route: route };
   route();
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(function () {});
 })();

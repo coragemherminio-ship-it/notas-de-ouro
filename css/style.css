@@ -503,3 +503,18 @@ a{color:var(--accent)}
 body.ouvindo main{padding-bottom:210px}
 @media print{#ouvir-fab,#ouvir-bar{display:none}}
 .fig figcaption{color:#4a3424!important;font-size:.9rem}
+/* Símbolos desenhados */
+.simg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sim{background:#FBF1DC;color:#2B1B12;border:2px solid var(--gold);border-radius:14px;padding:8px 8px 10px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;min-width:0}
+.sim .sim-abc{width:100%;min-height:64px;display:flex;justify-content:center}
+.sim .sim-abc svg{max-width:100%;height:auto}
+.sim b{font-size:1.05rem;color:#2B1B12}
+.sim span{font-size:.86rem;line-height:1.25;color:#4a3424}
+.dcard{display:flex;gap:12px;align-items:center}
+.dcard .sim-abc{flex:0 0 120px;background:#FBF1DC;border-radius:10px;border:1px solid var(--gold);min-height:64px;display:flex;justify-content:center}
+.dcard .sim-abc svg{max-width:100%;height:auto}
+.dcard>div:last-child{min-width:0}
+.card.dcard{display:flex!important;flex-direction:row!important;align-items:center;gap:12px}
+.sim-abc,.sim-abc svg{color:#2B1B12}
+.sim-abc svg path,.sim-abc svg text,.sim-abc svg rect{fill:#2B1B12}
+.sim-abc svg path[stroke],.sim-abc svg line{stroke:#2B1B12}
