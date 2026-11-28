@@ -301,3 +301,11 @@ a{color:var(--accent)}
 .langpop button[aria-pressed=true],.langrow button[aria-pressed=true]{background:rgba(233,201,118,.18)}
 .langrow{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:10px 12px;border-top:1px solid var(--line)}
 .lang-note{background:rgba(233,201,118,.12);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:12px}
+
+/* Convite de instalação */
+#instbox{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:80;display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px;background:var(--card);border:1px solid var(--gold);border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.7);color:var(--ink)}
+#instbox img{border-radius:12px;flex:none}
+#instbox .it{flex:1;min-width:160px}#instbox .it b{display:block;font-family:Fraunces,Georgia,serif;font-size:17px;color:var(--accent)}#instbox .it span{font-size:14px;color:var(--muted)}
+#instbox .ia{display:flex;gap:8px;width:100%;justify-content:flex-end}
+#instbox button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;cursor:pointer}
+#instbox .ok{background:var(--sat);color:#1a1205;border-color:var(--gold);font-weight:600}
