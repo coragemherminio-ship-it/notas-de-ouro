@@ -15,11 +15,12 @@
     perfil: ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'),
     mod: ic('<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>'),
     legal: ic('<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7M9 17h7"/>'),
+    mestres: ic('<path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6L12 16.8 6.7 19.6l1.1-6L3.4 9.4l6-.8z"/>'),
     sobre: ic('<circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.5v.5"/>')
   };
   var INFERIOR = [['home', 'Início', '#home'], ['learn', 'Aprender', '#learn'], ['songs', 'Músicas', '#songs'], ['forum', 'Fórum', '#forum'], ['estudio', 'Estúdio', '#estudio']];
   var GAVETA = [
-    ['Aprender', [['home', 'Início', '#home'], ['learn', 'Lições', '#learn'], ['songs', 'Músicas', '#songs'], ['train', 'Treino', '#train']]],
+    ['Aprender', [['home', 'Início', '#home'], ['learn', 'Lições', '#learn'], ['songs', 'Músicas', '#songs'], ['mestres', 'Grandes mestres', '#mestres'], ['train', 'Treino', '#train']]],
     ['Ferramentas', [['tuner', 'Afinador', '#tuner'], ['metro', 'Metrónomo', '#metro'], ['estudio', 'Estúdio de composição', '#estudio']]],
     ['Comunidade', [['forum', 'Fórum', '#forum']]]
   ];
@@ -48,7 +49,7 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && gav.classList.contains('on')) fecha(); });
 
   function hash0() { return (location.hash || '#home').replace('#', '').split('/')[0] || 'home'; }
-  function ativoChave(h) { return { home: 'home', learn: 'learn', lesson: 'learn', songs: 'songs', song: 'songs', forum: 'forum', topico: 'forum', 'novo-topico': 'forum', estudio: 'estudio', tuner: 'tuner', metro: 'metro', train: 'train' }[h] || ''; }
+  function ativoChave(h) { return { home: 'home', learn: 'learn', lesson: 'learn', songs: 'songs', song: 'songs', mestres: 'mestres', forum: 'forum', topico: 'forum', 'novo-topico': 'forum', estudio: 'estudio', tuner: 'tuner', metro: 'metro', train: 'train' }[h] || ''; }
 
   function desenhaTopo() {
     var dentro = N && N.dentro && N.dentro(), p = dentro ? N.perfil : null;
@@ -64,7 +65,7 @@
     h += '<div class="g-topo"><div class="g-id">' + (dentro ? avatarHtml(p || { nome: '?' }, 'lg') + '<div><b>' + esc((p && p.nome) || 'A minha conta') + '</b><span>' + esc(N.sessao.user.email) + '</span></div>' : '<span class="av lg">' + I.perfil + '</span><div><b>Notas de Ouro</b><span>Violino e saxofone, de graça</span></div>') + '</div><button class="ib" id="gfecha" aria-label="Fechar menu">' + ic('<path d="M6 6l12 12M18 6L6 18"/>') + '</button></div>';
     h += '<nav class="g-nav" aria-label="Secções do site">';
     GAVETA.forEach(function (g) { h += '<div class="g-sec">' + g[0] + '</div>'; g[1].forEach(function (x) { h += item(x[0], x[1], x[2], a); }); });
-    h += '<div class="g-sec">Conta</div>' + (dentro ? item('perfil', 'O meu perfil', '#profile', hash0() === 'profile' ? 'perfil' : '') : item('perfil', 'Entrar ou criar conta', '#entrar', '')) + (N && N.mod && N.mod() ? item('mod', 'Moderação', '#moderacao', '') : '');
+    h += '<div class="g-sec">Conta</div>' + (dentro ? item('perfil', 'O meu perfil', '#profile', hash0() === 'profile' ? 'perfil' : '') : item('perfil', 'Entrar ou criar conta', '#entrar', '')) + (N && N.mod && N.mod() ? item('mod', 'Administração', '#admin', hash0() === 'admin' ? 'mod' : '') : '');
     h += '<div class="g-sec">Informação</div>';
     LEGAL.forEach(function (l) { h += '<a href="#legal/' + l[1] + '" data-k="legal-' + l[1] + '">' + I.legal + '<span>' + l[0] + '</span></a>'; });
     h += item('sobre', 'Sobre', '#about', '') + '</nav><div class="g-fim">© Notas de Ouro<br>Hermínio Coragem e Paulo Moleiro</div>';

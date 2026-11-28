@@ -212,3 +212,37 @@ body.sem-scroll{overflow:hidden}
 .rodape{margin-bottom:96px}
 .legal h2{scroll-margin-top:70px}
 .cardhub b{color:var(--ink)}.cardhub>span{display:block}
+
+/* ---- repertório, fonte e mestres ---- */
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:40px;font-weight:600;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.fonte{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:14px 16px}
+.fonte h3{margin:0 0 8px;font-size:16px}
+.fonte dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}
+.fonte dt{color:var(--muted)}.fonte dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.fonte p{margin:10px 0 0}
+.mestre{border:1px solid var(--line);background:var(--card);border-radius:16px;overflow:hidden}
+.mestre summary{list-style:none;display:flex;align-items:center;gap:10px;padding:12px 16px;min-height:64px;cursor:pointer}
+.mestre summary::-webkit-details-marker{display:none}
+.mestre .mn{flex:1;min-width:0;display:flex;flex-direction:column}
+.mestre .mn b{font-size:17px}.mestre .mn span{font-size:13px;color:var(--muted)}
+.mestre .mc{padding:0 16px 16px}.mestre .mc p{margin:0 0 8px}.mestre .mc ul{margin:0 0 8px;padding-left:20px}
+.mestre .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.est{font-size:12px;font-weight:600;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.est.pd{background:#E3F1E6;color:#1F5E2F}.est.pr{background:#F3E8D8;color:#7A4A12}
+/* ---- cartão de conta: o email nunca sai do cartão ---- */
+.avedit{display:flex;align-items:center;gap:14px;min-width:0}
+.quem{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.quem h3{margin:0;font-size:20px;max-width:100%;overflow-wrap:anywhere}
+.mail{display:block;max-width:100%;font-size:14px;color:var(--muted);overflow-wrap:anywhere;word-break:break-all}
+.selo{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;background:#F3E8D8;color:#7A4A12}
+.autorlin{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
+.autor{display:inline-flex;align-items:center;gap:8px;min-width:0;color:var(--ink);text-decoration:none;font-weight:600}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.kpi b{font-family:Fraunces,Georgia,serif;font-size:30px;line-height:1.1}
+.kpi span{font-size:13px;color:var(--muted)}
+.kpi.alerta{border-color:var(--accent)}.kpi.alerta b{color:var(--accent)}
+.utl{display:flex;flex-direction:column;gap:10px;min-width:0}
+.utl select{display:block;width:100%;margin-top:4px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 10px;font:inherit}

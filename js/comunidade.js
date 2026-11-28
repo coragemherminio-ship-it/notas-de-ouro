@@ -10,6 +10,11 @@
   function data(d) { try { return new Date(d).toLocaleDateString('pt-PT', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return ''; } }
   function ytId(u) { var m = String(u || '').match(/^https:\/\/(?:www\.|m\.)?(?:youtube\.com\/watch\?(?:[^#]*&)?v=|youtu\.be\/|youtube\.com\/shorts\/)([\w-]{11})/i); return m ? m[1] : null; }
   function imgUrl(path) { return N.sb.storage.from('imagens').getPublicUrl(path).data.publicUrl; }
+  function autorHtml(o, tam) {
+    var pr = o && o.profiles, n = pr && pr.nome ? esc(pr.nome) : 'Membro';
+    var av = window.NDO_AVATAR ? window.NDO_AVATAR(pr || { nome: 'M' }, tam || 'sm') : '';
+    return '<a class="autor" href="#membro/' + (o && o.autor ? o.autor : '') + '">' + av + '<span>' + n + '</span></a>';
+  }
   function nome(o) { return (o && o.profiles && o.profiles.nome) ? esc(o.profiles.nome) : 'Membro'; }
   function semNuvem() { view.innerHTML = '<div class="stack"><div class="note-err">Este serviço não está disponível agora. Verifica a ligação à internet.</div></div>'; }
   function precisaConta(msg) { return '<div class="tip">' + msg + ' <a href="#entrar">Entra ou cria conta</a>.</div>'; }
@@ -90,7 +95,7 @@
     $$('[data-c]').forEach(function (b) { b.onclick = function () { FC.cat = b.dataset.c; pgForum(); }; });
     var lim = 20, desde = 0, lista = $('#lista');
     async function carregar() {
-      var q = N.sb.from('topicos').select('id,titulo,categoria,criado,profiles(nome),respostas(count)').order('criado', { ascending: false }).range(desde, desde + lim - 1);
+      var q = N.sb.from('topicos').select('id,titulo,categoria,criado,autor,profiles(nome,avatar),respostas(count)').order('criado', { ascending: false }).range(desde, desde + lim - 1);
       if (FC.cat) q = q.eq('categoria', FC.cat);
       var r = await q;
       if (r.error) { lista.innerHTML = '<div class="note-err">Não foi possível carregar o fórum. ' + esc(r.error.message) + '</div>'; return; }
@@ -154,11 +159,11 @@
     await N.espera;
     var id = parseInt(p[1], 10); if (!id) { location.hash = '#forum'; return; }
     view.innerHTML = '<div class="stack"><a class="back" href="#forum">‹ Fórum</a><div id="t"><p class="muted">A carregar…</p></div></div>';
-    var r = await N.sb.from('topicos').select('id,autor,categoria,titulo,corpo,link_video,imagem,oculto,criado,profiles(nome)').eq('id', id).maybeSingle();
+    var r = await N.sb.from('topicos').select('id,autor,categoria,titulo,corpo,link_video,imagem,oculto,criado,profiles(nome,avatar)').eq('id', id).maybeSingle();
     var T = $('#t');
     if (r.error || !r.data) { T.innerHTML = '<div class="soon">Este tópico não existe ou foi removido.</div>'; return; }
     var t = r.data, yt = ytId(t.link_video), meu = N.dentro() && t.autor === N.uid();
-    var h = '<span class="kicker">' + CATS[t.categoria] + '</span><h1 style="margin:6px 0 4px">' + esc(t.titulo) + '</h1><p class="small" style="margin:0 0 10px">' + nome(t) + ' · ' + data(t.criado) + (t.oculto ? ' · <b>oculto pela moderação</b>' : '') + '</p><div class="par">' + txt(t.corpo) + '</div>';
+    var h = '<span class="kicker">' + CATS[t.categoria] + '</span><h1 style="margin:6px 0 4px">' + esc(t.titulo) + '</h1><p class="small autorlin" style="margin:0 0 10px">' + autorHtml(t) + ' · ' + data(t.criado) + (t.oculto ? ' · <b>oculto pela moderação</b>' : '') + '</p><div class="par">' + txt(t.corpo) + '</div>';
     if (t.imagem) h += '<img class="fimg" src="' + esc(imgUrl(t.imagem)) + '" alt="Imagem do tópico">';
     if (yt) h += '<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/' + yt + '" title="Vídeo" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
     else if (t.link_video && /^https:\/\//i.test(t.link_video)) h += '<p><a href="' + esc(t.link_video) + '" target="_blank" rel="noopener noreferrer ugc">Abrir vídeo</a></p>';
@@ -167,12 +172,12 @@
     $('#den').onclick = function () { denunciar('topico', t.id); };
     if ($('#apaga')) $('#apaga').onclick = async function () { if (confirm('Apagar este tópico?')) { await N.sb.from('topicos').delete().eq('id', t.id); location.hash = '#forum'; } };
     if ($('#ocul')) $('#ocul').onclick = async function () { await N.sb.rpc('moderar', { tab: 'topicos', item: t.id, esconder: !t.oculto }); pgTopico(p); };
-    var rs = await N.sb.from('respostas').select('id,autor,corpo,oculto,criado,profiles(nome)').eq('topico', id).order('criado', { ascending: true });
+    var rs = await N.sb.from('respostas').select('id,autor,corpo,oculto,criado,profiles(nome,avatar)').eq('topico', id).order('criado', { ascending: true });
     var box = $('#rs');
     if (!rs.data || !rs.data.length) box.innerHTML = '<p class="muted small">Ainda sem respostas.</p>';
     else rs.data.forEach(function (x) {
       var d = document.createElement('div'); d.className = 'resp';
-      d.innerHTML = '<p class="small" style="margin:0 0 4px"><b>' + nome(x) + '</b> · ' + data(x.criado) + (x.oculto ? ' · oculta' : '') + '</p><div>' + txt(x.corpo) + '</div><div class="row" style="margin-top:6px"><button class="mini2" data-d>Denunciar</button>' + ((N.dentro() && x.autor === N.uid()) || N.mod() ? '<button class="mini2" data-a>Apagar</button>' : '') + (N.mod() ? '<button class="mini2" data-o>' + (x.oculto ? 'Mostrar' : 'Ocultar') + '</button>' : '') + '</div>';
+      d.innerHTML = '<p class="small autorlin" style="margin:0 0 6px">' + autorHtml(x) + ' · ' + data(x.criado) + (x.oculto ? ' · oculta' : '') + '</p><div>' + txt(x.corpo) + '</div><div class="row" style="margin-top:6px"><button class="mini2" data-d>Denunciar</button>' + ((N.dentro() && x.autor === N.uid()) || N.mod() ? '<button class="mini2" data-a>Apagar</button>' : '') + (N.mod() ? '<button class="mini2" data-o>' + (x.oculto ? 'Mostrar' : 'Ocultar') + '</button>' : '') + '</div>';
       box.appendChild(d);
       d.querySelector('[data-d]').onclick = function () { denunciar('resposta', x.id); };
       var a = d.querySelector('[data-a]'); if (a) a.onclick = async function () { if (confirm('Apagar esta resposta?')) { await N.sb.from('respostas').delete().eq('id', x.id); pgTopico(p); } };
@@ -235,7 +240,7 @@
           d.querySelector('[data-ap]').onclick = async function () { if (confirm('Apagar "' + c.titulo + '"?')) { await N.sb.from('composicoes').delete().eq('id', c.id); if (EST.id === c.id) EST.id = null; lista(); } };
         });
       }
-      var o = await N.sb.from('composicoes').select('id,titulo,abc,licenca,autor,profiles(nome)').eq('publica', true).order('criado', { ascending: false }).limit(20);
+      var o = await N.sb.from('composicoes').select('id,titulo,abc,licenca,autor,profiles(nome,avatar)').eq('publica', true).order('criado', { ascending: false }).limit(20);
       var cb = $('#comu'); if (!cb) return;
       cb.innerHTML = '<h3>Da comunidade</h3>' + ((o.data && o.data.length) ? '' : '<p class="muted small">Ainda ninguém publicou. Sê o primeiro.</p>');
       (o.data || []).forEach(function (c) {
@@ -251,12 +256,10 @@
   }
 
   // ---------- moderação ----------
-  async function pgModeracao() {
-    await N.espera;
-    if (!N.mod()) { view.innerHTML = '<div class="stack"><div class="soon">Só moderadores têm acesso a esta página.</div></div>'; return; }
-    view.innerHTML = '<div class="stack"><a class="back" href="#profile">‹ Perfil</a><div><span class="kicker">Moderação</span><h1>Denúncias</h1></div><div id="ds" class="stack"><p class="muted">A carregar…</p></div></div>';
+  async function denuncias(box) {
+    box.innerHTML = '<p class="muted">A carregar…</p>';
     var r = await N.sb.from('denuncias').select('id,tipo,item,motivo,criado,tratada').eq('tratada', false).order('criado', { ascending: true });
-    var box = $('#ds'); box.innerHTML = '';
+    box.innerHTML = '';
     if (!r.data || !r.data.length) { box.innerHTML = '<div class="soon">Não há denúncias por tratar.</div>'; return; }
     for (var i = 0; i < r.data.length; i++) (async function (d) {
       var el = document.createElement('div'); el.className = 'card';
@@ -271,6 +274,8 @@
       var x = el.querySelector('[data-x]'); if (x) x.onclick = async function () { await N.sb.from('composicoes').delete().eq('id', d.item); await N.sb.from('denuncias').update({ tratada: true }).eq('id', d.id); el.remove(); };
     })(r.data[i]);
   }
+  window.NDO_DEN = denuncias; window.NDO_FMT = { data: data, txt: txt };
+  function pgModeracao() { location.hash = '#admin/denuncias'; }
 
   // ---------- páginas legais ----------
   function pgLegal(p) {
@@ -282,7 +287,9 @@
     }
     var h = L.html, toc = [], n = 0;
     if (h.indexOf('{{OBRAS}}') >= 0) {
-      var obras = (window.MUSICAS || []).map(function (m) { return '<tr><td>' + esc(m.titulo) + '</td><td>' + esc(m.autor) + '</td><td>Domínio público</td></tr>'; }).join('');
+      var pecas = (window.MUSICAS || []).filter(function (m) { return m.tipo !== 'exercicio' && m.fonte; });
+      var obras = pecas.map(function (m) { return '<tr><td>' + esc(m.titulo) + '</td><td>' + esc(m.fonte.autor) + (m.fonte.anos ? ' (' + esc(m.fonte.anos) + ')' : '') + '</td><td>' + esc(m.fonte.estado.replace(/^Domínio público: /, 'Domínio público · ')) + '</td></tr>'; }).join('') +
+        '<tr><td>Escalas, arpejos, ritmos e notas longas</td><td>Notas de Ouro</td><td>Exercícios originais, sem direitos de terceiros</td></tr>';
       h = h.replace('{{OBRAS}}', '<table><tr><th>Obra</th><th>Autoria</th><th>Estado</th></tr>' + obras + '</table>');
     }
     h = h.replace(/<h2>(.*?)<\/h2>/g, function (m, t) { n++; toc.push('<li><a href="#" data-sec="s' + n + '">' + t.replace(/^\d+\.\s*/, '') + '</a></li>'); return '<h2 id="s' + n + '">' + t + '</h2>'; });
@@ -305,10 +312,10 @@
       if (!N.sb) { c.remove(); return; }
       if (!N.dentro()) { c.innerHTML = '<h3>Conta</h3><span class="muted small">Cria conta para guardares o progresso na nuvem, usares o fórum e partilhares composições.</span><a class="btn full" href="#entrar">Entrar ou criar conta</a>'; return; }
       var pf = N.perfil || {};
-      c.innerHTML = '<div class="avedit">' + window.NDO_AVATAR(pf, 'xl') + '<div><h3>' + esc(pf.nome || 'A minha conta') + '</h3><span class="muted small">' + esc(N.sessao.user.email) + (N.mod() ? ' · moderação' : '') + '</span></div></div>' +
+      c.innerHTML = '<div class="avedit">' + window.NDO_AVATAR(pf, 'xl') + '<div class="quem"><h3>' + esc(pf.nome || 'A minha conta') + '</h3><span class="mail">' + esc(N.sessao.user.email) + '</span>' + (N.mod() ? '<span class="selo">' + (pf.papel === 'admin' ? 'Administrador' : 'Moderador') + '</span>' : '') + '</div></div>' +
         '<div class="row"><label class="btn ghost sm" for="foto" style="cursor:pointer">Escolher foto</label>' + (pf.avatar ? '<button class="btn ghost sm" id="fx">Tirar foto</button>' : '') + '</div><input id="foto" type="file" accept="image/jpeg,image/png,image/webp" hidden>' +
         '<label class="small" for="cn">Nome público</label><input id="cn" class="inp" maxlength="40" value="' + esc(pf.nome || '') + '"><label class="small" for="cb">Sobre mim (opcional)</label><textarea id="cb" class="inp" rows="2" maxlength="300">' + esc(pf.bio || '') + '</textarea>' +
-        '<button class="btn full" id="cg">Guardar perfil</button><p id="cm" class="fb" hidden></p>' + (N.mod() ? '<a class="btn ghost full" href="#moderacao">Moderação</a>' : '') +
+        '<button class="btn full" id="cg">Guardar perfil</button><p id="cm" class="fb" hidden></p>' + (N.mod() ? '<a class="btn full" href="#admin">Administração</a>' : '') +
         '<button class="btn ghost full" id="cd">Descarregar os meus dados</button><button class="btn ghost full" id="cs">Sair</button><button class="btn ghost full" id="cx" style="color:#7A2A0C;border-color:#7A2A0C">Apagar a minha conta</button>';
       $('#foto').onchange = async function () {
         var f = this.files[0]; if (!f) return;

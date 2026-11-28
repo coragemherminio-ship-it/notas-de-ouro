@@ -297,27 +297,43 @@
   }
 
   // ---------- músicas ----------
+  var FM = 'pecas';
   function pgMusicas() {
     var k = S.inst === 'violino' ? 'v' : 's';
-    var lst = MUS.filter(function (m) { return m[k]; });
+    var tudo = MUS.filter(function (m) { return m[k] && m.nv[k] && m.fonte; });
+    var lst = tudo.filter(function (m) { return FM === 'todas' || (FM === 'ex' ? m.tipo === 'exercicio' : m.tipo !== 'exercicio'); });
+    var np = tudo.filter(function (m) { return m.tipo !== 'exercicio'; }).length, ne = tudo.length - np;
     var h = '<div class="stack"><div><span class="kicker">Músicas</span><h1>Para tocar</h1></div>' + segInst() +
-      '<p class="muted" style="margin:0">Partituras com som real. Podes abrandar, repetir e ouvir a contagem. Só melodias de domínio público.</p>';
+      '<p class="muted" style="margin:0">Partituras com som real: podes abrandar, repetir e ouvir a contagem. Cada peça mostra o autor, a fonte e o estado de direitos. Só entra domínio público e exercícios nossos.</p>' +
+      '<a class="lesson" href="#mestres"><span class="t"><b>Grandes mestres</b><span>Paganini, Vivaldi, Bach, Charlie Parker, Coltrane e outros</span></span></a>' +
+      '<div class="chips" role="group" aria-label="Tipo"><button type="button" data-f="pecas" aria-pressed="' + (FM === 'pecas') + '">Peças (' + np + ')</button><button type="button" data-f="ex" aria-pressed="' + (FM === 'ex') + '">Exercícios (' + ne + ')</button><button type="button" data-f="todas" aria-pressed="' + (FM === 'todas') + '">Tudo</button></div>';
     for (var n = 1; n <= 5; n++) {
       var g = lst.filter(function (m) { return m.nv[k] === n; });
       if (!g.length) continue;
       h += '<h3 class="nivel">Nível ' + n + ' · ' + NIVEIS[n - 1] + '</h3>' + g.map(function (m) {
-        return '<a class="lesson" href="#song/' + m.id + '"><span class="t"><b>' + m.titulo + '</b><span>' + m.autor + '</span></span>' + (ST.sei(m.id) ? '<span class="ck">Sei</span>' : '') + '</a>';
+        return '<a class="lesson" href="#song/' + m.id + '"><span class="t"><b>' + esc(m.titulo) + '</b><span>' + esc(m.autor) + '</span></span>' + (ST.sei(m.id) ? '<span class="ck">Sei</span>' : '') + '</a>';
       }).join('');
     }
-    h += '<div class="soon">Mais músicas a caminho.</div></div>';
+    if (!lst.length) h += '<div class="soon">Ainda não há músicas neste filtro.</div>';
+    h += '<div class="soon">Mais músicas a caminho. Cada nova peça só entra com fonte e direitos confirmados.</div></div>';
     view.innerHTML = h; ligaSeg();
+    $$('[data-f]').forEach(function (b) { b.onclick = function () { FM = b.getAttribute('data-f'); pgMusicas(); }; });
+  }
+  function fonteHtml(m) {
+    var f = m.fonte; if (!f) return '';
+    var ex = f.tipo === 'exercicio';
+    return '<div class="fonte"><h3>Fonte e direitos</h3><dl><dt>Autor</dt><dd>' + esc(f.autor) + (f.anos ? ' (' + esc(f.anos) + ')' : '') + '</dd><dt>Estado</dt><dd>' + esc(f.estado) + '</dd>' +
+      (f.nota ? '<dt>Origem</dt><dd>' + esc(f.nota) + '</dd>' : '') +
+      (f.url ? '<dt>Edição de referência</dt><dd><a href="' + encodeURI(f.url) + '" target="_blank" rel="noopener noreferrer">Partituras no IMSLP</a></dd>' : '') + '</dl>' +
+      '<p class="small muted">' + (ex ? 'Exercício criado por nós. Podes usá-lo à vontade para estudar.' : 'Transcrição simplificada para estudo, feita por nós. Confirma sempre com a edição de referência.') +
+      ' Há algo errado ou que não devia estar aqui? <a href="mailto:contacto@notasdeouro.com?subject=' + encodeURIComponent('Partitura: ' + m.titulo) + '">Escreve-nos</a>.</p></div>';
   }
   function pgMusica(id) {
     var m = MUS.filter(function (x) { return x.id === id; })[0];
     if (!m) { location.hash = '#songs'; return; }
     var k = S.inst === 'violino' ? 'v' : 's', fonte = m[k] || m.v, vz = m[k] ? voz() : 'violino', sei = ST.sei(id);
     view.innerHTML = '<div class="stack"><a class="back" href="#songs">‹ Voltar às músicas</a><div><span class="kicker">' + INST[S.inst].nome + ' · ' + m.autor + '</span><h1 style="margin-top:6px">' + m.titulo + '</h1></div>' +
-      '<figure class="fig"><div class="abc" id="pauta"></div></figure><p class="par">' + m.hist + '</p><div class="tip"><b>Dica:</b> ' + m.dica + '</div>' +
+      '<figure class="fig"><div class="abc" id="pauta"></div></figure><p class="par">' + m.hist + '</p><div class="tip"><b>Dica:</b> ' + m.dica + '</div>' + fonteHtml(m) +
       '<button class="btn ' + (sei ? 'ok' : 'ghost') + ' full" id="sei">' + (sei ? 'Já sei tocar (tocar para desfazer)' : 'Marcar como "já sei tocar"') + '</button></div>';
     PT.montar($('#pauta'), PT.abc(Object.assign({ titulo: m.titulo, compositor: m.autor }, fonte), vz), vz);
     $('#sei').onclick = function () { if (!ST.atual()) { location.hash = '#profile'; return; } ST.marcarMusica(id, !ST.sei(id)); pgMusica(id); };
@@ -455,6 +471,9 @@
   }
 
   // ---------- rotas ----------
+  function pgNaoExiste() {
+    view.innerHTML = '<div class="stack" style="text-align:center;padding-top:30px"><span class="kicker">Erro 404</span><h1>Página não encontrada</h1><p class="muted">O endereço que abriste não existe ou mudou de sítio.</p><a class="btn full" href="#home">Ir para o início</a><a class="btn ghost full" href="#learn">Ver as lições</a></div>';
+  }
   function route() {
     pararMic(); pararMetro();
     try { PT.parar(); SOM.parar(); } catch (e) {}
@@ -477,7 +496,8 @@
     else if (p[0] === 'profile') pgPerfil();
     else if (p[0] === 'about') pgSobre();
     else if (p[0] === 'metro') pgRitmo();
-    else pgInicio();
+    else if (!h || h === 'home' || p[0] === 'home') pgInicio();
+    else pgNaoExiste();
     var at = document.querySelector('#nav a[aria-current=page]'); if (at && at.scrollIntoView) { try { at.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) {} }
     window.scrollTo(0, 0);
   }
