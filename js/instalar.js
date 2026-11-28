@@ -2,12 +2,12 @@
 (function () {
   'use strict';
   var T = {
-    pt: ['Instalar Notas de Ouro', 'Abre mais depressa e funciona como uma app, grátis.', 'Instalar', 'Agora não', 'No iPhone: toca em Partilhar e depois em «Adicionar ao ecrã principal».'],
-    en: ['Install Notas de Ouro', 'Opens faster and works like an app, for free.', 'Install', 'Not now', 'On iPhone: tap Share, then “Add to Home Screen”.'],
-    fr: ['Installer Notas de Ouro', 'S’ouvre plus vite et fonctionne comme une appli, gratuitement.', 'Installer', 'Pas maintenant', 'Sur iPhone : touche Partager puis « Sur l’écran d’accueil ».'],
-    es: ['Instalar Notas de Ouro', 'Se abre más rápido y funciona como una app, gratis.', 'Instalar', 'Ahora no', 'En iPhone: toca Compartir y luego «Añadir a pantalla de inicio».'],
-    it: ['Installa Notas de Ouro', 'Si apre più in fretta e funziona come un’app, gratis.', 'Installa', 'Non ora', 'Su iPhone: tocca Condividi e poi «Aggiungi a Home».'],
-    ru: ['Установить Notas de Ouro', 'Открывается быстрее и работает как приложение, бесплатно.', 'Установить', 'Не сейчас', 'На iPhone: нажмите «Поделиться», затем «На экран “Домой”».']
+    pt: ['Instalar Saxovyon', 'Abre mais depressa e funciona como uma app, grátis.', 'Instalar', 'Agora não', 'No iPhone: toca em Partilhar e depois em «Adicionar ao ecrã principal».'],
+    en: ['Install Saxovyon', 'Opens faster and works like an app, for free.', 'Install', 'Not now', 'On iPhone: tap Share, then “Add to Home Screen”.'],
+    fr: ['Installer Saxovyon', 'S’ouvre plus vite et fonctionne comme une appli, gratuitement.', 'Installer', 'Pas maintenant', 'Sur iPhone : touche Partager puis « Sur l’écran d’accueil ».'],
+    es: ['Instalar Saxovyon', 'Se abre más rápido y funciona como una app, gratis.', 'Instalar', 'Ahora no', 'En iPhone: toca Compartir y luego «Añadir a pantalla de inicio».'],
+    it: ['Installa Saxovyon', 'Si apre più in fretta e funziona come un’app, gratis.', 'Installa', 'Non ora', 'Su iPhone: tocca Condividi e poi «Aggiungi a Home».'],
+    ru: ['Установить Saxovyon', 'Открывается быстрее и работает как приложение, бесплатно.', 'Установить', 'Не сейчас', 'На iPhone: нажмите «Поделиться», затем «На экран “Домой”».']
   };
   var ev = null, KEY = 'ndo_inst_ate';
   function lg() { return (window.NDO_I18N && window.NDO_I18N.lang) || 'pt'; }

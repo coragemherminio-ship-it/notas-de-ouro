@@ -1,4 +1,4 @@
--- Notas de Ouro: painel de administração (planos, subscrições, pagamentos, anúncios, definições, auditoria).
+-- Saxovyon: painel de administração (planos, subscrições, pagamentos, anúncios, definições, auditoria).
 -- Correr UMA vez no SQL Editor do projeto (depois de schema.sql e admin.sql). Pode ser corrido outra vez sem estragar nada.
 
 alter table public.profiles add column if not exists suspenso boolean not null default false;

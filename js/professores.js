@@ -12,7 +12,7 @@
     if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c)) return '<a class="btn full" href="mailto:' + esc(c) + '">Enviar email</a><p class="small muted">' + esc(c) + '</p>';
     return '<p><b>' + esc(c) + '</b></p>';
   }
-  var AVISO = '<div class="tip small">A Notas de Ouro apresenta professores que se inscreveram e foram aceites, mas não organiza nem garante as aulas, nem recebe pagamentos. Combina tudo diretamente com o professor. Menores devem ter sempre um adulto responsável. Nunca partilhes dados bancários nem palavras-passe.</div>';
+  var AVISO = '<div class="tip small">A Saxovyon apresenta professores que se inscreveram e foram aceites, mas não organiza nem garante as aulas, nem recebe pagamentos. Combina tudo diretamente com o professor. Menores devem ter sempre um adulto responsável. Nunca partilhes dados bancários nem palavras-passe.</div>';
 
   async function pgLista() {
     await N.espera;
@@ -70,7 +70,7 @@
       '<label class="small" for="id">Idiomas</label><input id="id" class="inp" maxlength="100" value="' + esc(d.idiomas || 'Português') + '">' +
       '<label class="small" for="pr">Preço (texto livre, opcional)</label><input id="pr" class="inp" maxlength="120" placeholder="Ex.: 25 €/hora · 1.ª aula grátis" value="' + esc(d.preco_info || '') + '">' +
       '<label class="small" for="ct">Contacto (email, telefone ou ligação https://…)</label><input id="ct" class="inp" maxlength="200" value="' + esc(d.contacto || '') + '"><p class="small muted">O contacto só é visto por membros com sessão iniciada, depois de aprovado.</p>' +
-      '<label class="chk"><input type="checkbox" id="ok"><span>Confirmo que os dados são verdadeiros, que sou maior de idade e que aceito as regras da comunidade. Entendo que a Notas de Ouro não intermedeia nem garante as aulas.</span></label>' +
+      '<label class="chk"><input type="checkbox" id="ok"><span>Confirmo que os dados são verdadeiros, que sou maior de idade e que aceito as regras da comunidade. Entendo que a Saxovyon não intermedeia nem garante as aulas.</span></label>' +
       '<button class="btn full" id="go" type="submit">' + (r.data ? 'Guardar' : 'Enviar candidatura') + '</button><p id="msg" class="fb" hidden></p>' + (r.data ? '<button class="btn g full" id="rm" type="button">Retirar o meu perfil</button>' : '') + '</form></div>';
     function vals(n) { return $$('input[name=' + n + ']:checked').map(function (x) { return x.value; }); }
     $('#f').onsubmit = async function (ev) {

@@ -1,9 +1,9 @@
-/* Estudos e exercícios originais do Notas de Ouro (gerados por regras musicais: escalas, arpejos, terças, padrões, ritmos).
+/* Estudos e exercícios originais do Saxovyon (gerados por regras musicais: escalas, arpejos, terças, padrões, ritmos).
    Sem direitos de terceiros. Para saxofone, as pautas estão em altura escrita (a transposição é aplicada no som). */
 (function () {
   'use strict';
   var M = window.MUSICAS = window.MUSICAS || [];
-  var F = { tipo: 'exercicio', autor: 'Notas de Ouro', anos: '', estado: 'Exercício original do Notas de Ouro, sem direitos de terceiros.', url: '', nota: '' };
+  var F = { tipo: 'exercicio', autor: 'Saxovyon', anos: '', estado: 'Exercício original do Saxovyon, sem direitos de terceiros.', url: '', nota: '' };
   var D = [
 ["ex-v-m1-D", "Escala de Ré maior · 1 oitava", "Escalas maiores", 2, "v", "D", "4/4", "1/4", 72, "D E F G | A B c d | c B A G | F E D2 |]", "Notas de igual duração. Ouve cada nota antes de a tocar; o ouvido corrige a afinação."],
 ["ex-v-m1-G", "Escala de Sol maior · 1 oitava", "Escalas maiores", 2, "v", "G", "4/4", "1/4", 72, "G, A, B, C | D E F G | F E D C | B, A, G,2 |]", "Notas de igual duração. Ouve cada nota antes de a tocar; o ouvido corrige a afinação."],
@@ -165,7 +165,7 @@
 ["ex-s-cromatica", "Escala cromática · 1 oitava", "Escalas rápidas", 4, "s", "C", "4/4", "1/8", 72, "C ^C D ^D E F ^F G | ^G A ^A B c B _B =A | _A G _G F E _E D _D | C8 |]", "Meio-tom a meio-tom, a subir com sustenidos e a descer com bemóis."]
 ];
   D.forEach(function (r) {
-    var k = r[4], o = { id: r[0], titulo: r[1], autor: 'Notas de Ouro', tipo: 'exercicio', grupo: r[2], nv: {}, fonte: F, hist: '', dica: r[10] };
+    var k = r[4], o = { id: r[0], titulo: r[1], autor: 'Saxovyon', tipo: 'exercicio', grupo: r[2], nv: {}, fonte: F, hist: '', dica: r[10] };
     o.nv[k] = r[3]; o[k] = { tom: r[5], compasso: r[6], unidade: r[7], tempo: r[8], corpo: r[9] };
     M.push(o);
   });

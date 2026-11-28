@@ -1,4 +1,4 @@
--- Notas de Ouro: funções da administração. Correr uma vez no SQL Editor.
+-- Saxovyon: funções da administração. Correr uma vez no SQL Editor.
 
 create or replace function public.is_admin() returns boolean
 language sql security definer set search_path = public stable as $$

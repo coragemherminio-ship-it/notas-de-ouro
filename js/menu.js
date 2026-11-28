@@ -62,7 +62,7 @@
   function desenhaTopo() {
     var dentro = N && N.dentro && N.dentro(), p = dentro ? N.perfil : null;
     topo.innerHTML = '<button id="burger" class="ib" aria-label="Abrir menu" aria-expanded="false" aria-controls="gaveta">' + ic('<path d="M4 7h16M4 12h16M4 17h16"/>') + '</button>' +
-      '<a class="marca" href="#home"><b>Notas de Ouro</b></a>' + (window.NDO_I18N ? window.NDO_I18N.botao() : '') +
+      '<a class="marca" href="#home"><b>Saxovyon</b></a>' + (window.NDO_I18N ? window.NDO_I18N.botao() : '') +
       '<a class="ib perfilb" href="' + (dentro ? '#profile' : '#entrar') + '" aria-label="' + (dentro ? 'O meu perfil' : 'Entrar') + '">' + (dentro ? avatarHtml(p || { nome: (N.sessao && N.sessao.user && N.sessao.user.email) || '?' }, 'sm') : '<span class="entrar-txt">Entrar</span>') + '</a>';
     document.getElementById('burger').onclick = abre;
   }
@@ -70,14 +70,14 @@
   function item(k, t, h, ativo) { return '<a href="' + h + '" data-k="' + k + '"' + (ativo === k ? ' aria-current="page"' : '') + '>' + I[k] + '<span>' + t + '</span></a>'; }
   function desenhaGaveta() {
     var dentro = N && N.dentro && N.dentro(), p = dentro ? N.perfil : null, a = ativoChave(hash0()), h = '';
-    h += '<div class="g-topo"><div class="g-id">' + (dentro ? avatarHtml(p || { nome: '?' }, 'lg') + '<div><b>' + esc((p && p.nome) || 'A minha conta') + '</b><span>' + esc(N.sessao.user.email) + '</span></div>' : '<span class="av lg">' + I.perfil + '</span><div><b>Notas de Ouro</b><span>Violino e saxofone, de graça</span></div>') + '</div><button class="ib" id="gfecha" aria-label="Fechar menu">' + ic('<path d="M6 6l12 12M18 6L6 18"/>') + '</button></div>';
+    h += '<div class="g-topo"><div class="g-id">' + (dentro ? avatarHtml(p || { nome: '?' }, 'lg') + '<div><b>' + esc((p && p.nome) || 'A minha conta') + '</b><span>' + esc(N.sessao.user.email) + '</span></div>' : '<span class="av lg">' + I.perfil + '</span><div><b>Saxovyon</b><span>Violino e saxofone, de graça</span></div>') + '</div><button class="ib" id="gfecha" aria-label="Fechar menu">' + ic('<path d="M6 6l12 12M18 6L6 18"/>') + '</button></div>';
     h += '<nav class="g-nav" aria-label="Secções do site">';
     GAVETA.forEach(function (g) { h += '<div class="g-sec">' + g[0] + '</div>'; g[1].forEach(function (x) { h += item(x[0], x[1], x[2], a); }); });
     h += '<div class="g-sec">Conta</div>' + (dentro ? item('perfil', 'O meu perfil', '#profile', hash0() === 'profile' ? 'perfil' : '') : item('perfil', 'Entrar ou criar conta', '#entrar', ''));
     var emLegal = /^(legal|about)/.test(hash0());
     h += '<details class="g-leg"' + (emLegal ? ' open' : '') + '><summary><span>Informação legal</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>';
     LEGAL.forEach(function (l) { h += '<a href="#legal/' + l[1] + '" data-k="legal-' + l[1] + '">' + I.legal + '<span>' + l[0] + '</span></a>'; });
-    h += item('sobre', 'Sobre', '#about', '') + '</details></nav>' + (window.NDO_I18N ? window.NDO_I18N.fila() : '') + '<div class="g-fim">© Notas de Ouro<br>Hermínio Coragem e Paulo Moleiro</div>';
+    h += item('sobre', 'Sobre', '#about', '') + '</details></nav>' + (window.NDO_I18N ? window.NDO_I18N.fila() : '') + '<div class="g-fim">© Saxovyon<br>Hermínio Coragem e Paulo Moleiro</div>';
     gav.innerHTML = h;
     document.getElementById('gfecha').onclick = fecha;
     gav.querySelectorAll('a').forEach(function (x) { x.addEventListener('click', function () { setTimeout(fecha, 0); }); });

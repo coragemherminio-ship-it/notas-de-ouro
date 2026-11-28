@@ -1,4 +1,4 @@
--- Notas de Ouro: base de dados (Supabase). Cada pessoa só mexe no que é seu.
+-- Saxovyon: base de dados (Supabase). Cada pessoa só mexe no que é seu.
 
 create table public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,

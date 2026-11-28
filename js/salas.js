@@ -12,7 +12,7 @@
     var ini = new Date(s.inicio).getTime(), fim = ini + s.duracao_min * 60000, ag = Date.now();
     if (ag > fim + 30 * 60000) return ['terminada', 'Terminada']; if (ag >= ini - 10 * 60000) return ['agora', 'A decorrer']; return ['breve', 'Começa ' + hora(s.inicio)];
   }
-  var REGRAS = '<div class="tip small"><b>Regras das salas.</b> Respeita todos e usa linguagem adequada. Não grava nem partilhes imagens de outras pessoas sem autorização. Menores só com um adulto responsável por perto. Nunca partilhes dados pessoais, bancários nem palavras-passe. Quem não cumprir pode ser expulso e suspenso. A Notas de Ouro não organiza as aulas nem garante o conteúdo.</div>';
+  var REGRAS = '<div class="tip small"><b>Regras das salas.</b> Respeita todos e usa linguagem adequada. Não grava nem partilhes imagens de outras pessoas sem autorização. Menores só com um adulto responsável por perto. Nunca partilhes dados pessoais, bancários nem palavras-passe. Quem não cumprir pode ser expulso e suspenso. A Saxovyon não organiza as aulas nem garante o conteúdo.</div>';
 
   async function sou() {
     if (!N.dentro()) return { prof: false, mod: false };
@@ -82,7 +82,7 @@
     view.innerHTML = '<div class="stack">' + back + '<div><span class="kicker">' + esc(TIPOS[s.tipo]) + '</span><h1 style="overflow-wrap:anywhere">' + esc(s.titulo) + '</h1><p class="small muted">' + esc(pr.nome || '') + ' · ' + esc(INS[s.instrumento]) + ' · ' + esc(NIV[s.nivel]) + ' · ' + s.duracao_min + ' min · até ' + s.max_pessoas + ' pessoas · ' + esc(hora(s.inicio)) + '</p></div>' +
       (s.descricao ? '<p class="par">' + esc(s.descricao).replace(/\n/g, '<br>') + '</p>' : '') +
       '<div id="vd" class="sala-vd" hidden></div><div id="vc" class="stack"><button class="btn full" id="ent" type="button">' + (e[0] === 'breve' ? 'Entrar (abre 10 min antes)' : 'Entrar na sala') + '</button><p id="msg" class="fb" hidden></p>' +
-      '<p class="small muted">Ao entrares, o teu navegador pede permissão para a câmara e o microfone. O vídeo é transmitido por um serviço externo de videochamadas (Daily), só durante a sala, e a Notas de Ouro não grava.</p></div>' +
+      '<p class="small muted">Ao entrares, o teu navegador pede permissão para a câmara e o microfone. O vídeo é transmitido por um serviço externo de videochamadas (Daily), só durante a sala, e a Saxovyon não grava.</p></div>' +
       '<div class="row" style="flex-wrap:wrap">' + (dono || N.mod() ? '<button class="btn g sm" id="enc" type="button">Encerrar sala</button>' : '') + '<button class="btn g sm" id="den" type="button">Denunciar sala</button></div>' + REGRAS + '</div>';
     var msg = $('#msg');
     $('#ent').onclick = async function () {

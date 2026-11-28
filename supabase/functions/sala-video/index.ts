@@ -1,4 +1,4 @@
-// Entrada em salas de videochamada (Daily). Instalar no projeto Notas de Ouro:
+// Entrada em salas de videochamada (Daily). Instalar no projeto Saxovyon:
 //   Edge Functions > nova função "sala-video" > colar este código > Deploy
 //   Secrets: DAILY_API_KEY  (chave da conta em daily.co)
 // Só deixa entrar quem tem sessão e acesso à sala (a base de dados decide). Dono e moderadores entram como "owner" (podem silenciar e expulsar).

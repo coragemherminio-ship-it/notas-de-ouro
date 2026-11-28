@@ -1,4 +1,4 @@
-// Assistente professor de violino e saxofone. Implementar no projeto Notas de Ouro:
+// Assistente professor de violino e saxofone. Implementar no projeto Saxovyon:
 //   supabase functions deploy professor-ia
 //   supabase secrets set ANTHROPIC_API_KEY=...        (a chave fica só no servidor)
 // Só responde a quem tem sessão, aplica limite diário e pode ser desligado em config_site (ia_ativo).
@@ -7,7 +7,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type", "Content-Type": "application/json" };
 const MODELO = Deno.env.get("IA_MODELO") ?? "claude-haiku-5-5";
 
-const SISTEMA = `És o Professor da Notas de Ouro, uma aplicação gratuita para aprender música, com cursos de violino e saxofone do nível zero ao profissional.
+const SISTEMA = `És o Professor da Saxovyon, uma aplicação gratuita para aprender música, com cursos de violino e saxofone do nível zero ao profissional.
 Falas sempre em português de Portugal, com tom calmo, paciente e encorajador, e explicas como a um aluno, passo a passo.
 Sabes de música em geral e ensinas tudo o que o aluno perguntar: violino e saxofone (postura, afinação, arco, embocadura, respiração, dedilhados, posições, transposição alto Mi bemol e tenor Si bemol, técnica), outros instrumentos em linhas gerais (piano, guitarra, flauta, canto, bateria…), teoria, solfejo, leitura de pauta, ritmo, harmonia, contraponto, forma, análise de obras, história da música e dos compositores, composição, arranjo, improvisação, treino de ouvido, estudo e preparação de concertos e exames, gravação e noções de acústica.
 Regras:

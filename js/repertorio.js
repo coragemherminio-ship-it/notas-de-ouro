@@ -1,6 +1,6 @@
 /* Repertório alargado. Regra do site: nenhuma partitura aparece sem fonte e estado de direitos.
    - Peças: só melodias de domínio público (autor falecido há mais de 70 anos ou tradicionais).
-   - Exercícios: escritos pelo Notas de Ouro, sem direitos de terceiros.
+   - Exercícios: escritos pelo Saxovyon, sem direitos de terceiros.
    As transcrições são feitas para estudo; a edição de referência é indicada em cada peça. */
 (function () {
   'use strict';
@@ -10,7 +10,7 @@
     return { tipo: 'classico', autor: autor, anos: anos, estado: 'Domínio público: autor falecido há mais de 70 anos.', url: slug ? IMSLP + slug : '', nota: nota || '' };
   }
   function trad(nota) { return { tipo: 'tradicional', autor: 'Tradicional', anos: '', estado: 'Domínio público: tradicional, de autor desconhecido.', url: '', nota: nota || '' }; }
-  var ORIG = { tipo: 'exercicio', autor: 'Notas de Ouro', anos: '', estado: 'Exercício original do Notas de Ouro, sem direitos de terceiros.', url: '', nota: '' };
+  var ORIG = { tipo: 'exercicio', autor: 'Saxovyon', anos: '', estado: 'Exercício original do Saxovyon, sem direitos de terceiros.', url: '', nota: '' };
 
   // ---- fontes das peças que já existiam ----
   var F = {
@@ -121,7 +121,7 @@
     lista.forEach(function (sc) {
       var kk = inst === 'v' ? 'violino' : 'saxofone';
       function junta(id, titulo, nv, dados, hist, dica) {
-        var e = { id: id, titulo: titulo, autor: 'Exercício original do Notas de Ouro', nv: {}, fonte: ORIG, tipo: 'exercicio', hist: hist, dica: dica };
+        var e = { id: id, titulo: titulo, autor: 'Exercício original do Saxovyon', nv: {}, fonte: ORIG, tipo: 'exercicio', hist: hist, dica: dica };
         e.nv[inst] = nv; e[inst] = { tom: sc.k, compasso: '4/4', unidade: dados.unidade, tempo: 60, corpo: dados.corpo };
         M.push(e);
       }
@@ -139,7 +139,7 @@
 
   // ---- ritmo e som (originais) ----
   function R(id, titulo, nv, hist, dica, vc, sc, comp) {
-    M.push({ id: id, titulo: titulo, autor: 'Exercício original do Notas de Ouro', nv: { v: nv, s: nv }, fonte: ORIG, tipo: 'exercicio', hist: hist, dica: dica,
+    M.push({ id: id, titulo: titulo, autor: 'Exercício original do Saxovyon', nv: { v: nv, s: nv }, fonte: ORIG, tipo: 'exercicio', hist: hist, dica: dica,
       v: { tom: 'C', compasso: comp || '4/4', unidade: '1/4', tempo: 70, corpo: vc }, s: { tom: 'C', compasso: comp || '4/4', unidade: '1/4', tempo: 70, corpo: sc } });
   }
   R('rit-1', 'Ritmo 1: semínimas e mínimas', 1, 'Um só som repetido, para ouvires e contares só a duração.', 'Bate o pé em cada tempo e conta 1-2-3-4 em voz alta. No violino usa a corda Lá solta.',
@@ -150,10 +150,10 @@
     'A3/2 A/ A A | A3/2 A/ A2 | A A3/2 A/ A A | A4 |]', 'G3/2 G/ G G | G3/2 G/ G2 | G G3/2 G/ G G | G4 |]');
   R('rit-4', 'Ritmo 4: valsa em 3 tempos', 2, 'Compasso de três tempos, o da valsa e do minueto.', 'O primeiro tempo é o mais forte: "UM-dois-três".',
     'A A A | A2 A | A3 | A A A | A2 z | A3 |]', 'G G G | G2 G | G3 | G G G | G2 z | G3 |]', '3/4');
-  M.push({ id: 'som-longo-v', titulo: 'Arcos longos nas cordas soltas', autor: 'Exercício original do Notas de Ouro', nv: { v: 1 }, fonte: ORIG, tipo: 'exercicio',
+  M.push({ id: 'som-longo-v', titulo: 'Arcos longos nas cordas soltas', autor: 'Exercício original do Saxovyon', nv: { v: 1 }, fonte: ORIG, tipo: 'exercicio',
     hist: 'As quatro cordas soltas, uma nota por compasso.', dica: 'Arco inteiro, do talão à ponta, com som liso e sem apertar. Ouve se a nota é a mesma do princípio ao fim.',
     v: { tom: 'C', compasso: '4/4', unidade: '1/4', tempo: 60, corpo: 'G,4 | D4 | A4 | e4 | A4 | D4 | G,4 |]' } });
-  M.push({ id: 'som-longo-s', titulo: 'Notas longas (respiração e som)', autor: 'Exercício original do Notas de Ouro', nv: { s: 1 }, fonte: ORIG, tipo: 'exercicio',
+  M.push({ id: 'som-longo-s', titulo: 'Notas longas (respiração e som)', autor: 'Exercício original do Saxovyon', nv: { s: 1 }, fonte: ORIG, tipo: 'exercicio',
     hist: 'Notas longas em graus conjuntos, para trabalhar a respiração e a estabilidade do som.', dica: 'Respira fundo pela barriga e sopra uma coluna de ar constante. Mantém a embocadura firme e relaxada.',
     s: { tom: 'C', compasso: '4/4', unidade: '1/4', tempo: 60, corpo: 'C4 | D4 | E4 | F4 | G4 | F4 | E4 | D4 | C4 |]' } });
 

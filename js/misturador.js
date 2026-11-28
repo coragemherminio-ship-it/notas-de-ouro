@@ -304,7 +304,7 @@
       recChunks = []; rec = new MediaRecorder(gravDest.stream); rec.ondataavailable = function (e) { if (e.data.size) recChunks.push(e.data); };
       rec.onstop = function () {
         var blob = new Blob(recChunks, { type: rec.mimeType || 'audio/webm' }), url = URL.createObjectURL(blob), ext = /ogg/.test(blob.type) ? 'ogg' : /mp4/.test(blob.type) ? 'm4a' : 'webm';
-        saidaEl.innerHTML = '<audio controls src="' + url + '" style="width:100%"></audio><a class="btn ghost full" style="margin-top:8px" download="gravacao-notas-de-ouro.' + ext + '" href="' + url + '">Guardar a gravação</a>';
+        saidaEl.innerHTML = '<audio controls src="' + url + '" style="width:100%"></audio><a class="btn ghost full" style="margin-top:8px" download="gravacao-saxovyon.' + ext + '" href="' + url + '">Guardar a gravação</a>';
         st.getTracks().forEach(function (t) { t.stop(); }); rec = null; gravDest = null; btn.textContent = '● Gravar-me a tocar'; btn.classList.remove('on');
       };
       rec.start(); btn.textContent = '■ Parar a gravação'; btn.classList.add('on'); saidaEl.textContent = 'A gravar o microfone e o acompanhamento… usa auscultadores para não haver eco.';

@@ -1,4 +1,4 @@
--- Notas de Ouro: zona de professores + limite diário do assistente IA.
+-- Saxovyon: zona de professores + limite diário do assistente IA.
 -- Correr UMA vez no SQL Editor (depois de schema.sql, admin.sql e admin2.sql). Pode ser repetido sem estragar nada.
 
 create table if not exists public.professores (

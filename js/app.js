@@ -161,7 +161,7 @@
   // ---------- capa ----------
   function pgCapa() {
     document.body.classList.add('com-capa');
-    view.innerHTML = '<section class="capa"><img src="img/capa.jpg?v=3" alt="Violino e saxofone dourados sobre uma mesa de mármore preto, com os nomes Herminio Coragem e Paulo Moleiro gravados"><div class="shade"></div><div class="txt"><span class="kicker">Violino · Saxofone</span><h1>Notas de Ouro</h1><p>Aprende a tocar de graça, passo a passo, mesmo sem saber música.</p><button class="btn gold full" id="entrar">Entrar</button></div></section>';
+    view.innerHTML = '<section class="capa"><img src="img/capa.jpg?v=3" alt="Violino e saxofone dourados sobre uma mesa de mármore preto, com os nomes Herminio Coragem e Paulo Moleiro gravados"><div class="shade"></div><div class="txt"><span class="kicker">Violino · Saxofone</span><h1>Saxovyon</h1><p>Aprende a tocar de graça, passo a passo, mesmo sem saber música.</p><button class="btn gold full" id="entrar">Entrar</button></div></section>';
     $('#entrar').onclick = function () { try { sessionStorage.setItem('capa', '1'); } catch (e) {} location.hash = '#home'; };
   }
 
@@ -181,7 +181,7 @@
       '<a class="btn ghost full" href="#profile">O meu perfil</a></div>';
   }
   function pgInicio() {
-    view.innerHTML = '<section class="hero"><img src="img/capa.jpg?v=3" alt="Violino e saxofone dourados sobre uma mesa de mármore preto, com os nomes Herminio Coragem e Paulo Moleiro gravados"><div class="shade"></div><div class="txt"><span class="kicker">Aprende de graça</span><h1>Notas de Ouro</h1><p>Violino e saxofone, do zero, passo a passo, mesmo sem saber música.</p><button class="btn gold full" id="comecar">Começar</button></div></section>' +
+    view.innerHTML = '<section class="hero"><img src="img/capa.jpg?v=3" alt="Violino e saxofone dourados sobre uma mesa de mármore preto, com os nomes Herminio Coragem e Paulo Moleiro gravados"><div class="shade"></div><div class="txt"><span class="kicker">Aprende de graça</span><h1>Saxovyon</h1><p>Violino e saxofone, do zero, passo a passo, mesmo sem saber música.</p><button class="btn gold full" id="comecar">Começar</button></div></section>' +
       '<div class="stack" id="instrumentos" style="margin-top:26px">' + blocoPerfil() + '<h2>Escolhe o instrumento</h2>' +
       '<div class="card photo"><img src="img/violino.jpg" alt="Violino dourado com o nome Herminio Coragem gravado"><div class="body"><span class="kicker">Cordas</span><h2>Violino</h2><div class="row"><a class="btn" href="#tuner" data-set="violino">Afinar</a><a class="btn ghost" href="#learn" data-set="violino">Aprender</a><a class="btn ghost" href="#songs" data-set="violino">Músicas</a></div></div></div>' +
       '<div class="card photo"><img class="sq" src="img/saxofone.jpg" alt="Saxofone dourado com o nome Paulo Moleiro gravado"><div class="body"><span class="kicker">Sopro</span><h2>Saxofone</h2><div class="row"><a class="btn" href="#tuner" data-set="saxofone">Afinar</a><a class="btn ghost" href="#learn" data-set="saxofone">Aprender</a><a class="btn ghost" href="#songs" data-set="saxofone">Músicas</a></div></div></div>' +
@@ -442,7 +442,7 @@
 
   // ---------- sobre ----------
   function pgSobre() {
-    view.innerHTML = '<div class="stack"><a class="back" href="#home">‹ Início</a><div><span class="kicker">Sobre</span><h1>Notas de Ouro</h1></div>' +
+    view.innerHTML = '<div class="stack"><a class="back" href="#home">‹ Início</a><div><span class="kicker">Sobre</span><h1>Saxovyon</h1></div>' +
       '<p class="par">Um site gratuito para aprender violino e saxofone, do zero. Feito com carinho por Herminio Coragem e Paulo Moleiro.</p>' +
       '<div class="card"><h3>Créditos</h3><p class="small" style="margin:0"><b>Sons:</b> amostras FluidR3_GM de Frank Wen, licença Creative Commons Atribuição 3.0 (CC BY 3.0), em formato mp3 do projeto midi-js-soundfonts.</p><p class="small" style="margin:0"><b>Partituras:</b> abcjs, licença MIT.</p><p class="small" style="margin:0"><b>Músicas:</b> melodias tradicionais e de domínio público.</p></div>' +
       '<p class="muted small">Um site não substitui um professor. Para chegar ao nível profissional, as aulas presenciais e muitas horas de prática são essenciais.</p></div>';

@@ -64,7 +64,7 @@
   var MOD_OK = ['moderacao', 'professores', 'salas', 'seguranca'];
   function paginas() { return E.perfil.papel === 'admin' ? PAGS : PAGS.filter(function (p) { return MOD_OK.indexOf(p[0]) >= 0; }); }
   function casca() {
-    raiz.innerHTML = '<div class="app"><nav class="lado" id="lado"><div class="marca">Notas de Ouro<br><span class="small muted">' + (E.perfil.papel === 'admin' ? 'Administração' : 'Moderação') + '</span></div>' +
+    raiz.innerHTML = '<div class="app"><nav class="lado" id="lado"><div class="marca">Saxovyon<br><span class="small muted">' + (E.perfil.papel === 'admin' ? 'Administração' : 'Moderação') + '</span></div>' +
       paginas().map(function (p) { return '<a class="it" href="#' + p[0] + '" data-p="' + p[0] + '">' + p[1] + (p[0] === 'moderacao' ? '<span class="badge" id="bdg" hidden></span>' : '') + '</a>'; }).join('') +
       '<div class="fim small muted">' + esc(E.perfil.nome) + '<br>' + esc(E.email) + '<br><button class="btn g sm" id="sai" style="margin-top:8px">Terminar sessão</button></div></nav>' +
       '<main class="main"><div class="topo"><button class="btn g sm menu-m" id="mm" aria-label="Menu">☰ Menu</button><h1 id="tt"></h1><span id="ac"></span></div><div id="cont"></div></main></div>';

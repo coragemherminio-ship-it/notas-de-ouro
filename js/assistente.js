@@ -40,7 +40,7 @@
   async function pgAssistente() {
     await N.espera;
     var p = ST.atual(), ins = (p && p.inst) || 'violino', niv = (p && p.nivel) != null ? p.nivel : '';
-    if (!MSGS.length) MSGS.push({ papel: 'ia', texto: 'Olá! Sou o Professor da Notas de Ouro, uma inteligência artificial. Sei de música em geral: violino, saxofone, teoria, leitura de pauta, ritmo, harmonia, história, compositores, composição, ouvido e como estudar. Pergunta-me o que quiseres. Um professor humano ajuda no que eu não consigo ver, como a postura ao vivo.' });
+    if (!MSGS.length) MSGS.push({ papel: 'ia', texto: 'Olá! Sou o Professor da Saxovyon, uma inteligência artificial. Sei de música em geral: violino, saxofone, teoria, leitura de pauta, ritmo, harmonia, história, compositores, composição, ouvido e como estudar. Pergunta-me o que quiseres. Um professor humano ajuda no que eu não consigo ver, como a postura ao vivo.' });
     view.innerHTML = '<div class="stack"><a class="back" href="#learn">‹ Aprender</a><div><span class="kicker">Professor IA</span><h1>Pergunta ao Professor</h1></div>' +
       (N.dentro && N.dentro() ? '' : '<div class="tip">Para conversar livremente com o Professor, <a href="#entrar">entra ou cria conta</a>. Sem conta tens respostas guiadas.</div>') +
       '<div id="iac" class="ia-chat" aria-live="polite"></div><form id="iaf" class="row"><input id="iai" class="inp" maxlength="500" placeholder="Escreve a tua pergunta…" aria-label="Pergunta" autocomplete="off"><button class="btn" type="submit" id="iag">Enviar</button></form>' +

@@ -1,4 +1,4 @@
--- Notas de Ouro: salas de videochamada (estudo, aulas abertas, sala de professores).
+-- Saxovyon: salas de videochamada (estudo, aulas abertas, sala de professores).
 -- Correr UMA vez no SQL Editor, depois de admin2.sql e professores.sql. Pode ser repetido.
 
 create or replace function public.eh_professor() returns boolean

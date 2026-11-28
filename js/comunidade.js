@@ -289,7 +289,7 @@
     if (h.indexOf('{{OBRAS}}') >= 0) {
       var pecas = (window.MUSICAS || []).filter(function (m) { return m.tipo !== 'exercicio' && m.fonte; });
       var obras = pecas.map(function (m) { return '<tr><td>' + esc(m.titulo) + '</td><td>' + esc(m.fonte.autor) + (m.fonte.anos ? ' (' + esc(m.fonte.anos) + ')' : '') + '</td><td>' + esc(m.fonte.estado.replace(/^Domínio público: /, 'Domínio público · ')) + '</td></tr>'; }).join('') +
-        '<tr><td>Escalas, arpejos, ritmos e notas longas</td><td>Notas de Ouro</td><td>Exercícios originais, sem direitos de terceiros</td></tr>';
+        '<tr><td>Escalas, arpejos, ritmos e notas longas</td><td>Saxovyon</td><td>Exercícios originais, sem direitos de terceiros</td></tr>';
       h = h.replace('{{OBRAS}}', '<table><tr><th>Obra</th><th>Autoria</th><th>Estado</th></tr>' + obras + '</table>');
     }
     h = h.replace(/<h2>(.*?)<\/h2>/g, function (m, t) { n++; toc.push('<li><a href="#" data-sec="s' + n + '">' + t.replace(/^\d+\.\s*/, '') + '</a></li>'); return '<h2 id="s' + n + '">' + t + '</h2>'; });

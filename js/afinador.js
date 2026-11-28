@@ -229,7 +229,7 @@
         var url = URL.createObjectURL(r.blob), d = new Date(r.id), ext = /mp4/.test(r.tipo) ? 'm4a' : /ogg/.test(r.tipo) ? 'ogg' : 'webm';
         var li = document.createElement('div'); li.className = 'rec'; li.setAttribute('data-i18n-skip', '');
         li.innerHTML = '<div class="rh"><b>' + d.toLocaleDateString() + ' ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) + '</b><span>' + mmss(r.dur) + '</span></div><audio controls preload="none" src="' + url + '"></audio>' +
-          '<div class="row"><a class="btn ghost sm" download="notas-de-ouro-' + r.id + '.' + ext + '" href="' + url + '">' + tr('Descarregar') + '</a><button type="button" class="btn ghost sm" data-del="' + r.id + '">' + tr('Apagar') + '</button></div>';
+          '<div class="row"><a class="btn ghost sm" download="saxovyon-' + r.id + '.' + ext + '" href="' + url + '">' + tr('Descarregar') + '</a><button type="button" class="btn ghost sm" data-del="' + r.id + '">' + tr('Apagar') + '</button></div>';
         box.appendChild(li);
       });
       $$('[data-del]', box).forEach(function (b) { b.onclick = function () { dbOp('readwrite', function (s) { return s.delete(+b.dataset.del); }).then(mostraRec); }; });
