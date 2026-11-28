@@ -328,6 +328,7 @@
       '<p class="small muted">' + (ex ? 'Exercício criado por nós. Podes usá-lo à vontade para estudar.' : 'Transcrição simplificada para estudo, feita por nós. Confirma sempre com a edição de referência.') +
       ' Há algo errado ou que não devia estar aqui? <a href="mailto:contacto@notasdeouro.com?subject=' + encodeURIComponent('Partitura: ' + m.titulo) + '">Escreve-nos</a>.</p></div>';
   }
+  function TT(x) { return window.NDO_I18N ? window.NDO_I18N.t(x) : x; }
   function pgMusica(id) {
     var m = MUS.filter(function (x) { return x.id === id; })[0];
     if (!m) { location.hash = '#songs'; return; }
@@ -335,7 +336,7 @@
     view.innerHTML = '<div class="stack"><a class="back" href="#songs">‹ Voltar às músicas</a><div><span class="kicker">' + INST[S.inst].nome + ' · ' + m.autor + '</span><h1 style="margin-top:6px">' + m.titulo + '</h1></div>' +
       '<figure class="fig"><div class="abc" id="pauta"></div></figure><p class="par">' + m.hist + '</p><div class="tip"><b>Dica:</b> ' + m.dica + '</div>' + fonteHtml(m) +
       '<button class="btn ' + (sei ? 'ok' : 'ghost') + ' full" id="sei">' + (sei ? 'Já sei tocar (tocar para desfazer)' : 'Marcar como "já sei tocar"') + '</button></div>';
-    PT.montar($('#pauta'), PT.abc(Object.assign({ titulo: m.titulo, compositor: m.autor }, fonte), vz), vz);
+    PT.montar($('#pauta'), PT.abc(Object.assign({ titulo: TT(m.titulo), compositor: TT(m.autor) }, fonte), vz), vz);
     $('#sei').onclick = function () { if (!ST.atual()) { location.hash = '#profile'; return; } ST.marcarMusica(id, !ST.sei(id)); pgMusica(id); };
   }
 

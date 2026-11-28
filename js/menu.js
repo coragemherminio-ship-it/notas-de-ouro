@@ -54,7 +54,7 @@
   function desenhaTopo() {
     var dentro = N && N.dentro && N.dentro(), p = dentro ? N.perfil : null;
     topo.innerHTML = '<button id="burger" class="ib" aria-label="Abrir menu" aria-expanded="false" aria-controls="gaveta">' + ic('<path d="M4 7h16M4 12h16M4 17h16"/>') + '</button>' +
-      '<a class="marca" href="#home"><b>Notas de Ouro</b></a>' +
+      '<a class="marca" href="#home"><b>Notas de Ouro</b></a>' + (window.NDO_I18N ? window.NDO_I18N.botao() : '') +
       '<a class="ib perfilb" href="' + (dentro ? '#profile' : '#entrar') + '" aria-label="' + (dentro ? 'O meu perfil' : 'Entrar') + '">' + (dentro ? avatarHtml(p || { nome: (N.sessao && N.sessao.user && N.sessao.user.email) || '?' }, 'sm') : '<span class="entrar-txt">Entrar</span>') + '</a>';
     document.getElementById('burger').onclick = abre;
   }
@@ -68,7 +68,7 @@
     h += '<div class="g-sec">Conta</div>' + (dentro ? item('perfil', 'O meu perfil', '#profile', hash0() === 'profile' ? 'perfil' : '') : item('perfil', 'Entrar ou criar conta', '#entrar', '')) + (N && N.mod && N.mod() ? item('mod', 'Administração', '#admin', hash0() === 'admin' ? 'mod' : '') : '');
     h += '<div class="g-sec">Informação</div>';
     LEGAL.forEach(function (l) { h += '<a href="#legal/' + l[1] + '" data-k="legal-' + l[1] + '">' + I.legal + '<span>' + l[0] + '</span></a>'; });
-    h += item('sobre', 'Sobre', '#about', '') + '</nav><div class="g-fim">© Notas de Ouro<br>Hermínio Coragem e Paulo Moleiro</div>';
+    h += item('sobre', 'Sobre', '#about', '') + '</nav>' + (window.NDO_I18N ? window.NDO_I18N.fila() : '') + '<div class="g-fim">© Notas de Ouro<br>Hermínio Coragem e Paulo Moleiro</div>';
     gav.innerHTML = h;
     document.getElementById('gfecha').onclick = fecha;
     gav.querySelectorAll('a').forEach(function (x) { x.addEventListener('click', function () { setTimeout(fecha, 0); }); });
