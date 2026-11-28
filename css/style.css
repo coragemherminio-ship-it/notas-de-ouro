@@ -502,3 +502,4 @@ a{color:var(--accent)}
 .ouvir-lendo{outline:3px solid var(--gold);outline-offset:4px;border-radius:8px;background:rgba(227,169,75,.12)}
 body.ouvindo main{padding-bottom:210px}
 @media print{#ouvir-fab,#ouvir-bar{display:none}}
+.fig figcaption{color:#4a3424!important;font-size:.9rem}

@@ -218,6 +218,7 @@
     var tec = CU[S.inst] || [], teo = CU.teoria || [], par = CU.partituras || [], nx = proxima();
     var aviso = ST.atual() ? '' : '<div class="tip">Cria um <a href="#profile">perfil</a> para guardares o teu progresso.</div>';
     view.innerHTML = '<div class="stack"><div><span class="kicker">Aprender</span><h1>Do zero ao profissional</h1></div>' + segInst() + aviso +
+      '<a class="card" href="#dicionario" style="text-decoration:none;color:inherit"><h3>Dicionário de música</h3><span class="muted">Clave, compasso, nota… cada palavra explicada de forma simples.</span></a>' +
       '<details class="curso" ' + (CURSO_ABERTO === 'par' || !CURSO_ABERTO ? 'open' : '') + ' data-c="par"><summary><b>Ler partituras: do zero ao professor</b><span>' + feitasDe(par) + ' de ' + par.length + '</span></summary><p class="muted small" style="margin:6px 0">Desde nunca ter tido música até ensinar: notas, claves, valores, compassos, tons e muito mais. Tudo com som, imagens e leitura em voz alta (botão Ouvir).</p>' + listaNiveis(par) + '</details>' +
       (nx ? '<a class="btn full" href="#lesson/' + nx.id + '">Próxima lição: ' + nx.titulo + '</a>' : '') +
       '<a class="card" href="#mapas" style="text-decoration:none;color:inherit"><h3>Onde fica cada nota</h3><span class="muted">' + (S.inst === 'violino' ? 'As 4 cordas, os dedos e a pauta, com som.' : 'As chaves e os dedos de cada nota, com pauta e som.') + '</span></a>' +
@@ -263,7 +264,7 @@
     if (!r) { location.hash = '#learn'; return; }
     var l = r.l, feita = ST.feita(id), v = r.curso === 'violino' ? 'violino' : voz(); window.__licaoAtual = l;
     var h = '<div class="stack"><a class="back" href="#learn">‹ Voltar às lições</a><div><span class="kicker">Nível ' + l.nivel + ' · ' + l.min + ' min</span><h1 style="margin-top:6px">' + l.titulo + '</h1></div>' +
-      '<div class="tip"><b>Objetivo:</b> ' + l.obj + '</div>';
+      '<div class="tip"><b>Objetivo:</b> ' + l.obj + '</div><a class="btn ghost full" href="#dicionario">Não sabes uma palavra? Abre o dicionário</a>';
     l.corpo.forEach(function (b, k) {
       if (b.t === 'p') h += '<p class="par">' + b.x + '</p>';
       else if (b.t === 'l') h += '<ul class="lst">' + b.x.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
@@ -272,9 +273,10 @@
       else if (b.t === 'abc') h += '<figure class="fig"><div class="abc" data-k="' + k + '"></div>' + (b.leg ? '<figcaption>' + b.leg + '</figcaption>' : '') + '</figure>';
       else if (b.t === 'quiz') h += blocoQuiz(b, k);
       else if (b.t === 'link') h += '<a class="btn ghost full" href="' + b.a + '">' + b.x + '</a>';
-      else if (b.t === 'fig') h += '<figure class="fig fig-svg">' + (window.NDO_FIG ? window.NDO_FIG(b.n) : '') + (b.leg ? '<figcaption>' + b.leg + '</figcaption>' : '') + '</figure>';
+      else if (b.t === 'fig') h += '<figure class="fig fig-svg">' + (window.NDO_FIG_X && window.NDO_FIG_X[b.n] ? window.NDO_FIG_X[b.n]() : (window.NDO_FIG ? window.NDO_FIG(b.n) : '')) + (b.leg ? '<figcaption>' + b.leg + '</figcaption>' : '') + '</figure>';
       else if (b.t === 'dedos') h += blocoDedos(b.notas);
       else if (b.t === 'cordas') h += blocoCordas(b.corda);
+      else if (b.t === 'html') h += b.x;
     });
     var yq = encodeURIComponent((r.curso === 'partituras' ? 'ler partituras ' : r.curso === 'teoria' ? 'teoria musical ' : (r.curso === 'violino' ? 'violino ' : 'saxofone ')) + l.titulo + ' aula iniciante');
     h += '<div class="card"><h3>Ver em vídeo</h3><p class="muted small" style="margin:0 0 8px">Aulas de vídeo sobre este tema, no YouTube. Abre noutro separador.</p><a class="btn ghost full" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=' + yq + '">Procurar vídeos desta lição</a></div>';

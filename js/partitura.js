@@ -8,7 +8,7 @@
   // Monta o texto ABC completo. s = { id, titulo, compositor, compasso, unidade, tempo, tom, corpo, clave }
   function abc(s, voz) {
     var v = voz || 'violino';
-    var h = 'X:1\nT:' + (s.titulo || '') + '\n' + (s.compositor ? 'C:' + s.compositor + '\n' : '') +
+    var h = 'X:1\n%%titlefont serif ' + ((s.titulo || '').length > 22 ? 12 : 16) + '\nT:' + (s.titulo || '') + '\n' + (s.compositor ? 'C:' + s.compositor + '\n' : '') +
       'M:' + (s.compasso || '4/4') + '\nL:' + (s.unidade || '1/4') + '\nQ:' + (/^(6|9|12)\/8$/.test(s.compasso || '') ? '3/8' : '1/4') + '=' + (s.tempo || 80) + '\n' +
       '%%MIDI program ' + PROG[v] + '\nK:' + (s.tom || 'C') + (s.clave ? ' clave=' + s.clave : '') + '\n';
     return s.nomes === false ? h + s.corpo : nomes(h + s.corpo);

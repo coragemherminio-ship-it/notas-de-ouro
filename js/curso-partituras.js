@@ -41,8 +41,50 @@ window.CURSO = window.CURSO || { teoria: [], violino: [], saxofone: [] };
     d.forEach(function (r, i) { var y = 12 + i * 34; g += '<rect x="110" y="' + y + '" width="' + (r[2] * u) + '" height="24" rx="4" fill="' + GOLD + '" stroke="' + INK + '"/><text x="104" y="' + (y + 16) + '" text-anchor="end" font-weight="700">' + r[0] + '</text><text x="' + (116 + r[2] * u) + '" y="' + (y + 16) + '">' + r[1] + '</text>'; });
     return svg(480, 185, g, 'Comprimento relativo das figuras: semibreve 4 tempos, mínima 2, semínima 1, colcheia meio, semicolcheia um quarto');
   }
-  var F0 = window.NDO_FIG, MAP = { tecladonotas: figTeclado, pautaanat: figPauta, valoresfig: figValores };
-  window.NDO_FIG = function (n) { return MAP[n] ? MAP[n]() : (F0 ? F0(n) : ''); };
+  var MAP = { tecladonotas: figTeclado, pautaanat: figPauta, valoresfig: figValores };
+  window.NDO_FIG_X = MAP;
+
+  function figNotas() {
+    var d = [['Semibreve', 'cabeça vazia, sem haste', '4 palmas', 0, 0, 0], ['Mínima', 'cabeça vazia com haste', '2 palmas', 0, 1, 0], ['Semínima', 'cabeça cheia com haste', '1 palma', 1, 1, 0], ['Colcheia', 'cheia, haste e 1 bandeirola', '½ palma', 1, 1, 1], ['Semicolcheia', 'cheia, haste e 2 bandeirolas', '¼ de palma', 1, 1, 2]], g = '';
+    d.forEach(function (r, i) {
+      var y = 12 + i * 58, x = 40;
+      g += '<ellipse cx="' + x + '" cy="' + (y + 38) + '" rx="12" ry="8.5" transform="rotate(-20 ' + x + ' ' + (y + 38) + ')" fill="' + (r[3] ? INK : '#fffdf6') + '" stroke="' + INK + '" stroke-width="2.4"/>';
+      if (r[4]) g += '<line x1="' + (x + 11) + '" y1="' + (y + 35) + '" x2="' + (x + 11) + '" y2="' + (y + 2) + '" stroke="' + INK + '" stroke-width="2.4"/>';
+      for (var k = 0; k < r[5]; k++) g += '<path d="M' + (x + 11) + ' ' + (y + 2 + k * 8) + ' q12 6 8 20" fill="none" stroke="' + INK + '" stroke-width="2.4"/>';
+      g += '<text x="80" y="' + (y + 22) + '" font-weight="700" font-size="15">' + r[0] + '</text><text x="80" y="' + (y + 40) + '" font-size="12" fill="#6B5646">' + r[1] + '</text>';
+      g += '<rect x="262" y="' + (y + 12) + '" width="108" height="30" rx="15" fill="' + GOLD + '" stroke="' + INK + '"/><text x="316" y="' + (y + 32) + '" text-anchor="middle" font-weight="700" font-size="14">' + r[2] + '</text>';
+    });
+    return svg(390, 300, g, 'As cinco figuras de nota e quantas palmas dura cada uma: semibreve 4, mínima 2, semínima 1, colcheia meia, semicolcheia um quarto');
+  }
+  MAP.notasfig = figNotas;
+
+  function figNotasPauta() {
+    var nomes = ['Dó', 'Ré', 'Mi', 'Fá', 'Sol', 'Lá', 'Si', 'Dó', 'Ré', 'Mi', 'Fá', 'Sol'], g = '', i;
+    for (i = 0; i < 5; i++) g += '<line x1="60" y1="' + (40 + i * 20) + '" x2="372" y2="' + (40 + i * 20) + '" stroke="' + INK + '" stroke-width="1.6"/>';
+    g += '<rect x="6" y="48" width="50" height="62" rx="8" fill="' + GOLD + '" stroke="' + INK + '"/><text x="31" y="76" text-anchor="middle" font-size="11" font-weight="700">clave</text><text x="31" y="92" text-anchor="middle" font-size="11" font-weight="700">de Sol</text>';
+    nomes.forEach(function (n, k) {
+      var x = 90 + k * 24, y = 140 - k * 10;
+      if (k === 0) g += '<line x1="' + (x - 14) + '" y1="140" x2="' + (x + 14) + '" y2="140" stroke="' + INK + '" stroke-width="1.6"/>';
+      g += '<ellipse cx="' + x + '" cy="' + y + '" rx="9" ry="6.5" transform="rotate(-20 ' + x + ' ' + y + ')" fill="' + INK + '"/><text x="' + x + '" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="' + RED + '">' + n + '</text>';
+    });
+    g += '<text x="190" y="14" text-anchor="middle" font-size="12">Cada nota sobe um degrau: linha, espaço, linha, espaço…</text>';
+    g += '<text x="90" y="186" text-anchor="middle" font-size="10" fill="#6B5646">Dó central</text>';
+    return svg(390, 196, g, 'Doze notas na clave de Sol, do Dó central ao Sol agudo, com o nome de cada uma por baixo');
+  }
+  MAP.notaspauta = figNotasPauta;
+  var TECLAS = [['Dó', 60, 0], ['Ré', 62, 1], ['Mi', 64, 2], ['Fá', 65, 3], ['Sol', 67, 4], ['Lá', 69, 5], ['Si', 71, 6], ['Dó', 72, 7]], PRETAS = [['Dó♯', 61, 0], ['Mi♭', 63, 1], ['Fá♯', 66, 3], ['Sol♯', 68, 4], ['Si♭', 70, 5]];
+  function tecladoHtml() {
+    var h = '<div class="tkb" style="position:relative;height:150px;max-width:360px;margin:6px auto"><div style="display:flex;height:150px">';
+    TECLAS.forEach(function (t) { h += '<button type="button" class="tk" data-m="' + t[1] + '" data-n="' + t[0] + '" aria-label="Tecla ' + t[0] + '" style="flex:1;border:1px solid #3A2412;background:#fffdf6;color:#3A2412;border-radius:0 0 8px 8px;font-weight:700;padding:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font-size:.66rem;cursor:pointer">' + t[0] + '</button>'; });
+    h += '</div>';
+    PRETAS.forEach(function (t) { h += '<button type="button" class="tk" data-m="' + t[1] + '" data-n="' + t[0] + '" aria-label="Tecla preta ' + t[0] + '" style="position:absolute;top:0;left:' + ((t[2] + 1) * 12.5 - 4.2) + '%;width:8.4%;height:88px;border:0;border-radius:0 0 6px 6px;background:#2A180C;cursor:pointer"></button>'; });
+    return h + '</div><p id="tk-nome" class="par" style="text-align:center;font-size:1.4rem;font-weight:700;margin:6px 0 0" aria-live="polite">Toca numa tecla</p>';
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.tk'); if (!b || !window.Som) return;
+    var n = document.getElementById('tk-nome'); if (n) n.textContent = b.dataset.n;
+    try { window.Som.parar(); window.Som.tocar('violino', +b.dataset.m, 1.6); } catch (x) {}
+  });
 
   var C = window.CURSO; C.partituras = [
     /* ===== NÍVEL 0: do zero ===== */
@@ -67,6 +109,8 @@ window.CURSO = window.CURSO || { teoria: [], violino: [], saxofone: [] };
     Lc('ler-0-1', 0, 'As sete notas e o teclado', 8, 'Dó Ré Mi Fá Sol Lá Si', 'Saber os nomes das notas e a ordem em que se repetem.',
       [P('Toda a música ocidental usa apenas <b>sete nomes de notas</b>: <b>Dó, Ré, Mi, Fá, Sol, Lá, Si</b>. Depois do Si volta o Dó, mais agudo, e tudo se repete. Essa distância de um Dó ao Dó seguinte chama-se <b>oitava</b>.'),
         F('tecladonotas', 'O teclado de um piano mostra a ordem das notas com clareza: da esquerda para a direita o som fica mais agudo.'),
+        P('<b>Experimenta:</b> toca em cada tecla e vê o nome que aparece. As teclas pretas são notas "entre" as brancas; por agora ignora-as.'),
+        { t: 'html', x: tecladoHtml() },
         P('Nos países de língua inglesa usam-se letras em vez dos nomes: <b>C D E F G A B</b>. Ficam as duas tabelas: Dó=C, Ré=D, Mi=E, Fá=F, Sol=G, Lá=A, Si=B. Vais ver as letras em muitos livros e nas cifras.'),
         P('Ouve as sete notas a subir e voltar a descer:'),
         A('Sete notas', 'C', '4/4', '1/4', 70, 'C D E F | G A B c | B A G F | E D C2 |]', 'Sobe de Dó a Dó agudo e volta a descer.'),
@@ -84,6 +128,8 @@ window.CURSO = window.CURSO || { teoria: [], violino: [], saxofone: [] };
         D('Desenha uma pauta no caderno e põe notas ao acaso; diz se cada uma está numa linha ou num espaço.')]),
     Lc('ler-0-3', 0, 'A clave de Sol', 12, 'Dar nome às notas da pauta', 'Ler as notas de Dó central a Sol agudo na clave de Sol.',
       [P('<b>O que é uma clave?</b> A pauta sozinha não diz que nota é cada uma. Quem diz é a <b>clave</b>, o desenho enrolado no início da pauta: é a "chave" para a ler. A <b>clave de Sol</b> enrola-se à volta da <b>2.ª linha</b> e diz: "esta linha é a nota Sol". A partir daí todas as outras se deduzem. É a clave do violino, do saxofone, da flauta e das vozes agudas.'),
+        P('Vê o desenho: é a partir do <b>Dó central</b> (a nota pequenina por baixo da pauta, com um traço) que as notas sobem, uma de cada vez, passando de linha para espaço e de espaço para linha.'),
+        F('notaspauta', 'Cada nota tem o seu sítio. Por baixo, o nome de cada uma.'),
         P('As cinco <b>linhas</b>, de baixo para cima, são Mi, Sol, Si, Ré, Fá. Truque: <b>Mi Sol Si Ré Fá</b>.'),
         A('Notas nas linhas', 'C', '4/4', '1/4', 60, 'E2 G2 | B2 d2 | f4 |]', 'Mi, Sol, Si, Ré, Fá.'),
         P('Os quatro <b>espaços</b> são Fá, Lá, Dó, Mi: formam a palavra FACE em inglês (F A C E).'),
@@ -97,21 +143,25 @@ window.CURSO = window.CURSO || { teoria: [], violino: [], saxofone: [] };
         AP('Brilha, brilha, estrelinha', 'C', '4/4', '1/4', 90, '"C"C C G G | "F"A A "C"G2 | "F"F F "C"E E | "G7"D D "C"C2 | "C"G G "F"F F | "C"E E "G7"D2 | "C"G G "F"F F | "C"E E "G7"D2 | "C"C C G G | "F"A A "C"G2 | "F"F F "C"E E | "G7"D D "C"C2 |]', 'Música tradicional (domínio público), com acordes.'),
         LK('#train', 'Treinar a leitura de notas'),
         D('Treina 5 minutos por dia. Em duas semanas lês a clave de Sol sem contar.')]),
-    Lc('ler-0-4', 0, 'Os valores: quanto dura cada nota', 12, 'Semibreve, mínima, semínima, colcheia', 'Conhecer as figuras e o número de tempos de cada uma.',
-      [P('Além da altura (grave/agudo), cada nota tem uma <b>duração</b>. A forma da nota diz-nos quanto tempo dura. Usamos como unidade a <b>semínima</b>, que vale <b>1 tempo</b> (uma batida, como um passo).'),
-        F('valoresfig', 'Cada figura vale metade da anterior: 4, 2, 1, ½, ¼.'),
-        L(['<b>Semibreve</b>: nota redonda e vazia, sem haste. Vale 4 tempos.', '<b>Mínima</b>: nota vazia com haste. Vale 2 tempos.', '<b>Semínima</b>: nota cheia com haste. Vale 1 tempo.', '<b>Colcheia</b>: cheia, com haste e uma bandeirola (ou duas ligadas por uma barra). Vale meio tempo; duas colcheias fazem uma semínima.', '<b>Semicolcheia</b>: duas bandeirolas. Vale um quarto de tempo.']),
-        P('Bate palmas a cada tempo e ouve cada valor, sempre na mesma nota:'),
-        A('Os valores com o nome por baixo', 'C', '4/4', '1/4', 80, 'C4 | C2 C2 | C C C C | C/C/ C/C/ C/C/ C/C/ | C4 |]\nw: semibreve | mínima mínima | semínima semínima semínima semínima | colcheia colcheia colcheia colcheia colcheia colcheia colcheia colcheia | semibreve', 'Por baixo de cada nota está o nome do seu valor (a duração). Todas são a nota Dó.'),
-        A('Semicolcheias', 'C', '4/4', '1/4', 70, 'C//C//C//C// C C C | C4 |]\nw: semicolcheia semicolcheia semicolcheia semicolcheia semínima semínima semínima semibreve', 'Quatro semicolcheias cabem num tempo, tão rápidas como quatro piscadelas.'),
-        Q('Quantos tempos vale uma mínima?', ['1', '2', '4'], 1, 'A mínima vale 2 tempos.'),
-        Q('Quantas colcheias cabem numa semínima?', ['2', '4', '1'], 0, 'Cada colcheia vale meio tempo: duas fazem uma semínima.'),
-        P('<b>Peça completa com acompanhamento:</b> "Ao luar" (Au clair de la lune), canção tradicional francesa. Só usa semínimas e mínimas.'),
-        AP('Au clair de la lune', 'C', '4/4', '1/4', 90, '"C"C C C D | E2 D2 | "C"C E "G7"D D | "C"C4 | "C"C C C D | E2 D2 | "C"C E "G7"D D | "C"C4 | "G"D D D D | "Am"A2 A2 | "G"D C B, A, | "G"G,4 | "C"C C C D | E2 D2 | "C"C E "G7"D D | "C"C4 |]', 'Canção tradicional (domínio público), com acordes.'),
-        LK('#metro', 'Treinar com o Ritmo'),
-        D('Conta em voz alta "1, 2, 3, 4" enquanto bates palmas. O corpo aprende mais depressa do que a cabeça.')]),
+    Lc('ler-0-4', 0, 'Quanto tempo dura cada nota', 14, 'Contar com palmas: sem matemática', 'Perceber que a forma da nota diz quantas palmas ela dura.',
+      [P('<b>Calma: aqui não há matemática nem "valores" de dinheiro ou de escola.</b> Em música, o <b>valor</b> de uma nota quer dizer só uma coisa: <b>quanto tempo o som dura</b>. Mais nada.'),
+        P('Para medir esse tempo usamos algo que toda a gente sabe fazer: <b>bater palmas</b>, uma palma por segundo, com ritmo certinho, como um relógio. Cada palma chama-se um <b>tempo</b>.'),
+        S(['Bate uma palma. Espera um bocadinho. Bate outra. Quer dizer: "palma, palma, palma, palma", sempre ao mesmo ritmo.', 'Agora diz "um, dois, três, quatro" em cada palma.', 'Cada nota na partitura diz-te <b>durante quantas palmas</b> o som deve durar.']),
+        P('A <b>forma</b> da nota (a bolinha, o pauzinho e os "rabinhos") diz quantas palmas dura. Há só cinco formas para conhecer. Olha com atenção:'),
+        F('notasfig', 'A bolinha vazia dura mais; a cheia dura menos; cada rabinho (bandeirola) divide a duração ao meio.'),
+        L(['<b>Bolinha vazia e sem pauzinho</b> (semibreve): dura <b>4 palmas</b>. É o som mais comprido.', '<b>Bolinha vazia com pauzinho</b> (mínima): dura <b>2 palmas</b>.', '<b>Bolinha cheia com pauzinho</b> (semínima): dura <b>1 palma</b>. É a nota "normal", a que mais vais ver.', '<b>Cheia, pauzinho e 1 rabinho</b> (colcheia): <b>meia palma</b>. Cabem duas numa palma, por isso soam rápidas.', '<b>Cheia, pauzinho e 2 rabinhos</b> (semicolcheia): <b>um quarto de palma</b>. Cabem quatro numa palma, muito rápidas.']),
+        P('<b>Regra simples para nunca esquecer:</b> bolinha vazia = nota comprida; bolinha cheia = nota curta; cada rabinho = ainda mais curta.'),
+        P('Ouve com atenção. Todas estas notas são a mesma nota (Dó); só muda <b>quanto tempo dura</b>. Por baixo de cada uma está o nome da forma. Bate palmas a cada tempo enquanto ouves:'),
+        A('As formas com o nome por baixo', 'C', '4/4', '1/4', 70, 'C4 | C2 C2 | C C C C | C/C/ C/C/ C/C/ C/C/ | C4 |]\nw: semibreve | mínima mínima | semínima semínima semínima semínima | colcheia colcheia colcheia colcheia colcheia colcheia colcheia colcheia | semibreve', 'Uma nota de 4 palmas, duas de 2, quatro de 1, oito de meia palma e outra de 4.'),
+        A('As mais rápidas: semicolcheias', 'C', '4/4', '1/4', 70, 'C//C//C//C// C C C | C4 |]\nw: semicolcheia semicolcheia semicolcheia semicolcheia semínima semínima semínima semibreve', 'Quatro semicolcheias passam no tempo de uma só palma.'),
+        Q('Uma bolinha cheia com pauzinho (semínima) dura…', ['1 palma', '5 palmas', '10 palmas'], 0, 'A semínima dura uma palma, o tempo "normal".'),
+        Q('Qual dura mais?', ['Bolinha vazia sem pauzinho (semibreve)', 'Bolinha cheia com pauzinho (semínima)', 'As duas duram o mesmo'], 0, 'A bolinha vazia sem pauzinho dura 4 palmas; a cheia com pauzinho só 1.'),
+        Q('Quantos rabinhos tem uma colcheia?', ['1', '2', 'Nenhum'], 0, 'A colcheia tem 1 rabinho (bandeirola) e dura meia palma.'),
+        LK('#metro', 'Treinar com o Ritmo (palmas ao compasso)'),
+        D('Se te enganares, não faz mal. Volta ao quadro das cinco formas e bate palmas outra vez: o corpo aprende primeiro do que a cabeça.')]),
     Lc('ler-0-5', 0, 'Compassos e a pulsação', 10, '4/4, 3/4 e 2/4', 'Saber o que dizem os números do compasso e contar os tempos.',
-      [P('A música é dividida em pequenos blocos iguais, os <b>compassos</b>, separados por barras. No início escreve-se a <b>fórmula de compasso</b>: dois números, um por cima do outro.'),
+      [P('Imagina que bates palmas assim: <b>1 2 3 4, 1 2 3 4, 1 2 3 4</b>. Cada grupo de 4 palmas é um <b>compasso</b>. A música está escrita em blocos assim, todos com o mesmo número de palmas, separados por um traço vertical (a <b>barra de compasso</b>). Isto serve para não nos perdermos.'),
+        P('No início da música há dois números, um por cima do outro (como <b>4/4</b>): é a <b>fórmula de compasso</b>. O de cima diz quantas palmas há em cada bloco.'),
         L(['O número de <b>cima</b> diz quantos tempos há em cada compasso.', 'O número de <b>baixo</b> diz qual a figura que vale um tempo (4 = semínima).', '<b>4/4</b>: quatro semínimas por compasso (o mais comum). <b>3/4</b>: três (valsa). <b>2/4</b>: duas (marcha).']),
         A('4/4: 1 2 3 4', 'C', '4/4', '1/4', 80, 'C D E F | G2 G2 | A B c2 | c4 |]', 'Cada compasso soma 4 tempos.'),
         A('3/4: 1 2 3', 'C', '3/4', '1/4', 90, 'C D E | F G2 | A B c | c3 |]', 'Valsa: o primeiro tempo é o mais forte.'),
