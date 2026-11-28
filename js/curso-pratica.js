@@ -10,11 +10,11 @@
   function LK(a, x) { return { t: 'link', a: a, x: x }; }
   function FT(f, leg, cred) { return { t: 'foto', f: f, leg: leg, cred: cred }; }
   var FOTO = {
-    vl: ['img/instrumentos/violino-frente.jpg', 'O violino visto de frente, com os nomes das partes.', ''],
+    vl: ['img/instrumentos/violino-frente.jpg', 'O violino de frente. Os números dizem o nome de cada parte.', ''],
     vc: ['img/instrumentos/violino-costas.jpg', 'O violino visto de trás.', ''],
     vv: ['img/instrumentos/violino-voluta.jpg', 'A cabeça do violino de perto.', ''],
-    arco: ['img/instrumentos/arco.jpg', 'As partes do arco. A imagem mostra um arco de contrabaixo; o do violino é mais pequeno e o talão mais fino, mas as partes são as mesmas.', ''],
-    sax: ['img/instrumentos/sax-alto.jpg', 'Saxofone alto com os nomes das partes.', ''],
+    arco: ['img/instrumentos/arco.jpg', 'As partes do arco. A foto é de um arco de contrabaixo; o do violino é mais pequeno e o talão mais fino, mas as partes têm os mesmos nomes.', ''],
+    sax: ['img/instrumentos/sax-alto.jpg', 'Saxofone alto. Os números dizem o nome de cada parte.', ''],
     boq: ['Mouthpiece_tenor_saxophone.jpg', 'Duas boquilhas de saxofone tenor, vistas de lado.', 'Foto: Wikimedia Commons · CC BY-SA 3.0'],
     fam: ['CurvedSopranoAltoTenorSaxophone.jpg', 'Da esquerda para a direita: alto, soprano curvo e tenor. Quanto maior, mais grave.', 'Foto: Ommeh · Wikimedia Commons · domínio público']
   };
