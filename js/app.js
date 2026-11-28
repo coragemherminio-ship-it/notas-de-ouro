@@ -260,11 +260,11 @@
     return '<div class="quiz" data-k="' + k + '"><p><b>' + b.q + '</b></p><div class="opts">' + b.o.map(function (o, j) { return '<button data-j="' + j + '">' + o + '</button>'; }).join('') + '</div><p class="fb" hidden></p></div>';
   }
   // Símbolos desenhados (pauta pequena) para ver cada coisa em vez de só a ler.
-  function simAbc(b, clef, metro) {
-    return 'X:1\nL:1/4\nM:' + (metro || 'none') + '\n%%leftmargin 2\n%%rightmargin 2\nK:C' + (clef ? ' clef=' + clef : '') + '\n' + b;
+  function simAbc(b, clef, metro, key) {
+    return 'X:1\nL:1/4\nM:' + (metro || 'none') + '\n%%leftmargin 2\n%%rightmargin 2\nK:' + (key || 'C') + (clef ? ' clef=' + clef : '') + '\n' + b;
   }
   function simCelula(s) {
-    return '<div class="sim"><div class="sim-abc" data-abc="' + encodeURIComponent(simAbc(s[0], s[3], s[4])) + '" aria-hidden="true"></div><b>' + s[1] + '</b><span>' + (s[2] || '') + '</span></div>';
+    return '<div class="sim"><div class="sim-abc" data-abc="' + encodeURIComponent(simAbc(s[0], s[3], s[4], s[5])) + '" aria-hidden="true"></div><b>' + s[1] + '</b><span>' + (s[2] || '') + '</span></div>';
   }
   function simRender(root) {
     Array.prototype.forEach.call((root || document).querySelectorAll('.sim-abc:not([data-ok])'), function (el) {
