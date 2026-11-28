@@ -25,7 +25,7 @@
   var INFERIOR = [['home', 'Início', '#home'], ['learn', 'Aprender', '#learn'], ['songs', 'Músicas', '#songs'], ['forum', 'Fórum', '#forum'], ['estudio', 'Estúdio', '#estudio']];
   var GAVETA = [
     ['Aprender', [['home', 'Início', '#home'], ['learn', 'Lições', '#learn'], ['songs', 'Músicas', '#songs'], ['mapas', 'Onde fica cada nota', '#mapas'], ['obras', 'Obras completas', '#obras'], ['biblioteca', 'Compositores', '#biblioteca'], ['colecoes', 'Coleções', '#colecoes'], ['train', 'Treino', '#train']]],
-    ['Ferramentas', [['tuner', 'Afinador', '#tuner'], ['metro', 'Metrónomo', '#metro'], ['estudio', 'Estúdio de composição', '#estudio']]],
+    ['Ferramentas', [['tuner', 'Afinador', '#tuner'], ['mix', 'Misturador (ritmo e acordes)', '#mix'], ['metro', 'Metrónomo', '#metro'], ['estudio', 'Estúdio de composição', '#estudio']]],
     ['Comunidade', [['forum', 'Fórum', '#forum']]]
   ];
   var LEGAL = [['Termos de Utilização', 'termos'], ['Política de Privacidade', 'privacidade'], ['Cookies', 'cookies'], ['Direitos de autor', 'direitos'], ['Regras da comunidade', 'comunidade'], ['Fontes e créditos', 'fontes'], ['Aviso legal', 'aviso'], ['Acessibilidade', 'acessibilidade']];
@@ -53,7 +53,7 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && gav.classList.contains('on')) fecha(); });
 
   function hash0() { return (location.hash || '#home').replace('#', '').split('/')[0] || 'home'; }
-  function ativoChave(h) { return { home: 'home', learn: 'learn', lesson: 'learn', songs: 'songs', song: 'songs', mestres: 'mestres', obras: 'obras', obra: 'obras', mapas: 'mapas', colecoes: 'colecoes', tema: 'colecoes', biblioteca: 'biblioteca', compositor: 'biblioteca', forum: 'forum', topico: 'forum', 'novo-topico': 'forum', estudio: 'estudio', tuner: 'tuner', metro: 'metro', train: 'train' }[h] || ''; }
+  function ativoChave(h) { return { home: 'home', learn: 'learn', lesson: 'learn', songs: 'songs', song: 'songs', mestres: 'mestres', obras: 'obras', obra: 'obras', mapas: 'mapas', mix: 'mix', colecoes: 'colecoes', tema: 'colecoes', biblioteca: 'biblioteca', compositor: 'biblioteca', forum: 'forum', topico: 'forum', 'novo-topico': 'forum', estudio: 'estudio', tuner: 'tuner', metro: 'metro', train: 'train' }[h] || ''; }
 
   function desenhaTopo() {
     var dentro = N && N.dentro && N.dentro(), p = dentro ? N.perfil : null;

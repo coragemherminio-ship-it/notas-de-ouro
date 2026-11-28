@@ -185,7 +185,7 @@
       '<div class="stack" id="instrumentos" style="margin-top:26px">' + blocoPerfil() + '<h2>Escolhe o instrumento</h2>' +
       '<div class="card photo"><img src="img/violino.jpg" alt="Violino dourado com o nome Herminio Coragem gravado"><div class="body"><span class="kicker">Cordas</span><h2>Violino</h2><div class="row"><a class="btn" href="#tuner" data-set="violino">Afinar</a><a class="btn ghost" href="#learn" data-set="violino">Aprender</a><a class="btn ghost" href="#songs" data-set="violino">Músicas</a></div></div></div>' +
       '<div class="card photo"><img class="sq" src="img/saxofone.jpg" alt="Saxofone dourado com o nome Paulo Moleiro gravado"><div class="body"><span class="kicker">Sopro</span><h2>Saxofone</h2><div class="row"><a class="btn" href="#tuner" data-set="saxofone">Afinar</a><a class="btn ghost" href="#learn" data-set="saxofone">Aprender</a><a class="btn ghost" href="#songs" data-set="saxofone">Músicas</a></div></div></div>' +
-      '<div class="grid2"><a class="card" href="#train" style="text-decoration:none;color:inherit"><h3>Treino</h3><span class="muted">Ler notas e treinar o ouvido.</span></a><a class="card" href="#metro" style="text-decoration:none;color:inherit"><h3>Ritmo</h3><span class="muted">Metrónomo com som.</span></a></div>' +
+      '<div class="grid2"><a class="card" href="#train" style="text-decoration:none;color:inherit"><h3>Treino</h3><span class="muted">Ler notas e treinar o ouvido.</span></a><a class="card" href="#metro" style="text-decoration:none;color:inherit"><h3>Ritmo</h3><span class="muted">Metrónomo com som.</span></a></div><a class="card" href="#mix" style="text-decoration:none;color:inherit"><h3>Misturador</h3><span class="muted">Bateria, baixo e acordes para tocares por cima.</span></a>' +
       '<a class="small" href="#about" style="text-align:center">Sobre e créditos</a></div>';
     $('#comecar').onclick = function () { $('#instrumentos').scrollIntoView({ behavior: 'smooth' }); };
     $$('[data-set]').forEach(function (a) { a.addEventListener('click', function () { setInst(a.dataset.set); T.lock = -1; }); });
@@ -503,6 +503,7 @@
     document.body.classList.remove('com-capa');
     var h = (location.hash || '#home').replace(/^#/, ''), p = h.split('/');
     if (p[0] === 'mestres') { location.replace('#biblioteca'); return; }
+    document.body.setAttribute('data-rota', p[0]);
     var nav = { tuner: 'tuner', learn: 'learn', lesson: 'learn', train: 'learn', songs: 'songs', song: 'songs', profile: 'profile' }[p[0]];
     if (nav === undefined && window.NDO_NAV && window.NDO_NAV[p[0]] !== undefined) nav = window.NDO_NAV[p[0]];
     if (nav === undefined) nav = p[0] === 'metro' ? '' : 'home';

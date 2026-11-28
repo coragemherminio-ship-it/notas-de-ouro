@@ -58,6 +58,7 @@
         (fora ? '<div class="tip">Esta peça sai da extensão do teu instrumento. Podes ouvi-la e acompanhar a partitura, mas não a toques toda.</div>' : '') +
         (osh ? '<div class="tip">Esta peça foi levada ' + (osh < 0 ? 'uma oitava abaixo' : 'uma oitava acima') + ' para caber no teu saxofone.</div>' : '') +
         '<div class="card fig" id="obox"></div>' +
+        '<a class="card" href="#mix/' + Math.round(o.q * 0.7) + '/' + String(o.m).replace('/', '-') + '" style="text-decoration:none;color:inherit"><h3>Tocar com acompanhamento</h3><span class="muted">Abre o misturador com o compasso e um andamento de estudo desta peça.</span></a>' +
         '<div class="card"><h3>Aprender por partes</h3><p class="muted small" style="margin:0 0 8px">Não tentes tocar a peça inteira de uma vez. Abre uma parte, ouve-a, toca-a devagar e repete até ficar limpa. Depois junta duas partes seguidas.</p><div id="opartes"></div></div>' +
         '<div class="card"><h3>Fonte e direitos</h3><dl class="fonte"><dt>Obra</dt><dd data-i18n-skip>' + esc(o.t) + ' (' + esc(o.mv) + ')</dd><dt>Compositor</dt><dd data-i18n-skip>' + esc(o.c) + ' (' + esc(o.a) + ')</dd><dt>Estado</dt><dd>Domínio público: compositor falecido há mais de 70 anos.</dd><dt>Linha mostrada</dt><dd data-i18n-skip>' + esc(o.p) + '</dd><dt>Transcrição</dt><dd>Corpus aberto music21 (ficheiro ' + esc(o.id) + '). Só uma linha da obra, sem acompanhamento.</dd></dl>' +
         '<a class="btn ghost full" target="_blank" rel="noopener noreferrer" href="' + im + '">Partitura completa no IMSLP</a></div></div>';
