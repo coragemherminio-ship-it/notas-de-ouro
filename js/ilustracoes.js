@@ -293,7 +293,26 @@
     g += cap(312, 'Cada passo no sentido dos ponteiros sobe uma quinta e acrescenta um sustenido.');
     return svg(340, 342, g, 'Círculo das quintas com tonalidades maiores, menores e número de alterações');
   }
-  var FIG = { quintas: figQuintas, violino: figViolino, arco: figArco, arcadas: figArcadas, pegada: figPegada, contacto: figContacto, braco: figBraco, postura: figPostura, sax: figSax, embocadura: figEmbocadura, montagem: figMontagem, respira: figRespira, teclado: figTeclado, duracao: figDuracao, dinamica: figDinamica };
+
+  function animArco() {
+    var g = '<text x="170" y="16" text-anchor="middle" font-weight="700">Arco para baixo e para cima</text>';
+    g += '<rect x="20" y="118" width="300" height="6" rx="3" fill="#C9C9C9" stroke="' + INK + '"/><text x="20" y="150" font-size="12" fill="' + SOFT + '">talão (perto da mão)</text><text x="320" y="150" text-anchor="end" font-size="12" fill="' + SOFT + '">ponta</text>';
+    g += '<g><rect x="30" y="100" width="150" height="10" rx="5" fill="' + WOOD2 + '"/><rect x="30" y="112" width="150" height="4" fill="#F5F0DC" stroke="' + INK + '" stroke-width=".5"/><rect x="24" y="96" width="14" height="24" rx="4" fill="' + DARK + '"/>';
+    g += '<animateTransform attributeName="transform" type="translate" values="0 0;140 0;0 0" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1" keyTimes="0;.5;1"/></g>';
+    g += '<text x="170" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="' + RED + '">arco ↓ (talão ➝ ponta) · arco ↑ (ponta ➝ talão)</text>';
+    g += cap(190, 'Velocidade constante e arco paralelo ao cavalete.');
+    return svg(340, 218, g, 'Animação do arco a deslizar na corda');
+  }
+  function animRespira() {
+    var g = '<text x="170" y="16" text-anchor="middle" font-weight="700">Respirar fundo e devagar</text>';
+    g += '<ellipse cx="170" cy="120" rx="60" ry="50" fill="#E88F85" stroke="' + INK + '" stroke-width="2">';
+    g += '<animate attributeName="rx" values="50;76;50" dur="6s" repeatCount="indefinite"/><animate attributeName="ry" values="42;62;42" dur="6s" repeatCount="indefinite"/></ellipse>';
+    g += '<text x="170" y="125" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">ar</text>';
+    g += '<text x="170" y="206" text-anchor="middle" font-size="13" fill="' + RED + '" font-weight="700">inspira 4 tempos · expira 8 tempos</text>';
+    g += cap(236, 'Treina com o círculo: enche ao inspirar, esvazia devagar ao expirar.');
+    return svg(340, 262, g, 'Animação da respiração');
+  }
+  var FIG = { animarco: animArco, animrespira: animRespira, quintas: figQuintas, violino: figViolino, arco: figArco, arcadas: figArcadas, pegada: figPegada, contacto: figContacto, braco: figBraco, postura: figPostura, sax: figSax, embocadura: figEmbocadura, montagem: figMontagem, respira: figRespira, teclado: figTeclado, duracao: figDuracao, dinamica: figDinamica };
   window.NDO_FIG = function (n) { try { return FIG[n] ? FIG[n]() : ''; } catch (e) { return ''; } };
 
   // ---- inserção nas lições ----
@@ -305,6 +324,10 @@
   pos('vio-1-1', 1, [F('violino', 'Partes do violino.')]);
   pos('vio-1-1', 4, [F('arco', 'Partes do arco.')]);   // depois da lista
   pos('vio-1-2', 1, [F('postura', 'Em pé, com o corpo equilibrado e os ombros soltos.')]);
+  pos('vio-1-3', 2, [F('animarco')]);
+  pos('vio-2-2', 1, [F('animarco')]);
+  pos('sax-1-3', 2, [F('animrespira')]);
+  pos('sax-4-1', 1, [F('animrespira')]);
   pos('vio-1-3', 1, [F('pegada', 'Como segurar o arco.'), F('contacto')]);
   pos('vio-1-7', 3, [F('braco', 'Cada número é um dedo; ao lado está o nome da nota.')]);
   pos('vio-2-2', 2, [F('arcadas')]);
