@@ -75,13 +75,14 @@
       return setTimeout(depois, n * seg * 1000);
     }
 
+    function fimToque() { var again = repetir && cur; parar(); if (again) arrancar(); }
     function arrancar() {
       var c = window.Som.ctx();
       estado.textContent = 'A carregar o som…';
       var synth = new window.ABCJS.synth.CreateSynth();
       var meta = vo.getMeterFraction ? vo.getMeterFraction() : { num: 4 };
       var comp = !!(meta.num && meta.den === 8 && meta.num % 3 === 0 && meta.num > 3), fator = comp ? 1.5 : 1;
-      var params = { soundFontUrl: window.Som.base, soundFontVolumeMultiplier: 2.5, qpm: tempo * fator, midiTranspose: opcoes.midiTranspose !== undefined ? opcoes.midiTranspose : TRANS[voz] };
+      var params = { soundFontUrl: window.Som.base, soundFontVolumeMultiplier: 2.5, chordsOff: true, qpm: tempo * fator, midiTranspose: opcoes.midiTranspose !== undefined ? opcoes.midiTranspose : TRANS[voz] };
       var batidas = meta.num && meta.den && (meta.num % 3 === 0 && meta.den === 8 && meta.num > 3) ? meta.num / 3 : (meta.num || 4);
       synth.init({ audioContext: c, visualObj: vo, options: params }).then(function () { return synth.prime(); }).then(function () {
         estado.textContent = '';
@@ -89,7 +90,7 @@
           qpm: tempo * fator,
           eventCallback: function (ev) {
             limpa();
-            if (!ev) return null;
+            if (!ev) { if (cur && cur.synth === synth) { clearTimeout(cur.timer); cur.timer = setTimeout(fimToque, 900); } return null; }
             (ev.elements || []).forEach(function (grupo) { (grupo || []).forEach(function (n) { n.classList.add('hl'); }); });
           }
         });
@@ -98,13 +99,11 @@
         var iniciar = function () {
           if (!cur) return;
           synth.start(); tc.start();
-          var dur = synth.getDuration ? synth.getDuration() : 0;
-          cur.timer = setTimeout(function () {
-            var again = repetir && cur; parar(); if (again) arrancar();
-          }, (dur || 4) * 1000 + 350);
+          var dur = synth.getDuration ? synth.getDuration() : 0, tot = vo.getTotalTime ? vo.getTotalTime() * (tempo0 / (tempo * fator)) : 0;
+          cur.timer = setTimeout(fimToque, (Math.max(dur || 0, tot || 0, 4)) * 1000 + 2500);
         };
         if (contagem) cur.timer = contar(batidas, tempo, iniciar); else iniciar();
-      }).catch(function () { estado.textContent = 'Não consegui carregar o som. Verifica a ligação à internet e tenta outra vez.'; ui(false); });
+      }).catch(function (e) { try { console.log('PTERR', e && (e.message || e)); } catch (x) {} estado.textContent = 'Não consegui carregar o som. Verifica a ligação à internet e tenta outra vez.'; ui(false); });
     }
 
     bPlay.onclick = function () {

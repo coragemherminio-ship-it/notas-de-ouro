@@ -2,6 +2,12 @@
 window.CURSO = window.CURSO || { teoria: [], violino: [], saxofone: [] };
 (function () {
   function A(tit, tom, comp, un, tempo, corpo, leg) { return { t: 'abc', s: { titulo: tit, tom: tom, compasso: comp, unidade: un, tempo: tempo, corpo: corpo }, leg: leg }; }
+  var ACO = { C: '[CEG]', F: '[CFA]', G7: '[B,DF]', G: '[B,DG]', Am: '[CEA]' };
+  function AP(tit, tom, comp, un, tempo, corpo, leg) {
+    var bars = corpo.replace(/\|\]\s*$/, '').split('|'), n = parseInt(comp, 10) || 4, ult = 'C';
+    var v2 = bars.map(function (b) { var m = b.match(/"([^"]+)"/); if (m) ult = m[1]; return (ACO[ult] || ACO.C) + n; }).join(' | ') + ' |]';
+    return A(tit, tom, comp, un, tempo, 'V:1\n' + corpo + '\nV:2\n%%MIDI program 40\n' + v2, leg);
+  }
   function Q(q, o, c, e) { return { t: 'quiz', q: q, o: o, c: c, e: e }; }
   function P(x) { return { t: 'p', x: x }; }
   function L(x) { return { t: 'l', x: x }; }
@@ -69,6 +75,8 @@ window.CURSO = window.CURSO || { teoria: [], violino: [], saxofone: [] };
         S(['Procura o Sol (2.ª linha), onde a clave enrola.', 'Se vês uma nota na linha acima do Sol, é o Si; se está no espaço acima do Sol, é o Lá…', 'Conta os degraus a partir de uma nota que já conheces.']),
         Q('A clave de Sol enrola-se em que linha?', ['1.ª', '2.ª', '5.ª'], 1, 'Na 2.ª linha, que passa a ser a nota Sol.'),
         Q('Os espaços (de baixo para cima) são…', ['Fá Lá Dó Mi', 'Mi Sol Si Ré', 'Dó Ré Mi Fá'], 0, 'FACE: Fá, Lá, Dó, Mi.'),
+        P('<b>Peça completa com acompanhamento:</b> agora que conheces as notas, ouve uma melodia inteira com os acordes por baixo (os nomes por cima da pauta são os acordes). É "Brilha, brilha, estrelinha", tradicional.'),
+        AP('Brilha, brilha, estrelinha', 'C', '4/4', '1/4', 90, '"C"C C G G | "F"A A "C"G2 | "F"F F "C"E E | "G7"D D "C"C2 | "C"G G "F"F F | "C"E E "G7"D2 | "C"G G "F"F F | "C"E E "G7"D2 | "C"C C G G | "F"A A "C"G2 | "F"F F "C"E E | "G7"D D "C"C2 |]', 'Música tradicional (domínio público), com acordes.'),
         LK('#train', 'Treinar a leitura de notas'),
         D('Treina 5 minutos por dia. Em duas semanas lês a clave de Sol sem contar.')]),
     Lc('ler-0-4', 0, 'Os valores: quanto dura cada nota', 12, 'Semibreve, mínima, semínima, colcheia', 'Conhecer as figuras e o número de tempos de cada uma.',
@@ -79,6 +87,8 @@ window.CURSO = window.CURSO || { teoria: [], violino: [], saxofone: [] };
         A('Valores', 'C', '4/4', '1/4', 80, 'C4 | C2 C2 | C C C C | C/C/ C/C/ C/C/ C/C/ | C4 |]', 'Semibreve, duas mínimas, quatro semínimas, oito colcheias, semibreve.'),
         Q('Quantos tempos vale uma mínima?', ['1', '2', '4'], 1, 'A mínima vale 2 tempos.'),
         Q('Quantas colcheias cabem numa semínima?', ['2', '4', '1'], 0, 'Cada colcheia vale meio tempo: duas fazem uma semínima.'),
+        P('<b>Peça completa com acompanhamento:</b> "Ao luar" (Au clair de la lune), canção tradicional francesa. Só usa semínimas e mínimas.'),
+        AP('Au clair de la lune', 'C', '4/4', '1/4', 90, '"C"C C C D | E2 D2 | "C"C E "G7"D D | "C"C4 | "C"C C C D | E2 D2 | "C"C E "G7"D D | "C"C4 | "G"D D D D | "Am"A2 A2 | "G"D C B, A, | "G"G,4 | "C"C C C D | E2 D2 | "C"C E "G7"D D | "C"C4 |]', 'Canção tradicional (domínio público), com acordes.'),
         LK('#metro', 'Treinar com o Ritmo'),
         D('Conta em voz alta "1, 2, 3, 4" enquanto bates palmas. O corpo aprende mais depressa do que a cabeça.')]),
     Lc('ler-0-5', 0, 'Compassos e a pulsação', 10, '4/4, 3/4 e 2/4', 'Saber o que dizem os números do compasso e contar os tempos.',
@@ -89,6 +99,8 @@ window.CURSO = window.CURSO || { teoria: [], violino: [], saxofone: [] };
         P('O primeiro tempo de cada compasso é um pouco mais forte. Sentir isto é sentir o "balançar" da música.'),
         Q('Em 3/4 há…', ['3 semínimas por compasso', '4 semínimas por compasso', '3 mínimas por compasso'], 0, '3/4: três tempos de semínima.'),
         Q('O número de baixo diz…', ['O andamento', 'Qual a figura que vale um tempo', 'O nome da peça'], 1, '4 significa que a semínima vale um tempo.'),
+        P('<b>Peça completa com acompanhamento:</b> "Frère Jacques", canção tradicional. Em 4/4, cada compasso soma 4 tempos.'),
+        AP('Frère Jacques', 'C', '4/4', '1/4', 100, '"C"C D E C | C D E C | "F"E F "C"G2 | E F G2 | "C"G/A/G/F/ E C | G/A/G/F/ E C | "C"C "G7"G, "C"C2 | C "G7"G, "C"C2 |]', 'Canção tradicional (domínio público), com acordes.'),
         D('Se o compasso tem 4 tempos, soma sempre 4. Um compasso certo soma sempre o mesmo.')]),
 
     /* ===== NÍVEL 1: fundamentos ===== */
@@ -125,6 +137,8 @@ window.CURSO = window.CURSO || { teoria: [], violino: [], saxofone: [] };
         A('Ponto e ligadura', 'C', '4/4', '1/4', 80, 'C3 D | E3 F | G2- G2 | c4 |]', 'Mínimas com ponto e um Sol ligado, que dura 4 tempos.'),
         Q('Quantos tempos tem uma mínima com ponto?', ['2', '3', '4'], 1, '2 + 1 = 3 tempos.'),
         Q('Ligar duas notas iguais faz…', ['Tocar duas vezes', 'Somar as durações', 'Pausa'], 1, 'Toca-se só a primeira e segura-se o valor da segunda.'),
+        P('<b>Peça completa com acompanhamento:</b> o tema da <i>Ode à Alegria</i> (9.ª Sinfonia), de Beethoven. Usa pontos e ligaduras.'),
+        AP('Ode à Alegria', 'C', '4/4', '1/4', 100, '"C"E E F G | "G7"G F E D | "C"C C D E | "G7"E3/2 D/ D2 | "C"E E F G | "G7"G F E D | "C"C C D E | "G7"D3/2 C/ "C"C2 | "G7"D D E C | D E/F/ E C | D E/F/ E D | "C"C D "G7"G,2 | "C"E E F G | "G7"G F E D | "C"C C D E | "G7"D3/2 C/ "C"C2 |]', 'Beethoven (domínio público), com acordes.'),
         D('Ao ver um ponto, soma metade do valor. Ao ver uma ligadura entre notas iguais, soma tudo.')]),
     Lc('ler-1-6', 1, 'Tonalidades e armação de clave', 14, 'Os sustenidos e bemóis ao lado da clave', 'Perceber como se lê a armação e o tom da peça.',
       [P('Quando uma peça usa sempre os mesmos sustenidos ou bemóis, escrevem-se logo depois da clave: é a <b>armação de clave</b>. Aplica-se a todas as notas com esse nome, em todas as oitavas.'),
@@ -179,6 +193,8 @@ window.CURSO = window.CURSO || { teoria: [], violino: [], saxofone: [] };
       [P('Um <b>acorde</b> é um conjunto de notas tocadas em conjunto. O mais simples, a <b>tríade</b>, junta uma nota com a terça e a quinta acima: Dó–Mi–Sol é o acorde de Dó maior. Tocadas uma a uma chamam-se <b>arpejo</b>.'),
         A('Arpejo de Dó maior', 'C', '4/4', '1/4', 80, 'C E G c | G E C2 |]', 'Dó, Mi, Sol, Dó.'),
         L(['<b>C</b> = Dó maior; <b>Am</b> = Lá menor; <b>G7</b> = Sol com sétima.', 'Em jazz, as cifras dão a harmonia para improvisar.']),
+        P('Ouve uma sequência de acordes completa, os nomes por cima da pauta tocam por baixo da melodia:'),
+        AP('Sequência I–IV–V–I', 'C', '4/4', '1/4', 80, '"C"C E G c | "F"A F A c | "G7"B G B d | "C"c4 |]', 'Acordes C, F, G7 e C.'),
         Q('Dó–Mi–Sol forma que acorde?', ['Dó maior', 'Lá menor', 'Sol maior'], 0, 'É a tríade de Dó maior (C).'),
         D('Aprende a tocar o arpejo de cada acorde da música antes de a tocar.')]),
     Lc('ler-3-3', 3, 'Instrumentos transpositores: o saxofone', 14, 'Escrito e soa não são a mesma nota', 'Perceber a transposição do saxofone.',
