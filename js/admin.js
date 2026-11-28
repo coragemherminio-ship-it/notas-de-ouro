@@ -76,7 +76,7 @@
     $('#mb').innerHTML = '<div class="avedit">' + window.NDO_AVATAR(u, 'xl') + '<div class="quem"><h1 style="margin:0;font-size:24px;overflow-wrap:anywhere">' + esc(u.nome) + '</h1><span class="small muted">' + esc(u.instrumento === 'outro' ? 'Músico' : u.instrumento) + ' · membro desde ' + F.data(u.criado) + '</span>' + (u.papel !== 'membro' ? '<span class="selo">' + PAPEL[u.papel] + '</span>' : '') + '</div></div>' +
       (u.bio ? '<p class="par">' + F.txt(u.bio) + '</p>' : '') +
       '<div class="kpis"><div class="kpi"><b>' + (t.count || 0) + '</b><span>Tópicos</span></div><div class="kpi"><b>' + (c.count || 0) + '</b><span>Composições públicas</span></div></div>' +
-      (c.data && c.data.length ? '<h3 class="nivel">Composições públicas</h3>' + c.data.map(function (x) { return '<div class="lesson"><span class="t"><b>' + esc(x.titulo) + '</b></span></div>'; }).join('') : '');
+      (c.data && c.data.length ? '<h3 class="nivelh">Composições públicas</h3>' + c.data.map(function (x) { return '<div class="lesson"><span class="t"><b>' + esc(x.titulo) + '</b></span></div>'; }).join('') : '');
   }
 
   var R = window.NDO_ROTAS = window.NDO_ROTAS || {}; R.admin = pgAdmin; R.membro = pgMembro;

@@ -203,8 +203,8 @@
     var h = '';
     for (var n = 1; n <= 5; n++) {
       var ls_ = arr.filter(function (l) { return l.nivel === n; });
-      h += '<h3 class="nivel">Nível ' + n + ' · ' + NIVEIS[n - 1] + '</h3>';
-      if (!ls_.length) { h += '<div class="soon">Em preparação.</div>'; continue; }
+      h += '<h3 class="nivelh">Nível ' + n + ' · ' + NIVEIS[n - 1] + '</h3>';
+      if (!ls_.length) { h += '<a class="lesson" href="#songs"><span class="t"><b>Estudos de nível ' + n + '</b><span>Partituras para tocar em Músicas › Exercícios</span></span></a>'; continue; }
       h += ls_.map(function (l) {
         var f = ST.feita(l.id);
         return '<a class="lesson" href="#lesson/' + l.id + '"><span class="t"><b>' + l.titulo + '</b><span>' + l.sub + ' · ' + l.min + ' min</span></span>' + (f ? '<span class="ck">Feita</span>' : '') + '</a>';
@@ -305,16 +305,26 @@
     var np = tudo.filter(function (m) { return m.tipo !== 'exercicio'; }).length, ne = tudo.length - np;
     var h = '<div class="stack"><div><span class="kicker">Músicas</span><h1>Para tocar</h1></div>' + segInst() +
       '<p class="muted" style="margin:0">Partituras com som real: podes abrandar, repetir e ouvir a contagem. Cada peça mostra o autor, a fonte e o estado de direitos. Só entra domínio público e exercícios nossos.</p>' +
-      '<a class="lesson" href="#colecoes"><span class="t"><b>Coleções</b><span>Quase 3000 temas históricos de violino e saxofone</span></span></a>' +
-      '<a class="lesson" href="#biblioteca"><span class="t"><b>Compositores</b><span>Retratos, obras e partituras originais (IMSLP)</span></span></a>' +
-      '<a class="lesson" href="#mestres"><span class="t"><b>Grandes mestres</b><span>Paganini, Vivaldi, Bach, Charlie Parker, Coltrane e outros</span></span></a>' +
+      '<a class="lesson" href="#colecoes"><span class="t"><b>Coleções</b><span>Quase 3000 partituras para tocar, com som, por nível</span></span></a>' +
       '<div class="chips" role="group" aria-label="Tipo"><button type="button" data-f="pecas" aria-pressed="' + (FM === 'pecas') + '">Peças (' + np + ')</button><button type="button" data-f="ex" aria-pressed="' + (FM === 'ex') + '">Exercícios (' + ne + ')</button><button type="button" data-f="todas" aria-pressed="' + (FM === 'todas') + '">Tudo</button></div>';
-    for (var n = 1; n <= 5; n++) {
-      var g = lst.filter(function (m) { return m.nv[k] === n; });
-      if (!g.length) continue;
-      h += '<h3 class="nivel">Nível ' + n + ' · ' + NIVEIS[n - 1] + '</h3>' + g.map(function (m) {
-        return '<a class="lesson" href="#song/' + m.id + '"><span class="t"><b>' + esc(m.titulo) + '</b><span>' + esc(m.autor) + '</span></span>' + (ST.sei(m.id) ? '<span class="ck">Sei</span>' : '') + '</a>';
-      }).join('');
+    var linha = function (m) {
+      return '<a class="lesson" href="#song/' + m.id + '"><span class="t"><b>' + esc(m.titulo) + '</b><span>' + esc(m.autor) + '</span></span>' + (ST.sei(m.id) ? '<span class="ck">Sei</span>' : '') + '</a>';
+    };
+    if (FM === 'ex') {
+      var grupos = [], gm = {};
+      lst.forEach(function (m) { var gn = m.grupo || 'Sons longos'; if (!gm[gn]) { gm[gn] = []; grupos.push(gn); } gm[gn].push(m); });
+      grupos.forEach(function (gn) {
+        var arr = gm[gn].slice().sort(function (a, b) { return a.nv[k] - b.nv[k]; });
+        h += '<details class="curso"><summary><b>' + esc(gn) + '</b><span>' + arr.length + '</span></summary>' + arr.map(function (m) {
+          return '<a class="lesson" href="#song/' + m.id + '"><span class="t"><b>' + esc(m.titulo) + '</b><span>Nível ' + m.nv[k] + ' · ' + NIVEIS[m.nv[k] - 1] + '</span></span>' + (ST.sei(m.id) ? '<span class="ck">Sei</span>' : '') + '</a>';
+        }).join('') + '</details>';
+      });
+    } else {
+      for (var n = 1; n <= 5; n++) {
+        var g = lst.filter(function (m) { return m.nv[k] === n; });
+        if (!g.length) continue;
+        h += '<h3 class="nivelh">Nível ' + n + ' · ' + NIVEIS[n - 1] + '</h3>' + g.map(linha).join('');
+      }
     }
     if (!lst.length) h += '<div class="soon">Ainda não há músicas neste filtro.</div>';
     h += '<div class="soon">Mais músicas a caminho. Cada nova peça só entra com fonte e direitos confirmados.</div></div>';
@@ -336,9 +346,9 @@
     if (!m) { location.hash = '#songs'; return; }
     var k = S.inst === 'violino' ? 'v' : 's', fonte = m[k] || m.v, vz = m[k] ? voz() : 'violino', sei = ST.sei(id);
     view.innerHTML = '<div class="stack"><a class="back" href="#songs">‹ Voltar às músicas</a><div><span class="kicker">' + INST[S.inst].nome + ' · ' + m.autor + '</span><h1 style="margin-top:6px">' + m.titulo + '</h1></div>' +
-      '<figure class="fig"><div class="abc" id="pauta"></div></figure><p class="par">' + m.hist + '</p><div class="tip"><b>Dica:</b> ' + m.dica + '</div>' + fonteHtml(m) +
+      '<figure class="fig"><div class="abc" id="pauta"></div></figure>' + (m.hist ? '<p class="par">' + m.hist + '</p>' : '') + '<div class="tip"><b>Dica:</b> ' + m.dica + '</div>' + fonteHtml(m) +
       '<button class="btn ' + (sei ? 'ok' : 'ghost') + ' full" id="sei">' + (sei ? 'Já sei tocar (tocar para desfazer)' : 'Marcar como "já sei tocar"') + '</button></div>';
-    PT.montar($('#pauta'), PT.abc(Object.assign({ titulo: TT(m.titulo), compositor: TT(m.autor) }, fonte), vz), vz);
+    PT.montar($('#pauta'), PT.abc(Object.assign({ titulo: '', compositor: '' }, fonte), vz), vz);
     $('#sei').onclick = function () { if (!ST.atual()) { location.hash = '#profile'; return; } ST.marcarMusica(id, !ST.sei(id)); pgMusica(id); };
   }
 
@@ -485,6 +495,7 @@
     if (!location.hash && !vista) { pgCapa(); window.scrollTo(0, 0); return; }
     document.body.classList.remove('com-capa');
     var h = (location.hash || '#home').replace(/^#/, ''), p = h.split('/');
+    if (p[0] === 'mestres' || p[0] === 'biblioteca' || p[0] === 'compositor') { location.replace('#colecoes'); return; }
     var nav = { tuner: 'tuner', learn: 'learn', lesson: 'learn', train: 'learn', songs: 'songs', song: 'songs', profile: 'profile' }[p[0]];
     if (nav === undefined && window.NDO_NAV && window.NDO_NAV[p[0]] !== undefined) nav = window.NDO_NAV[p[0]];
     if (nav === undefined) nav = p[0] === 'metro' ? '' : 'home';

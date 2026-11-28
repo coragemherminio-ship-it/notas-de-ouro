@@ -103,7 +103,7 @@ body.com-capa #view{padding:0}
 .btn.sm{min-height:44px;font-size:15px}
 .par{margin:0}
 .lst{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
-.nivel{font-size:19px;margin-top:8px}
+.nivelh{font-size:19px;margin-top:8px}
 .soon{border:1.5px dashed var(--line);border-radius:14px;padding:12px 16px;color:var(--muted);font-size:15px}
 details.curso{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 14px 14px;display:flex;flex-direction:column;gap:10px}
 details.curso>summary{display:flex;justify-content:space-between;align-items:center;min-height:52px;cursor:pointer;font-size:18px;list-style:none}

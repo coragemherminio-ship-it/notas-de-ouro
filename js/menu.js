@@ -22,7 +22,7 @@
   };
   var INFERIOR = [['home', 'Início', '#home'], ['learn', 'Aprender', '#learn'], ['songs', 'Músicas', '#songs'], ['forum', 'Fórum', '#forum'], ['estudio', 'Estúdio', '#estudio']];
   var GAVETA = [
-    ['Aprender', [['home', 'Início', '#home'], ['learn', 'Lições', '#learn'], ['songs', 'Músicas', '#songs'], ['colecoes', 'Coleções', '#colecoes'], ['biblioteca', 'Compositores', '#biblioteca'], ['mestres', 'Grandes mestres', '#mestres'], ['train', 'Treino', '#train']]],
+    ['Aprender', [['home', 'Início', '#home'], ['learn', 'Lições', '#learn'], ['songs', 'Músicas', '#songs'], ['colecoes', 'Coleções', '#colecoes'], ['train', 'Treino', '#train']]],
     ['Ferramentas', [['tuner', 'Afinador', '#tuner'], ['metro', 'Metrónomo', '#metro'], ['estudio', 'Estúdio de composição', '#estudio']]],
     ['Comunidade', [['forum', 'Fórum', '#forum']]]
   ];
