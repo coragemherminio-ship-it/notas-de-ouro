@@ -9,9 +9,9 @@
     for (i = 0; i < 8; i++) {
       var x = 30 + i * 46, f = i % 4 === 0;
       g += '<circle cx="' + x + '" cy="60" r="' + (f ? 20 : 14) + '" fill="' + (f ? GOLD : '#fffdf6') + '" stroke="' + INK + '" stroke-width="2.4"/><text x="' + x + '" y="' + (f ? 66 : 65) + '" text-anchor="middle" font-weight="700" font-size="' + (f ? 17 : 14) + '">' + (i % 4 + 1) + '</text>';
-      g += '<text x="' + x + '" y="108" text-anchor="middle" font-size="11" fill="#6B5646">palma</text>';
+      g += '<text x="' + x + '" y="108" text-anchor="middle" font-size="11" fill="#6B5646">tempo</text>';
     }
-    g += '<text x="190" y="22" text-anchor="middle" font-weight="700">Uma palma em cada círculo, sempre ao mesmo ritmo</text><text x="190" y="140" text-anchor="middle" font-size="12" fill="' + RED + '">O 1 é mais forte: é o começo de cada grupo de 4</text>';
+    g += '<text x="190" y="22" text-anchor="middle" font-weight="700">Uma batida em cada círculo, sempre ao mesmo ritmo</text><text x="190" y="140" text-anchor="middle" font-size="12" fill="' + RED + '">O 1 é mais forte: é o começo de cada grupo de 4</text>';
     return svg(390, 152, g, 'Oito palmas seguidas, numeradas de 1 a 4 duas vezes; a primeira de cada grupo é mais forte');
   }
   function figAfinador() {
@@ -37,8 +37,8 @@
   fim('ler-0-1', 'há 7 notas: <b>Dó Ré Mi Fá Sol Lá Si</b>. Depois do Si volta o Dó, mais agudo (uma <b>oitava</b>).');
   fim('ler-0-2', 'a pauta tem <b>5 linhas</b> e <b>4 espaços</b>, contados de <b>baixo para cima</b>.');
   fim('ler-0-3', 'a clave de Sol enrola-se na 2.ª linha (Sol). Linhas: <b>Mi Sol Si Ré Fá</b>. Espaços: <b>Fá Lá Dó Mi</b>.');
-  fim('ler-0-4', 'vazia sem pauzinho = <b>4 palmas</b>; vazia com pauzinho = <b>2</b>; cheia com pauzinho = <b>1</b>; 1 rabinho = <b>meia</b>; 2 rabinhos = <b>um quarto</b>.');
-  fim('ler-0-5', '<b>4/4</b> = 4 palmas por compasso; <b>3/4</b> = 3 palmas; <b>2/4</b> = 2 palmas.');
+  fim('ler-0-4', 'a <b>posição</b> diz qual é a nota; a <b>forma</b> diz quantos tempos dura: semibreve <b>4</b>, mínima <b>2</b>, semínima <b>1</b>, colcheia <b>½</b>, semicolcheia <b>¼</b>.');
+  fim('ler-0-5', '<b>4/4</b> = 4 tempos por compasso; <b>3/4</b> = 3 tempos; <b>2/4</b> = 2 tempos.');
   fim('ler-1-1', 'a clave de Fá é para sons graves; linhas: <b>Sol Si Ré Fá Lá</b>.');
   fim('ler-1-3', 'cada nota tem uma pausa com a mesma duração: o silêncio também se conta.');
   fim('ler-1-4', '<b>♯</b> sobe meio-tom, <b>♭</b> desce meio-tom, <b>♮</b> volta ao normal.');
@@ -52,7 +52,7 @@
   poe('vio-5-1', [F('arcadas', 'Diferentes arcadas.')]);
   poe('sax-3-3', [F('embocadura', 'O vibrato faz-se com a mandíbula, na boquilha.')]);
   poe('sax-2-7', [F('afinadorfig', 'Como ler o afinador.'), { t: 'link', a: '#tuner', x: 'Abrir o afinador' }]);
-  poe('teo-0-1', [F('pulsofig', 'A pulsação: palmas certinhas, todas iguais.')]);
+  poe('teo-0-1', [F('pulsofig', 'A pulsação: batidas certinhas, todas iguais.')]);
   poe('teo-4-5', [{ t: 'html', x: formas() }]);
   poe('teo-5-3', [{ t: 'sim', x: [['[GBd]2 [CEG]2', 'V–I', 'cadência perfeita: fim'], ['[CEG]2 [GBd]2', 'I–V', 'meia cadência: pergunta']] }]);
   poe('vio-5-2', [{ t: 'abc', s: { titulo: 'Duas vozes ao mesmo tempo', tom: 'C', compasso: '4/4', unidade: '1/4', tempo: 70, corpo: 'V:1\nc d e f | g4 |]\nV:2\nC2 E2 | [CG]4 |]' }, leg: 'O violino toca duas linhas ao mesmo tempo: a de cima (melodia) e a de baixo.' }]);
