@@ -282,7 +282,7 @@
     var LG = window.LEGAL, L = LG && LG[p[1]];
     if (!L) {
       view.innerHTML = '<div class="stack"><a class="back" href="#home">‹ Início</a><div><span class="kicker">Transparência</span><h1>Informação legal</h1></div><p class="muted" style="margin:0">Tudo o que precisas de saber sobre os teus dados, os direitos de autor e as regras do site, em linguagem simples.</p>' +
-        Object.keys(LG).map(function (k) { return '<a class="card cardhub" href="#legal/' + k + '"><span><b>' + LG[k].titulo + '</b><span>' + LG[k].resumo + '</span></span></a>'; }).join('') + '<p class="small">Contacto: <a href="mailto:contacto@notasdeouro.com">contacto@notasdeouro.com</a></p></div>';
+        Object.keys(LG).map(function (k) { return '<a class="card cardhub" href="#legal/' + k + '"><span><b>' + LG[k].titulo + '</b><span>' + LG[k].resumo + '</span></span></a>'; }).join('') + '<p class="small">Contacto: <a href="mailto:contacto@saxovyon.com">contacto@saxovyon.com</a></p></div>';
       return;
     }
     var h = L.html, toc = [], n = 0;
