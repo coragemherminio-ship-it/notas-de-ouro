@@ -1,0 +1,69 @@
+/* Obras completas em domínio público (partituras com som): quartetos, corais, sonatas, danças. */
+(function () {
+  'use strict';
+  var A = window.NDO; if (!A) return;
+  var view = A.view, $ = A.$, $$ = A.$$, esc = A.esc;
+  var DADOS = null, ST = { nivel: 0, q: '', meu: true, c: '' };
+  var NIVEL = ['', 'Muito fácil', 'Fácil', 'Médio', 'Difícil', 'Muito difícil'];
+  function carrega() {
+    if (DADOS) return Promise.resolve(DADOS);
+    return fetch('data/obras.json').then(function (r) { if (!r.ok) throw new Error('x'); return r.json(); }).then(function (j) { DADOS = j; window.NDO_OBRAS = j; return j; });
+  }
+  window.NDO_OBRAS_LOAD = carrega;
+  function bit() { var v = A.voz(); return v === 'violino' ? 1 : v === 'alto' ? 2 : 4; }
+  function apelido(n) { var p = n.split(' '); return p[p.length - 1]; }
+  function linha(o) {
+    return '<a class="comp tema" href="#obra/' + esc(o.id) + '"><span class="cn"><b data-i18n-skip>' + esc(o.t) + '</b><span data-i18n-skip>' + esc(o.c) + ' · ' + esc(o.mv) + ' · ' + o.n + ' compassos</span></span><span class="nv n' + o.lv + '" title="' + NIVEL[o.lv] + '">' + o.lv + '</span><span class="chev" aria-hidden="true">›</span></a>';
+  }
+  function pgObras() {
+    view.innerHTML = '<div class="stack"><div><span class="kicker">Músicas</span><h1>Obras completas</h1></div><p class="muted" style="margin:0">Peças inteiras de grandes compositores, com partitura e som. Cada uma mostra a linha de um instrumento (violino I, melodia, clarinete). Podes abrandar e repetir.</p><p class="muted">A carregar…</p></div>';
+    carrega().then(function (L) {
+      var comps = {}; L.forEach(function (o) { comps[o.c] = 1; });
+      var cl = Object.keys(comps).sort(function (a, b) { return apelido(a).localeCompare(apelido(b)); });
+      view.innerHTML = '<div class="stack"><div><span class="kicker">Músicas</span><h1>Obras completas</h1></div>' +
+        '<p class="muted" style="margin:0">Peças inteiras de grandes compositores, com partitura e som. Cada uma mostra a linha de um instrumento (violino I, melodia, clarinete). Podes abrandar e repetir.</p>' +
+        '<input id="oq" type="search" class="busca" placeholder="Procurar obra ou compositor" aria-label="Procurar" value="' + esc(ST.q) + '" autocomplete="off">' +
+        '<div class="chips" id="onv"></div><div class="chips" id="occ"></div>' +
+        '<label class="chk"><input type="checkbox" id="omeu"' + (ST.meu ? ' checked' : '') + '> Só as que cabem no meu instrumento</label>' +
+        '<div class="comps" id="olist"></div>' +
+        '<p class="small muted">Domínio público: compositores falecidos há mais de 70 anos. As transcrições para notação vêm do corpus aberto music21 e mostram a linha de um só instrumento; confirma sempre com a edição de referência (IMSLP).</p></div>';
+      function chips() {
+        $('#onv').innerHTML = '<button type="button" data-n="0" aria-pressed="' + (ST.nivel === 0) + '">Todos</button>' + [1, 2, 3, 4, 5].map(function (k) { return '<button type="button" data-n="' + k + '" aria-pressed="' + (ST.nivel === k) + '">Nível ' + k + '</button>'; }).join('');
+        $('#occ').innerHTML = '<button type="button" data-c="" aria-pressed="' + (ST.c === '') + '">Todos</button>' + cl.map(function (c) { return '<button type="button" data-c="' + esc(c) + '" aria-pressed="' + (ST.c === c) + '" data-i18n-skip>' + esc(apelido(c)) + '</button>'; }).join('');
+        $$('[data-n]', $('#onv')).forEach(function (b) { b.onclick = function () { ST.nivel = +b.dataset.n; chips(); lista(); }; });
+        $$('[data-c]', $('#occ')).forEach(function (b) { b.onclick = function () { ST.c = b.dataset.c; chips(); lista(); }; });
+      }
+      function lista() {
+        var q = ST.q.trim().toLowerCase();
+        var f = L.filter(function (o) { return (!ST.meu || (o.f & bit())) && (!ST.nivel || o.lv === ST.nivel) && (!ST.c || o.c === ST.c) && (!q || (o.t + ' ' + o.c).toLowerCase().indexOf(q) >= 0); });
+        f.sort(function (a, b) { return a.lv - b.lv || a.c.localeCompare(b.c) || a.id.localeCompare(b.id, undefined, { numeric: true }); });
+        $('#olist').innerHTML = f.length ? f.map(linha).join('') : '<p class="muted">Nenhuma obra neste filtro. Desliga «Só as que cabem no meu instrumento» para ver todas.</p>';
+      }
+      chips(); lista();
+      $('#oq').oninput = function () { ST.q = this.value; lista(); };
+      $('#omeu').onchange = function () { ST.meu = this.checked; lista(); };
+    }).catch(function () { view.innerHTML = '<div class="stack"><p class="note-err">Não consegui carregar as obras. Verifica a ligação à internet.</p></div>'; });
+  }
+  function pgObra(p) {
+    view.innerHTML = '<div class="stack"><p class="muted">A carregar…</p></div>';
+    carrega().then(function (L) {
+      var o = L.filter(function (x) { return x.id === p[1]; })[0];
+      if (!o) { location.hash = '#obras'; return; }
+      var voz = A.voz();
+      var texto = window.Partitura.abc({ titulo: '', compositor: '', compasso: o.m, unidade: '1/32', tempo: o.q, tom: o.k, corpo: o.b }, voz);
+      var fora = !(o.f & (voz === 'violino' ? 1 : voz === 'alto' ? 2 : 4));
+      var im = 'https://imslp.org/wiki/Category:' + encodeURI(o.c.split(' ').slice(-1)[0] + ',_' + o.c.split(' ').slice(0, -1).join('_'));
+      view.innerHTML = '<div class="stack"><a class="small" href="#obras">‹ Obras completas</a><div><span class="kicker" data-i18n-skip>' + esc(o.c) + ' (' + esc(o.a) + ')</span><h1 data-i18n-skip>' + esc(o.t) + '</h1><span class="nv n' + o.lv + '">' + o.lv + '</span> <span class="muted">' + NIVEL[o.lv] + ' · <span data-i18n-skip>' + esc(o.mv) + '</span> · ' + o.n + ' compassos</span></div>' +
+        (fora ? '<div class="tip">Esta peça sai da extensão do teu instrumento. Podes ouvi-la e acompanhar a partitura, mas não a toques toda.</div>' : '') +
+        '<div class="card fig" id="obox"></div>' +
+        '<div class="card"><h3>Fonte e direitos</h3><dl class="fonte"><dt>Obra</dt><dd data-i18n-skip>' + esc(o.t) + ' (' + esc(o.mv) + ')</dd><dt>Compositor</dt><dd data-i18n-skip>' + esc(o.c) + ' (' + esc(o.a) + ')</dd><dt>Estado</dt><dd>Domínio público: compositor falecido há mais de 70 anos.</dd><dt>Linha mostrada</dt><dd data-i18n-skip>' + esc(o.p) + '</dd><dt>Transcrição</dt><dd>Corpus aberto music21 (ficheiro ' + esc(o.id) + '). Só uma linha da obra, sem acompanhamento.</dd></dl>' +
+        '<a class="btn ghost full" target="_blank" rel="noopener noreferrer" href="' + im + '">Partitura completa no IMSLP</a></div></div>';
+      var sx = voz === 'alto' ? 9 : voz === 'tenor' ? 14 : 0;
+      window.Partitura.montar($('#obox'), texto, voz, sx ? { render: { visualTranspose: sx }, midiTranspose: 0 } : {});
+    }).catch(function () { view.innerHTML = '<div class="stack"><p class="note-err">Não consegui carregar a obra.</p><a class="btn" href="#obras">Voltar</a></div>'; });
+  }
+  window.NDO_ROTAS = window.NDO_ROTAS || {};
+  window.NDO_ROTAS.obras = pgObras; window.NDO_ROTAS.obra = pgObra;
+  window.NDO_NAV = window.NDO_NAV || {}; window.NDO_NAV.obras = 'songs'; window.NDO_NAV.obra = 'songs';
+  if (/^#obras?(\/|$)/.test(location.hash)) A.route();
+})();

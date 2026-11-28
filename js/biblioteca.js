@@ -9,6 +9,9 @@
 
   // compositores extra em domínio público (autor falecido há mais de 70 anos)
   var EXTRA = [
+    { n: 'Joseph Haydn', a: '1732–1809', p: 'Áustria', s: 'Haydn,_Joseph', w: 'Joseph_Haydn', o: [] },
+    { n: 'Carl Maria von Weber', a: '1786–1826', p: 'Alemanha', s: 'Weber,_Carl_Maria_von', w: 'Carl_Maria_von_Weber', o: [] },
+    { n: 'Scott Joplin', a: '1868–1917', p: 'Estados Unidos', s: 'Joplin,_Scott', w: 'Scott_Joplin', o: [] },
     { n: 'George Frideric Handel', a: '1685–1759', p: 'Alemanha / Inglaterra', s: 'Handel,_George_Frideric', w: 'George_Frideric_Handel', o: ['Sonatas para violino e baixo contínuo', 'Water Music'] },
     { n: 'Franz Schubert', a: '1797–1828', p: 'Áustria', s: 'Schubert,_Franz', w: 'Franz_Schubert', o: ['Sonatinas para violino e piano, D. 384, 385, 408', 'Ave Maria'] },
     { n: 'Felix Mendelssohn', a: '1809–1847', p: 'Alemanha', s: 'Mendelssohn,_Felix', w: 'Felix_Mendelssohn', o: ['Concerto para violino em Mi menor, Op. 64', 'Canções sem palavras'] },
@@ -32,15 +35,19 @@
       if (seen[m.n]) return; seen[m.n] = 1;
       out.push({ n: m.n, a: m.a, p: m.p, s: m.s, t: m.t, o: m.o || [], w: m.w || WIKI[m.n] || m.n.replace(/ /g, '_') });
     });
-    out.sort(function (x, y) { return apelido(x.n).localeCompare(apelido(y.n)); });
+    out.sort(function (x, y) { var d = nPecas(y).length - nPecas(x).length; return d || apelido(x.n).localeCompare(apelido(y.n)); });
     return out;
   }
   function apelido(n) { var p = n.split(' '); return p[p.length - 1]; }
   function slug(n) { return n.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
   function nPecas(c) {
     var ap = apelido(c.n).toLowerCase();
-    return (window.MUSICAS || []).filter(function (m) { return m.fonte && m.fonte.autor && m.fonte.autor.toLowerCase().indexOf(ap) >= 0; });
+    var a = (window.MUSICAS || []).filter(function (m) { return m.fonte && m.fonte.autor && m.fonte.autor.toLowerCase().indexOf(ap) >= 0; });
+    var b = (window.NDO_OBRAS || []).filter(function (o) { return o.c.toLowerCase().indexOf(ap) >= 0; }).map(function (o) { return { id: o.id, obra: true, titulo: o.t, autor: o.mv, lv: o.lv }; });
+    return a.concat(b);
   }
+  function hrefPeca(m) { return m.obra ? '#obra/' + m.id : '#song/' + m.id; }
+  function comObras(f) { return (window.NDO_OBRAS_LOAD ? window.NDO_OBRAS_LOAD() : Promise.resolve()).catch(function () {}).then(f); }
 
   // ---- retratos (API da Wikipédia, com cache) ----
   var FOTOS = {}; try { FOTOS = JSON.parse(localStorage.getItem('ndo_fotos2') || '{}'); } catch (e) {}
@@ -77,7 +84,8 @@
 
   // ---- páginas ----
   var Q = '';
-  function pgBiblioteca() {
+  function pgBiblioteca() { comObras(pgBiblioteca2); }
+  function pgBiblioteca2() {
     var L = lista();
     function linhas() {
       var q = Q.trim().toLowerCase();
@@ -95,16 +103,15 @@
     $('#bq').oninput = function () { Q = this.value; $('#comps').innerHTML = linhas(); poeFotos(); };
     pedeFotos(L.map(function (c) { return c.w; }), poeFotos);
   }
-  function pgCompositor(p) {
+  function pgCompositor(p) { comObras(function () { pgCompositor2(p); }); }
+  function pgCompositor2(p) {
     var L = lista(), c = L.filter(function (x) { return slug(x.n) === p[1]; })[0];
     if (!c) { location.hash = '#biblioteca'; return; }
     var np = nPecas(c), yt = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(c.n + ' ' + (c.o[0] || ''));
     var h = '<div class="stack"><a class="small" href="#biblioteca">‹ Compositores</a><div class="chead">' + avatar(c, true) + '<div><h1 data-i18n-skip>' + esc(c.n) + '</h1><span class="muted" data-i18n-skip>' + esc(c.a) + ' · ' + esc(c.p) + '</span><br><span class="est pd">Domínio público</span></div></div>';
-    if (c.t) h += '<p>' + esc(c.t) + '</p>';
-    if (np.length) h += '<h3>Para tocar aqui</h3><div class="comps">' + np.map(function (m) { return '<a class="comp" href="#song/' + esc(m.id) + '"><span class="cn"><b data-i18n-skip>' + esc(m.titulo) + '</b><span data-i18n-skip>' + esc(m.autor) + '</span></span><span class="chev">›</span></a>'; }).join('') + '</div>';
-    if (c.o.length) h += '<h3>Obras importantes</h3><ul>' + c.o.map(function (x) { return '<li data-i18n-skip>' + esc(x) + '</li>'; }).join('') + '</ul>';
+    if (np.length) h += '<h3>Para tocar</h3><div class="comps">' + np.map(function (m) { return '<a class="comp" href="' + hrefPeca(m) + '"><span class="cn"><b data-i18n-skip>' + esc(m.titulo) + '</b><span data-i18n-skip>' + esc(m.autor) + '</span></span>' + (m.lv ? '<span class="nv n' + m.lv + '">' + m.lv + '</span>' : '') + '<span class="chev">›</span></a>'; }).join('') + '</div>';
     h += '<div class="row"><a class="btn" target="_blank" rel="noopener noreferrer" href="' + IM + encodeURI(c.s || c.n.replace(/ /g, '_')) + '">Partituras originais (IMSLP)</a><a class="btn ghost" target="_blank" rel="noopener noreferrer" href="' + yt + '">Procurar gravações</a></div>' +
-      '<p class="small muted">As partituras do IMSLP são digitalizações das edições originais. Verifica sempre a licença indicada em cada página. As gravações modernas têm direitos próprios.</p></div>';
+      (np.length ? '' : '<p class="muted">Ainda não temos peças tocáveis deste compositor aqui. Podes ver as edições originais no IMSLP.</p>') + '<p class="small muted">As partituras do IMSLP são digitalizações das edições originais. Verifica sempre a licença indicada em cada página. As gravações modernas têm direitos próprios.</p></div>';
     view.innerHTML = h;
     pedeFotos([c.w], poeFotos);
   }

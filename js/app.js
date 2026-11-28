@@ -270,6 +270,8 @@
       else if (b.t === 'dedos') h += blocoDedos(b.notas);
       else if (b.t === 'cordas') h += blocoCordas(b.corda);
     });
+    var yq = encodeURIComponent((r.curso === 'teoria' ? 'teoria musical ' : (r.curso === 'violino' ? 'violino ' : 'saxofone ')) + l.titulo + ' aula iniciante');
+    h += '<div class="card"><h3>Ver em vídeo</h3><p class="muted small" style="margin:0 0 8px">Aulas de vídeo sobre este tema, no YouTube. Abre noutro separador.</p><a class="btn ghost full" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=' + yq + '">Procurar vídeos desta lição</a></div>';
     var arr = r.arr, prox = arr[r.i + 1];
     h += '<button class="btn ' + (feita ? 'ok' : '') + ' full" id="fim">' + (feita ? 'Lição concluída (tocar para desfazer)' : 'Concluir lição') + '</button>' +
       (prox ? '<a class="btn ghost full" href="#lesson/' + prox.id + '">Próxima lição ›</a>' : '') + '</div>';
@@ -306,6 +308,8 @@
     var np = tudo.filter(function (m) { return m.tipo !== 'exercicio'; }).length, ne = tudo.length - np;
     var h = '<div class="stack"><div><span class="kicker">Músicas</span><h1>Para tocar</h1></div>' + segInst() +
       '<p class="muted" style="margin:0">Partituras com som real: podes abrandar, repetir e ouvir a contagem. Cada peça mostra o autor, a fonte e o estado de direitos. Só entra domínio público e exercícios nossos.</p>' +
+      '<a class="lesson" href="#obras"><span class="t"><b>Obras completas</b><span>Beethoven, Mozart, Haydn, Bach, Joplin e mais, com partitura e som</span></span></a>' +
+      '<a class="lesson" href="#biblioteca"><span class="t"><b>Compositores</b><span>Fotografia e todas as suas peças para tocar</span></span></a>' +
       '<a class="lesson" href="#colecoes"><span class="t"><b>Coleções</b><span>Quase 3000 partituras para tocar, com som, por nível</span></span></a>' +
       '<div class="chips" role="group" aria-label="Tipo"><button type="button" data-f="pecas" aria-pressed="' + (FM === 'pecas') + '">Peças (' + np + ')</button><button type="button" data-f="ex" aria-pressed="' + (FM === 'ex') + '">Exercícios (' + ne + ')</button><button type="button" data-f="todas" aria-pressed="' + (FM === 'todas') + '">Tudo</button></div>';
     var linha = function (m) {
@@ -496,7 +500,7 @@
     if (!location.hash && !vista) { pgCapa(); window.scrollTo(0, 0); return; }
     document.body.classList.remove('com-capa');
     var h = (location.hash || '#home').replace(/^#/, ''), p = h.split('/');
-    if (p[0] === 'mestres' || p[0] === 'biblioteca' || p[0] === 'compositor') { location.replace('#colecoes'); return; }
+    if (p[0] === 'mestres') { location.replace('#biblioteca'); return; }
     var nav = { tuner: 'tuner', learn: 'learn', lesson: 'learn', train: 'learn', songs: 'songs', song: 'songs', profile: 'profile' }[p[0]];
     if (nav === undefined && window.NDO_NAV && window.NDO_NAV[p[0]] !== undefined) nav = window.NDO_NAV[p[0]];
     if (nav === undefined) nav = p[0] === 'metro' ? '' : 'home';
