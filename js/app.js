@@ -305,6 +305,7 @@
     var np = tudo.filter(function (m) { return m.tipo !== 'exercicio'; }).length, ne = tudo.length - np;
     var h = '<div class="stack"><div><span class="kicker">Músicas</span><h1>Para tocar</h1></div>' + segInst() +
       '<p class="muted" style="margin:0">Partituras com som real: podes abrandar, repetir e ouvir a contagem. Cada peça mostra o autor, a fonte e o estado de direitos. Só entra domínio público e exercícios nossos.</p>' +
+      '<a class="lesson" href="#colecoes"><span class="t"><b>Coleções</b><span>Quase 3000 temas históricos de violino e saxofone</span></span></a>' +
       '<a class="lesson" href="#biblioteca"><span class="t"><b>Compositores</b><span>Retratos, obras e partituras originais (IMSLP)</span></span></a>' +
       '<a class="lesson" href="#mestres"><span class="t"><b>Grandes mestres</b><span>Paganini, Vivaldi, Bach, Charlie Parker, Coltrane e outros</span></span></a>' +
       '<div class="chips" role="group" aria-label="Tipo"><button type="button" data-f="pecas" aria-pressed="' + (FM === 'pecas') + '">Peças (' + np + ')</button><button type="button" data-f="ex" aria-pressed="' + (FM === 'ex') + '">Exercícios (' + ne + ')</button><button type="button" data-f="todas" aria-pressed="' + (FM === 'todas') + '">Tudo</button></div>';

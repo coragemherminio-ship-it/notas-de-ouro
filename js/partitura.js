@@ -40,7 +40,7 @@
     caixa.innerHTML = '';
     var pauta = el('div', 'pauta'), ctl = el('div', 'leitor');
     caixa.appendChild(pauta); caixa.appendChild(ctl);
-    var vo = desenhar(pauta, texto);
+    var vo = desenhar(pauta, texto, opcoes.render);
     if (!vo) return;
     var tempo0 = Math.round(vo.metaText && vo.metaText.tempo && vo.metaText.tempo.bpm ? vo.metaText.tempo.bpm : (opcoes.tempo || 80));
     var tempo = opcoes.tempo || tempo0, repetir = false, contagem = true, tocando = false;
@@ -81,7 +81,7 @@
       var synth = new window.ABCJS.synth.CreateSynth();
       var meta = vo.getMeterFraction ? vo.getMeterFraction() : { num: 4 };
       var comp = !!(meta.num && meta.den === 8 && meta.num % 3 === 0 && meta.num > 3), fator = comp ? 1.5 : 1;
-      var params = { soundFontUrl: window.Som.base, soundFontVolumeMultiplier: 2.5, qpm: tempo * fator, midiTranspose: TRANS[voz] };
+      var params = { soundFontUrl: window.Som.base, soundFontVolumeMultiplier: 2.5, qpm: tempo * fator, midiTranspose: opcoes.midiTranspose !== undefined ? opcoes.midiTranspose : TRANS[voz] };
       var batidas = meta.num && meta.den && (meta.num % 3 === 0 && meta.den === 8 && meta.num > 3) ? meta.num / 3 : (meta.num || 4);
       synth.init({ audioContext: c, visualObj: vo, options: params }).then(function () { return synth.prime(); }).then(function () {
         estado.textContent = '';

@@ -15,13 +15,14 @@
     perfil: ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'),
     mod: ic('<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>'),
     legal: ic('<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7M9 17h7"/>'),
+    colecoes: ic('<path d="M4 6h16M4 12h16M4 18h10"/>'),
     biblioteca: ic('<path d="M4 5h5a3 3 0 0 1 3 3v11a2 2 0 0 0-2-2H4zM20 5h-5a3 3 0 0 0-3 3v11a2 2 0 0 1 2-2h6z"/>'),
     mestres: ic('<path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6L12 16.8 6.7 19.6l1.1-6L3.4 9.4l6-.8z"/>'),
     sobre: ic('<circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.5v.5"/>')
   };
   var INFERIOR = [['home', 'Início', '#home'], ['learn', 'Aprender', '#learn'], ['songs', 'Músicas', '#songs'], ['forum', 'Fórum', '#forum'], ['estudio', 'Estúdio', '#estudio']];
   var GAVETA = [
-    ['Aprender', [['home', 'Início', '#home'], ['learn', 'Lições', '#learn'], ['songs', 'Músicas', '#songs'], ['biblioteca', 'Compositores', '#biblioteca'], ['mestres', 'Grandes mestres', '#mestres'], ['train', 'Treino', '#train']]],
+    ['Aprender', [['home', 'Início', '#home'], ['learn', 'Lições', '#learn'], ['songs', 'Músicas', '#songs'], ['colecoes', 'Coleções', '#colecoes'], ['biblioteca', 'Compositores', '#biblioteca'], ['mestres', 'Grandes mestres', '#mestres'], ['train', 'Treino', '#train']]],
     ['Ferramentas', [['tuner', 'Afinador', '#tuner'], ['metro', 'Metrónomo', '#metro'], ['estudio', 'Estúdio de composição', '#estudio']]],
     ['Comunidade', [['forum', 'Fórum', '#forum']]]
   ];
@@ -50,7 +51,7 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && gav.classList.contains('on')) fecha(); });
 
   function hash0() { return (location.hash || '#home').replace('#', '').split('/')[0] || 'home'; }
-  function ativoChave(h) { return { home: 'home', learn: 'learn', lesson: 'learn', songs: 'songs', song: 'songs', mestres: 'mestres', biblioteca: 'biblioteca', compositor: 'biblioteca', forum: 'forum', topico: 'forum', 'novo-topico': 'forum', estudio: 'estudio', tuner: 'tuner', metro: 'metro', train: 'train' }[h] || ''; }
+  function ativoChave(h) { return { home: 'home', learn: 'learn', lesson: 'learn', songs: 'songs', song: 'songs', mestres: 'mestres', colecoes: 'colecoes', tema: 'colecoes', biblioteca: 'biblioteca', compositor: 'biblioteca', forum: 'forum', topico: 'forum', 'novo-topico': 'forum', estudio: 'estudio', tuner: 'tuner', metro: 'metro', train: 'train' }[h] || ''; }
 
   function desenhaTopo() {
     var dentro = N && N.dentro && N.dentro(), p = dentro ? N.perfil : null;

@@ -198,6 +198,6 @@
 
   lang = le();
   window.NDO_I18N = { t: t, set: set, botao: botao, fila: fila, get lang() { return lang; }, aplicar: varre };
-  function arranque() { meta(); if (lang !== 'pt') varre(document.body); ligar(); }
+  function arranque() { meta(); if (lang !== 'pt' && window.NDO && window.NDO.route) { try { window.NDO.route(); } catch (e) {} } if (lang !== 'pt') varre(document.body); ligar(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arranque); else arranque();
 })();

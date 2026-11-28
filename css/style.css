@@ -350,3 +350,8 @@ a{color:var(--accent)}
 .ret{width:60px;height:60px;border-radius:14px;overflow:hidden;flex:none;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#3b2c10,#17100a);border:1px solid var(--gold);color:var(--accent);font:700 20px Fraunces,Georgia,serif}
 .ret img{width:100%;height:100%;object-fit:cover;object-position:top;filter:grayscale(.15)}.ret.g{width:112px;height:112px;border-radius:20px}
 .chead{display:flex;gap:16px;align-items:center}.chead h1{margin:0 0 4px}
+
+/* Coleções */
+.nv{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;border-radius:50%;font-weight:700;color:#1a1205;background:#8FD3A0}
+.nv.n2{background:#C9E08F}.nv.n3{background:#E9C976}.nv.n4{background:#F2A36B}.nv.n5{background:#EE7B6E}
+.comp.tema{padding:12px 14px}
