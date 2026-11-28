@@ -167,7 +167,7 @@
 
   // ---------- início ----------
   function proxima() {
-    var tec = CU[S.inst] || [], todas = tec.concat(CU.teoria || []);
+    var tec = CU[S.inst] || [], todas = (CU.partituras || []).concat(tec, CU.teoria || []);
     for (var i = 0; i < todas.length; i++) if (!ST.feita(todas[i].id)) return todas[i];
     return null;
   }
@@ -195,7 +195,7 @@
   // ---------- aprender ----------
   var CURSO_ABERTO = null;
   function lessonById(id) {
-    var ks = ['teoria', 'violino', 'saxofone'];
+    var ks = ['partituras', 'teoria', 'violino', 'saxofone'];
     for (var k = 0; k < ks.length; k++) { var a = CU[ks[k]] || []; for (var i = 0; i < a.length; i++) if (a[i].id === id) return { l: a[i], arr: a, i: i, curso: ks[k] }; }
     return null;
   }
@@ -215,7 +215,7 @@
   }
   function feitasDe(arr) { return arr.filter(function (l) { return ST.feita(l.id); }).length; }
   function pgAprender() {
-    var tec = CU[S.inst] || [], teo = CU.teoria || [], nx = proxima();
+    var tec = CU[S.inst] || [], teo = CU.teoria || [], par = CU.partituras || [], nx = proxima();
     var aviso = ST.atual() ? '' : '<div class="tip">Cria um <a href="#profile">perfil</a> para guardares o teu progresso.</div>';
     view.innerHTML = '<div class="stack"><div><span class="kicker">Aprender</span><h1>Do zero ao profissional</h1></div>' + segInst() + aviso +
       (nx ? '<a class="btn full" href="#lesson/' + nx.id + '">Próxima lição: ' + nx.titulo + '</a>' : '') +
@@ -223,7 +223,8 @@
       '<a class="card" href="#assistente" style="text-decoration:none;color:inherit"><h3>Pergunta ao Professor</h3><span class="muted">Um assistente de IA que ensina e responde às tuas dúvidas.</span></a>' +
       '<a class="card" href="#professores" style="text-decoration:none;color:inherit"><h3>Professores</h3><span class="muted">Encontra um professor, ou inscreve-te como professor.</span></a>' +
       '<a class="card" href="#salas" style="text-decoration:none;color:inherit"><h3>Salas de vídeo</h3><span class="muted">Estuda e toca em direto com outras pessoas e com professores.</span></a>' +
-      '<details class="curso" ' + (CURSO_ABERTO !== 'teo' ? 'open' : '') + ' data-c="tec"><summary><b>Técnica do ' + INST[S.inst].nome.toLowerCase() + '</b><span>' + feitasDe(tec) + ' de ' + tec.length + '</span></summary>' + listaNiveis(tec) + '</details>' +
+      '<details class="curso" ' + (CURSO_ABERTO === 'par' ? 'open' : '') + ' data-c="par"><summary><b>Ler partituras: do zero ao professor</b><span>' + feitasDe(par) + ' de ' + par.length + '</span></summary><p class="muted small" style="margin:6px 0">Desde nunca ter tido música até ensinar: notas, claves, valores, compassos, tons e muito mais. Tudo com som, imagens e leitura em voz alta (botão Ouvir).</p>' + listaNiveis(par) + '</details>' +
+      '<details class="curso" ' + ((CURSO_ABERTO !== 'teo' && CURSO_ABERTO !== 'par') ? 'open' : '') + ' data-c="tec"><summary><b>Técnica do ' + INST[S.inst].nome.toLowerCase() + '</b><span>' + feitasDe(tec) + ' de ' + tec.length + '</span></summary>' + listaNiveis(tec) + '</details>' +
       '<details class="curso" ' + (CURSO_ABERTO === 'teo' ? 'open' : '') + ' data-c="teo"><summary><b>Teoria e partituras</b><span>' + feitasDe(teo) + ' de ' + teo.length + '</span></summary>' + listaNiveis(teo) + '</details>' +
       '<div class="grid2"><a class="card" href="#songs" style="text-decoration:none;color:inherit"><h3>Músicas</h3><span class="muted">Partituras para tocar.</span></a><a class="card" href="#train" style="text-decoration:none;color:inherit"><h3>Treino</h3><span class="muted">Notas e ouvido.</span></a></div></div>';
     ligaSeg();
@@ -260,7 +261,7 @@
   function pgLicao(id) {
     var r = lessonById(id);
     if (!r) { location.hash = '#learn'; return; }
-    var l = r.l, feita = ST.feita(id), v = r.curso === 'violino' ? 'violino' : voz();
+    var l = r.l, feita = ST.feita(id), v = r.curso === 'violino' ? 'violino' : voz(); window.__licaoAtual = l;
     var h = '<div class="stack"><a class="back" href="#learn">‹ Voltar às lições</a><div><span class="kicker">Nível ' + l.nivel + ' · ' + l.min + ' min</span><h1 style="margin-top:6px">' + l.titulo + '</h1></div>' +
       '<div class="tip"><b>Objetivo:</b> ' + l.obj + '</div>';
     l.corpo.forEach(function (b, k) {
@@ -275,7 +276,7 @@
       else if (b.t === 'dedos') h += blocoDedos(b.notas);
       else if (b.t === 'cordas') h += blocoCordas(b.corda);
     });
-    var yq = encodeURIComponent((r.curso === 'teoria' ? 'teoria musical ' : (r.curso === 'violino' ? 'violino ' : 'saxofone ')) + l.titulo + ' aula iniciante');
+    var yq = encodeURIComponent((r.curso === 'partituras' ? 'ler partituras ' : r.curso === 'teoria' ? 'teoria musical ' : (r.curso === 'violino' ? 'violino ' : 'saxofone ')) + l.titulo + ' aula iniciante');
     h += '<div class="card"><h3>Ver em vídeo</h3><p class="muted small" style="margin:0 0 8px">Aulas de vídeo sobre este tema, no YouTube. Abre noutro separador.</p><a class="btn ghost full" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=' + yq + '">Procurar vídeos desta lição</a></div>';
     var arr = r.arr, prox = arr[r.i + 1];
     h += '<button class="btn ' + (feita ? 'ok' : '') + ' full" id="fim">' + (feita ? 'Lição concluída (tocar para desfazer)' : 'Concluir lição') + '</button>' +

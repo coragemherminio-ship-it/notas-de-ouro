@@ -1,0 +1,214 @@
+/* Ler partituras: do zero ao professor. Curso próprio (CURSO.partituras), para violino e saxofone. */
+window.CURSO = window.CURSO || { teoria: [], violino: [], saxofone: [] };
+(function () {
+  function A(tit, tom, comp, un, tempo, corpo, leg) { return { t: 'abc', s: { titulo: tit, tom: tom, compasso: comp, unidade: un, tempo: tempo, corpo: corpo }, leg: leg }; }
+  function Q(q, o, c, e) { return { t: 'quiz', q: q, o: o, c: c, e: e }; }
+  function P(x) { return { t: 'p', x: x }; }
+  function L(x) { return { t: 'l', x: x }; }
+  function S(x) { return { t: 'passos', x: x }; }
+  function D(x) { return { t: 'dica', x: x }; }
+  function F(n, leg) { return { t: 'fig', n: n, leg: leg }; }
+  function LK(a, x) { return { t: 'link', a: a, x: x }; }
+  function Lc(id, nivel, titulo, min, sub, obj, corpo) { return { id: id, nivel: nivel, titulo: titulo, min: min, sub: sub, obj: obj, corpo: corpo }; }
+
+  /* ---------- figuras ---------- */
+  var INK = '#3A2412', RED = '#B23A1C', GOLD = '#D9A93F';
+  function svg(w, h, g, d) { return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" role="img" aria-label="' + d + '" font-family="Inter,Arial,sans-serif" font-size="13" fill="' + INK + '">' + g + '</svg>'; }
+  function figTeclado() {
+    var nomes = ['Dó', 'Ré', 'Mi', 'Fá', 'Sol', 'Lá', 'Si'], g = '', w = 40, i, x;
+    for (i = 0; i < 14; i++) { x = 6 + i * w; g += '<rect x="' + x + '" y="10" width="' + w + '" height="120" fill="#fffdf6" stroke="' + INK + '"/><text x="' + (x + w / 2) + '" y="122" text-anchor="middle" font-weight="700" font-size="12">' + nomes[i % 7] + '</text>'; }
+    [0, 1, 3, 4, 5, 7, 8, 10, 11, 12].forEach(function (k) { x = 6 + (k + 1) * w - 12; g += '<rect x="' + x + '" y="10" width="24" height="72" rx="3" fill="' + INK + '"/>'; });
+    g += '<circle cx="' + (6 + w / 2) + '" cy="100" r="5" fill="' + RED + '"/><text x="' + (6 + w / 2) + '" y="150" text-anchor="middle" fill="' + RED + '" font-size="11">Dó</text>';
+    g += '<circle cx="' + (6 + 7 * w + w / 2) + '" cy="100" r="5" fill="' + RED + '"/><text x="' + (6 + 7 * w + w / 2) + '" y="150" text-anchor="middle" fill="' + RED + '" font-size="11">Dó (oitava)</text>';
+    g += '<text x="290" y="170" text-anchor="middle" font-size="12">As teclas pretas são os sustenidos e bemóis. Depois do Si, volta o Dó.</text>';
+    return svg(580, 182, g, 'Teclado de piano com os nomes das notas: Dó Ré Mi Fá Sol Lá Si, repetidos');
+  }
+  function figPauta() {
+    var g = '', i, y;
+    for (i = 0; i < 5; i++) { y = 40 + i * 20; g += '<line x1="60" y1="' + y + '" x2="320" y2="' + y + '" stroke="' + INK + '" stroke-width="1.6"/><text x="30" y="' + (y + 4) + '" text-anchor="middle" fill="' + RED + '" font-weight="700">' + (5 - i) + 'ª</text>'; }
+    for (i = 0; i < 4; i++) { g += '<text x="340" y="' + (50 + i * 20 + 4) + '" fill="' + GOLD + '" font-weight="700">espaço ' + (4 - i) + '</text>'; }
+    g += '<text x="190" y="22" text-anchor="middle" font-size="12">Contam-se sempre de baixo para cima</text><text x="190" y="148" text-anchor="middle" font-size="12">5 linhas + 4 espaços</text>';
+    return svg(430, 160, g, 'Pauta com cinco linhas numeradas de baixo para cima e quatro espaços');
+  }
+  function figValores() {
+    var d = [['Semibreve', '4 tempos', 4], ['Mínima', '2 tempos', 2], ['Semínima', '1 tempo', 1], ['Colcheia', '½ tempo', 0.5], ['Semicolcheia', '¼ de tempo', 0.25]], g = '', u = 62;
+    d.forEach(function (r, i) { var y = 12 + i * 34; g += '<rect x="110" y="' + y + '" width="' + (r[2] * u) + '" height="24" rx="4" fill="' + GOLD + '" stroke="' + INK + '"/><text x="104" y="' + (y + 16) + '" text-anchor="end" font-weight="700">' + r[0] + '</text><text x="' + (116 + r[2] * u) + '" y="' + (y + 16) + '">' + r[1] + '</text>'; });
+    return svg(480, 185, g, 'Comprimento relativo das figuras: semibreve 4 tempos, mínima 2, semínima 1, colcheia meio, semicolcheia um quarto');
+  }
+  var F0 = window.NDO_FIG, MAP = { tecladonotas: figTeclado, pautaanat: figPauta, valoresfig: figValores };
+  window.NDO_FIG = function (n) { return MAP[n] ? MAP[n]() : (F0 ? F0(n) : ''); };
+
+  var C = window.CURSO; C.partituras = [
+    /* ===== NÍVEL 0: do zero ===== */
+    Lc('ler-0-1', 0, 'As sete notas e o teclado', 8, 'Dó Ré Mi Fá Sol Lá Si', 'Saber os nomes das notas e a ordem em que se repetem.',
+      [P('Toda a música ocidental usa apenas <b>sete nomes de notas</b>: <b>Dó, Ré, Mi, Fá, Sol, Lá, Si</b>. Depois do Si volta o Dó, mais agudo, e tudo se repete. Essa distância de um Dó ao Dó seguinte chama-se <b>oitava</b>.'),
+        F('tecladonotas', 'O teclado de um piano mostra a ordem das notas com clareza: da esquerda para a direita o som fica mais agudo.'),
+        P('Nos países de língua inglesa usam-se letras em vez dos nomes: <b>C D E F G A B</b>. Ficam as duas tabelas: Dó=C, Ré=D, Mi=E, Fá=F, Sol=G, Lá=A, Si=B. Vais ver as letras em muitos livros e nas cifras.'),
+        P('Ouve as sete notas a subir e voltar a descer:'),
+        A('Sete notas', 'C', '4/4', '1/4', 70, 'C D E F | G A B c | B A G F | E D C2 |]', 'Sobe de Dó a Dó agudo e volta a descer.'),
+        L(['<b>Grave</b> é o som mais baixo; <b>agudo</b> é o mais alto.', 'Subir é ir de Dó para Ré, Mi…; descer é o contrário.', 'Entre duas notas com o mesmo nome (oitava) o som é "parecido", só mais agudo ou mais grave.']),
+        Q('Depois do Si, que nota vem?', ['Ré', 'Dó (mais agudo)', 'Lá'], 1, 'Depois do Si volta o Dó, uma oitava acima.'),
+        Q('A letra G corresponde a que nota?', ['Sol', 'Mi', 'Dó'], 0, 'C D E F G A B = Dó Ré Mi Fá Sol Lá Si; G é o Sol.'),
+        D('Diz os nomes em voz alta a subir e a descer, devagar, até saíres sem pensar.')]),
+    Lc('ler-0-2', 0, 'A pauta: onde moram as notas', 8, 'Cinco linhas e quatro espaços', 'Reconhecer a pauta e saber contar as linhas e os espaços.',
+      [P('Para mostrar se uma nota é grave ou aguda, escrevemo-la numa <b>pauta</b>: cinco linhas horizontais com quatro espaços entre elas. Quanto mais alta a nota está no desenho, mais aguda ela soa.'),
+        F('pautaanat', 'As linhas e os espaços contam-se de baixo para cima: a 1.ª linha é a de baixo.'),
+        L(['Uma nota pode estar <b>numa linha</b> (a linha atravessa-a) ou <b>num espaço</b> (fica entre duas linhas).', 'Mover a nota para cima ou para baixo, linha ou espaço seguinte, muda para a nota seguinte do alfabeto musical.', 'Os traços verticais que dividem a pauta chamam-se <b>barras de compasso</b>; a barra dupla no fim marca o final da peça.']),
+        A('Subir passo a passo', 'C', '4/4', '1/4', 70, 'E F G A | B c d e |]', 'Cada nota está um degrau acima da anterior: linha, espaço, linha, espaço…'),
+        Q('Como se contam as linhas da pauta?', ['De cima para baixo', 'De baixo para cima', 'Como quisermos'], 1, 'Conta-se sempre de baixo para cima: 1.ª linha é a de baixo.'),
+        Q('Uma nota entre duas linhas está…', ['Numa linha', 'Num espaço', 'Fora da pauta'], 1, 'Está num espaço.'),
+        D('Desenha uma pauta no caderno e põe notas ao acaso; diz se cada uma está numa linha ou num espaço.')]),
+    Lc('ler-0-3', 0, 'A clave de Sol', 12, 'Dar nome às notas da pauta', 'Ler as notas de Dó central a Sol agudo na clave de Sol.',
+      [P('A pauta sozinha não diz que nota é cada uma. Quem diz é a <b>clave</b>, o desenho no início. A <b>clave de Sol</b> enrola-se à volta da <b>2.ª linha</b> e diz: "esta linha é a nota Sol". A partir daí todas as outras se deduzem. É a clave do violino, do saxofone, da flauta e das vozes agudas.'),
+        P('As cinco <b>linhas</b>, de baixo para cima, são Mi, Sol, Si, Ré, Fá. Truque: <b>Mi Sol Si Ré Fá</b>.'),
+        A('Notas nas linhas', 'C', '4/4', '1/4', 60, 'E2 G2 | B2 d2 | f4 |]', 'Mi, Sol, Si, Ré, Fá.'),
+        P('Os quatro <b>espaços</b> são Fá, Lá, Dó, Mi: formam a palavra FACE em inglês (F A C E).'),
+        A('Notas nos espaços', 'C', '4/4', '1/4', 60, 'F2 A2 | c2 e2 |]', 'Fá, Lá, Dó, Mi.'),
+        P('Abaixo da pauta fica o <b>Dó central</b>, numa linha curta. A partir dele, a escala sobe grau a grau:'),
+        A('Dó central ao Sol', 'C', '4/4', '1/4', 70, 'C D E F | G A B c | d e f g |]', 'Doze notas: tudo o que precisas para começar.'),
+        S(['Procura o Sol (2.ª linha), onde a clave enrola.', 'Se vês uma nota na linha acima do Sol, é o Si; se está no espaço acima do Sol, é o Lá…', 'Conta os degraus a partir de uma nota que já conheces.']),
+        Q('A clave de Sol enrola-se em que linha?', ['1.ª', '2.ª', '5.ª'], 1, 'Na 2.ª linha, que passa a ser a nota Sol.'),
+        Q('Os espaços (de baixo para cima) são…', ['Fá Lá Dó Mi', 'Mi Sol Si Ré', 'Dó Ré Mi Fá'], 0, 'FACE: Fá, Lá, Dó, Mi.'),
+        LK('#train', 'Treinar a leitura de notas'),
+        D('Treina 5 minutos por dia. Em duas semanas lês a clave de Sol sem contar.')]),
+    Lc('ler-0-4', 0, 'Os valores: quanto dura cada nota', 12, 'Semibreve, mínima, semínima, colcheia', 'Conhecer as figuras e o número de tempos de cada uma.',
+      [P('Além da altura (grave/agudo), cada nota tem uma <b>duração</b>. A forma da nota diz-nos quanto tempo dura. Usamos como unidade a <b>semínima</b>, que vale <b>1 tempo</b> (uma batida, como um passo).'),
+        F('valoresfig', 'Cada figura vale metade da anterior: 4, 2, 1, ½, ¼.'),
+        L(['<b>Semibreve</b>: nota redonda e vazia, sem haste. Vale 4 tempos.', '<b>Mínima</b>: nota vazia com haste. Vale 2 tempos.', '<b>Semínima</b>: nota cheia com haste. Vale 1 tempo.', '<b>Colcheia</b>: cheia, com haste e uma bandeirola (ou duas ligadas por uma barra). Vale meio tempo; duas colcheias fazem uma semínima.', '<b>Semicolcheia</b>: duas bandeirolas. Vale um quarto de tempo.']),
+        P('Bate palmas a cada tempo e ouve cada valor, sempre na mesma nota:'),
+        A('Valores', 'C', '4/4', '1/4', 80, 'C4 | C2 C2 | C C C C | C/C/ C/C/ C/C/ C/C/ | C4 |]', 'Semibreve, duas mínimas, quatro semínimas, oito colcheias, semibreve.'),
+        Q('Quantos tempos vale uma mínima?', ['1', '2', '4'], 1, 'A mínima vale 2 tempos.'),
+        Q('Quantas colcheias cabem numa semínima?', ['2', '4', '1'], 0, 'Cada colcheia vale meio tempo: duas fazem uma semínima.'),
+        LK('#metro', 'Treinar com o Ritmo'),
+        D('Conta em voz alta "1, 2, 3, 4" enquanto bates palmas. O corpo aprende mais depressa do que a cabeça.')]),
+    Lc('ler-0-5', 0, 'Compassos e a pulsação', 10, '4/4, 3/4 e 2/4', 'Saber o que dizem os números do compasso e contar os tempos.',
+      [P('A música é dividida em pequenos blocos iguais, os <b>compassos</b>, separados por barras. No início escreve-se a <b>fórmula de compasso</b>: dois números, um por cima do outro.'),
+        L(['O número de <b>cima</b> diz quantos tempos há em cada compasso.', 'O número de <b>baixo</b> diz qual a figura que vale um tempo (4 = semínima).', '<b>4/4</b>: quatro semínimas por compasso (o mais comum). <b>3/4</b>: três (valsa). <b>2/4</b>: duas (marcha).']),
+        A('4/4: 1 2 3 4', 'C', '4/4', '1/4', 80, 'C D E F | G2 G2 | A B c2 | c4 |]', 'Cada compasso soma 4 tempos.'),
+        A('3/4: 1 2 3', 'C', '3/4', '1/4', 90, 'C D E | F G2 | A B c | c3 |]', 'Valsa: o primeiro tempo é o mais forte.'),
+        P('O primeiro tempo de cada compasso é um pouco mais forte. Sentir isto é sentir o "balançar" da música.'),
+        Q('Em 3/4 há…', ['3 semínimas por compasso', '4 semínimas por compasso', '3 mínimas por compasso'], 0, '3/4: três tempos de semínima.'),
+        Q('O número de baixo diz…', ['O andamento', 'Qual a figura que vale um tempo', 'O nome da peça'], 1, '4 significa que a semínima vale um tempo.'),
+        D('Se o compasso tem 4 tempos, soma sempre 4. Um compasso certo soma sempre o mesmo.')]),
+
+    /* ===== NÍVEL 1: fundamentos ===== */
+    Lc('ler-1-1', 1, 'A clave de Fá e as notas graves', 10, 'Para o grave, e para o piano', 'Ler notas na clave de Fá.',
+      [P('Para sons graves usa-se a <b>clave de Fá</b> (a que tem dois pontinhos à volta da 4.ª linha: ali fica o Fá). Escreve-se para o violoncelo, fagote, trombone e a mão esquerda do piano. O violino e o saxofone não a usam, mas um músico completo reconhece-a.'),
+        L(['Linhas (de baixo para cima): <b>Sol Si Ré Fá Lá</b>.', 'Espaços: <b>Lá Dó Mi Sol</b>.', 'O Dó central fica uma linha suplementar <b>acima</b> da pauta.']),
+        A('Clave de Fá', 'C clef=bass', '4/4', '1/4', 70, 'C,2 D,2 | E,2 F,2 | G,2 A,2 | B,2 C2 |]', 'Do Dó grave ao Dó central.'),
+        Q('Que instrumento usa a clave de Fá?', ['Violino', 'Violoncelo', 'Flauta'], 1, 'O violoncelo escreve na clave de Fá (grave).'),
+        D('Não precisas de dominar a clave de Fá para tocar violino ou saxofone; serve para teres cultura musical.')]),
+    Lc('ler-1-2', 1, 'Linhas suplementares e extensão', 8, 'Notas acima e abaixo da pauta', 'Ler notas fora da pauta.',
+      [P('Quando a nota é demasiado aguda ou grave para a pauta, escrevem-se <b>linhas suplementares</b>: pequenos traços acima ou abaixo. Contam-se como se a pauta continuasse.'),
+        A('Notas agudas', 'C', '4/4', '1/4', 70, 'g a b c\' | d\' e\' f\' g\' |]', 'Do Sol agudo ao Sol sobreagudo, com linhas suplementares em cima.'),
+        A('Notas graves', 'C', '4/4', '1/4', 70, 'C B, A, G, | F, E, D, C, |]', 'Do Dó central a descer, com linhas suplementares em baixo.'),
+        P('O violino sobe muito acima da pauta e o saxofone também usa linhas suplementares nas notas mais graves e agudas. Em ambos, conhecer as primeiras linhas suplementares é essencial.'),
+        Q('Para que servem as linhas suplementares?', ['Escrever notas fora da pauta', 'Dividir compassos', 'Mudar a clave'], 0, 'Estendem a pauta para cima e para baixo.'),
+        D('Aprende de cor o Dó central (abaixo) e o Lá e o Dó seguintes (acima): são as âncoras de leitura.')]),
+    Lc('ler-1-3', 1, 'Pausas: o silêncio também se escreve', 10, 'Cada figura tem a sua pausa', 'Reconhecer as pausas e contá-las com rigor.',
+      [P('O silêncio faz parte da música, e tem a sua própria escrita: as <b>pausas</b>. Cada figura tem uma pausa com a mesma duração.'),
+        L(['<b>Pausa de semibreve</b>: pendurada na 4.ª linha (4 tempos; também serve para um compasso inteiro).', '<b>Pausa de mínima</b>: pousada na 3.ª linha, como um chapéu (2 tempos).', '<b>Pausa de semínima</b>: um zigue-zague (1 tempo).', '<b>Pausa de colcheia</b>: um sete com uma bolinha (½ tempo).']),
+        A('Pausas', 'C', '4/4', '1/4', 80, 'C z D z | E2 z2 | F z2 G | z4 |]', 'As pausas contam-se: não pares de bater o pé.'),
+        Q('Como se lê uma pausa pendurada numa linha?', ['É silêncio de 4 tempos (ou compasso inteiro)', 'É uma nota aguda', 'É uma repetição'], 0, 'Pendurada: semibreve (um compasso de silêncio em 4/4).'),
+        D('Nas pausas continua a contar mentalmente. Quem pára de contar perde-se.')]),
+    Lc('ler-1-4', 1, 'Sustenidos, bemóis e bequadros', 12, 'Tons, meios-tons e acidentes', 'Perceber o que fazem os símbolos que alteram uma nota.',
+      [P('Entre algumas notas há notas intermédias: as teclas pretas do piano. A distância mais pequena é o <b>meio-tom</b>; dois meios-tons fazem um <b>tom</b>. Entre Mi e Fá e entre Si e Dó há só meio-tom; nos outros pares há um tom.'),
+        L(['<b>♯ sustenido</b>: sobe a nota meio-tom.', '<b>♭ bemol</b>: desce a nota meio-tom.', '<b>♮ bequadro</b>: anula a alteração e volta à nota natural.', 'Uma alteração vale <b>até ao fim do compasso</b>, a não ser que seja cancelada.']),
+        A('Subir em meios-tons', 'C', '4/4', '1/4', 70, 'C ^C D ^D | E F ^F G | ^G A ^A B | c4 |]', 'A escala cromática: todos os meios-tons.'),
+        A('Sustenido, bemol, bequadro', 'C', '4/4', '1/4', 70, 'F ^F =F _B | B =B z2 |]', 'Fá, Fá♯, Fá natural, Si♭, Si, Si natural.'),
+        P('Fá♯ e Sol♭ soam igual, mas escrevem-se de forma diferente: chamam-se notas <b>enarmónicas</b>.'),
+        Q('Entre Mi e Fá há…', ['Um tom', 'Meio-tom', 'Dois tons'], 1, 'Mi–Fá e Si–Dó têm só meio-tom.'),
+        Q('O que faz um bemol?', ['Sobe a nota meio-tom', 'Desce a nota meio-tom', 'Duplica a duração'], 1, 'O bemol baixa meio-tom.'),
+        D('Aprende esta regra: <b>Mi–Fá</b> e <b>Si–Dó</b> são meios-tons naturais; o resto são tons.')]),
+    Lc('ler-1-5', 1, 'Ponto de aumento e ligadura', 10, 'Notas mais longas', 'Somar durações com ponto e ligadura.',
+      [L(['O <b>ponto</b> à direita de uma nota acrescenta metade do seu valor: mínima com ponto = 2 + 1 = 3 tempos.', 'A <b>ligadura de prolongamento</b> liga duas notas iguais e soma-as: toca-se uma vez, segura-se.', 'A <b>ligadura de expressão</b> liga notas diferentes: tocam-se seguidas, sem separar (legato).']),
+        A('Ponto e ligadura', 'C', '4/4', '1/4', 80, 'C3 D | E3 F | G2- G2 | c4 |]', 'Mínimas com ponto e um Sol ligado, que dura 4 tempos.'),
+        Q('Quantos tempos tem uma mínima com ponto?', ['2', '3', '4'], 1, '2 + 1 = 3 tempos.'),
+        Q('Ligar duas notas iguais faz…', ['Tocar duas vezes', 'Somar as durações', 'Pausa'], 1, 'Toca-se só a primeira e segura-se o valor da segunda.'),
+        D('Ao ver um ponto, soma metade do valor. Ao ver uma ligadura entre notas iguais, soma tudo.')]),
+    Lc('ler-1-6', 1, 'Tonalidades e armação de clave', 14, 'Os sustenidos e bemóis ao lado da clave', 'Perceber como se lê a armação e o tom da peça.',
+      [P('Quando uma peça usa sempre os mesmos sustenidos ou bemóis, escrevem-se logo depois da clave: é a <b>armação de clave</b>. Aplica-se a todas as notas com esse nome, em todas as oitavas.'),
+        L(['Sem acidentes: <b>Dó maior</b> (ou Lá menor).', '1 sustenido (Fá♯): <b>Sol maior</b>. 2 (Fá♯, Dó♯): <b>Ré maior</b>.', '1 bemol (Si♭): <b>Fá maior</b>. 2 (Si♭, Mi♭): <b>Si♭ maior</b>.']),
+        A('Sol maior', 'G', '4/4', '1/4', 80, 'G A B c | d e f g |]', 'A armação de Sol maior tem um Fá♯.'),
+        A('Fá maior', 'F', '4/4', '1/4', 80, 'F G A B | c d e f |]', 'A armação de Fá maior tem um Si♭.'),
+        Q('Que armação tem Sol maior?', ['Um sustenido (Fá♯)', 'Um bemol (Si♭)', 'Nenhum'], 0, 'Sol maior tem Fá♯.'),
+        D('Antes de tocar uma peça, olha para a armação e diz em voz alta que notas estão alteradas.')]),
+
+    /* ===== NÍVEL 2: intermédio ===== */
+    Lc('ler-2-1', 2, 'Clave de Dó e clave de Fá em pormenor', 12, 'Viola e violoncelo', 'Perceber como a clave de Dó se lê.',
+      [P('A <b>clave de Dó</b> marca uma linha como Dó central. A de <b>alto</b> (3.ª linha) é a da viola; a de <b>tenor</b> (4.ª linha) é usada em violoncelo, fagote e trombone. É a mesma ideia da clave de Sol, só muda a linha que fixa a nota.'),
+        A('Clave de alto', 'C clef=alto', '4/4', '1/4', 70, 'C D E F | G A B c |]', 'O Dó central está na linha do meio.'),
+        A('Clave de tenor', 'C clef=tenor', '4/4', '1/4', 70, 'C D E F | G A B c |]', 'O Dó central está na 4.ª linha.'),
+        Q('A clave de alto marca o Dó em que linha?', ['2.ª', '3.ª (a do meio)', '5.ª'], 1, 'A clave de alto fixa o Dó na linha do meio.'),
+        D('Para professores e músicos de orquestra, ler claves de Dó é parte do ofício.')]),
+    Lc('ler-2-2', 2, 'Semicolcheias e subdivisão', 12, 'Contar "1 e 2 e" e "1 e a 2 e a"', 'Contar e tocar figuras rápidas.',
+      [P('Em andamento rápido, as colcheias e semicolcheias contam-se subdividindo o tempo. Para colcheias diz-se "<b>1 e 2 e 3 e 4 e</b>". Para semicolcheias, "<b>1 e a 2 e a</b>".'),
+        A('Colcheias', 'C', '4/4', '1/4', 70, 'C/D/ E/F/ G/A/ B/c/ | c4 |]', 'Oito colcheias seguidas: duas por tempo.'),
+        A('Semicolcheias', 'C', '4/4', '1/4', 60, 'C//D//E//F// G//A//B//c// C//D//E//F// G//A//B//c// | c4 |]', 'Quatro semicolcheias por tempo.'),
+        Q('Quantas semicolcheias valem uma semínima?', ['2', '4', '8'], 1, 'Quatro semicolcheias = um tempo.'),
+        D('Estuda devagar com metrónomo e só acelera quando o ritmo estiver certo.')]),
+    Lc('ler-2-3', 2, 'Compassos compostos (6/8, 9/8, 12/8)', 12, 'O tempo dividido em três', 'Ler e sentir 6/8.',
+      [P('Em 6/8 há seis colcheias por compasso, agrupadas em <b>dois grupos de três</b>: sente-se "1 2 3 4 5 6" com apoio em 1 e 4. É o ritmo das barcarolas e das jigas.'),
+        A('6/8', 'C', '6/8', '1/8', 90, 'C D E F G A | c3 c3 |]', 'Dois grandes tempos, cada um com três colcheias.'),
+        Q('6/8 sente-se como…', ['Seis tempos iguais', 'Dois tempos de três colcheias', 'Três tempos de duas colcheias'], 1, 'Sente-se em dois tempos (compasso composto).'),
+        D('Em compassos compostos, bate o pé só no 1 e no 4.')]),
+    Lc('ler-2-4', 2, 'Intervalos', 12, 'A distância entre duas notas', 'Contar e nomear intervalos.',
+      [P('Um <b>intervalo</b> é a distância entre duas notas. Conta-se incluindo as duas: de Dó a Mi é uma <b>terceira</b> (Dó, Ré, Mi).'),
+        L(['2.ª, 3.ª, 4.ª, 5.ª, 6.ª, 7.ª e 8.ª (oitava).', 'Terceira maior = 4 meios-tons; terceira menor = 3.', 'Quinta justa = 7 meios-tons.']),
+        A('Intervalos a partir do Dó', 'C', '4/4', '1/4', 60, 'C2 D2 | C2 E2 | C2 F2 | C2 G2 | C2 A2 | C2 B2 | C2 c2 |]', 'Segunda, terceira, quarta, quinta, sexta, sétima e oitava.'),
+        Q('De Dó a Sol é uma…', ['Terceira', 'Quinta', 'Sexta'], 1, 'Dó, Ré, Mi, Fá, Sol: quinta.'),
+        D('Aprende a cantar a quinta e a oitava: são os intervalos de afinação do violino.')]),
+    Lc('ler-2-5', 2, 'Dinâmica, andamento e articulação', 12, 'Os termos italianos', 'Ler e interpretar as indicações de expressão.',
+      [L(['<b>Dinâmica</b> (volume): <i>pp</i> (muito suave), <i>p</i> (suave), <i>mf</i> (médio), <i>f</i> (forte), <i>ff</i> (muito forte); <i>cresc.</i> e <i>dim.</i> mudam gradualmente.', '<b>Andamento</b> (velocidade): <i>Largo</i> (muito lento), <i>Adagio</i> (lento), <i>Andante</i> (a andar), <i>Moderato</i>, <i>Allegro</i> (rápido), <i>Presto</i> (muito rápido). <i>Rit.</i> abranda e <i>a tempo</i> volta ao normal.', '<b>Articulação</b>: <i>legato</i> (ligado), <i>staccato</i> (curto, com um ponto por cima), <i>acento</i> (ataque forte), <i>tenuto</i> (sustentado).']),
+        Q('Que significa "Allegro"?', ['Lento', 'Rápido e alegre', 'Muito suave'], 1, 'Allegro indica andamento rápido.'),
+        Q('Um ponto por cima da nota indica…', ['Staccato (curto)', 'Legato', 'Pausa'], 0, 'Staccato: nota curta e destacada.'),
+        D('A partitura diz como tocar, não só o que tocar. Lê sempre o título, o andamento e a dinâmica antes de começar.')]),
+    Lc('ler-2-6', 2, 'Repetições, anacruse e caminho da partitura', 12, 'Ritornelo, D.C., D.S., Coda', 'Saber seguir os sinais de repetição.',
+      [L(['<b>Ritornelo</b> (dois pontos junto à barra): repete o trecho.', '<b>Casas 1 e 2</b>: na repetição, salta a 1.ª e toca a 2.ª.', '<b>D.C.</b> (Da Capo): voltar ao início. <b>D.S.</b> (Dal Segno): voltar ao sinal.', '<b>Fine</b>: onde termina. <b>Coda</b>: final especial.', '<b>Anacruse</b>: a peça começa com um compasso incompleto, no fim do primeiro compasso completa-se.']),
+        Q('D.C. al Fine quer dizer…', ['Voltar ao início e tocar até Fine', 'Parar já', 'Repetir só o último compasso'], 0, 'Da Capo al Fine: do início até à palavra Fine.'),
+        D('Antes de tocar, segue com o dedo o caminho da partitura, repetições incluídas.')]),
+
+    /* ===== NÍVEL 3: avançado ===== */
+    Lc('ler-3-1', 3, 'Escalas maiores e menores', 14, 'A estrutura que organiza a música', 'Construir qualquer escala maior e menor.',
+      [P('A escala maior segue o padrão <b>T T S T T T S</b> (T = tom, S = meio-tom). A escala menor natural segue <b>T S T T S T T</b>. Quase toda a música tonal usa estas duas.'),
+        A('Dó maior', 'C', '4/4', '1/4', 80, 'C D E F | G A B c |]', 'T T S T T T S.'),
+        A('Lá menor', 'Am', '4/4', '1/4', 80, 'A, B, C D | E F G A |]', 'T S T T S T T.'),
+        Q('Qual o padrão da escala maior?', ['T T S T T T S', 'T S T T S T T', 'S T T S T T T'], 0, 'Tom, tom, meio-tom, tom, tom, tom, meio-tom.'),
+        D('Toca todas as escalas todos os dias: são a base da técnica e da leitura.')]),
+    Lc('ler-3-2', 3, 'Acordes, arpejos e cifras', 14, 'Três notas ao mesmo tempo', 'Perceber acordes e a cifra americana.',
+      [P('Um <b>acorde</b> é um conjunto de notas tocadas em conjunto. O mais simples, a <b>tríade</b>, junta uma nota com a terça e a quinta acima: Dó–Mi–Sol é o acorde de Dó maior. Tocadas uma a uma chamam-se <b>arpejo</b>.'),
+        A('Arpejo de Dó maior', 'C', '4/4', '1/4', 80, 'C E G c | G E C2 |]', 'Dó, Mi, Sol, Dó.'),
+        L(['<b>C</b> = Dó maior; <b>Am</b> = Lá menor; <b>G7</b> = Sol com sétima.', 'Em jazz, as cifras dão a harmonia para improvisar.']),
+        Q('Dó–Mi–Sol forma que acorde?', ['Dó maior', 'Lá menor', 'Sol maior'], 0, 'É a tríade de Dó maior (C).'),
+        D('Aprende a tocar o arpejo de cada acorde da música antes de a tocar.')]),
+    Lc('ler-3-3', 3, 'Instrumentos transpositores: o saxofone', 14, 'Escrito e soa não são a mesma nota', 'Perceber a transposição do saxofone.',
+      [P('Alguns instrumentos escrevem-se numa nota e soam noutra. O <b>saxofone alto</b> está em Mi♭: quando lê Dó, soa um Mi♭ (uma sexta maior abaixo). O <b>tenor</b> está em Si♭: lê Dó, soa Si♭ (uma nona maior abaixo). O violino não transpõe: lê Dó e soa Dó.'),
+        L(['Alto: escreve-se uma sexta maior acima do que soa.', 'Tenor: escreve-se uma nona maior acima do que soa.', 'Para tocar em conjunto com um violino, é preciso ajustar a tonalidade escrita.']),
+        Q('O saxofone alto lê Dó e soa…', ['Dó', 'Mi♭ (sexta maior abaixo)', 'Si♭'], 1, 'O alto soa uma sexta maior abaixo do escrito.'),
+        D('O Paulo deve confirmar estas transposições com o professor de saxofone dele.')]),
+    Lc('ler-3-4', 3, 'Treino de ouvido', 12, 'Escrever o que ouves', 'Reconhecer intervalos e ritmos de ouvido.',
+      [P('Ler música é transformar símbolos em sons; o ouvido faz o caminho contrário. Treina os dois.'),
+        S(['Ouve o exemplo e canta a primeira nota.', 'Descobre se a melodia sobe ou desce.', 'Escreve as notas no caderno e confere com a partitura.']),
+        A('Dita', 'C', '4/4', '1/4', 70, 'C E G E | D F A F | E G c G | C4 |]', 'Tenta primeiro ouvir; depois confere com a pauta.'),
+        D('Dez minutos de ditado todos os dias treinam mais do que uma hora por semana.')]),
+
+    /* ===== NÍVEL 4: avançado+ ===== */
+    Lc('ler-4-1', 4, 'Análise: cadências e harmonia', 15, 'Como a música "respira"', 'Reconhecer cadências e a função dos acordes.',
+      [L(['<b>Cadência perfeita</b> (V–I): sensação de fim.', '<b>Cadência plagal</b> (IV–I): "amém".', '<b>Cadência de engano</b> (V–VI): surpresa.', '<b>Meia cadência</b> (…–V): suspensão, uma pergunta.']),
+        A('V–I em Dó', 'C', '4/4', '1/4', 70, 'G B d2 | c e g2 |]', 'Sol maior resolve em Dó maior.'),
+        Q('V–I é a cadência…', ['Perfeita', 'Plagal', 'De engano'], 0, 'V–I é a cadência perfeita.'),
+        D('Ao analisar, marca no papel as cadências: dão a estrutura da frase.')]),
+    Lc('ler-4-2', 4, 'Forma e fraseado', 14, 'Frases, períodos e secções', 'Perceber como a peça está construída.',
+      [L(['<b>Frase</b>: unidade musical, normalmente 4 compassos, com uma "respiração" no fim.', '<b>Período</b>: pergunta e resposta (2 frases).', '<b>Formas</b>: binária (AB), ternária (ABA), rondó (ABACA), tema e variações.']),
+        Q('Uma peça ABA tem forma…', ['Binária', 'Ternária', 'Rondó'], 1, 'ABA é forma ternária.'),
+        D('Ao estudar, divide a peça em frases e decide onde respiras ou levantas o arco.')]),
+
+    /* ===== NÍVEL 5: professor ===== */
+    Lc('ler-5-1', 5, 'Ler à primeira vista', 14, 'Um método seguro', 'Aplicar um método para ler peças desconhecidas.',
+      [S(['Olha o título, a clave, a armação, a fórmula de compasso e o andamento.', 'Procura repetições, mudanças de compasso e passagens difíceis.', 'Bate o ritmo primeiro, sem tocar.', 'Toca devagar, sem parar nem voltar atrás: o objetivo é manter a pulsação.', 'Só depois corrige o detalhe.']),
+        D('Ler à primeira vista é treino: 5 minutos por dia com uma peça nova.')]),
+    Lc('ler-5-2', 5, 'Ensinar a ler partituras', 14, 'Para quem quer ser professor', 'Planear aulas de leitura para principiantes.',
+      [L(['Começa pelo som, depois pelo símbolo: cantar antes de ler.', 'Introduz uma ideia de cada vez, com exemplos e jogos curtos.', 'Usa o corpo: palmas, passos, balançar.', 'Reforça com repetição espaçada e quizzes curtos.', 'Avalia lendo à primeira vista pequenos excertos.']),
+        D('Um bom professor torna difícil o que é fácil de explicar: usa imagens, sons e histórias.')])
+  ];
+})();
