@@ -12,6 +12,7 @@
   window.NDO_OBRAS_LOAD = carrega;
   function bit() { var v = A.voz(); return v === 'violino' ? 1 : v === 'alto' ? 2 : 4; }
   function apelido(n) { var p = n.split(' '); return p[p.length - 1]; }
+  function rot(c, cl) { var a = apelido(c); return cl.filter(function (x) { return apelido(x) === a; }).length > 1 ? c : a; }
   function linha(o) {
     return '<a class="comp tema" href="#obra/' + esc(o.id) + '"><span class="cn"><b data-i18n-skip>' + esc(o.t) + '</b><span data-i18n-skip>' + esc(o.c) + ' · ' + esc(o.mv) + ' · ' + o.n + ' compassos</span></span><span class="nv n' + o.lv + '" title="' + NIVEL[o.lv] + '">' + o.lv + '</span><span class="chev" aria-hidden="true">›</span></a>';
   }
@@ -26,10 +27,11 @@
         '<div class="chips" id="onv"></div><div class="chips" id="occ"></div>' +
         '<label class="chk"><input type="checkbox" id="omeu"' + (ST.meu ? ' checked' : '') + '> Só as que cabem no meu instrumento</label>' +
         '<div class="comps" id="olist"></div>' +
-        '<p class="small muted">Domínio público: compositores falecidos há mais de 70 anos. As transcrições para notação vêm do corpus aberto music21 e mostram a linha de um só instrumento; confirma sempre com a edição de referência (IMSLP).</p></div>';
+        '<div class="card"><h3>Paganini</h3><p class="muted small" style="margin:0 0 8px">Ainda não tenho uma partitura aberta e verificada de Paganini para mostrar aqui com som. Podes ver as obras dele (Caprichos, concertos) no IMSLP.</p><a class="btn ghost full" target="_blank" rel="noopener noreferrer" href="https://imslp.org/wiki/Category:Paganini,_Niccol%C3%B2">Paganini no IMSLP</a></div>' +
+        '<p class="small muted">Domínio público: compositores falecidos há mais de 70 anos. As transcrições para notação vêm dos corpora abertos music21 e OpenScore (CC0) e mostram a linha de um só instrumento; confirma sempre com a edição de referência (IMSLP).</p></div>';
       function chips() {
         $('#onv').innerHTML = '<button type="button" data-n="0" aria-pressed="' + (ST.nivel === 0) + '">Todos</button>' + [1, 2, 3, 4, 5].map(function (k) { return '<button type="button" data-n="' + k + '" aria-pressed="' + (ST.nivel === k) + '">Nível ' + k + '</button>'; }).join('');
-        $('#occ').innerHTML = '<button type="button" data-c="" aria-pressed="' + (ST.c === '') + '">Todos</button>' + cl.map(function (c) { return '<button type="button" data-c="' + esc(c) + '" aria-pressed="' + (ST.c === c) + '" data-i18n-skip>' + esc(apelido(c)) + '</button>'; }).join('');
+        $('#occ').innerHTML = '<button type="button" data-c="" aria-pressed="' + (ST.c === '') + '">Todos</button>' + cl.map(function (c) { return '<button type="button" data-c="' + esc(c) + '" aria-pressed="' + (ST.c === c) + '" data-i18n-skip>' + esc(rot(c, cl)) + '</button>'; }).join('');
         $$('[data-n]', $('#onv')).forEach(function (b) { b.onclick = function () { ST.nivel = +b.dataset.n; chips(); lista(); }; });
         $$('[data-c]', $('#occ')).forEach(function (b) { b.onclick = function () { ST.c = b.dataset.c; chips(); lista(); }; });
       }
