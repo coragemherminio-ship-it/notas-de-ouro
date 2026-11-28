@@ -387,3 +387,25 @@ a{color:var(--accent)}
 #gaveta .g-leg[open]>summary svg{transform:rotate(180deg)}
 
 .fig-svg svg{display:block;max-width:420px;margin:0 auto}
+
+/* mapas: violino e saxofone */
+.vmap{display:grid;grid-template-columns:54px repeat(6,1fr);gap:5px;align-items:center}
+.vmap .vh{font-size:11px;text-align:center;color:var(--muted,#6B5A3A);line-height:1.1}
+.vmap .vs{border-radius:10px;color:#fff;padding:6px 2px;text-align:center;display:flex;flex-direction:column;line-height:1.1;min-height:46px;justify-content:center}
+.vmap .vs small{font-size:10px;opacity:.85}
+.vn{min-height:46px;border-radius:10px;border:1.5px solid #C9A24B;background:#FFF8E5;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:15px;color:#1A1207;padding:0}
+.vn.alt{border-style:dashed;background:#fff}
+.vn.ar{background:#EFE4C8}
+.vn.on{background:#A63F18;color:#fff;border-color:#A63F18}
+.pauta-mini{margin-top:8px;background:#fff;border-radius:10px;overflow:hidden}
+.sxtab{display:grid;gap:6px}
+.sxl{display:grid;grid-template-columns:48px 156px 1fr;align-items:center;gap:6px;text-align:left;background:#FFF8E5;border:1px solid #E3D3A8;border-radius:10px;padding:6px 8px;min-height:44px}
+.sxl b{font-family:Fraunces,Georgia,serif;font-size:17px}
+.lista{margin:0;padding-left:18px;display:grid;gap:6px}
+@media(max-width:400px){.sxl{grid-template-columns:42px 1fr}.sxl span{grid-column:1 / -1}}
+.pauta-mini,.pauta-mini svg{color:#1A1207}
+.pauta-mini svg path,.pauta-mini svg rect,.pauta-mini svg line{fill:#1A1207;stroke:#1A1207}
+.pauta-mini svg text{fill:#1A1207}
+.sxl,.sxl b,.sxl span{color:#1A1207!important}
+.sxl .muted{color:#5B4A28!important}
+.vn{color:#1A1207!important}.vn.on{color:#fff!important}
