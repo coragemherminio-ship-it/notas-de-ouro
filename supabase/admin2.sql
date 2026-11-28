@@ -110,7 +110,7 @@ grant select on public.auditoria to authenticated;
 create or replace function public.admin_log(acao text, alvo text default null, detalhe jsonb default null) returns void
 language plpgsql security definer set search_path = public as $$
 begin
-  if not public.is_admin() then raise exception 'sem permissão'; end if;
+  if not public.is_mod() then raise exception 'sem permissão'; end if;
   insert into public.auditoria (admin, acao, alvo, detalhe) values (auth.uid(), acao, alvo, detalhe);
 end $$;
 revoke all on function public.admin_log(text, text, jsonb) from public;

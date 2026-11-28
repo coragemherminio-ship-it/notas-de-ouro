@@ -220,6 +220,8 @@
     view.innerHTML = '<div class="stack"><div><span class="kicker">Aprender</span><h1>Do zero ao profissional</h1></div>' + segInst() + aviso +
       (nx ? '<a class="btn full" href="#lesson/' + nx.id + '">Próxima lição: ' + nx.titulo + '</a>' : '') +
       '<a class="card" href="#mapas" style="text-decoration:none;color:inherit"><h3>Onde fica cada nota</h3><span class="muted">' + (S.inst === 'violino' ? 'As 4 cordas, os dedos e a pauta, com som.' : 'As chaves e os dedos de cada nota, com pauta e som.') + '</span></a>' +
+      '<a class="card" href="#assistente" style="text-decoration:none;color:inherit"><h3>Pergunta ao Professor</h3><span class="muted">Um assistente de IA que ensina e responde às tuas dúvidas.</span></a>' +
+      '<a class="card" href="#professores" style="text-decoration:none;color:inherit"><h3>Professores</h3><span class="muted">Encontra um professor, ou inscreve-te como professor.</span></a>' +
       '<details class="curso" ' + (CURSO_ABERTO !== 'teo' ? 'open' : '') + ' data-c="tec"><summary><b>Técnica do ' + INST[S.inst].nome.toLowerCase() + '</b><span>' + feitasDe(tec) + ' de ' + tec.length + '</span></summary>' + listaNiveis(tec) + '</details>' +
       '<details class="curso" ' + (CURSO_ABERTO === 'teo' ? 'open' : '') + ' data-c="teo"><summary><b>Teoria e partituras</b><span>' + feitasDe(teo) + ' de ' + teo.length + '</span></summary>' + listaNiveis(teo) + '</details>' +
       '<div class="grid2"><a class="card" href="#songs" style="text-decoration:none;color:inherit"><h3>Músicas</h3><span class="muted">Partituras para tocar.</span></a><a class="card" href="#train" style="text-decoration:none;color:inherit"><h3>Treino</h3><span class="muted">Notas e ouvido.</span></a></div></div>';

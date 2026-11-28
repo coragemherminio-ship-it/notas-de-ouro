@@ -456,3 +456,13 @@ a{color:var(--accent)}
 .mxdet{margin-top:10px}.mxdet summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center}
 .animleg{min-height:44px;margin:8px 0;font-size:18px;text-align:center}.animleg b{font-family:Fraunces,Georgia,serif;font-size:30px;color:#F0CD7E;margin-right:6px}
 .vnb.apag{opacity:.22}.vnb.foco circle{stroke:#fff;stroke-width:4;filter:drop-shadow(0 0 6px #F0CD7E)}
+
+/* professores e assistente */
+.pil{display:inline-block;padding:1px 10px;border-radius:99px;font-size:12px;border:1px solid var(--line,#6b5a35);opacity:.9}
+.ia-chat{display:flex;flex-direction:column;gap:10px;max-height:56vh;min-height:180px;overflow:auto;padding:4px}
+.ia-b{max-width:88%;padding:10px 14px;border-radius:16px;line-height:1.45;overflow-wrap:anywhere}
+.ia-b.ia{align-self:flex-start;background:var(--card,#1f170c);border:1px solid var(--line,#3a2e18)}
+.ia-b.eu{align-self:flex-end;background:#C9962E;color:#1a1207}
+.ia-b.eu a{color:#1a1207}
+.ia-b a.btn{margin-top:6px}
+#iaf{gap:8px}#iaf .inp{flex:1;min-width:0}

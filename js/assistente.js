@@ -1,0 +1,67 @@
+/* Professor IA: conversa com um assistente que ensina violino e saxofone.
+   Com a função do servidor ativa responde a qualquer pergunta; sem ela, dá respostas guiadas e liga às lições. */
+(function () {
+  'use strict';
+  var A = window.NDO, N = window.Nuvem, ST = window.Store, view = A.view, $ = A.$, esc = A.esc;
+  var MSGS = [];
+  try { MSGS = JSON.parse(sessionStorage.getItem('ndo_ia') || '[]'); } catch (e) {}
+  function guarda() { try { sessionStorage.setItem('ndo_ia', JSON.stringify(MSGS.slice(-30))); } catch (e) {} }
+
+  var GUIA = [
+    [/afin|desafin|afina/, 'No violino afina-se em quintas: Sol, Ré, Lá, Mi (da corda mais grave à mais aguda). Começa pelo Lá, com o afinador, e afina as outras a partir dele. Gira os afinadores finos (na ponte) para pequenos ajustes; só usa as cravelhas se estiver muito desafinado. No saxofone, o som sai mais agudo se empurrares o bocal para dentro.', '#tuner', 'Abrir o afinador'],
+    [/postura|segur|ombro|pesco|dor/, 'Postura: pés à largura dos ombros, costas direitas e ombros soltos. O violino assenta na clavícula e o queixo descansa sem apertar. No saxofone, o peso fica na correia, não nos dedos. Se sentires dor nas mãos, no pescoço ou nos lábios, pára e descansa; se continuar, fala com um profissional de saúde.', '#learn', 'Ver as lições de postura'],
+    [/arco|corda solta|som feio|rang|assobi/, 'Arco: dedos soltos e curvos, polegar dobrado. Toca a corda solta perto do meio do arco, com o arco paralelo à ponte, e deixa o peso do braço fazer o som. Se range, estás com pouca resina ou muita pressão; se assobia, o arco está inclinado ou longe da ponte. Faz 10 arcadas longas por corda, devagar.', '#learn', 'Ver as lições de arco'],
+    [/onde|dedo|posi[cç][aã]o|nota|dedilh|tecla|chave/, 'Para ver onde fica cada nota, uso o mapa da app: mostra a régua do violino com os dedos 1, 2, 3 e 4 e as posições, e o saxofone com as chaves a carregar. Carrega numa nota para a ouvires e comparares com a tua.', '#mapas', 'Abrir "Onde fica cada nota"'],
+    [/ritmo|tempo|compasso|metr[oó]n|pulsa/, 'Ritmo: bate o pulso com o pé e conta em voz alta (1-2-3-4). Começa lento, num tempo em que não erras, e só sobe 4 a 5 unidades de cada vez. O metrónomo é o teu melhor amigo.', '#metro', 'Abrir o metrónomo'],
+    [/acompanh|tocar com|ritmo de fundo|bateria|acordes|play ?along/, 'O misturador cria uma base de ritmo e acordes para tocares por cima. Escolhe o estilo, o compasso e a velocidade, e podes gravar-te a tocar.', '#mix', 'Abrir o misturador'],
+    [/escala|d[oó] maior|arpej/, 'Escalas: começa por Dó maior (violino: Ré ou Sol maior, que ficam mais naturais) em semínimas, devagar e com afinação limpa. Depois acrescenta ritmos e arcadas diferentes. As escalas animadas no mapa mostram a ordem dos dedos.', '#mapas', 'Ver escalas animadas'],
+    [/respira|embocadura|bocal|palheta|l[aá]bio|apoio/, 'Saxofone: lábio inferior sobre os dentes de baixo, dentes de cima no bocal, e ar apoiado no abdómen, como quem enche um balão. Humedece a palheta e coloca-a bem alinhada com a ponta do bocal. Começa por notas longas (Sol) 8 segundos cada, com som estável.', '#learn', 'Ver as lições de saxofone'],
+    [/transpo|mi bemol|si bemol|alto|tenor/, 'O saxofone alto lê em Mi bemol e o tenor em Si bemol: o que lês na pauta não é o que soa no piano. Na app, escolhe alto ou tenor e a pauta já vem escrita para o teu instrumento.', '#mapas', 'Ver as notas do saxofone'],
+    [/pauta|ler|clave|solfej|partitura|ler m[uú]sica/, 'Ler pauta: aprende primeiro as cinco linhas (Mi Sol Si Ré Fá) e os quatro espaços (Fá Lá Dó Mi) na clave de Sol. Lê uma nota de cada vez, diz o nome em voz alta e só depois toca.', '#learn', 'Ir para as lições'],
+    [/estudar|praticar|rotina|quanto tempo|treino|como estudo/, 'Rotina simples de 20 minutos: 5 de afinação e notas longas, 5 de escalas, 7 de uma música lenta por partes, 3 para tocar a música inteira. Todos os dias, melhor do que muito num dia só. Marca a prática na app para veres a sequência.', '#learn', 'Ver a próxima lição'],
+    [/m[uú]sica|obra|pe[cç]a|tocar|repert[oó]rio|compositor|bach|vivaldi|mozart/, 'Para tocar peças de grandes compositores de domínio público, vai às Obras completas: estão por nível e podes aprender por partes, com acompanhamento.', '#obras', 'Ver obras completas'],
+    [/professor|aulas|escola|humano/, 'Um professor humano corrige o que eu não vejo, como a postura e o arco ao vivo. Na zona de Professores podes encontrar quem dê aulas online ou presenciais.', '#professores', 'Ver professores']
+  ];
+  function local(p) {
+    for (var i = 0; i < GUIA.length; i++) if (GUIA[i][0].test(p.toLowerCase())) return { texto: GUIA[i][1], link: GUIA[i][2], label: GUIA[i][3] };
+    return { texto: 'Posso ajudar com afinação, postura, arco, onde fica cada nota, ritmo, escalas, respiração do saxofone, rotina de estudo e escolha de músicas. Diz-me o que queres melhorar e o teu instrumento.', link: '#learn', label: 'Ver as lições' };
+  }
+
+  function bolha(m) {
+    var l = m.link ? '<br><a class="btn g sm" href="' + esc(m.link) + '">' + esc(m.label || 'Abrir') + '</a>' : '';
+    return '<div class="ia-b ' + (m.papel === 'ia' ? 'ia' : 'eu') + '">' + esc(m.texto).replace(/\n/g, '<br>').replace(/(^|\s)(#(?:learn|mapas|mix|tuner|metro|obras|professores))/g, '$1<a href="$2">$2</a>') + l + '</div>';
+  }
+  function desenha() { var c = $('#iac'); if (!c) return; c.innerHTML = MSGS.map(bolha).join(''); c.scrollTop = c.scrollHeight; }
+
+  async function pgAssistente() {
+    await N.espera;
+    var p = ST.atual(), ins = (p && p.inst) || 'violino', niv = (p && p.nivel) != null ? p.nivel : '';
+    if (!MSGS.length) MSGS.push({ papel: 'ia', texto: 'Olá! Sou o Professor da Notas de Ouro, uma inteligência artificial. Pergunta-me o que quiseres sobre ' + (ins === 'saxofone' ? 'saxofone' : 'violino') + ': técnica, notas, ritmo ou como estudar. Um professor humano ajuda no que eu não consigo ver, como a postura ao vivo.' });
+    view.innerHTML = '<div class="stack"><a class="back" href="#learn">‹ Aprender</a><div><span class="kicker">Professor IA</span><h1>Pergunta ao Professor</h1></div>' +
+      (N.dentro && N.dentro() ? '' : '<div class="tip">Para conversar livremente com o Professor, <a href="#entrar">entra ou cria conta</a>. Sem conta tens respostas guiadas.</div>') +
+      '<div id="iac" class="ia-chat" aria-live="polite"></div><form id="iaf" class="row"><input id="iai" class="inp" maxlength="500" placeholder="Escreve a tua pergunta…" aria-label="Pergunta" autocomplete="off"><button class="btn" type="submit" id="iag">Enviar</button></form>' +
+      '<div class="row" style="flex-wrap:wrap">' + ['Como afino?', 'Como seguro o arco?', 'Onde fica o Lá?', 'Como estudo 20 minutos?'].map(function (q) { return '<button type="button" class="btn g sm ia-q">' + q + '</button>'; }).join('') + '</div>' +
+      '<p class="small muted">Sou uma IA e posso errar. Em caso de dor, pára e fala com um profissional. <a href="#professores">Procurar um professor</a></p><button class="btn g sm" id="iax" type="button">Nova conversa</button></div>';
+    desenha();
+    async function envia(t) {
+      t = t.trim(); if (!t) return; MSGS.push({ papel: 'eu', texto: t }); desenha(); var g = $('#iag'); g.disabled = true;
+      var resp = null;
+      if (N.sb && N.dentro && N.dentro()) {
+        try {
+          var r = await N.sb.functions.invoke('professor-ia', { body: { mensagens: MSGS.slice(-12), instrumento: ins, nivel: String(niv) } });
+          if (r.data && r.data.texto) resp = { papel: 'ia', texto: r.data.texto };
+          else if (r.error && r.error.context && r.error.context.status === 429) resp = { papel: 'ia', texto: 'Já usaste as perguntas de hoje. Volta amanhã, e entretanto vê as lições e o mapa das notas.', link: '#learn', label: 'Ver lições' };
+        } catch (e) {}
+      }
+      if (!resp) { var l = local(t); resp = { papel: 'ia', texto: l.texto, link: l.link, label: l.label }; }
+      MSGS.push(resp); guarda(); desenha(); g.disabled = false; $('#iai').focus();
+    }
+    $('#iaf').onsubmit = function (e) { e.preventDefault(); var i = $('#iai'), t = i.value; i.value = ''; envia(t); };
+    Array.prototype.forEach.call(document.querySelectorAll('.ia-q'), function (b) { b.onclick = function () { envia(b.textContent); }; });
+    $('#iax').onclick = function () { MSGS = []; guarda(); pgAssistente(); };
+  }
+
+  var R = window.NDO_ROTAS = window.NDO_ROTAS || {}; R.assistente = pgAssistente;
+  window.NDO_NAV = window.NDO_NAV || {}; window.NDO_NAV.assistente = 'assistente';
+  if (/^#assistente(\/|$)/.test(location.hash)) A.route();
+})();

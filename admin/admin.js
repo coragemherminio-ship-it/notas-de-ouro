@@ -55,15 +55,17 @@
     var aal = await sb.auth.mfa.getAuthenticatorAssuranceLevel();
     if (aal.data && aal.data.nextLevel === 'aal2' && aal.data.currentLevel !== 'aal2') { if (!(await pedeSegundoFator())) { ecraLogin(); return; } }
     var uid = s.data.session.user.id, p = await sb.from('profiles').select('nome,papel').eq('id', uid).maybeSingle();
-    if (!p.data || p.data.papel !== 'admin') { await sb.auth.signOut(); ecraLogin('Esta conta não tem acesso.'); return; }
+    if (!p.data || (p.data.papel !== 'admin' && p.data.papel !== 'moderador')) { await sb.auth.signOut(); ecraLogin('Esta conta não tem acesso.'); return; }
     E.perfil = p.data; E.email = s.data.session.user.email; E.uid = uid; E.users = null; casca();
   }
 
   /* ---------- casca ---------- */
-  var PAGS = [['painel', 'Painel', pgPainel], ['utilizadores', 'Utilizadores', pgUtilizadores], ['moderacao', 'Moderação', pgModeracao], ['planos', 'Planos', pgPlanos], ['subscricoes', 'Subscrições', pgSubs], ['pagamentos', 'Pagamentos', pgPag], ['anuncios', 'Anúncios', pgAnuncios], ['definicoes', 'Definições', pgDef], ['auditoria', 'Auditoria', pgAud], ['seguranca', 'Segurança', pgSeg], ['sistema', 'Sistema', pgSis]];
+  var PAGS = [['painel', 'Painel', pgPainel], ['utilizadores', 'Utilizadores', pgUtilizadores], ['moderacao', 'Moderação', pgModeracao], ['professores', 'Professores', pgProf], ['planos', 'Planos', pgPlanos], ['subscricoes', 'Subscrições', pgSubs], ['pagamentos', 'Pagamentos', pgPag], ['anuncios', 'Anúncios', pgAnuncios], ['definicoes', 'Definições', pgDef], ['auditoria', 'Auditoria', pgAud], ['seguranca', 'Segurança', pgSeg], ['sistema', 'Sistema', pgSis]];
+  var MOD_OK = ['moderacao', 'professores', 'seguranca'];
+  function paginas() { return E.perfil.papel === 'admin' ? PAGS : PAGS.filter(function (p) { return MOD_OK.indexOf(p[0]) >= 0; }); }
   function casca() {
-    raiz.innerHTML = '<div class="app"><nav class="lado" id="lado"><div class="marca">Notas de Ouro<br><span class="small muted">Administração</span></div>' +
-      PAGS.map(function (p) { return '<a class="it" href="#' + p[0] + '" data-p="' + p[0] + '">' + p[1] + (p[0] === 'moderacao' ? '<span class="badge" id="bdg" hidden></span>' : '') + '</a>'; }).join('') +
+    raiz.innerHTML = '<div class="app"><nav class="lado" id="lado"><div class="marca">Notas de Ouro<br><span class="small muted">' + (E.perfil.papel === 'admin' ? 'Administração' : 'Moderação') + '</span></div>' +
+      paginas().map(function (p) { return '<a class="it" href="#' + p[0] + '" data-p="' + p[0] + '">' + p[1] + (p[0] === 'moderacao' ? '<span class="badge" id="bdg" hidden></span>' : '') + '</a>'; }).join('') +
       '<div class="fim small muted">' + esc(E.perfil.nome) + '<br>' + esc(E.email) + '<br><button class="btn g sm" id="sai" style="margin-top:8px">Terminar sessão</button></div></nav>' +
       '<main class="main"><div class="topo"><button class="btn g sm menu-m" id="mm" aria-label="Menu">☰ Menu</button><h1 id="tt"></h1><span id="ac"></span></div><div id="cont"></div></main></div>';
     $('#sai').onclick = async function () { await sb.auth.signOut(); location.hash = ''; ecraLogin(); };
@@ -73,7 +75,7 @@
   async function pendentes() { var r = await sb.from('denuncias').select('id', { count: 'exact', head: true }).eq('tratada', false); var b = $('#bdg'); if (b && r.count) { b.hidden = false; b.textContent = r.count; } else if (b) b.hidden = true; }
   function vai() {
     if (!E.perfil) return;
-    var h = (location.hash || '#painel').slice(1), p = PAGS.filter(function (x) { return x[0] === h; })[0] || PAGS[0];
+    var h = (location.hash || '#painel').slice(1), p = paginas().filter(function (x) { return x[0] === h; })[0] || paginas()[0];
     $$('.lado a.it').forEach(function (a) { a.classList.toggle('on', a.dataset.p === p[0]); }); $('#lado').classList.remove('aberto');
     $('#tt').textContent = p[1]; $('#ac').innerHTML = ''; var c = $('#cont'); c.innerHTML = '<p class="muted">A carregar…</p>';
     p[2](c).catch(function (e) { c.innerHTML = '<div class="cartao">Erro: ' + esc(erro(e)) + '</div>'; });
@@ -153,6 +155,36 @@
         if (e) toast(erro(e), 1);
       };
     });
+  }
+
+
+  /* ---------- professores ---------- */
+  async function pgProf(c) {
+    var r = await sb.from('professores').select('*, profiles(nome,instrumento)').order('criado', { ascending: false }).limit(200);
+    if (r.error) { c.innerHTML = SQLAV.replace('admin2.sql', 'professores.sql'); return; }
+    var ls = r.data || [], fe = 'pendente';
+    c.innerHTML = '<div class="barra"><select id="fe"><option value="pendente">Por rever</option><option value="aprovado">Aprovados</option><option value="recusado">Recusados</option><option value="suspenso">Suspensos</option><option value="">Todos</option></select><span class="muted small" id="n"></span></div><div id="pl"></div>';
+    function lista() {
+      var f = ls.filter(function (p) { return !fe || p.estado === fe; }); $('#n').textContent = f.length + ' candidaturas';
+      $('#pl').innerHTML = f.map(function (p) {
+        var pr = p.profiles || {};
+        return '<div class="cartao"><div class="topo" style="margin-bottom:6px"><h3 style="flex:1">' + esc(pr.nome || '–') + '</h3><span class="pil ' + (p.estado === 'aprovado' ? 'ok' : p.estado === 'pendente' ? 'am' : 'er') + '">' + esc(p.estado) + '</span></div>' +
+          '<p class="small muted" style="margin:0 0 8px">' + esc((p.instrumentos || []).join(', ')) + ' · ' + esc((p.niveis || []).join(', ')) + ' · ' + esc((p.modalidade || []).join(', ')) + (p.cidade ? ' · ' + esc(p.cidade) : '') + ' · ' + dat(p.criado) + '</p>' +
+          '<p style="white-space:pre-wrap;margin:0 0 8px">' + esc(p.apresentacao) + '</p>' + (p.experiencia ? '<p class="small" style="white-space:pre-wrap;margin:0 0 8px"><b>Experiência:</b> ' + esc(p.experiencia) + '</p>' : '') +
+          '<p class="small muted" style="margin:0 0 10px">Contacto: ' + esc(p.contacto) + (p.preco_info ? ' · ' + esc(p.preco_info) : '') + (p.motivo ? ' · Motivo: ' + esc(p.motivo) : '') + '</p>' +
+          '<div class="barra" style="margin:0">' + (p.estado !== 'aprovado' ? '<button class="btn sm" data-a="aprovado" data-u="' + esc(p.user_id) + '">Aprovar</button>' : '') + (p.estado !== 'recusado' ? '<button class="btn r sm" data-a="recusado" data-u="' + esc(p.user_id) + '">Recusar</button>' : '') + (p.estado === 'aprovado' ? '<button class="btn r sm" data-a="suspenso" data-u="' + esc(p.user_id) + '">Suspender</button>' : '') + '</div></div>';
+      }).join('') || '<p class="muted">Nada por aqui.</p>';
+      $$('[data-a]', c).forEach(function (b) {
+        b.onclick = async function () {
+          var est = b.dataset.a, mo = null;
+          if (est !== 'aprovado') { mo = prompt('Motivo (o professor vê isto):'); if (!mo) return; }
+          var q = await sb.from('professores').update({ estado: est, motivo: mo }).eq('user_id', b.dataset.u);
+          if (q.error) { toast(erro(q.error), 1); return; }
+          await log('professor_' + est, b.dataset.u, { motivo: mo }); toast('Feito.'); vai();
+        };
+      });
+    }
+    $('#fe').onchange = function () { fe = this.value; lista(); }; lista();
   }
 
   /* ---------- planos ---------- */
