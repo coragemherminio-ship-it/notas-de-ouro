@@ -82,34 +82,104 @@
     view.innerHTML = '<div class="stack">' + back + '<div><span class="kicker">' + esc(TIPOS[s.tipo]) + '</span><h1 style="overflow-wrap:anywhere">' + esc(s.titulo) + '</h1><p class="small muted">' + esc(pr.nome || '') + ' · ' + esc(INS[s.instrumento]) + ' · ' + esc(NIV[s.nivel]) + ' · ' + s.duracao_min + ' min · até ' + s.max_pessoas + ' pessoas · ' + esc(hora(s.inicio)) + '</p></div>' +
       (s.descricao ? '<p class="par">' + esc(s.descricao).replace(/\n/g, '<br>') + '</p>' : '') +
       '<div id="vd" class="sala-vd" hidden></div><div id="vc" class="stack"><button class="btn full" id="ent" type="button">' + (e[0] === 'breve' ? 'Entrar (abre 10 min antes)' : 'Entrar na sala') + '</button><p id="msg" class="fb" hidden></p>' +
-      '<p class="small muted">Ao entrares, o teu navegador pede permissão para a câmara e o microfone. O vídeo é transmitido por um serviço externo de videochamadas (Daily), só durante a sala, e a Saxovyon não grava.</p></div>' +
+      '<p class="small muted">Ao entrares, o teu navegador pede permissão para a câmara e o microfone. O vídeo vai direto entre os participantes (até 4 pessoas com câmara), por isso os outros veem o teu endereço de rede. Não passa por nenhum servidor nosso e a Saxovyon não grava.</p></div>' +
       '<div class="row" style="flex-wrap:wrap">' + (dono || N.mod() ? '<button class="btn g sm" id="enc" type="button">Encerrar sala</button>' : '') + '<button class="btn g sm" id="den" type="button">Denunciar sala</button></div>' + REGRAS + '</div>';
     var msg = $('#msg');
     $('#ent').onclick = async function () {
       var b = this; b.disabled = true; aviso(msg, 'A ligar…', true);
-      var r2 = await N.sb.functions.invoke('sala-video', { body: { sala_id: id } }), d = r2.data;
-      if (r2.error && !d) { try { d = await r2.error.context.json(); } catch (x) { d = {}; } }
-      d = d || {};
-      if (!d.url) {
-        b.disabled = false;
-        var m = { indisponivel: 'As videochamadas ainda estão a ser ativadas. Volta em breve.', desligado: 'As salas estão desligadas de momento.', cedo: 'A sala só abre 10 minutos antes da hora.', encerrada: 'Esta sala foi encerrada.', terminada: 'Esta sala já terminou.', sem_acesso: 'Não tens acesso a esta sala.', suspenso: 'A tua conta está suspensa.', sessao: 'Entra na tua conta para continuar.' }[d.erro];
-        return aviso(msg, m || 'Não foi possível entrar na sala. Tenta outra vez.');
-      }
-      try { await carregaDaily(); } catch (x) { b.disabled = false; return aviso(msg, 'Não foi possível carregar o vídeo.'); }
+      var cf = await N.sb.from('config_site').select('valor').eq('chave', 'salas_ativas').maybeSingle();
+      var m0 = null;
+      if (cf.data && String(cf.data.valor) === 'false') m0 = 'As salas estão desligadas de momento.';
+      else if (s.estado !== 'aberta') m0 = 'Esta sala foi encerrada.';
+      else if (e[0] === 'terminada') m0 = 'Esta sala já terminou.';
+      else if (new Date(s.inicio).getTime() - Date.now() > 10 * 60000) m0 = 'A sala só abre 10 minutos antes da hora.';
+      if (m0) { b.disabled = false; return aviso(msg, m0); }
       $('#vc').hidden = true; var box = $('#vd'); box.hidden = false;
-      frame = window.Daily.createFrame(box, { iframeStyle: { width: '100%', height: '100%', border: '0', borderRadius: '12px' }, showLeaveButton: true, showFullscreenButton: true, lang: 'pt' });
-      frame.on('left-meeting', function () { sai(); box.hidden = true; $('#vc').hidden = false; b.disabled = false; aviso(msg, 'Saíste da sala.', true); });
-      frame.join({ url: d.url, token: d.token });
+      try {
+        frame = await entraP2P(id, box, function (texto) { frame = null; box.hidden = true; $('#vc').hidden = false; b.disabled = false; aviso(msg, texto || 'Saíste da sala.', !texto); });
+      } catch (x) {
+        sai(); box.hidden = true; $('#vc').hidden = false; b.disabled = false;
+        aviso(msg, x && x.message === 'cheia' ? 'A sala de vídeo está cheia (máximo de 4 pessoas com câmara).' : (x && x.name === 'NotAllowedError') ? 'Precisas de permitir a câmara e o microfone no navegador.' : 'Não foi possível entrar na sala. Tenta outra vez.');
+      }
     };
-    var enc = $('#enc'); if (enc) enc.onclick = async function () { if (!confirm('Encerrar a sala para todos?')) return; var q = await N.sb.from('salas').update({ estado: 'encerrada' }).eq('id', id); if (q.error) return aviso(msg, 'Não foi possível encerrar.'); sai(); location.hash = '#salas'; };
+    var enc = $('#enc'); if (enc) enc.onclick = async function () { if (!confirm('Encerrar a sala para todos?')) return; var q = await N.sb.from('salas').update({ estado: 'encerrada' }).eq('id', id); if (q.error) return aviso(msg, 'Não foi possível encerrar.'); if (frame && frame.avisaFim) frame.avisaFim(); sai(); location.hash = '#salas'; };
     $('#den').onclick = async function () { var mo = prompt('Qual é o problema com esta sala?'); if (!mo || mo.trim().length < 3) return; var q = await N.sb.from('sala_denuncias').insert({ sala: id, motivo: mo.trim().slice(0, 500) }); aviso(msg, q.error ? 'Não foi possível enviar a denúncia.' : 'Denúncia enviada. Obrigado.', !q.error); };
   }
-  var daily = null;
-  function carregaDaily() {
-    if (window.Daily && window.Daily.createFrame) return Promise.resolve();
-    if (daily) return daily;
-    daily = new Promise(function (res, rej) { var sc = document.createElement('script'); sc.src = 'js/daily.min.js?v=36'; sc.onload = function () { window.Daily && window.Daily.createFrame ? res() : rej(); }; sc.onerror = rej; document.head.appendChild(sc); });
-    return daily;
+  var STUN = { iceServers: [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }] }, MAXV = 4;
+  // Vídeo direto entre as pessoas (WebRTC). O Supabase só serve para as pessoas se encontrarem; o vídeo não passa por nenhum servidor nosso.
+  async function entraP2P(salaId, box, fim) {
+    var eu = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()).replace(/-/g, '').slice(0, 16), nome = (N.perfil && N.perfil.nome) || 'Participante';
+    var stream; try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true }, video: { width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 24 } } }); }
+    catch (er) { if (er && er.name === 'NotAllowedError') throw er; stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+    var pcs = {}, pend = {}, tiles = {}, fechado = false, t0 = Date.now(), ch = N.sb.channel('sala-' + salaId, { config: { broadcast: { self: false }, presence: { key: eu } } });
+    box.innerHTML = ''; box.className = 'sala-vd sala-p2p';
+    var grelha = document.createElement('div'); grelha.className = 'p2p-grelha'; box.appendChild(grelha);
+    var barra = document.createElement('div'); barra.className = 'p2p-barra';
+    barra.innerHTML = '<button class="btn g sm" type="button" data-a="mic">Silenciar</button><button class="btn g sm" type="button" data-a="cam">Desligar câmara</button><button class="btn sm" type="button" data-a="sai">Sair</button>';
+    box.appendChild(barra);
+    function tile(id, n, st, local) {
+      var t = tiles[id]; if (!t) { t = tiles[id] = document.createElement('div'); t.className = 'p2p-tile'; t.innerHTML = '<video autoplay playsinline></video><span class="p2p-nome"></span>'; grelha.appendChild(t); }
+      var v = t.querySelector('video'); if (st && v.srcObject !== st) v.srcObject = st; if (local) v.muted = true;
+      t.querySelector('.p2p-nome').textContent = (n || 'Participante') + (local ? ' (tu)' : ''); return t;
+    }
+    function tira(id) { if (pcs[id]) { try { pcs[id].close(); } catch (x) {} delete pcs[id]; } delete pend[id]; if (tiles[id]) { tiles[id].remove(); delete tiles[id]; } }
+    function envia(para, tipo, dados) { ch.send({ type: 'broadcast', event: 'sig', payload: { de: eu, para: para, tipo: tipo, dados: dados } }); }
+    function liga(id, n) {
+      if (pcs[id]) return pcs[id];
+      var pc = new RTCPeerConnection(STUN); pcs[id] = pc;
+      stream.getTracks().forEach(function (tr) { pc.addTrack(tr, stream); });
+      pc.onicecandidate = function (ev) { if (ev.candidate) envia(id, 'ice', ev.candidate.toJSON()); };
+      pc.ontrack = function (ev) { tile(id, n, ev.streams[0]); };
+      pc.onconnectionstatechange = function () { if (pc.connectionState === 'failed') { var t = tiles[id]; if (t) t.querySelector('.p2p-nome').textContent += ' (sem ligação: rede restritiva)'; } };
+      tile(id, n, null); return pc;
+    }
+    async function drena(id) { var pc = pcs[id]; var q = pend[id] || []; pend[id] = []; for (var i = 0; i < q.length; i++) { try { await pc.addIceCandidate(q[i]); } catch (x) {} } }
+    function nomeDe(id) { var st = ch.presenceState(), l = st[id]; return (l && l[0] && l[0].nome) || 'Participante'; }
+    ch.on('broadcast', { event: 'sig' }, async function (m) {
+      var d = m.payload; if (!d || d.para !== eu || fechado) return;
+      try {
+        if (d.tipo === 'offer') { var pc = liga(d.de, nomeDe(d.de)); await pc.setRemoteDescription(d.dados); await drena(d.de); var an = await pc.createAnswer(); await pc.setLocalDescription(an); envia(d.de, 'answer', { type: an.type, sdp: an.sdp }); }
+        else if (d.tipo === 'answer' && pcs[d.de]) { await pcs[d.de].setRemoteDescription(d.dados); await drena(d.de); }
+        else if (d.tipo === 'ice' && pcs[d.de]) { if (pcs[d.de].remoteDescription) { try { await pcs[d.de].addIceCandidate(d.dados); } catch (x) {} } else (pend[d.de] = pend[d.de] || []).push(d.dados); }
+      } catch (x) {}
+    });
+    ch.on('broadcast', { event: 'fim' }, async function () {
+      var q = await N.sb.from('salas').select('estado').eq('id', salaId).maybeSingle();
+      if (q.data && q.data.estado !== 'aberta') terminar('Esta sala foi encerrada.');
+    });
+    async function sincroniza() {
+      if (fechado) return;
+      var st = ch.presenceState(), ids = Object.keys(st);
+      var ordem = ids.map(function (k) { return { k: k, t: (st[k][0] && st[k][0].t) || 0 }; }).sort(function (a, b) { return a.t - b.t || (a.k < b.k ? -1 : 1); });
+      var pos = ordem.findIndex(function (o) { return o.k === eu; });
+      if (pos >= MAXV) { terminar('Não foi possível entrar: a sala de vídeo está cheia (máximo de 4 pessoas).'); return; }
+      ids.forEach(function (k) {
+        if (k === eu) return;
+        var n = (st[k][0] && st[k][0].nome) || 'Participante';
+        if (!pcs[k] && eu > k) { var pc = liga(k, n); pc.createOffer().then(function (o) { return pc.setLocalDescription(o).then(function () { envia(k, 'offer', { type: o.type, sdp: o.sdp }); }); }).catch(function () {}); }
+        else if (tiles[k]) tiles[k].querySelector('.p2p-nome').textContent = n;
+      });
+      Object.keys(pcs).forEach(function (k) { if (!st[k]) tira(k); });
+    }
+    ch.on('presence', { event: 'sync' }, sincroniza);
+    function terminar(texto) {
+      if (fechado) return; fechado = true;
+      Object.keys(pcs).forEach(tira); stream.getTracks().forEach(function (tr) { tr.stop(); });
+      try { ch.untrack(); N.sb.removeChannel(ch); } catch (x) {}
+      box.className = 'sala-vd'; box.innerHTML = ''; if (fim) fim(texto);
+    }
+    barra.onclick = function (ev) {
+      var b = ev.target.closest('button'); if (!b) return;
+      var a = b.dataset.a;
+      if (a === 'sai') return terminar(null);
+      var tipo = a === 'mic' ? stream.getAudioTracks() : stream.getVideoTracks();
+      if (!tipo.length) return;
+      var lig = !tipo[0].enabled; tipo.forEach(function (tr) { tr.enabled = lig; });
+      b.textContent = a === 'mic' ? (lig ? 'Silenciar' : 'Ativar microfone') : (lig ? 'Desligar câmara' : 'Ligar câmara');
+    };
+    tile(eu, nome, stream, true);
+    await new Promise(function (res, rej) { var t = setTimeout(function () { rej(new Error('tempo')); }, 15000); ch.subscribe(function (s) { if (s === 'SUBSCRIBED') { clearTimeout(t); ch.track({ nome: nome, t: t0 }).then(res); } else if (s === 'CHANNEL_ERROR' || s === 'TIMED_OUT') { clearTimeout(t); rej(new Error('canal')); } }); });
+    return { destroy: function () { terminar(null); }, avisaFim: function () { try { ch.send({ type: 'broadcast', event: 'fim', payload: {} }); } catch (x) {} } };
   }
   window.addEventListener('hashchange', function () { if (!/^#sala\//.test(location.hash)) sai(); });
 
