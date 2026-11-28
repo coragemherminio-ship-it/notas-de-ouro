@@ -276,7 +276,24 @@
     return svg(340, 256, g, 'Escala de dinâmicas de pp a ff e sinais de crescendo e diminuendo');
   }
 
-  var FIG = { violino: figViolino, arco: figArco, arcadas: figArcadas, pegada: figPegada, contacto: figContacto, braco: figBraco, postura: figPostura, sax: figSax, embocadura: figEmbocadura, montagem: figMontagem, respira: figRespira, teclado: figTeclado, duracao: figDuracao, dinamica: figDinamica };
+
+  function figQuintas() {
+    var M = ['Dó', 'Sol', 'Ré', 'Lá', 'Mi', 'Si', 'Fá♯', 'Ré♭', 'Lá♭', 'Mi♭', 'Si♭', 'Fá'];
+    var m = ['Lá', 'Mi', 'Si', 'Fá♯', 'Dó♯', 'Sol♯', 'Mi♭', 'Si♭', 'Fá', 'Dó', 'Sol', 'Ré'];
+    var N = ['0', '1♯', '2♯', '3♯', '4♯', '5♯', '6', '5♭', '4♭', '3♭', '2♭', '1♭'];
+    var g = '<text x="170" y="16" text-anchor="middle" font-weight="700">Círculo das quintas</text>';
+    g += '<circle cx="170" cy="160" r="118" fill="#F7EBC8" stroke="' + INK + '" stroke-width="1.5"/><circle cx="170" cy="160" r="80" fill="#EFDDA8" stroke="' + INK + '"/><circle cx="170" cy="160" r="42" fill="#F7EBC8" stroke="' + INK + '"/>';
+    for (var i = 0; i < 12; i++) {
+      var a = (i * 30 - 90) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+      g += '<text x="' + (170 + c * 99).toFixed(1) + '" y="' + (160 + s * 99 + 5).toFixed(1) + '" text-anchor="middle" font-size="15" font-weight="700">' + M[i] + '</text>';
+      g += '<text x="' + (170 + c * 61).toFixed(1) + '" y="' + (160 + s * 61 + 4).toFixed(1) + '" text-anchor="middle" font-size="12" fill="' + WOOD2 + '">' + m[i] + 'm</text>';
+      g += '<text x="' + (170 + c * 134).toFixed(1) + '" y="' + (160 + s * 134 + 4).toFixed(1) + '" text-anchor="middle" font-size="11" fill="' + RED + '" font-weight="700">' + N[i] + '</text>';
+    }
+    g += '<text x="170" y="156" text-anchor="middle" font-size="11">maiores</text><text x="170" y="170" text-anchor="middle" font-size="11" fill="' + WOOD2 + '">menores</text>';
+    g += cap(312, 'Cada passo no sentido dos ponteiros sobe uma quinta e acrescenta um sustenido.');
+    return svg(340, 342, g, 'Círculo das quintas com tonalidades maiores, menores e número de alterações');
+  }
+  var FIG = { quintas: figQuintas, violino: figViolino, arco: figArco, arcadas: figArcadas, pegada: figPegada, contacto: figContacto, braco: figBraco, postura: figPostura, sax: figSax, embocadura: figEmbocadura, montagem: figMontagem, respira: figRespira, teclado: figTeclado, duracao: figDuracao, dinamica: figDinamica };
   window.NDO_FIG = function (n) { try { return FIG[n] ? FIG[n]() : ''; } catch (e) { return ''; } };
 
   // ---- inserção nas lições ----
