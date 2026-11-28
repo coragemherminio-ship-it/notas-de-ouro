@@ -22,7 +22,10 @@
   window.NDO_FOTOS = FOTO;
 
   var V = C.violino, X = C.saxofone, N = 6;
+  function sobe(arr, id) { for (var i = 0; i < arr.length; i++) if (arr[i].id === id) { var l = arr.splice(i, 1)[0]; l.nivel = 0; l.titulo = l.titulo; arr.unshift(l); return; } }
+  window.NDO_PARTES = function () { sobe(V, 'vio-1-1'); sobe(X, 'sax-1-1'); };
   function antes(arr, id, b) { for (var i = 0; i < arr.length; i++) if (arr[i].id === id) { arr[i].corpo.unshift(b); return; } }
+  window.NDO_PARTES();
   antes(V, 'vio-1-1', F('vc')); antes(V, 'vio-1-1', F('vv')); antes(V, 'vio-1-1', F('vl')); antes(V, 'vio-1-3', F('arco'));
   antes(X, 'sax-1-1', F('fam')); antes(X, 'sax-1-1', F('sax')); antes(X, 'sax-1-2', F('boq'));
   function add(arr, o) { o.nivel = N; arr.push(o); }

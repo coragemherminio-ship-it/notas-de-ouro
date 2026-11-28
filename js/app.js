@@ -224,6 +224,7 @@
     var tec = CU[S.inst] || [], teo = CU.teoria || [], par = CU.partituras || [], nx = proxima();
     var aviso = ST.atual() ? '' : '<div class="tip">Cria um <a href="#profile">perfil</a> para guardares o teu progresso.</div>';
     view.innerHTML = '<div class="stack"><div><span class="kicker">Aprender</span><h1>Do zero ao profissional</h1></div>' + segInst() + aviso +
+      '<a class="card" href="#lesson/' + (S.inst === 'saxofone' ? 'sax-1-1' : 'vio-1-1') + '" style="text-decoration:none;color:inherit"><h3>' + (S.inst === 'saxofone' ? 'As partes do saxofone' : 'As partes do violino') + '</h3><span class="muted">Fotos com o nome de cada parte. Começa aqui.</span></a>' +
       '<a class="card" href="#dicionario" style="text-decoration:none;color:inherit"><h3>Dicionário de música</h3><span class="muted">Clave, compasso, nota… cada palavra explicada de forma simples.</span></a>' +
       '<details class="curso" ' + (CURSO_ABERTO === 'par' || !CURSO_ABERTO ? 'open' : '') + ' data-c="par"><summary><b>Ler partituras: do zero ao professor</b><span>' + feitasDe(par) + ' de ' + par.length + '</span></summary><p class="muted small" style="margin:6px 0">Desde nunca ter tido música até ensinar: notas, claves, valores, compassos, tons e muito mais. Tudo com som, imagens e leitura em voz alta (botão Ouvir).</p>' + listaNiveis(par) + '</details>' +
       (nx ? '<a class="btn full" href="#lesson/' + nx.id + '">Próxima lição: ' + nx.titulo + '</a>' : '') +
