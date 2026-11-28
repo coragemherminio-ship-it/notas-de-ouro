@@ -10,12 +10,11 @@
   function LK(a, x) { return { t: 'link', a: a, x: x }; }
   function FT(f, leg, cred) { return { t: 'foto', f: f, leg: leg, cred: cred }; }
   var FOTO = {
-    vl: ['img/instrumentos/violino-frente.jpg', 'Violino visto de frente. De cima para baixo: voluta, cravelhas, braço com escala, efes (as duas aberturas), cavalete, estandarte com afinadores finos e queixeira.', ''],
-    vc: ['img/instrumentos/violino-costas.jpg', 'Violino visto de trás: o fundo, e a parte de trás do braço e da voluta.', ''],
-    vv: ['img/instrumentos/violino-voluta.jpg', 'A cabeça do violino de perto: a voluta (o caracol), as quatro cravelhas e as cordas a entrar na caixa das cravelhas.', ''],
-    arco: ['Bow,_violin_(AM_1998.60.383-1).jpg', 'Um arco de violino. Repara que a vara tem uma curvatura: quando afrouxas o parafuso, a vara curva-se para a crina.', 'Foto: Museu de Auckland · Wikimedia Commons · CC BY'],
-    sax: ['img/instrumentos/sax-alto-1.jpg', 'Saxofone alto. Em cima, a boquilha com a braçadeira; depois o pescoço; o corpo com as chaves; em baixo, a campana, a abertura por onde sai o som.', ''],
-    sax2: ['img/instrumentos/sax-alto-2.jpg', 'Outro saxofone alto: repara nas chaves com círculos brancos, que carregas com os dedos.', ''],
+    vl: ['img/instrumentos/violino-frente.jpg', 'O violino visto de frente, com os nomes das partes.', ''],
+    vc: ['img/instrumentos/violino-costas.jpg', 'O violino visto de trás.', ''],
+    vv: ['img/instrumentos/violino-voluta.jpg', 'A cabeça do violino de perto.', ''],
+    arco: ['img/instrumentos/arco.jpg', 'As partes do arco. A imagem mostra um arco de contrabaixo; o do violino é mais pequeno e o talão mais fino, mas as partes são as mesmas.', ''],
+    sax: ['img/instrumentos/sax-alto.jpg', 'Saxofone alto com os nomes das partes.', ''],
     boq: ['Mouthpiece_tenor_saxophone.jpg', 'Duas boquilhas de saxofone tenor, vistas de lado.', 'Foto: Wikimedia Commons · CC BY-SA 3.0'],
     fam: ['CurvedSopranoAltoTenorSaxophone.jpg', 'Da esquerda para a direita: alto, soprano curvo e tenor. Quanto maior, mais grave.', 'Foto: Ommeh · Wikimedia Commons · domínio público']
   };
@@ -25,7 +24,7 @@
   var V = C.violino, X = C.saxofone, N = 6;
   function antes(arr, id, b) { for (var i = 0; i < arr.length; i++) if (arr[i].id === id) { arr[i].corpo.unshift(b); return; } }
   antes(V, 'vio-1-1', F('vc')); antes(V, 'vio-1-1', F('vv')); antes(V, 'vio-1-1', F('vl')); antes(V, 'vio-1-3', F('arco'));
-  antes(X, 'sax-1-1', F('fam')); antes(X, 'sax-1-1', F('sax2')); antes(X, 'sax-1-1', F('sax')); antes(X, 'sax-1-2', F('boq'));
+  antes(X, 'sax-1-1', F('fam')); antes(X, 'sax-1-1', F('sax')); antes(X, 'sax-1-2', F('boq'));
   function add(arr, o) { o.nivel = N; arr.push(o); }
 
   /* ================= VIOLINO ================= */
