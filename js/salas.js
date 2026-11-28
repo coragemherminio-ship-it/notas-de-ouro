@@ -14,6 +14,11 @@
   }
   var REGRAS = '<div class="tip small"><b>Regras das salas.</b> Respeita todos e usa linguagem adequada. Não grava nem partilhes imagens de outras pessoas sem autorização. Menores só com um adulto responsável por perto. Nunca partilhes dados pessoais, bancários nem palavras-passe. Quem não cumprir pode ser expulso e suspenso. A Saxovyon não organiza as aulas nem garante o conteúdo.</div>';
 
+  function copia(t, msg) {
+    function fb() { var i = $('#lk'); if (i) { i.focus(); i.select(); try { document.execCommand('copy'); aviso(msg, 'Ligação copiada. Cola-a numa mensagem.', true); return; } catch (x) {} } aviso(msg, 'Copia a ligação do campo acima.'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { aviso(msg, 'Ligação copiada. Cola-a numa mensagem.', true); }, fb); else fb();
+  }
+  function guardaVolta() { try { localStorage.setItem('volta', JSON.stringify({ h: location.hash, t: Date.now() })); } catch (x) {} }
   async function sou() {
     if (!N.dentro()) return { prof: false, mod: false };
     var r = await N.sb.from('professores').select('estado').eq('user_id', N.uid()).maybeSingle();
@@ -56,7 +61,7 @@
       '<label class="small" for="nv">Nível</label><select id="nv" class="inp">' + Object.keys(NIV).map(function (k) { return '<option value="' + k + '">' + NIV[k] + '</option>'; }).join('') + '</select>' +
       '<label class="small" for="ini">Começa em</label><input id="ini" type="datetime-local" class="inp" value="' + agora + '">' +
       '<label class="small" for="du">Duração (minutos)</label><select id="du" class="inp">' + [30, 45, 60, 90, 120].map(function (m) { return '<option' + (m === 60 ? ' selected' : '') + '>' + m + '</option>'; }).join('') + '</select>' +
-      '<label class="small" for="mx">Máximo de pessoas</label><select id="mx" class="inp">' + [4, 8, 12, 25].map(function (m) { return '<option' + (m === 8 ? ' selected' : '') + '>' + m + '</option>'; }).join('') + '</select>' +
+      '<label class="small" for="mx">Máximo de pessoas</label><select id="mx" class="inp">' + [2, 3, 4].map(function (m) { return '<option' + (m === 4 ? ' selected' : '') + '>' + m + '</option>'; }).join('') + [8, 12, 25].map(function (m) { return '<option value="' + m + '" disabled>' + m + ' (brevemente)</option>'; }).join('') + '</select>' +
       '<label class="chk"><input type="checkbox" id="ok"><span>Aceito as regras das salas e sou responsável pelo bom ambiente da minha sala.</span></label><button class="btn full" id="go" type="submit">Criar sala</button><p id="msg" class="fb" hidden></p></form>' + REGRAS + '</div>';
     $('#f').onsubmit = async function (ev) {
       ev.preventDefault(); var msg = $('#msg'), t = $('#tt').value.trim();
@@ -75,14 +80,15 @@
   async function pgSala(p) {
     await N.espera; sai();
     var id = p[1], back = '<a class="back" href="#salas">‹ Salas</a>';
-    if (!N.dentro()) { view.innerHTML = '<div class="stack">' + back + precisa('Para entrares na sala') + '</div>'; return; }
+    if (!N.dentro()) { guardaVolta(); view.innerHTML = '<div class="stack">' + back + precisa('Para entrares nesta sala') + '</div>'; return; }
     var r = await N.sb.from('salas').select('*, profiles(nome,avatar)').eq('id', id).maybeSingle(), s = r.data;
     if (!s) { view.innerHTML = '<div class="stack">' + back + '<div class="soon">Sala não encontrada, ou não tens acesso.</div></div>'; return; }
-    var e = estado(s), dono = s.dono === N.uid(), pr = s.profiles || {};
+    var e = estado(s), dono = s.dono === N.uid(), pr = s.profiles || {}, link = location.origin + location.pathname.replace(/index\.html$/, '') + '#sala/' + id, conv = (pr.nome || 'Um amigo') + ' convida-te para a sala "' + s.titulo + '" na Saxovyon (' + hora(s.inicio) + '). Entra aqui: ' + link;
     view.innerHTML = '<div class="stack">' + back + '<div><span class="kicker">' + esc(TIPOS[s.tipo]) + '</span><h1 style="overflow-wrap:anywhere">' + esc(s.titulo) + '</h1><p class="small muted">' + esc(pr.nome || '') + ' · ' + esc(INS[s.instrumento]) + ' · ' + esc(NIV[s.nivel]) + ' · ' + s.duracao_min + ' min · até ' + s.max_pessoas + ' pessoas · ' + esc(hora(s.inicio)) + '</p></div>' +
       (s.descricao ? '<p class="par">' + esc(s.descricao).replace(/\n/g, '<br>') + '</p>' : '') +
       '<div id="vd" class="sala-vd" hidden></div><div id="vc" class="stack"><button class="btn full" id="ent" type="button">' + (e[0] === 'breve' ? 'Entrar (abre 10 min antes)' : 'Entrar na sala') + '</button><p id="msg" class="fb" hidden></p>' +
-      '<p class="small muted">Ao entrares, o teu navegador pede permissão para a câmara e o microfone. O vídeo vai direto entre os participantes (até 4 pessoas com câmara), por isso os outros veem o teu endereço de rede. Não passa por nenhum servidor nosso e a Saxovyon não grava.</p></div>' +
+      '<p class="small muted">Ao entrares, o teu navegador pede permissão para a câmara e o microfone. O vídeo vai direto entre os participantes (até 4 pessoas), por isso os outros veem o teu endereço de rede. Não passa por nenhum servidor nosso e a Saxovyon não grava.</p></div>' +
+      '<div class="stack" id="conv"><h3 style="margin:0">Convidar para esta sala</h3><input id="lk" class="inp" readonly value="' + esc(link) + '" aria-label="Ligação da sala"><div class="row" style="flex-wrap:wrap"><button class="btn sm" id="par" type="button">Partilhar convite</button><button class="btn g sm" id="cop" type="button">Copiar ligação</button><a class="btn g sm" id="wa" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(conv) + '">WhatsApp</a><a class="btn g sm" href="mailto:?subject=' + encodeURIComponent('Convite para a sala ' + s.titulo) + '&body=' + encodeURIComponent(conv) + '">Email</a></div><p class="small muted">Quem receber a ligação precisa de ter conta na Saxovyon (é grátis). Depois de entrar, volta logo a esta sala.</p></div>' +
       '<div class="row" style="flex-wrap:wrap">' + (dono || N.mod() ? '<button class="btn g sm" id="enc" type="button">Encerrar sala</button>' : '') + '<button class="btn g sm" id="den" type="button">Denunciar sala</button></div>' + REGRAS + '</div>';
     var msg = $('#msg');
     $('#ent').onclick = async function () {
@@ -96,18 +102,24 @@
       if (m0) { b.disabled = false; return aviso(msg, m0); }
       $('#vc').hidden = true; var box = $('#vd'); box.hidden = false;
       try {
-        frame = await entraP2P(id, box, function (texto) { frame = null; box.hidden = true; $('#vc').hidden = false; b.disabled = false; aviso(msg, texto || 'Saíste da sala.', !texto); });
+        frame = await entraP2P(id, box, function (texto) { frame = null; box.hidden = true; $('#vc').hidden = false; b.disabled = false; aviso(msg, texto || 'Saíste da sala.', !texto); }, s.max_pessoas);
       } catch (x) {
         sai(); box.hidden = true; $('#vc').hidden = false; b.disabled = false;
-        aviso(msg, x && x.message === 'cheia' ? 'A sala de vídeo está cheia (máximo de 4 pessoas com câmara).' : (x && x.name === 'NotAllowedError') ? 'Precisas de permitir a câmara e o microfone no navegador.' : 'Não foi possível entrar na sala. Tenta outra vez.');
+        aviso(msg, x && x.message === 'cheia' ? 'A sala está cheia.' : (x && x.name === 'NotAllowedError') ? 'Precisas de permitir a câmara e o microfone no navegador.' : 'Não foi possível entrar na sala. Tenta outra vez.');
       }
     };
+    var par = $('#par'); if (par) par.onclick = async function () {
+      var d = { title: 'Sala ' + s.titulo + ' · Saxovyon', text: (pr.nome || 'Um amigo') + ' convida-te para a sala "' + s.titulo + '" na Saxovyon (' + hora(s.inicio) + ').', url: link };
+      if (navigator.share) { try { await navigator.share(d); } catch (x) {} } else { copia(link, msg); }
+    };
+    var cop = $('#cop'); if (cop) cop.onclick = function () { copia(link, msg); };
     var enc = $('#enc'); if (enc) enc.onclick = async function () { if (!confirm('Encerrar a sala para todos?')) return; var q = await N.sb.from('salas').update({ estado: 'encerrada' }).eq('id', id); if (q.error) return aviso(msg, 'Não foi possível encerrar.'); if (frame && frame.avisaFim) frame.avisaFim(); sai(); location.hash = '#salas'; };
     $('#den').onclick = async function () { var mo = prompt('Qual é o problema com esta sala?'); if (!mo || mo.trim().length < 3) return; var q = await N.sb.from('sala_denuncias').insert({ sala: id, motivo: mo.trim().slice(0, 500) }); aviso(msg, q.error ? 'Não foi possível enviar a denúncia.' : 'Denúncia enviada. Obrigado.', !q.error); };
   }
   var STUN = { iceServers: [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }] }, MAXV = 4;
   // Vídeo direto entre as pessoas (WebRTC). O Supabase só serve para as pessoas se encontrarem; o vídeo não passa por nenhum servidor nosso.
-  async function entraP2P(salaId, box, fim) {
+  async function entraP2P(salaId, box, fim, maxp) {
+    var CAP = Math.max(2, Math.min(MAXV, maxp || MAXV));
     var eu = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()).replace(/-/g, '').slice(0, 16), nome = (N.perfil && N.perfil.nome) || 'Participante';
     var stream; try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true }, video: { width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 24 } } }); }
     catch (er) { if (er && er.name === 'NotAllowedError') throw er; stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
@@ -152,7 +164,7 @@
       var st = ch.presenceState(), ids = Object.keys(st);
       var ordem = ids.map(function (k) { return { k: k, t: (st[k][0] && st[k][0].t) || 0 }; }).sort(function (a, b) { return a.t - b.t || (a.k < b.k ? -1 : 1); });
       var pos = ordem.findIndex(function (o) { return o.k === eu; });
-      if (pos >= MAXV) { terminar('Não foi possível entrar: a sala de vídeo está cheia (máximo de 4 pessoas).'); return; }
+      if (pos >= CAP) { terminar('Não foi possível entrar: a sala está cheia (máximo de ' + CAP + ' pessoas).'); return; }
       ids.forEach(function (k) {
         if (k === eu) return;
         var n = (st[k][0] && st[k][0].nome) || 'Participante';

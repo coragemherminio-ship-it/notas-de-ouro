@@ -33,9 +33,13 @@
 
   // ---------- entrar / criar conta ----------
   var modo = 'entrar';
+  function volta() {
+    try { var v = JSON.parse(localStorage.getItem('volta') || 'null'); localStorage.removeItem('volta'); if (v && /^#sala\/[0-9a-f-]{36}$/.test(v.h) && Date.now() - v.t < 7200000) return v.h; } catch (e) {}
+    return null;
+  }
   async function pgEntrar() {
     await N.espera;
-    if (N.dentro()) { location.hash = '#profile'; return; }
+    if (N.dentro()) { location.hash = volta() || '#profile'; return; }
     var cria = modo === 'criar';
     view.innerHTML = '<div class="stack"><div><span class="kicker">Conta</span><h1>' + (cria ? 'Criar conta' : 'Entrar') + '</h1></div>' +
       '<div class="seg sm" role="group"><button data-m="entrar" aria-pressed="' + !cria + '">Entrar</button><button data-m="criar" aria-pressed="' + cria + '">Criar conta</button></div>' +
@@ -65,7 +69,7 @@
           var r = await N.registar(em, pw, nm, $('#in').value);
           if (r.precisaConta !== false && r.precisaConfirmar) { aviso(msg, 'Conta criada. Enviámos uma mensagem para ' + em + '. Abre-a e toca na ligação para confirmar. Verifica também o spam.', true); b.disabled = false; return; }
         } else await N.entrar(em, pw);
-        location.hash = '#profile';
+        location.hash = volta() || '#profile';
       } catch (e) { aviso(msg, N.msg(e)); b.disabled = false; }
     };
     var esq = $('#esq');
@@ -332,5 +336,5 @@
   };
   var h0 = (location.hash || '').replace('#', '').split('/')[0];
   if (R[h0]) A.route();
-  N.aoMudar(function () { var h = (location.hash || '').replace('#', '').split('/')[0]; if (h === 'entrar' || h === 'profile' || h === 'home' || h === '') A.route(); });
+  N.aoMudar(function () { var h = (location.hash || '').replace('#', '').split('/')[0]; if (N.dentro() && (h === '' || h === 'home' || h === 'profile') && (function () { try { return localStorage.getItem('volta'); } catch (x) { return null; } })()) { var vv = volta(); if (vv) { location.hash = vv; return; } } if (h === 'entrar' || h === 'profile' || h === 'home' || h === '') A.route(); });
 })();
