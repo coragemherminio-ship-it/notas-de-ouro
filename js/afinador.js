@@ -71,8 +71,12 @@
     if (!T.an) return;
     T.an.getFloatTimeDomainData(T.buf);
     var I = INSTS[C.inst], now = Date.now();
-    var r = P.yin(T.buf, T.ctx.sampleRate, { fmin: I.fmin, fmax: I.fmax });
-    if (r && r.prob > 0.9) { T.hist.push(r.freq); if (T.hist.length > 5) T.hist.shift(); T.last = now; }
+    var r = P.yin(T.buf, T.ctx.sampleRate, { fmin: I.fmin, fmax: I.fmax, minRms: 0.003 });
+    var rms = 0, k; for (k = 0; k < T.buf.length; k += 4) rms += T.buf[k] * T.buf[k]; rms = Math.sqrt(rms / (T.buf.length / 4));
+    var nv = $('#tnivel'); if (nv) nv.style.width = Math.min(100, rms * 600) + '%';
+    if (rms > 0.003) T.semSom = 0; else T.semSom = (T.semSom || 0) + 1;
+    if (T.semSom > 60 && $('#tstatus') && T.cents === null) estado(tr('Não ouço som. Aproxima o instrumento do microfone.'), 'idle');
+    if (r && r.prob > 0.82) { T.hist.push(r.freq); if (T.hist.length > 5) T.hist.shift(); T.last = now; }
     else if (now - T.last > 600) T.hist = [];
     var f = T.hist.length >= 2 ? mediana(T.hist) : null;
     leitura(f);
@@ -91,7 +95,7 @@
     if (f === null) {
       T.cents = null; big.textContent = '–'; big.className = 'tn off'; sub.textContent = ''; hzv.textContent = ''; box.textContent = '—'; alt.textContent = '';
       $$('.cordas button').forEach(function (b) { b.classList.remove('hit'); });
-      estado(tr('Toca uma nota e eu ouço…'), 'idle'); return;
+      if (!(T.semSom > 60)) estado(tr('A ouvir… toca uma nota.'), 'idle'); return;
     }
     var m = alvoMidi(f), alvoF = freqDe(m), c = 1200 * Math.log2(f / alvoF);
     T.cents = c; T.alvo = Math.max(-50, Math.min(50, c));
@@ -261,11 +265,12 @@
       '<div class="seg four" role="group" aria-label="' + tr('Instrumento') + '">' + ['violino', 'alto', 'tenor', 'cromatico'].map(function (k) { return '<button data-ai="' + k + '" aria-pressed="' + (C.inst === k) + '">' + tr(INSTS[k].n) + '</button>'; }).join('') + '</div>' +
       '<div class="tbar"><button type="button" id="mic" class="tbtn mic"></button><button type="button" id="rec" class="tbtn rec" aria-label="REC"></button>' +
       '<button type="button" id="fork" class="tbtn fork" aria-pressed="false" aria-label="' + tr('Ouvir a nota') + '"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3v8a4 4 0 0 0 8 0V3M12 15v6"/><path d="M4 7c-1 2-1 4 0 6M20 7c1 2 1 4 0 6" opacity=".6"/></svg></button></div>' +
+      '<div class="status idle" id="tstatus" role="status" aria-live="polite">' + tr('Carrega em Ouvir e toca uma nota.') + '</div><div class="nivel" aria-hidden="true"><i id="tnivel"></i></div>' +
       '<div class="tmet"><span data-i18n-skip>♩ = <b id="bpmv">' + M.bpm + '</b></span><button type="button" id="mmenos" aria-label="−">−</button><button type="button" id="mplay" aria-label="' + tr('Metrónomo') + '">▶</button><button type="button" id="mmais" aria-label="+">+</button></div>' +
       '<div class="tcard" data-i18n-skip><div class="thead"><span>A4 = <button type="button" id="rmenos" aria-label="−">−</button><b id="refv">' + C.ref + '</b> Hz<button type="button" id="rmais" aria-label="+">+</button></span><span id="talvo" class="talvo"></span></div>' +
       '<div class="gwrap">' + gaugeSvg() + '<div class="tcents" id="tcents">—</div></div>' +
       '<div class="tn off" id="tn">–</div><div class="ts" id="ts"></div><div class="thz" id="thz"></div></div>' +
-      '<div class="status idle" id="tstatus" role="status" aria-live="polite">' + tr('Carrega em Ouvir e toca uma nota.') + '</div>';
+      '';
     if (C.inst === 'violino') h += '<div class="cordas" data-i18n-skip>' + CORDAS.map(function (c, i) { return '<button type="button" data-c="' + i + '" aria-pressed="' + (C.lock === i) + '"><b>' + nome(c.m) + '</b><small>' + letra(c.m) + '</small></button>'; }).join('') + '</div><p class="muted sm">' + tr('Toca numa corda para afinar só essa.') + '</p>';
     else if (C.inst !== 'cromatico') h += '<div class="tip">' + tr('Afinação do saxofone: toca') + ' <b data-i18n-skip>' + nome((C.inst === 'alto' ? 58 + 9 : 58 + 14)) + '</b> ' + tr('no teu saxofone. Deve soar Si♭ (A4 ajustado acima). Se estiver baixo, empurra a boquilha para dentro; se estiver alto, puxa-a para fora.') + '</div>';
     h += '<div id="micerr" class="note-err" hidden role="alert"></div>' +

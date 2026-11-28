@@ -355,3 +355,5 @@ a{color:var(--accent)}
 .nv{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;border-radius:50%;font-weight:700;color:#1a1205;background:#8FD3A0}
 .nv.n2{background:#C9E08F}.nv.n3{background:#E9C976}.nv.n4{background:#F2A36B}.nv.n5{background:#EE7B6E}
 .comp.tema{padding:12px 14px}
+
+.nivel{height:8px;border-radius:6px;background:#241A0F;overflow:hidden}.nivel i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8FD3A0,#E9C976);transition:width .08s}
