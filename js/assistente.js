@@ -20,11 +20,15 @@
     [/pauta|ler|clave|solfej|partitura|ler m[uú]sica/, 'Ler pauta: aprende primeiro as cinco linhas (Mi Sol Si Ré Fá) e os quatro espaços (Fá Lá Dó Mi) na clave de Sol. Lê uma nota de cada vez, diz o nome em voz alta e só depois toca.', '#learn', 'Ir para as lições'],
     [/estudar|praticar|rotina|quanto tempo|treino|como estudo/, 'Rotina simples de 20 minutos: 5 de afinação e notas longas, 5 de escalas, 7 de uma música lenta por partes, 3 para tocar a música inteira. Todos os dias, melhor do que muito num dia só. Marca a prática na app para veres a sequência.', '#learn', 'Ver a próxima lição'],
     [/m[uú]sica|obra|pe[cç]a|tocar|repert[oó]rio|compositor|bach|vivaldi|mozart/, 'Para tocar peças de grandes compositores de domínio público, vai às Obras completas: estão por nível e podes aprender por partes, com acompanhamento.', '#obras', 'Ver obras completas'],
+    [/harmon|acorde|tonalidade|cad[eê]ncia|modo|intervalo/, 'Harmonia em resumo: um acorde são 3 ou mais notas tocadas juntas (a tríade maior é 1.ª, 3.ª maior e 5.ª). Numa tonalidade, os acordes principais são o I, o IV e o V, e muitas músicas vivem só neles. Um intervalo é a distância entre duas notas (3.ª, 5.ª, oitava…). Experimenta no misturador: escolhe uma tonalidade e ouve os acordes por baixo da tua melodia.', '#mix', 'Abrir o misturador'],
+    [/hist[oó]ria|quem foi|barroco|cl[aá]ssic|rom[aâ]ntic|bach|vivaldi|mozart|beethoven|paganini|compositor/, 'Os grandes compositores estão na Biblioteca, com retrato, obras importantes e partituras de domínio público: Bach e Vivaldi (barroco), Mozart e Beethoven (clássico), Paganini e Brahms (romântico). Diz-me qual te interessa e conto-te a história e o que tocar primeiro.', '#biblioteca', 'Ver compositores'],
+    [/compor|compos|improvis|melodia pr[oó]pria/, 'Para compor: escolhe uma tonalidade, inventa um motivo de 4 compassos, repete-o com uma pequena variação e termina numa nota de repouso (a 1.ª nota da escala). No Estúdio de composição podes escrever e ouvir a tua pauta.', '#estudio', 'Abrir o estúdio'],
+    [/ouvido|solfejo|intona|cantar/, 'Treino de ouvido: canta cada nota antes de a tocar, aprende a reconhecer o intervalo de 5.ª (início de "Brilha, brilha, estrelinha") e a de 3.ª, e confere sempre com o afinador. 5 minutos por dia chegam.', '#tuner', 'Abrir o afinador'],
     [/professor|aulas|escola|humano/, 'Um professor humano corrige o que eu não vejo, como a postura e o arco ao vivo. Na zona de Professores podes encontrar quem dê aulas online ou presenciais.', '#professores', 'Ver professores']
   ];
   function local(p) {
     for (var i = 0; i < GUIA.length; i++) if (GUIA[i][0].test(p.toLowerCase())) return { texto: GUIA[i][1], link: GUIA[i][2], label: GUIA[i][3] };
-    return { texto: 'Posso ajudar com afinação, postura, arco, onde fica cada nota, ritmo, escalas, respiração do saxofone, rotina de estudo e escolha de músicas. Diz-me o que queres melhorar e o teu instrumento.', link: '#learn', label: 'Ver as lições' };
+    return { texto: 'Posso ajudar com música em geral: violino, saxofone, teoria, leitura de pauta, ritmo, harmonia, compositores, composição, ouvido e rotina de estudo. Para respostas a qualquer pergunta, o Professor completo precisa de ligação ao servidor. Diz-me o que queres aprender.', link: '#learn', label: 'Ver as lições' };
   }
 
   function bolha(m) {
@@ -36,11 +40,11 @@
   async function pgAssistente() {
     await N.espera;
     var p = ST.atual(), ins = (p && p.inst) || 'violino', niv = (p && p.nivel) != null ? p.nivel : '';
-    if (!MSGS.length) MSGS.push({ papel: 'ia', texto: 'Olá! Sou o Professor da Notas de Ouro, uma inteligência artificial. Pergunta-me o que quiseres sobre ' + (ins === 'saxofone' ? 'saxofone' : 'violino') + ': técnica, notas, ritmo ou como estudar. Um professor humano ajuda no que eu não consigo ver, como a postura ao vivo.' });
+    if (!MSGS.length) MSGS.push({ papel: 'ia', texto: 'Olá! Sou o Professor da Notas de Ouro, uma inteligência artificial. Sei de música em geral: violino, saxofone, teoria, leitura de pauta, ritmo, harmonia, história, compositores, composição, ouvido e como estudar. Pergunta-me o que quiseres. Um professor humano ajuda no que eu não consigo ver, como a postura ao vivo.' });
     view.innerHTML = '<div class="stack"><a class="back" href="#learn">‹ Aprender</a><div><span class="kicker">Professor IA</span><h1>Pergunta ao Professor</h1></div>' +
       (N.dentro && N.dentro() ? '' : '<div class="tip">Para conversar livremente com o Professor, <a href="#entrar">entra ou cria conta</a>. Sem conta tens respostas guiadas.</div>') +
       '<div id="iac" class="ia-chat" aria-live="polite"></div><form id="iaf" class="row"><input id="iai" class="inp" maxlength="500" placeholder="Escreve a tua pergunta…" aria-label="Pergunta" autocomplete="off"><button class="btn" type="submit" id="iag">Enviar</button></form>' +
-      '<div class="row" style="flex-wrap:wrap">' + ['Como afino?', 'Como seguro o arco?', 'Onde fica o Lá?', 'Como estudo 20 minutos?'].map(function (q) { return '<button type="button" class="btn g sm ia-q">' + q + '</button>'; }).join('') + '</div>' +
+      '<div class="row" style="flex-wrap:wrap">' + ['Como afino?', 'Como respiro no saxofone?', 'O que são acordes?', 'Quem foi Bach?', 'Como estudo 20 minutos?'].map(function (q) { return '<button type="button" class="btn g sm ia-q">' + q + '</button>'; }).join('') + '</div>' +
       '<p class="small muted">Sou uma IA e posso errar. Em caso de dor, pára e fala com um profissional. <a href="#professores">Procurar um professor</a></p><button class="btn g sm" id="iax" type="button">Nova conversa</button></div>';
     desenha();
     async function envia(t) {
