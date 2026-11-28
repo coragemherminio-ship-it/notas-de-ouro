@@ -201,9 +201,10 @@
   }
   function listaNiveis(arr) {
     var h = '';
-    for (var n = 1; n <= 5; n++) {
+    for (var n = 0; n <= 5; n++) {
       var ls_ = arr.filter(function (l) { return l.nivel === n; });
-      h += '<h3 class="nivelh">Nível ' + n + ' · ' + NIVEIS[n - 1] + '</h3>';
+      if (n === 0 && !ls_.length) continue;
+      h += '<h3 class="nivelh">Nível ' + n + ' · ' + (n === 0 ? 'Iniciação' : NIVEIS[n - 1]) + '</h3>';
       if (!ls_.length) { h += '<a class="lesson" href="#songs"><span class="t"><b>Estudos de nível ' + n + '</b><span>Partituras para tocar em Músicas › Exercícios</span></span></a>'; continue; }
       h += ls_.map(function (l) {
         var f = ST.feita(l.id);
