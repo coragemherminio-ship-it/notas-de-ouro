@@ -297,7 +297,7 @@
       else if (b.t === 'dedos') h += blocoDedos(b.notas);
       else if (b.t === 'cordas') h += blocoCordas(b.corda);
       else if (b.t === 'html') h += b.x;
-      else if (b.t === 'foto') h += '<figure class="fig foto"><img loading="lazy" referrerpolicy="no-referrer" alt="' + (b.leg || '').replace(/"/g, '') + '" src="https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(b.f) + '?width=900" onerror="var f=this.closest(\'figure\');if(f)f.remove()">' + (b.leg ? '<figcaption>' + b.leg + '</figcaption>' : '') + (b.cred ? '<div class="cred">' + b.cred + '</div>' : '') + '</figure>';
+      else if (b.t === 'foto') h += '<figure class="fig foto"><img loading="lazy" referrerpolicy="no-referrer" alt="' + (b.leg || '').replace(/"/g, '') + '" src="' + (b.f.indexOf('img/') === 0 ? b.f : 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(b.f) + '?width=900') + '" onerror="var f=this.closest(\'figure\');if(f)f.remove()">' + (b.leg ? '<figcaption>' + b.leg + '</figcaption>' : '') + (b.cred ? '<div class="cred">' + b.cred + '</div>' : '') + '</figure>';
       else if (b.t === 'sim') h += '<div class="simg">' + b.x.map(simCelula).join('') + '</div>';
     });
     var yq = encodeURIComponent((r.curso === 'partituras' ? 'ler partituras ' : r.curso === 'teoria' ? 'teoria musical ' : (r.curso === 'violino' ? 'violino ' : 'saxofone ')) + l.titulo + ' aula iniciante');
