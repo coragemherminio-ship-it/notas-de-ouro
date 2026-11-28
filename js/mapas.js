@@ -58,7 +58,7 @@
     });
     // notas soltas (acima da pestana)
     CORDAS_G.forEach(function (c, i) {
-      g += '<g class="vnb" data-m="' + c.base + '" tabindex="0" role="button" aria-label="Corda ' + c.n + ' solta"><circle cx="' + xs(i, Y0) + '" cy="52" r="10" fill="#fff" stroke="#C9A24B" stroke-width="2"/><text x="' + xs(i, Y0) + '" y="56" text-anchor="middle" font-size="9" font-weight="700" fill="#1A1207">solta</text></g>';
+      g += '<g class="vnb" data-i="' + i + '" data-sm="0" data-m="' + c.base + '" tabindex="0" role="button" aria-label="Corda ' + c.n + ' solta"><circle cx="' + xs(i, Y0) + '" cy="52" r="10" fill="#fff" stroke="#C9A24B" stroke-width="2"/><text x="' + xs(i, Y0) + '" y="56" text-anchor="middle" font-size="9" font-weight="700" fill="#1A1207">solta</text></g>';
     });
     // linhas-guia por dedo + rótulos à esquerda
     dd.forEach(function (d) {
@@ -70,7 +70,7 @@
     // bolinhas das notas
     function bola(i, sm, cor, txt, tc, ghost) {
       var y = yy(sm), x = xs(i, y), m = CORDAS_G[i].base + sm;
-      return '<g class="vnb' + (ghost ? ' gh' : '') + '" data-m="' + m + '" tabindex="0" role="button" aria-label="Corda ' + CORDAS_G[i].n + ', nota ' + nome(m) + '"><circle cx="' + x + '" cy="' + y + '" r="' + (ghost ? 10 : 12) + '" fill="' + (ghost ? 'none' : cor) + '" stroke="' + cor + '" stroke-width="' + (ghost ? 2 : 1) + '"' + (ghost ? ' stroke-dasharray="3 2"' : '') + '/><text x="' + x + '" y="' + (y + 4) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="' + (ghost ? '#fff' : tc) + '">' + nome(m) + '</text></g>';
+      return '<g class="vnb' + (ghost ? ' gh' : '') + '" data-i="' + i + '" data-sm="' + sm + '" data-m="' + m + '" tabindex="0" role="button" aria-label="Corda ' + CORDAS_G[i].n + ', nota ' + nome(m) + '"><circle cx="' + x + '" cy="' + y + '" r="' + (ghost ? 10 : 12) + '" fill="' + (ghost ? 'none' : cor) + '" stroke="' + cor + '" stroke-width="' + (ghost ? 2 : 1) + '"' + (ghost ? ' stroke-dasharray="3 2"' : '') + '/><text x="' + x + '" y="' + (y + 4) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="' + (ghost ? '#fff' : tc) + '">' + nome(m) + '</text></g>';
     }
     for (var i = 0; i < 4; i++) {
       dd.forEach(function (d) { g += bola(i, d[1], d[2], d[0], d[4]); });
@@ -83,12 +83,23 @@
     return '<svg viewBox="0 0 380 ' + (yEnd + 30) + '" width="100%" style="max-width:480px;display:block;margin:0 auto" role="img" aria-label="Régua do violino com a posição dos dedos e das notas">' + g + '</svg>';
   }
   var CORDAS_G;
+  var VESC = {
+    sol: { n: 'Sol maior', s: [[0, 0], [0, 2], [0, 4], [0, 5], [1, 0], [1, 2], [1, 4], [1, 5], [1, 4], [1, 2], [1, 0], [0, 5], [0, 4], [0, 2], [0, 0]] },
+    re: { n: 'Ré maior', s: [[1, 0], [1, 2], [1, 4], [1, 5], [2, 0], [2, 2], [2, 4], [2, 5], [2, 4], [2, 2], [2, 0], [1, 5], [1, 4], [1, 2], [1, 0]] },
+    la: { n: 'Lá maior', s: [[2, 0], [2, 2], [2, 4], [2, 5], [3, 0], [3, 2], [3, 4], [3, 5], [3, 4], [3, 2], [3, 0], [2, 5], [2, 4], [2, 2], [2, 0]] },
+    do: { n: 'Dó maior', s: [[0, 5], [1, 0], [1, 2], [1, 3], [1, 5], [2, 0], [2, 2], [2, 3], [2, 2], [2, 0], [1, 5], [1, 3], [1, 2], [1, 0], [0, 5]] },
+    mim: { n: 'Mi menor (natural)', s: [[1, 2], [1, 4], [1, 5], [2, 0], [2, 2], [2, 3], [2, 5], [3, 0], [2, 5], [2, 3], [2, 2], [2, 0], [1, 5], [1, 4], [1, 2]] }
+  };
   var VIO_SEL = null;
   function pgViolino(caixa) {
     var h = '<div class="card"><h3>Onde pôr os dedos na régua</h3><p class="muted small" style="margin:0 0 8px">Desenho à escala, visto de frente com o violino na vertical: a pestana (onde as cordas começam) em cima, o cavalete em baixo. Da esquerda para a direita: Sol, Ré, Lá, Mi. Cada bolinha é um dedo da mão esquerda e mostra a nota que sai. Toca numa bolinha para ouvir.</p><div id="vreg">' + reguaViolino(false) + '</div>' +
       '<div class="small muted" style="margin:10px 0 4px">Posição da mão (a mão desliza pelo braço):</div><div class="chips" id="vpos" style="flex-wrap:wrap">' + [1, 2, 3, 4, 5, 6, 7].map(function (n) { return '<button class="chip' + (n === 1 ? ' on' : '') + '" data-p="' + n + '">' + n + '.ª</button>'; }).join('') + '</div><p class="muted small" id="vposd" style="margin:6px 0 0">1.ª posição: a mão perto da pestana (voluta). O 1.º dedo toca um tom acima da corda solta.</p>' +
       '<label class="chip" id="valtl" style="margin:10px 0 0;display:inline-flex;gap:8px"><input type="checkbox" id="valt"> Mostrar também o 2.º dedo baixo e o 3.º alto</label>' +
       '<ul class="lista small" style="margin-top:10px"><li><b>Quanto mais perto da pestana</b>, mais afastados ficam os dedos; quanto mais para baixo, mais juntos.</li><li>O 1.º e o 2.º dedos ficam afastados (um tom); o 2.º e o 3.º ficam juntos (meio-tom); o 3.º e o 4.º ficam afastados.</li><li>Carrega com a <b>ponta</b> do dedo, curvado, mesmo ao lado da marca (do lado da pestana, a bolinha é o centro do dedo).</li><li>O 4.º dedo dá a mesma nota da corda solta seguinte.</li></ul></div>' +
+      '<div class="card"><h3>Escala animada</h3><p class="muted small" style="margin:0 0 8px">Vê, nota a nota, onde cai cada dedo e ouve a escala. Escolhe uma escala e carrega em Ver e ouvir.</p>' +
+      '<select id="vesc" class="mxsel">' + Object.keys(VESC).map(function (k) { return '<option value="' + k + '">' + VESC[k].n + '</option>'; }).join('') + '</select>' +
+      '<div id="vleg" class="animleg">Carrega em "Ver e ouvir".</div><div id="vreg2">' + reguaViolino(true, 1) + '</div>' +
+      '<div class="mxrow"><button class="btn gold" id="vplay">▶ Ver e ouvir</button><label class="small muted" style="display:flex;align-items:center;gap:8px">Mais devagar<input type="range" id="vvel" min="500" max="1800" step="100" value="1100" style="width:110px">Mais depressa</label></div></div>' +
       '<div class="card"><h3>As 4 cordas do violino</h3><p class="muted small" style="margin:0 0 8px">Da mais aguda (Mi, em cima) para a mais grave (Sol, em baixo), como se vê com o violino ao colo. Toca numa nota para a ouvir. O número é o dedo da mão esquerda: 1 indicador, 2 médio, 3 anelar, 4 mindinho.</p>' +
       '<div class="vmap" role="table" aria-label="Notas do violino na primeira posição">' +
       '<div class="vh"></div>' + COLS.map(function (c) { return '<div class="vh">' + (c[0] === 'ao ar' ? 'solta' : 'dedo ' + c[0]) + '</div>'; }).join('');
@@ -106,6 +117,24 @@
       '<div class="card"><h3>Dicas para o primeiro dia</h3><ul class="lista"><li>Cada corda tem o seu nome e o seu som: Sol (grave), Ré, Lá, Mi (agudo).</li><li>O dedo 1 está sempre um tom acima da corda solta; o dedo 4 dá a mesma nota que a corda de cima, solta.</li><li>As marcas que se colam no braço (fitas) ajudam no início; tira-as quando o ouvido já souber.</li></ul></div>';
     caixa.innerHTML = h;
     function ligaReg() { $$('.vnb', caixa).forEach(function (b) { var f = function () { ouvir('violino', +b.dataset.m); }; b.onclick = f; b.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }; }); }
+    var tmV = null;
+    function pararV() { clearInterval(tmV); tmV = null; var b = $('#vplay', caixa); if (b) b.textContent = '▶ Ver e ouvir'; }
+    $('#vplay', caixa).onclick = function () {
+      if (tmV) { pararV(); return; }
+      var sc = VESC[$('#vesc', caixa).value].s, k = 0, ms = 3000 - +$('#vvel', caixa).value; this.textContent = '■ Parar';
+      function passoV() {
+        var reg = $('#vreg2', caixa); if (!reg || !document.body.contains(reg)) { clearInterval(tmV); tmV = null; return; }
+        var st = sc[k % sc.length];
+        $$('.vnb', reg).forEach(function (g) { g.classList.remove('foco'); g.classList.add('apag'); });
+        var al = $('.vnb[data-i="' + st[0] + '"][data-sm="' + st[1] + '"]', reg);
+        if (al) { al.classList.remove('apag'); al.classList.add('foco'); ouvir('violino', +al.dataset.m); }
+        var dedo = { 0: 'corda solta', 2: 'dedo 1', 3: 'dedo 2 (baixo)', 4: 'dedo 2', 5: 'dedo 3', 6: 'dedo 3 (alto)', 7: 'dedo 4' }[st[1]];
+        $('#vleg', caixa).innerHTML = '<b>' + (al ? nome(+al.dataset.m) : '') + '</b> · corda ' + CORDAS[3 - st[0]].n + ' · ' + dedo;
+        k++; if (k > sc.length) { pararV(); $$('#vreg2 .vnb', caixa).forEach(function (g) { g.classList.remove('foco', 'apag'); }); }
+      }
+      passoV(); tmV = setInterval(passoV, ms);
+    };
+    window.addEventListener('hashchange', pararV, { once: true });
     var posAt = 1;
     function redes() { $('#vreg', caixa).innerHTML = reguaViolino($('#valt', caixa).checked, posAt); ligaReg(); $('#valtl', caixa).style.display = posAt === 1 ? 'inline-flex' : 'none';
       $('#vposd', caixa).textContent = posAt === 1 ? '1.ª posição: a mão perto da pestana (voluta). O 1.º dedo toca um tom acima da corda solta.' : posAt + '.ª posição: a mão desliza para baixo e o 1.º dedo toca onde, na 1.ª posição, tocava o ' + posAt + '.º grau da escala acima da corda solta. Nota: aqui as notas seguem a escala maior da corda solta; com outras tonalidades alguns dedos sobem ou descem um meio-tom.'; }
@@ -166,6 +195,12 @@
     if (r[0] >= 74 && r[0] <= 84) { var base = SAX.filter(function (q) { return q[0] === r[0] - 12; })[0]; if (base) r[1] = [1].concat(base[1].slice(1)); }
   });
   SAX[SAX.length - 1][1] = [1, 0, 1, 0, 0, 0, 0];
+  var SESC = {
+    sol: { n: 'Sol maior (do Sol ao Sol)', s: [67, 69, 71, 72, 74, 76, 78, 79, 78, 76, 74, 72, 71, 69, 67] },
+    do: { n: 'Dó maior (do Dó grave ao Dó)', s: [60, 62, 64, 65, 67, 69, 71, 72, 71, 69, 67, 65, 64, 62, 60] },
+    fa: { n: 'Fá maior', s: [65, 67, 69, 70, 72, 74, 76, 77, 76, 74, 72, 70, 69, 67, 65] },
+    re: { n: 'Ré maior', s: [62, 64, 66, 67, 69, 71, 73, 74, 73, 71, 69, 67, 66, 64, 62] }
+  };
   var SAX_NOTA = { selecionada: 69 };
   var REG = [['Graves', 58, 63], ['Médias', 64, 73], ['Agudas', 74, 84]];
 
@@ -192,7 +227,7 @@
     REG.forEach(function (g) {
       h += '<div class="small" style="margin:6px 0 4px"><b>' + g[0] + '</b></div><div class="chips">' + SAX.filter(function (r) { return r[0] >= g[1] && r[0] <= g[2]; }).map(function (r) { return '<button class="chip sxn" data-m="' + r[0] + '" aria-pressed="false">' + nome(r[0]) + '</button>'; }).join('') + '</div>';
     });
-    h += '</div><div class="card" id="sxdet"></div>' +
+    h += '</div><div class="card"><h3>Escala animada</h3><p class="muted small" style="margin:0 0 8px">Vê os dedos mudarem nota a nota e ouve a escala.</p><select id="sxesc" class="mxsel">' + Object.keys(SESC).map(function (k) { return '<option value="' + k + '">' + SESC[k].n + '</option>'; }).join('') + '</select><div id="sxanim" class="animleg">Carrega em "Ver e ouvir".</div><div id="sxfig"></div><div class="mxrow"><button class="btn gold" id="sxplayA">▶ Ver e ouvir</button><label class="small muted" style="display:flex;align-items:center;gap:8px">Mais devagar<input type="range" id="sxvel" min="500" max="1800" step="100" value="1100" style="width:110px">Mais depressa</label></div></div><div class="card" id="sxdet"></div>' +
       '<div class="card"><h3>Todas as notas</h3><div class="sxtab">' + SAX.map(function (r) {
         return '<button class="sxl" data-m="' + r[0] + '"><b>' + nome(r[0]) + '</b>' + miniSax(r[1]) + '<span class="small muted">' + (r[2] ? r[2] : '') + '</span></button>';
       }).join('') + '</div><p class="muted small" style="margin:8px 0 0">Círculo cheio = dedo a tapar o buraco/chave. Da esquerda para a direita: polegar (chave da oitava), 3 dedos da mão esquerda, 3 dedos da mão direita.</p></div>' +
@@ -212,6 +247,21 @@
     }
     $$('.sxn', caixa).forEach(function (b) { b.onclick = function () { mostra(+b.dataset.m); ouvir(voz, +b.dataset.m); }; });
     $$('.sxl', caixa).forEach(function (b) { b.onclick = function () { mostra(+b.dataset.m); ouvir(voz, +b.dataset.m); $('#sxdet', caixa).scrollIntoView({ behavior: 'smooth', block: 'start' }); }; });
+    var tmS = null;
+    function pararS() { clearInterval(tmS); tmS = null; var b = $('#sxplayA', caixa); if (b) b.textContent = '▶ Ver e ouvir'; }
+    $('#sxplayA', caixa).onclick = function () {
+      if (tmS) { pararS(); return; }
+      var sc = SESC[$('#sxesc', caixa).value].s, k = 0, ms = 3000 - +$('#sxvel', caixa).value; this.textContent = '■ Parar';
+      function passoS() {
+        if (!document.body.contains($('#sxfig', caixa) || document.body)) { clearInterval(tmS); return; }
+        if (!$('#sxfig', caixa)) { clearInterval(tmS); tmS = null; return; }
+        var m = sc[k % sc.length], r = SAX.filter(function (q) { return q[0] === m; })[0];
+        $('#sxfig', caixa).innerHTML = desenhoSax(r); $('#sxanim', caixa).innerHTML = '<b>' + nome(m) + '</b>' + (r[2] ? ' · + ' + r[2] : ''); ouvir(voz, m);
+        k++; if (k > sc.length) pararS();
+      }
+      passoS(); tmS = setInterval(passoS, ms);
+    };
+    window.addEventListener('hashchange', pararS, { once: true });
     mostra(SAX_NOTA.selecionada);
   }
 

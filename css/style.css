@@ -454,3 +454,5 @@ a{color:var(--accent)}
 .mxnotas{width:100%;text-align:center;margin-top:8px;line-height:1.4}
 .mxnum{width:56px;min-height:36px;border-radius:8px;border:1.5px solid var(--line);background:#fff;color:#1A1207;font:inherit;text-align:center}
 .mxdet{margin-top:10px}.mxdet summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center}
+.animleg{min-height:44px;margin:8px 0;font-size:18px;text-align:center}.animleg b{font-family:Fraunces,Georgia,serif;font-size:30px;color:#F0CD7E;margin-right:6px}
+.vnb.apag{opacity:.22}.vnb.foco circle{stroke:#fff;stroke-width:4;filter:drop-shadow(0 0 6px #F0CD7E)}
