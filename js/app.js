@@ -348,7 +348,7 @@
       (f.nota ? '<dt>Origem</dt><dd>' + esc(f.nota) + '</dd>' : '') +
       (f.url ? '<dt>Edição de referência</dt><dd><a href="' + encodeURI(f.url) + '" target="_blank" rel="noopener noreferrer">Partituras no IMSLP</a></dd>' : '') + '</dl>' +
       '<p class="small muted">' + (ex ? 'Exercício criado por nós. Podes usá-lo à vontade para estudar.' : 'Transcrição simplificada para estudo, feita por nós. Confirma sempre com a edição de referência.') +
-      ' Há algo errado ou que não devia estar aqui? <a href="mailto:contacto@notasdeouro.com?subject=' + encodeURIComponent('Partitura: ' + m.titulo) + '">Escreve-nos</a>.</p></div>';
+      ' Há algo errado ou que não devia estar aqui? <a href="mailto:contacto@saxovyon.com?subject=' + encodeURIComponent('Partitura: ' + m.titulo) + '">Escreve-nos</a>.</p></div>';
   }
   function TT(x) { return window.NDO_I18N ? window.NDO_I18N.t(x) : x; }
   function pgMusica(id) {

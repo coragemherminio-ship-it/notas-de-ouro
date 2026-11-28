@@ -1,6 +1,6 @@
 /* Textos legais do Saxovyon. */
 window.LEGAL = (function () {
-  var EMAIL = 'contacto@notasdeouro.com';
+  var EMAIL = 'contacto@saxovyon.com';
   var RESP = 'Hermínio Coragem, a título individual, residente em Évora, Portugal';
   var C = '<p><b>Contacto:</b> <a href="mailto:' + EMAIL + '">' + EMAIL + '</a></p>';
   return {
@@ -72,7 +72,7 @@ window.LEGAL = (function () {
       '<h2>Textos</h2><p>As lições, exercícios e textos do site foram escritos para este projeto. Se encontrares um erro numa atribuição, escreve para <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>.</p>' },
 
     aviso: { titulo: 'Aviso legal', resumo: 'Quem somos, como nos contactar e o enquadramento legal do site.', html:
-      '<h2>Identificação do prestador</h2><ul><li><b>Nome:</b> Hermínio Coragem (a título individual)</li><li><b>Localidade:</b> Évora, Portugal</li><li><b>Email:</b> <a href="mailto:' + EMAIL + '">' + EMAIL + '</a></li><li><b>Site:</b> notasdeouro.com</li><li><b>Natureza:</b> projeto pessoal, gratuito e sem fins lucrativos, sem atividade comercial.</li></ul>' +
+      '<h2>Identificação do prestador</h2><ul><li><b>Nome:</b> Hermínio Coragem (a título individual)</li><li><b>Localidade:</b> Évora, Portugal</li><li><b>Email:</b> <a href="mailto:' + EMAIL + '">' + EMAIL + '</a></li><li><b>Site:</b> saxovyon.com</li><li><b>Natureza:</b> projeto pessoal, gratuito e sem fins lucrativos, sem atividade comercial.</li></ul>' +
       '<h2>Objeto</h2><p>Disponibilização gratuita de conteúdos educativos de música (violino e saxofone), ferramentas (afinador, metrónomo, estúdio de composição) e um espaço de comunidade.</p>' +
       '<h2>Legislação aplicável</h2><ul><li>Regulamento (UE) 2016/679 (RGPD) e Lei n.º 58/2019 (proteção de dados).</li><li>Decreto-Lei n.º 7/2004 (comércio eletrónico) e Regulamento (UE) 2022/2065 (Serviços Digitais).</li><li>Código do Direito de Autor e dos Direitos Conexos.</li><li>Lei n.º 144/2015 e legislação de defesa do consumidor.</li></ul>' +
       '<h2>Propriedade intelectual</h2><p>Os textos, lições e design do site pertencem aos seus autores. É permitido o uso pessoal e educativo. Não é permitida a cópia comercial sem autorização. As composições dos utilizadores seguem a licença que cada autor escolheu.</p>' +
