@@ -11,7 +11,32 @@
     var h = 'X:1\nT:' + (s.titulo || '') + '\n' + (s.compositor ? 'C:' + s.compositor + '\n' : '') +
       'M:' + (s.compasso || '4/4') + '\nL:' + (s.unidade || '1/4') + '\nQ:' + (/^(6|9|12)\/8$/.test(s.compasso || '') ? '3/8' : '1/4') + '=' + (s.tempo || 80) + '\n' +
       '%%MIDI program ' + PROG[v] + '\nK:' + (s.tom || 'C') + (s.clave ? ' clave=' + s.clave : '') + '\n';
-    return h + s.corpo;
+    return s.nomes === false ? h + s.corpo : nomes(h + s.corpo);
+  }
+
+
+  // Escreve por baixo de cada nota o seu nome (Dó, Ré, Mi...), para quem ainda não sabe ler.
+  var NOME = { C: 'Dó', D: 'Ré', E: 'Mi', F: 'Fá', G: 'Sol', A: 'Lá', B: 'Si' };
+  function nomes(texto) {
+    if (!window.ABCJS || /\nw:/.test(texto)) return texto;
+    var L = texto.split('\n'), out = [], head = [], noK = true, v1 = true;
+    L.forEach(function (ln) {
+      out.push(ln);
+      if (noK) { head.push(ln); if (/^K:/.test(ln)) noK = false; return; }
+      if (/^V:/.test(ln)) { v1 = /^V:\s*1\b/.test(ln); return; }
+      if (!v1 || !ln.trim() || /^[A-Za-z]:/.test(ln) || /^%%/.test(ln)) return;
+      try {
+        var t = window.ABCJS.parseOnly(head.join('\n') + '\n' + ln)[0], ac = {}, nm = [];
+        var ch = t.lines[0].staff[0].key; ((ch && ch.accidentals) || []).forEach(function (a) { ac[a.note.toUpperCase()] = a.acc === 'sharp' ? '♯' : '♭'; });
+        t.lines.forEach(function (li) { (li.staff || []).forEach(function (st, si) { if (si) return; var vo = st.voices[0] || []; vo.forEach(function (el) {
+          if (el.el_type !== 'note' || !el.pitches || !el.pitches.length) return;
+          var p = el.pitches[0], l = p.name.replace(/[\^_=,']/g, '').toUpperCase(), a = ac[l] || '';
+          if (p.accidental) a = p.accidental === 'sharp' ? '♯' : p.accidental === 'flat' ? '♭' : '';
+          nm.push((NOME[l] || l) + a); }); }); });
+        if (nm.length) out.push('w: ' + nm.join(' '));
+      } catch (e) {}
+    });
+    return out.join('\n');
   }
 
   function parar() {
