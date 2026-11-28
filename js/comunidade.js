@@ -275,7 +275,7 @@
     })(r.data[i]);
   }
   window.NDO_DEN = denuncias; window.NDO_FMT = { data: data, txt: txt };
-  function pgModeracao() { location.hash = '#admin/denuncias'; }
+  function pgModeracao() { location.hash = '#forum'; }
 
   // ---------- páginas legais ----------
   function pgLegal(p) {
@@ -315,7 +315,7 @@
       c.innerHTML = '<div class="avedit">' + window.NDO_AVATAR(pf, 'xl') + '<div class="quem"><h3>' + esc(pf.nome || 'A minha conta') + '</h3><span class="mail">' + esc(N.sessao.user.email) + '</span>' + (N.mod() ? '<span class="selo">' + (pf.papel === 'admin' ? 'Administrador' : 'Moderador') + '</span>' : '') + '</div></div>' +
         '<div class="row"><label class="btn ghost sm" for="foto" style="cursor:pointer">Escolher foto</label>' + (pf.avatar ? '<button class="btn ghost sm" id="fx">Tirar foto</button>' : '') + '</div><input id="foto" type="file" accept="image/jpeg,image/png,image/webp" hidden>' +
         '<label class="small" for="cn">Nome público</label><input id="cn" class="inp" maxlength="40" value="' + esc(pf.nome || '') + '"><label class="small" for="cb">Sobre mim (opcional)</label><textarea id="cb" class="inp" rows="2" maxlength="300">' + esc(pf.bio || '') + '</textarea>' +
-        '<button class="btn full" id="cg">Guardar perfil</button><p id="cm" class="fb" hidden></p>' + (N.mod() ? '<a class="btn full" href="#admin">Administração</a>' : '') +
+        '<button class="btn full" id="cg">Guardar perfil</button><p id="cm" class="fb" hidden></p>' +
         '<button class="btn ghost full" id="cd">Descarregar os meus dados</button><button class="btn ghost full" id="cs">Sair</button><button class="btn ghost full" id="cx" style="color:#7A2A0C;border-color:#7A2A0C">Apagar a minha conta</button>';
       $('#foto').onchange = async function () {
         var f = this.files[0]; if (!f) return;

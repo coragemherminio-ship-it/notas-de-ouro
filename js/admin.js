@@ -79,6 +79,6 @@
       (c.data && c.data.length ? '<h3 class="nivelh">Composições públicas</h3>' + c.data.map(function (x) { return '<div class="lesson"><span class="t"><b>' + esc(x.titulo) + '</b></span></div>'; }).join('') : '');
   }
 
-  var R = window.NDO_ROTAS = window.NDO_ROTAS || {}; R.admin = pgAdmin; R.membro = pgMembro;
+  var R = window.NDO_ROTAS = window.NDO_ROTAS || {}; R.membro = pgMembro;
   window.NDO_NAV = window.NDO_NAV || {}; window.NDO_NAV.admin = 'profile'; window.NDO_NAV.membro = 'forum';
 })();
