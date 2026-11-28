@@ -447,3 +447,4 @@ a{color:var(--accent)}
 .chip.on,button.chip.on{background:var(--accent);color:#fff}
 @media(min-width:900px){body[data-rota=mix] #view>.stack{max-width:1000px;display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}body[data-rota=mix] #view>.stack>div:first-child,body[data-rota=mix] #view>.stack>.mxtopo{grid-column:1/-1}}
 .mxm{grid-template-columns:96px minmax(0,1fr) auto}.mxm input[type=range]{width:100%;min-width:0}.mxm .chip{padding:6px 10px;min-height:36px}
+.vnb{cursor:pointer}.vnb:hover circle,.vnb:focus circle{stroke:#fff;stroke-width:2.5}
