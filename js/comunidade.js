@@ -19,6 +19,11 @@
     img.onload = function () { var r = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * r); c.height = Math.round(img.height * r); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); c.toBlob(function (b) { URL.revokeObjectURL(url); cb(b); }, 'image/jpeg', 0.82); };
     img.onerror = function () { cb(null); }; img.src = url;
   }
+  function quadrado(file, lado, cb) {
+    var img = new Image(), url = URL.createObjectURL(file);
+    img.onload = function () { var m = Math.min(img.width, img.height), c = document.createElement('canvas'); c.width = c.height = lado; c.getContext('2d').drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, lado, lado); c.toBlob(function (b) { URL.revokeObjectURL(url); cb(b); }, 'image/jpeg', 0.85); };
+    img.onerror = function () { cb(null); }; img.src = url;
+  }
   function nivelLegal() { return '<p class="small">Ao publicar aceitas os <a href="#legal/termos">Termos</a>. Só publiques o que é teu ou tens autorização para partilhar. Mais em <a href="#legal/direitos">Direitos de autor</a>.</p>'; }
 
   // ---------- entrar / criar conta ----------
@@ -269,9 +274,21 @@
 
   // ---------- páginas legais ----------
   function pgLegal(p) {
-    var L = window.LEGAL && window.LEGAL[p[1]];
-    if (!L) { view.innerHTML = '<div class="stack"><a class="back" href="#home">‹ Início</a><h1>Informação legal</h1>' + Object.keys(window.LEGAL).map(function (k) { return '<a class="lesson" href="#legal/' + k + '"><span class="t"><b>' + window.LEGAL[k].titulo + '</b></span></a>'; }).join('') + '</div>'; return; }
-    view.innerHTML = '<div class="stack legal"><a class="back" href="#home">‹ Início</a><h1>' + L.titulo + '</h1><p class="small" style="margin:0">Última atualização: 27 de novembro de 2026</p>' + L.html + '</div>';
+    var LG = window.LEGAL, L = LG && LG[p[1]];
+    if (!L) {
+      view.innerHTML = '<div class="stack"><a class="back" href="#home">‹ Início</a><div><span class="kicker">Transparência</span><h1>Informação legal</h1></div><p class="muted" style="margin:0">Tudo o que precisas de saber sobre os teus dados, os direitos de autor e as regras do site, em linguagem simples.</p>' +
+        Object.keys(LG).map(function (k) { return '<a class="card cardhub" href="#legal/' + k + '"><span><b>' + LG[k].titulo + '</b><span>' + LG[k].resumo + '</span></span></a>'; }).join('') + '<p class="small">Contacto: <a href="mailto:contacto@notasdeouro.com">contacto@notasdeouro.com</a></p></div>';
+      return;
+    }
+    var h = L.html, toc = [], n = 0;
+    if (h.indexOf('{{OBRAS}}') >= 0) {
+      var obras = (window.MUSICAS || []).map(function (m) { return '<tr><td>' + esc(m.titulo) + '</td><td>' + esc(m.autor) + '</td><td>Domínio público</td></tr>'; }).join('');
+      h = h.replace('{{OBRAS}}', '<table><tr><th>Obra</th><th>Autoria</th><th>Estado</th></tr>' + obras + '</table>');
+    }
+    h = h.replace(/<h2>(.*?)<\/h2>/g, function (m, t) { n++; toc.push('<li><a href="#" data-sec="s' + n + '">' + t.replace(/^\d+\.\s*/, '') + '</a></li>'); return '<h2 id="s' + n + '">' + t + '</h2>'; });
+    view.innerHTML = '<div class="stack legal"><a class="back" href="#legal">‹ Informação legal</a><div><span class="kicker">Informação legal</span><h1>' + L.titulo + '</h1></div><p class="small" style="margin:0">Última atualização: 28 de novembro de 2026</p>' +
+      '<div class="resumo"><b>Em resumo:</b> ' + L.resumo + '</div>' + (toc.length > 2 ? '<div class="toc"><b>Neste documento</b><ol>' + toc.join('') + '</ol></div>' : '') + h + '</div>';
+    $$('[data-sec]').forEach(function (a) { a.onclick = function (e) { e.preventDefault(); var t = document.getElementById(a.dataset.sec); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }; });
   }
 
   // ---------- registo de rotas ----------
@@ -288,16 +305,23 @@
       if (!N.sb) { c.remove(); return; }
       if (!N.dentro()) { c.innerHTML = '<h3>Conta</h3><span class="muted small">Cria conta para guardares o progresso na nuvem, usares o fórum e partilhares composições.</span><a class="btn full" href="#entrar">Entrar ou criar conta</a>'; return; }
       var pf = N.perfil || {};
-      c.innerHTML = '<h3>' + esc(pf.nome || 'A minha conta') + '</h3><span class="muted small">' + esc(N.sessao.user.email) + (N.mod() ? ' · moderação' : '') + '</span>' +
+      c.innerHTML = '<div class="avedit">' + window.NDO_AVATAR(pf, 'xl') + '<div><h3>' + esc(pf.nome || 'A minha conta') + '</h3><span class="muted small">' + esc(N.sessao.user.email) + (N.mod() ? ' · moderação' : '') + '</span></div></div>' +
+        '<div class="row"><label class="btn ghost sm" for="foto" style="cursor:pointer">Escolher foto</label>' + (pf.avatar ? '<button class="btn ghost sm" id="fx">Tirar foto</button>' : '') + '</div><input id="foto" type="file" accept="image/jpeg,image/png,image/webp" hidden>' +
         '<label class="small" for="cn">Nome público</label><input id="cn" class="inp" maxlength="40" value="' + esc(pf.nome || '') + '"><label class="small" for="cb">Sobre mim (opcional)</label><textarea id="cb" class="inp" rows="2" maxlength="300">' + esc(pf.bio || '') + '</textarea>' +
         '<button class="btn full" id="cg">Guardar perfil</button><p id="cm" class="fb" hidden></p>' + (N.mod() ? '<a class="btn ghost full" href="#moderacao">Moderação</a>' : '') +
         '<button class="btn ghost full" id="cd">Descarregar os meus dados</button><button class="btn ghost full" id="cs">Sair</button><button class="btn ghost full" id="cx" style="color:#7A2A0C;border-color:#7A2A0C">Apagar a minha conta</button>';
+      $('#foto').onchange = async function () {
+        var f = this.files[0]; if (!f) return;
+        try { var b = await new Promise(function (res) { quadrado(f, 320, res); }); if (!b) throw new Error('Não consegui ler essa imagem.'); await N.subirAvatar(b); }
+        catch (e) { aviso($('#cm'), /avatar|column|bucket|not found/i.test(String(e && e.message)) ? 'A foto de perfil ainda não está ativada neste serviço.' : N.msg(e)); }
+      };
+      if ($('#fx')) $('#fx').onclick = async function () { try { await N.tirarAvatar(); } catch (e) { aviso($('#cm'), N.msg(e)); } };
       $('#cg').onclick = async function () { var n = $('#cn').value.trim(); if (n.length < 2) return aviso($('#cm'), 'O nome precisa de 2 letras.'); try { await N.atualizarPerfil({ nome: n, bio: $('#cb').value.trim() }); aviso($('#cm'), 'Guardado.', true); } catch (e) { aviso($('#cm'), N.msg(e)); } };
       $('#cs').onclick = async function () { await N.sair(); location.hash = '#home'; };
       $('#cd').onclick = async function () { try { var d = await N.meusDados(), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(d, null, 2)], { type: 'application/json' })); a.download = 'notas-de-ouro-os-meus-dados.json'; a.click(); } catch (e) { aviso($('#cm'), N.msg(e)); } };
       $('#cx').onclick = async function () { if (!confirm('Apagar a conta e todos os dados na nuvem? Não dá para desfazer.')) return; try { await N.apagarConta(); location.hash = '#home'; } catch (e) { aviso($('#cm'), N.msg(e)); } };
     }
-    mostra(); N.espera.then(mostra);
+    mostra(); N.espera.then(mostra); N.aoMudar(function () { if (document.body.contains(c)) mostra(); });
   };
   var h0 = (location.hash || '').replace('#', '').split('/')[0];
   if (R[h0]) A.route();

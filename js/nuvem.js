@@ -24,7 +24,7 @@
 
   async function carregarPerfil() {
     if (!N.dentro()) { N.perfil = null; return; }
-    var r = await sb.from('profiles').select('id,nome,instrumento,bio,papel').eq('id', N.uid()).maybeSingle();
+    var r = await sb.from('profiles').select('*').eq('id', N.uid()).maybeSingle();
     N.perfil = r.data || null;
   }
 
@@ -75,6 +75,23 @@
   N.recuperar = async function (email) { var r = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + '/#nova-senha' }); if (r.error) throw r.error; };
   N.novaSenha = async function (senha) { var r = await sb.auth.updateUser({ password: senha }); if (r.error) throw r.error; };
   N.atualizarPerfil = async function (campos) { var r = await sb.from('profiles').update(campos).eq('id', N.uid()); if (r.error) throw r.error; await carregarPerfil(); avisa(); };
+  N.subirAvatar = async function (blob) {
+    var path = N.uid() + '/avatar-' + Date.now() + '.jpg';
+    var up = await sb.storage.from('avatares').upload(path, blob, { contentType: 'image/jpeg', upsert: true });
+    if (up.error) throw up.error;
+    var antigo = N.perfil && N.perfil.avatar;
+    var r = await sb.from('profiles').update({ avatar: path }).eq('id', N.uid());
+    if (r.error) throw r.error;
+    if (antigo && antigo !== path) { sb.storage.from('avatares').remove([antigo]); }
+    await carregarPerfil(); avisa();
+  };
+  N.tirarAvatar = async function () {
+    var antigo = N.perfil && N.perfil.avatar;
+    var r = await sb.from('profiles').update({ avatar: null }).eq('id', N.uid());
+    if (r.error) throw r.error;
+    if (antigo) sb.storage.from('avatares').remove([antigo]);
+    await carregarPerfil(); avisa();
+  };
   N.apagarConta = async function () { var r = await sb.rpc('apagar_conta'); if (r.error) throw r.error; await sb.auth.signOut(); };
   N.meusDados = async function () {
     var u = N.uid(), o = { exportado_em: new Date().toISOString(), email: N.sessao.user.email };

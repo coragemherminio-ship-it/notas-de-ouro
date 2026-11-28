@@ -1,0 +1,85 @@
+/* Barra de topo, menu lateral e menu inferior. */
+(function () {
+  'use strict';
+  var N = window.Nuvem;
+  function ic(d) { return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; }
+  var I = {
+    home: ic('<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>'),
+    learn: ic('<path d="M2 7l10-4 10 4-10 4z"/><path d="M6 9v5c0 1.5 3 3 6 3s6-1.5 6-3V9"/>'),
+    songs: ic('<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>'),
+    forum: ic('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>'),
+    estudio: ic('<path d="M12 3v12"/><path d="M8 7v8"/><path d="M16 7v8"/><path d="M4 10v3"/><path d="M20 10v3"/><path d="M8 19h8"/>'),
+    tuner: ic('<circle cx="12" cy="12" r="9"/><path d="M12 12l4-5"/><path d="M12 3v2"/>'),
+    metro: ic('<path d="M8 21h8l-2-17h-4z"/><path d="M12 17l4-8"/>'),
+    train: ic('<path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-8"/><path d="M22 20H2"/>'),
+    perfil: ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'),
+    mod: ic('<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>'),
+    legal: ic('<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7M9 17h7"/>'),
+    sobre: ic('<circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.5v.5"/>')
+  };
+  var INFERIOR = [['home', 'Início', '#home'], ['learn', 'Aprender', '#learn'], ['songs', 'Músicas', '#songs'], ['forum', 'Fórum', '#forum'], ['estudio', 'Estúdio', '#estudio']];
+  var GAVETA = [
+    ['Aprender', [['home', 'Início', '#home'], ['learn', 'Lições', '#learn'], ['songs', 'Músicas', '#songs'], ['train', 'Treino', '#train']]],
+    ['Ferramentas', [['tuner', 'Afinador', '#tuner'], ['metro', 'Metrónomo', '#metro'], ['estudio', 'Estúdio de composição', '#estudio']]],
+    ['Comunidade', [['forum', 'Fórum', '#forum']]]
+  ];
+  var LEGAL = [['Termos de Utilização', 'termos'], ['Política de Privacidade', 'privacidade'], ['Cookies', 'cookies'], ['Direitos de autor', 'direitos'], ['Regras da comunidade', 'comunidade'], ['Fontes e créditos', 'fontes'], ['Aviso legal', 'aviso'], ['Acessibilidade', 'acessibilidade']];
+
+  function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function inicial(n) { return esc((n || '?').trim().charAt(0).toUpperCase() || '?'); }
+  function avatarUrl(p) { return (p && p.avatar && N && N.sb) ? N.sb.storage.from('avatares').getPublicUrl(p.avatar).data.publicUrl : ''; }
+  function avatarHtml(p, cls) {
+    var u = avatarUrl(p);
+    return '<span class="av ' + (cls || '') + '">' + (u ? '<img src="' + esc(u) + '" alt="" loading="lazy">' : (p ? inicial(p.nome) : I.perfil)) + '</span>';
+  }
+  window.NDO_AVATAR = avatarHtml;
+
+  // ----- estrutura -----
+  var app = document.getElementById('app'), nav = document.getElementById('nav');
+  var topo = document.createElement('header'); topo.id = 'topo';
+  app.insertBefore(topo, app.firstChild);
+  var vel = document.createElement('div'); vel.id = 'veu'; vel.hidden = true; document.body.appendChild(vel);
+  var gav = document.createElement('aside'); gav.id = 'gaveta'; gav.setAttribute('aria-label', 'Menu'); gav.setAttribute('aria-hidden', 'true'); document.body.appendChild(gav);
+  var ultimo = null;
+
+  function abre() { ultimo = document.activeElement; gav.classList.add('on'); vel.hidden = false; gav.setAttribute('aria-hidden', 'false'); document.body.classList.add('sem-scroll'); var b = gav.querySelector('a,button'); if (b) b.focus(); var bt = document.getElementById('burger'); if (bt) bt.setAttribute('aria-expanded', 'true'); }
+  function fecha() { gav.classList.remove('on'); vel.hidden = true; gav.setAttribute('aria-hidden', 'true'); document.body.classList.remove('sem-scroll'); var bt = document.getElementById('burger'); if (bt) { bt.setAttribute('aria-expanded', 'false'); } if (ultimo && ultimo.focus) { try { ultimo.focus(); } catch (e) {} } }
+  vel.onclick = fecha;
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && gav.classList.contains('on')) fecha(); });
+
+  function hash0() { return (location.hash || '#home').replace('#', '').split('/')[0] || 'home'; }
+  function ativoChave(h) { return { home: 'home', learn: 'learn', lesson: 'learn', songs: 'songs', song: 'songs', forum: 'forum', topico: 'forum', 'novo-topico': 'forum', estudio: 'estudio', tuner: 'tuner', metro: 'metro', train: 'train' }[h] || ''; }
+
+  function desenhaTopo() {
+    var dentro = N && N.dentro && N.dentro(), p = dentro ? N.perfil : null;
+    topo.innerHTML = '<button id="burger" class="ib" aria-label="Abrir menu" aria-expanded="false" aria-controls="gaveta">' + ic('<path d="M4 7h16M4 12h16M4 17h16"/>') + '</button>' +
+      '<a class="marca" href="#home"><b>Notas de Ouro</b></a>' +
+      '<a class="ib perfilb" href="' + (dentro ? '#profile' : '#entrar') + '" aria-label="' + (dentro ? 'O meu perfil' : 'Entrar') + '">' + (dentro ? avatarHtml(p || { nome: (N.sessao && N.sessao.user && N.sessao.user.email) || '?' }, 'sm') : '<span class="entrar-txt">Entrar</span>') + '</a>';
+    document.getElementById('burger').onclick = abre;
+  }
+
+  function item(k, t, h, ativo) { return '<a href="' + h + '" data-k="' + k + '"' + (ativo === k ? ' aria-current="page"' : '') + '>' + I[k] + '<span>' + t + '</span></a>'; }
+  function desenhaGaveta() {
+    var dentro = N && N.dentro && N.dentro(), p = dentro ? N.perfil : null, a = ativoChave(hash0()), h = '';
+    h += '<div class="g-topo"><div class="g-id">' + (dentro ? avatarHtml(p || { nome: '?' }, 'lg') + '<div><b>' + esc((p && p.nome) || 'A minha conta') + '</b><span>' + esc(N.sessao.user.email) + '</span></div>' : '<span class="av lg">' + I.perfil + '</span><div><b>Notas de Ouro</b><span>Violino e saxofone, de graça</span></div>') + '</div><button class="ib" id="gfecha" aria-label="Fechar menu">' + ic('<path d="M6 6l12 12M18 6L6 18"/>') + '</button></div>';
+    h += '<nav class="g-nav" aria-label="Secções do site">';
+    GAVETA.forEach(function (g) { h += '<div class="g-sec">' + g[0] + '</div>'; g[1].forEach(function (x) { h += item(x[0], x[1], x[2], a); }); });
+    h += '<div class="g-sec">Conta</div>' + (dentro ? item('perfil', 'O meu perfil', '#profile', hash0() === 'profile' ? 'perfil' : '') : item('perfil', 'Entrar ou criar conta', '#entrar', '')) + (N && N.mod && N.mod() ? item('mod', 'Moderação', '#moderacao', '') : '');
+    h += '<div class="g-sec">Informação</div>';
+    LEGAL.forEach(function (l) { h += '<a href="#legal/' + l[1] + '" data-k="legal-' + l[1] + '">' + I.legal + '<span>' + l[0] + '</span></a>'; });
+    h += item('sobre', 'Sobre', '#about', '') + '</nav><div class="g-fim">© Notas de Ouro<br>Hermínio Coragem e Paulo Moleiro</div>';
+    gav.innerHTML = h;
+    document.getElementById('gfecha').onclick = fecha;
+    gav.querySelectorAll('a').forEach(function (x) { x.addEventListener('click', function () { setTimeout(fecha, 0); }); });
+  }
+
+  function desenhaInferior() {
+    var a = ativoChave(hash0());
+    nav.querySelector('.in').innerHTML = INFERIOR.map(function (x) { return '<a href="' + x[2] + '" data-n="' + x[0] + '"' + (a === x[0] ? ' aria-current="page"' : '') + '>' + I[x[0]] + '<span>' + x[1] + '</span></a>'; }).join('');
+  }
+  function tudo() { desenhaTopo(); desenhaGaveta(); desenhaInferior(); }
+  window.NDO_MENU = tudo;
+  window.addEventListener('hashchange', function () { desenhaInferior(); desenhaGaveta(); });
+  if (N) N.aoMudar(function () { desenhaTopo(); desenhaGaveta(); });
+  tudo();
+})();
