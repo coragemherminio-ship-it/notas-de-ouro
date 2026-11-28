@@ -27,6 +27,7 @@
   function antes(arr, id, b) { for (var i = 0; i < arr.length; i++) if (arr[i].id === id) { arr[i].corpo.unshift(b); return; } }
   window.NDO_PARTES();
   antes(V, 'vio-1-1', F('vc')); antes(V, 'vio-1-1', F('vv')); antes(V, 'vio-1-1', F('vl')); antes(V, 'vio-1-3', F('arco'));
+  (function () { var a = V.filter(function (l) { return l.id === 'vio-1-1'; })[0], b = X.filter(function (l) { return l.id === 'sax-1-1'; })[0]; }());
   antes(X, 'sax-1-1', F('fam')); antes(X, 'sax-1-1', F('sax')); antes(X, 'sax-1-2', F('boq'));
   function add(arr, o) { o.nivel = N; arr.push(o); }
 
@@ -279,4 +280,10 @@
       LK('#songs', 'Escolher uma música')
     ]
   });
+  /* o arco e a boquilha também na lição das partes */
+  (function () {
+    var v = V.filter(function (l) { return l.id === 'vio-1-1'; })[0], x = X.filter(function (l) { return l.id === 'sax-1-1'; })[0];
+    if (v) v.corpo.splice(3, 0, F('arco'));
+    if (x) x.corpo.splice(2, 0, F('boq'));
+  })();
 })();
