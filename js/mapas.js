@@ -35,12 +35,15 @@
 
   /* Régua do violino, desenhada à escala (comprimento da corda 325 mm). */
   var DEDOS = [['1', 2, '#E4572E', 'indicador', '#fff'], ['2', 4, '#F5A623', 'médio', '#1A1207'], ['3', 5, '#3FA34D', 'anelar', '#fff'], ['4', 7, '#2E86DE', 'mindinho', '#fff']];
-  function reguaViolino(alt) {
+  var ESC = [0, 2, 4, 5, 7, 9, 11, 12, 14, 16, 17, 19, 21];
+  function reguaViolino(alt, pos) {
+    pos = pos || 1; alt = alt && pos === 1;
+    var dd = DEDOS.map(function (d, i) { return [d[0], ESC[pos - 1 + i + 1], d[2], d[3], d[4]]; });
     var L = 325, K = 2.6, Y0 = 70, CX = 190;
     function yy(sm) { return Y0 + K * L * (1 - Math.pow(2, -sm / 12)); }
     function sp(y) { return 24 + 16 * ((y - Y0) / (K * L)); }
     function xs(i, y) { return CX + (i - 1.5) * sp(y); }
-    var yEnd = yy(12) + 22, g = '';
+    var yEnd = yy(Math.max(12, dd[3][1] + 3)) + 22, g = '';
     // pestana e braço
     var wN = 1.5 * sp(Y0) + 15, wE = 1.5 * sp(yEnd) + 15;
     g += '<polygon points="' + (CX - wN) + ',' + Y0 + ' ' + (CX + wN) + ',' + Y0 + ' ' + (CX + wE) + ',' + yEnd + ' ' + (CX - wE) + ',' + yEnd + '" fill="#241913" stroke="#C9A24B" stroke-width="1.5"/>';
@@ -58,7 +61,7 @@
       g += '<g class="vnb" data-m="' + c.base + '" tabindex="0" role="button" aria-label="Corda ' + c.n + ' solta"><circle cx="' + xs(i, Y0) + '" cy="52" r="10" fill="#fff" stroke="#C9A24B" stroke-width="2"/><text x="' + xs(i, Y0) + '" y="56" text-anchor="middle" font-size="9" font-weight="700" fill="#1A1207">solta</text></g>';
     });
     // linhas-guia por dedo + rótulos à esquerda
-    DEDOS.forEach(function (d) {
+    dd.forEach(function (d) {
       var y = yy(d[1]);
       g += '<line x1="' + (CX - wN - 80) + '" y1="' + y + '" x2="' + (CX + wE + 6) + '" y2="' + y + '" stroke="' + d[2] + '" stroke-width="1" stroke-dasharray="3 4" opacity=".55"/>';
       g += '<circle cx="14" cy="' + y + '" r="11" fill="' + d[2] + '"/><text x="14" y="' + (y + 4) + '" text-anchor="middle" font-size="13" font-weight="700" fill="' + d[4] + '">' + d[0] + '</text>';
@@ -70,7 +73,7 @@
       return '<g class="vnb' + (ghost ? ' gh' : '') + '" data-m="' + m + '" tabindex="0" role="button" aria-label="Corda ' + CORDAS_G[i].n + ', nota ' + nome(m) + '"><circle cx="' + x + '" cy="' + y + '" r="' + (ghost ? 10 : 12) + '" fill="' + (ghost ? 'none' : cor) + '" stroke="' + cor + '" stroke-width="' + (ghost ? 2 : 1) + '"' + (ghost ? ' stroke-dasharray="3 2"' : '') + '/><text x="' + x + '" y="' + (y + 4) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="' + (ghost ? '#fff' : tc) + '">' + nome(m) + '</text></g>';
     }
     for (var i = 0; i < 4; i++) {
-      DEDOS.forEach(function (d) { g += bola(i, d[1], d[2], d[0], d[4]); });
+      dd.forEach(function (d) { g += bola(i, d[1], d[2], d[0], d[4]); });
       if (alt) { g += bola(i, 3, '#F5A623', '', '', true); g += bola(i, 6, '#3FA34D', '', '', true); }
     }
     // oitava
@@ -83,7 +86,8 @@
   var VIO_SEL = null;
   function pgViolino(caixa) {
     var h = '<div class="card"><h3>Onde pôr os dedos na régua</h3><p class="muted small" style="margin:0 0 8px">Desenho à escala, visto de frente com o violino na vertical: a pestana (onde as cordas começam) em cima, o cavalete em baixo. Da esquerda para a direita: Sol, Ré, Lá, Mi. Cada bolinha é um dedo da mão esquerda e mostra a nota que sai. Toca numa bolinha para ouvir.</p><div id="vreg">' + reguaViolino(false) + '</div>' +
-      '<label class="chip" style="margin:10px 0 0;display:inline-flex;gap:8px"><input type="checkbox" id="valt"> Mostrar também o 2.º dedo baixo e o 3.º alto</label>' +
+      '<div class="small muted" style="margin:10px 0 4px">Posição da mão (a mão desliza pelo braço):</div><div class="chips" id="vpos" style="flex-wrap:wrap">' + [1, 2, 3, 4, 5, 6, 7].map(function (n) { return '<button class="chip' + (n === 1 ? ' on' : '') + '" data-p="' + n + '">' + n + '.ª</button>'; }).join('') + '</div><p class="muted small" id="vposd" style="margin:6px 0 0">1.ª posição: a mão perto da pestana (voluta). O 1.º dedo toca um tom acima da corda solta.</p>' +
+      '<label class="chip" id="valtl" style="margin:10px 0 0;display:inline-flex;gap:8px"><input type="checkbox" id="valt"> Mostrar também o 2.º dedo baixo e o 3.º alto</label>' +
       '<ul class="lista small" style="margin-top:10px"><li><b>Quanto mais perto da pestana</b>, mais afastados ficam os dedos; quanto mais para baixo, mais juntos.</li><li>O 1.º e o 2.º dedos ficam afastados (um tom); o 2.º e o 3.º ficam juntos (meio-tom); o 3.º e o 4.º ficam afastados.</li><li>Carrega com a <b>ponta</b> do dedo, curvado, mesmo ao lado da marca (do lado da pestana, a bolinha é o centro do dedo).</li><li>O 4.º dedo dá a mesma nota da corda solta seguinte.</li></ul></div>' +
       '<div class="card"><h3>As 4 cordas do violino</h3><p class="muted small" style="margin:0 0 8px">Da mais aguda (Mi, em cima) para a mais grave (Sol, em baixo), como se vê com o violino ao colo. Toca numa nota para a ouvir. O número é o dedo da mão esquerda: 1 indicador, 2 médio, 3 anelar, 4 mindinho.</p>' +
       '<div class="vmap" role="table" aria-label="Notas do violino na primeira posição">' +
@@ -102,7 +106,11 @@
       '<div class="card"><h3>Dicas para o primeiro dia</h3><ul class="lista"><li>Cada corda tem o seu nome e o seu som: Sol (grave), Ré, Lá, Mi (agudo).</li><li>O dedo 1 está sempre um tom acima da corda solta; o dedo 4 dá a mesma nota que a corda de cima, solta.</li><li>As marcas que se colam no braço (fitas) ajudam no início; tira-as quando o ouvido já souber.</li></ul></div>';
     caixa.innerHTML = h;
     function ligaReg() { $$('.vnb', caixa).forEach(function (b) { var f = function () { ouvir('violino', +b.dataset.m); }; b.onclick = f; b.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }; }); }
-    ligaReg(); $('#valt', caixa).onchange = function () { $('#vreg', caixa).innerHTML = reguaViolino(this.checked); ligaReg(); };
+    var posAt = 1;
+    function redes() { $('#vreg', caixa).innerHTML = reguaViolino($('#valt', caixa).checked, posAt); ligaReg(); $('#valtl', caixa).style.display = posAt === 1 ? 'inline-flex' : 'none';
+      $('#vposd', caixa).textContent = posAt === 1 ? '1.ª posição: a mão perto da pestana (voluta). O 1.º dedo toca um tom acima da corda solta.' : posAt + '.ª posição: a mão desliza para baixo e o 1.º dedo toca onde, na 1.ª posição, tocava o ' + posAt + '.º grau da escala acima da corda solta. Nota: aqui as notas seguem a escala maior da corda solta; com outras tonalidades alguns dedos sobem ou descem um meio-tom.'; }
+    ligaReg(); $('#valt', caixa).onchange = redes;
+    $$('#vpos .chip', caixa).forEach(function (b) { b.onclick = function () { posAt = +b.dataset.p; $$('#vpos .chip', caixa).forEach(function (x) { x.classList.toggle('on', x === b); }); redes(); }; });
     $$('.vn', caixa).forEach(function (b) {
       b.onclick = function () {
         $$('.vn', caixa).forEach(function (x) { x.classList.remove('on'); }); b.classList.add('on');
@@ -220,7 +228,7 @@
     vai(inst);
   }
   var figAntiga = window.NDO_FIG;
-  window.NDO_FIG = function (n) { return n === 'regua' ? reguaViolino(false) : (figAntiga ? figAntiga(n) : ''); };
+  window.NDO_FIG = function (n) { return n === 'regua' ? reguaViolino(false, 1) : /^regua[2-7]$/.test(n) ? reguaViolino(false, +n.slice(5)) : (figAntiga ? figAntiga(n) : ''); };
   window.NDO_ROTAS = window.NDO_ROTAS || {};
   window.NDO_ROTAS.mapas = pgMapas;
   window.NDO_NAV = window.NDO_NAV || {}; window.NDO_NAV.mapas = 'learn';
