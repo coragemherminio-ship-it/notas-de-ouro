@@ -376,3 +376,5 @@ a{color:var(--accent)}
 .ts{min-height:16px;font-size:13px}.thz{font-size:14px}
 .afin h3{margin:6px 0 0}
 .tbtn.rec{display:inline-flex;grid-template-columns:none;gap:8px;margin:0;padding:0 10px;border-radius:999px}
+/* Início: a imagem cabe no ecrã e o botão Começar fica sempre visível */
+.hero img{height:max(250px,calc(100svh - 250px));object-fit:cover;object-position:center 35%}
