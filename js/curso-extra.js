@@ -33,7 +33,7 @@
   function acha(id) { var ks = ['partituras', 'teoria', 'violino', 'saxofone']; for (var k = 0; k < ks.length; k++) { var a = C[ks[k]] || []; for (var i = 0; i < a.length; i++) if (a[i].id === id) return a[i]; } return null; }
   function poe(id, blocos) { var l = acha(id); if (l) { var at = Math.min(1, l.corpo.length); Array.prototype.splice.apply(l.corpo, [at, 0].concat(blocos)); } }
   function fim(id, txt) { var l = acha(id); if (l) l.corpo.push({ t: 'dica', x: '<b>Em resumo:</b> ' + txt }); }
-  fim('ler-0-0', 'a <b>nota</b> é um som; a <b>pauta</b> são 5 linhas; a <b>clave</b> diz como ler; o <b>compasso</b> é um bloco de palmas.');
+  fim('ler-0-0', 'a <b>nota</b> é um som; a <b>pauta</b> são 5 linhas; a <b>clave</b> diz como ler; o <b>compasso</b> agrupa os tempos (por exemplo, 4 tempos).');
   fim('ler-0-1', 'há 7 notas: <b>Dó Ré Mi Fá Sol Lá Si</b>. Depois do Si volta o Dó, mais agudo (uma <b>oitava</b>).');
   fim('ler-0-2', 'a pauta tem <b>5 linhas</b> e <b>4 espaços</b>, contados de <b>baixo para cima</b>.');
   fim('ler-0-3', 'a clave de Sol enrola-se na 2.ª linha (Sol). Linhas: <b>Mi Sol Si Ré Fá</b>. Espaços: <b>Fá Lá Dó Mi</b>.');

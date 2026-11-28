@@ -77,7 +77,7 @@
     var emLegal = /^(legal|about)/.test(hash0());
     h += '<details class="g-leg"' + (emLegal ? ' open' : '') + '><summary><span>Informação legal</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>';
     LEGAL.forEach(function (l) { h += '<a href="#legal/' + l[1] + '" data-k="legal-' + l[1] + '">' + I.legal + '<span>' + l[0] + '</span></a>'; });
-    h += item('sobre', 'Sobre', '#about', '') + '</details></nav>' + (window.NDO_I18N ? window.NDO_I18N.fila() : '') + '<div class="g-fim">© Saxovyon<br>Hermínio Coragem e Paulo Moleiro</div>';
+    h += item('sobre', 'Sobre', '#about', '') + '</details></nav>' + (window.NDO_I18N ? window.NDO_I18N.fila() : '') + '<div class="g-fim">© Saxovyon</div>';
     gav.innerHTML = h;
     document.getElementById('gfecha').onclick = fecha;
     gav.querySelectorAll('a').forEach(function (x) { x.addEventListener('click', function () { setTimeout(fecha, 0); }); });

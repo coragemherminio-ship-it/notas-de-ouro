@@ -3,8 +3,8 @@
   var P = window.Pitch, ST = window.Store, SOM = window.Som, PT = window.Partitura, CU = window.CURSO, MUS = window.MUSICAS || [];
   var view = document.getElementById('view');
   var INST = {
-    violino: { nome: 'Violino', aluno: 'Herminio Coragem' },
-    saxofone: { nome: 'Saxofone', aluno: 'Paulo Moleiro' }
+    violino: { nome: 'Violino', aluno: '' },
+    saxofone: { nome: 'Saxofone', aluno: '' }
   };
   var VCORDAS = [
     { nome: 'Sol', letra: 'G', f: 196.0, m: 55 }, { nome: 'Ré', letra: 'D', f: 293.66, m: 62 },
@@ -151,7 +151,7 @@
   // ---------- instrumento (seletor) ----------
   function segInst() {
     return '<div class="seg" role="group" aria-label="Instrumento">' + Object.keys(INST).map(function (k) {
-      return '<button data-inst="' + k + '" aria-pressed="' + (S.inst === k) + '">' + INST[k].nome + '<small>' + INST[k].aluno + '</small></button>';
+      return '<button data-inst="' + k + '" aria-pressed="' + (S.inst === k) + '">' + INST[k].nome + '</button>';
     }).join('') + '</div>';
   }
   function ligaSeg() {
@@ -161,7 +161,7 @@
   // ---------- capa ----------
   function pgCapa() {
     document.body.classList.add('com-capa');
-    view.innerHTML = '<section class="capa"><img src="img/capa.jpg?v=3" alt="Violino e saxofone dourados sobre uma mesa de mármore preto, com os nomes Herminio Coragem e Paulo Moleiro gravados"><div class="shade"></div><div class="txt"><span class="kicker">Violino · Saxofone</span><h1>Saxovyon</h1><p>Aprende a tocar de graça, passo a passo, mesmo sem saber música.</p><button class="btn gold full" id="entrar">Entrar</button></div></section>';
+    view.innerHTML = '<section class="capa"><img src="img/capa.jpg?v=3" alt="Violino e saxofone dourados sobre uma mesa de mármore preto"><div class="shade"></div><div class="txt"><span class="kicker">Violino · Saxofone</span><h1>Saxovyon</h1><p>Aprende a tocar de graça, passo a passo, mesmo sem saber música.</p><button class="btn gold full" id="entrar">Entrar</button></div></section>';
     $('#entrar').onclick = function () { try { sessionStorage.setItem('capa', '1'); } catch (e) {} location.hash = '#home'; };
   }
 
@@ -181,10 +181,10 @@
       '<a class="btn ghost full" href="#profile">O meu perfil</a></div>';
   }
   function pgInicio() {
-    view.innerHTML = '<section class="hero"><img src="img/capa.jpg?v=3" alt="Violino e saxofone dourados sobre uma mesa de mármore preto, com os nomes Herminio Coragem e Paulo Moleiro gravados"><div class="shade"></div><div class="txt"><span class="kicker">Aprende de graça</span><h1>Saxovyon</h1><p>Violino e saxofone, do zero, passo a passo, mesmo sem saber música.</p><button class="btn gold full" id="comecar">Começar</button></div></section>' +
+    view.innerHTML = '<section class="hero"><img src="img/capa.jpg?v=3" alt="Violino e saxofone dourados sobre uma mesa de mármore preto"><div class="shade"></div><div class="txt"><span class="kicker">Aprende de graça</span><h1>Saxovyon</h1><p>Violino e saxofone, do zero, passo a passo, mesmo sem saber música.</p><button class="btn gold full" id="comecar">Começar</button></div></section>' +
       '<div class="stack" id="instrumentos" style="margin-top:26px">' + blocoPerfil() + '<h2>Escolhe o instrumento</h2>' +
-      '<div class="card photo"><img src="img/violino.jpg" alt="Violino dourado com o nome Herminio Coragem gravado"><div class="body"><span class="kicker">Cordas</span><h2>Violino</h2><div class="row"><a class="btn" href="#tuner" data-set="violino">Afinar</a><a class="btn ghost" href="#learn" data-set="violino">Aprender</a><a class="btn ghost" href="#songs" data-set="violino">Músicas</a></div></div></div>' +
-      '<div class="card photo"><img class="sq" src="img/saxofone.jpg" alt="Saxofone dourado com o nome Paulo Moleiro gravado"><div class="body"><span class="kicker">Sopro</span><h2>Saxofone</h2><div class="row"><a class="btn" href="#tuner" data-set="saxofone">Afinar</a><a class="btn ghost" href="#learn" data-set="saxofone">Aprender</a><a class="btn ghost" href="#songs" data-set="saxofone">Músicas</a></div></div></div>' +
+      '<div class="card photo"><img src="img/violino.jpg" alt="Violino dourado"><div class="body"><span class="kicker">Cordas</span><h2>Violino</h2><div class="row"><a class="btn" href="#tuner" data-set="violino">Afinar</a><a class="btn ghost" href="#learn" data-set="violino">Aprender</a><a class="btn ghost" href="#songs" data-set="violino">Músicas</a></div></div></div>' +
+      '<div class="card photo"><img class="sq" src="img/saxofone.jpg" alt="Saxofone dourado"><div class="body"><span class="kicker">Sopro</span><h2>Saxofone</h2><div class="row"><a class="btn" href="#tuner" data-set="saxofone">Afinar</a><a class="btn ghost" href="#learn" data-set="saxofone">Aprender</a><a class="btn ghost" href="#songs" data-set="saxofone">Músicas</a></div></div></div>' +
       '<div class="grid2"><a class="card" href="#train" style="text-decoration:none;color:inherit"><h3>Treino</h3><span class="muted">Ler notas e treinar o ouvido.</span></a><a class="card" href="#metro" style="text-decoration:none;color:inherit"><h3>Ritmo</h3><span class="muted">Metrónomo com som.</span></a></div><a class="card" href="#mix" style="text-decoration:none;color:inherit"><h3>Misturador</h3><span class="muted">Bateria, baixo e acordes para tocares por cima.</span></a>' +
       '<a class="small" href="#about" style="text-align:center">Sobre e créditos</a></div>';
     $('#comecar').onclick = function () { $('#instrumentos').scrollIntoView({ behavior: 'smooth' }); };
@@ -209,6 +209,12 @@
       h += ls_.map(function (l) {
         var f = ST.feita(l.id);
         return '<a class="lesson" href="#lesson/' + l.id + '"><span class="t"><b>' + l.titulo + '</b><span>' + l.sub + ' · ' + l.min + ' min</span></span>' + (f ? '<span class="ck">Feita</span>' : '') + '</a>';
+      }).join('');
+    }
+    var pr = arr.filter(function (l) { return l.nivel === 6; });
+    if (pr.length) {
+      h += '<h3 class="nivelh">Prática e conselhos</h3><p class="muted small" style="margin:0 0 6px">Antes de tocar, afinar, guardar, rotina de estudo e como melhorar.</p>' + pr.map(function (l) {
+        return '<a class="lesson" href="#lesson/' + l.id + '"><span class="t"><b>' + l.titulo + '</b><span>' + l.sub + ' · ' + l.min + ' min</span></span>' + (ST.feita(l.id) ? '<span class="ck">Feita</span>' : '') + '</a>';
       }).join('');
     }
     return h;
@@ -276,7 +282,7 @@
     var r = lessonById(id);
     if (!r) { location.hash = '#learn'; return; }
     var l = r.l, feita = ST.feita(id), v = r.curso === 'violino' ? 'violino' : voz(); window.__licaoAtual = l;
-    var h = '<div class="stack"><a class="back" href="#learn">‹ Voltar às lições</a><div><span class="kicker">Nível ' + l.nivel + ' · ' + l.min + ' min</span><h1 style="margin-top:6px">' + l.titulo + '</h1></div>' +
+    var h = '<div class="stack"><a class="back" href="#learn">‹ Voltar às lições</a><div><span class="kicker">' + (l.nivel === 6 ? 'Prática' : 'Nível ' + l.nivel) + ' · ' + l.min + ' min</span><h1 style="margin-top:6px">' + l.titulo + '</h1></div>' +
       '<div class="tip"><b>Objetivo:</b> ' + l.obj + '</div><a class="btn ghost full" href="#dicionario">Não sabes uma palavra? Abre o dicionário</a>';
     l.corpo.forEach(function (b, k) {
       if (b.t === 'p') h += '<p class="par">' + b.x + '</p>';
@@ -290,6 +296,7 @@
       else if (b.t === 'dedos') h += blocoDedos(b.notas);
       else if (b.t === 'cordas') h += blocoCordas(b.corda);
       else if (b.t === 'html') h += b.x;
+      else if (b.t === 'foto') h += '<figure class="fig foto"><img loading="lazy" referrerpolicy="no-referrer" alt="' + (b.leg || '').replace(/"/g, '') + '" src="https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(b.f) + '?width=900" onerror="var f=this.closest(\'figure\');if(f)f.remove()">' + (b.leg ? '<figcaption>' + b.leg + '</figcaption>' : '') + (b.cred ? '<div class="cred">' + b.cred + '</div>' : '') + '</figure>';
       else if (b.t === 'sim') h += '<div class="simg">' + b.x.map(simCelula).join('') + '</div>';
     });
     var yq = encodeURIComponent((r.curso === 'partituras' ? 'ler partituras ' : r.curso === 'teoria' ? 'teoria musical ' : (r.curso === 'violino' ? 'violino ' : 'saxofone ')) + l.titulo + ' aula iniciante');
@@ -461,7 +468,7 @@
   // ---------- sobre ----------
   function pgSobre() {
     view.innerHTML = '<div class="stack"><a class="back" href="#home">‹ Início</a><div><span class="kicker">Sobre</span><h1>Saxovyon</h1></div>' +
-      '<p class="par">Um site gratuito para aprender violino e saxofone, do zero. Feito com carinho por Herminio Coragem e Paulo Moleiro.</p>' +
+      '<p class="par">Um site gratuito para aprender violino e saxofone, do zero.</p>' +
       '<div class="card"><h3>Créditos</h3><p class="small" style="margin:0"><b>Sons:</b> amostras FluidR3_GM de Frank Wen, licença Creative Commons Atribuição 3.0 (CC BY 3.0), em formato mp3 do projeto midi-js-soundfonts.</p><p class="small" style="margin:0"><b>Partituras:</b> abcjs, licença MIT.</p><p class="small" style="margin:0"><b>Músicas:</b> melodias tradicionais e de domínio público.</p></div>' +
       '<p class="muted small">Um site não substitui um professor. Para chegar ao nível profissional, as aulas presenciais e muitas horas de prática são essenciais.</p></div>';
   }

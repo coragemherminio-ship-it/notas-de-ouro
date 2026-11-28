@@ -97,7 +97,7 @@ window.CURSO = window.CURSO || { teoria: [], violino: [], saxofone: [] };
       L(['<b>Pausa de semibreve</b>: retângulo pendurado na 4.ª linha. Vale 4 tempos (um compasso inteiro de 4/4).',
         '<b>Pausa de mínima</b>: retângulo pousado em cima da 3.ª linha. Vale 2 tempos.',
         '<b>Pausa de semínima</b>: um sinal em ziguezague. Vale 1 tempo.',
-        '<b>Pausa de colcheia</b>: parece um 7 com uma bolinha. Vale meio tempo.']),
+        '<b>Pausa de colcheia</b>: parece um 7 com uma pequena cabeça redonda. Vale meio tempo.']),
       P('Uma dica para não os confundir: a pausa de semibreve <i>pende</i> da linha (como um chapéu pendurado) e a de mínima <i>pousa</i> sobre a linha (como um chapéu na mesa).'),
       A('Notas e pausas', 'C', '4/4', '1/4', 80, 'C z E z | G2 z2 | c z z2 | z4 |]', 'Conta sempre, também no silêncio.'),
       A('Pausas de colcheia', 'C', '4/4', '1/4', 80, 'C/z/ E/z/ G/z/ c/z/ | C4 |]', 'A nota toca meio tempo e a pausa ocupa o outro meio.'),

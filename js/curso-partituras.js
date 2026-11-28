@@ -211,7 +211,7 @@ window.CURSO = window.CURSO || { teoria: [], violino: [], saxofone: [] };
     Lc('ler-1-3', 1, 'Pausas: o silêncio também se escreve', 10, 'Cada figura tem a sua pausa', 'Reconhecer as pausas e contá-las com rigor.',
       [P('O silêncio faz parte da música, e tem a sua própria escrita: as <b>pausas</b>. Cada figura tem uma pausa com a mesma duração.'),
         SM([['z4', 'Pausa de semibreve', '4 tempos de silêncio'], ['z2', 'Pausa de mínima', '2 tempos'], ['z', 'Pausa de semínima', '1 tempo'], ['z/', 'Pausa de colcheia', 'meio tempo']]),
-        L(['<b>Pausa de semibreve</b>: pendurada na 4.ª linha (4 tempos; também serve para um compasso inteiro).', '<b>Pausa de mínima</b>: pousada na 3.ª linha, como um chapéu (2 tempos).', '<b>Pausa de semínima</b>: um zigue-zague (1 tempo).', '<b>Pausa de colcheia</b>: um sete com uma bolinha (½ tempo).']),
+        L(['<b>Pausa de semibreve</b>: pendurada na 4.ª linha (4 tempos; também serve para um compasso inteiro).', '<b>Pausa de mínima</b>: pousada na 3.ª linha, como um chapéu (2 tempos).', '<b>Pausa de semínima</b>: um zigue-zague (1 tempo).', '<b>Pausa de colcheia</b>: um sete com uma cabeça redonda (½ tempo).']),
         A('Pausas', 'C', '4/4', '1/4', 80, 'C z D z | E2 z2 | F z2 G | z4 |]', 'As pausas contam-se: não pares de bater o pé.'),
         Q('Como se lê uma pausa pendurada numa linha?', ['É silêncio de 4 tempos (ou compasso inteiro)', 'É uma nota aguda', 'É uma repetição'], 0, 'Pendurada: semibreve (um compasso de silêncio em 4/4).'),
         D('Nas pausas continua a contar mentalmente. Quem pára de contar perde-se.')]),
