@@ -15,8 +15,7 @@
     vv: ['img/instrumentos/violino-voluta.jpg', 'A cabeça do violino de perto.', ''],
     arco: ['img/instrumentos/arco.jpg', 'As partes do arco. A foto é de um arco de contrabaixo; o do violino é mais pequeno e o talão mais fino, mas as partes têm os mesmos nomes.', ''],
     sax: ['img/instrumentos/sax-alto.jpg', 'Saxofone alto. Os números dizem o nome de cada parte.', ''],
-    boq: ['Mouthpiece_tenor_saxophone.jpg', 'Duas boquilhas de saxofone tenor, vistas de lado.', 'Foto: Wikimedia Commons · CC BY-SA 3.0'],
-    fam: ['CurvedSopranoAltoTenorSaxophone.jpg', 'Da esquerda para a direita: alto, soprano curvo e tenor. Quanto maior, mais grave.', 'Foto: Ommeh · Wikimedia Commons · domínio público']
+    boq: ['img/instrumentos/sax-boquilha.jpg', 'A boquilha com a braçadeira, ligada ao pescoço. A palheta fica por baixo da boquilha, presa pela braçadeira.', ''],
   };
   function F(k) { var a = FOTO[k]; return FT(a[0], a[1], a[2]); }
   window.NDO_FOTOS = FOTO;
@@ -28,7 +27,7 @@
   window.NDO_PARTES();
   antes(V, 'vio-1-1', F('vc')); antes(V, 'vio-1-1', F('vv')); antes(V, 'vio-1-1', F('vl')); antes(V, 'vio-1-3', F('arco'));
   (function () { var a = V.filter(function (l) { return l.id === 'vio-1-1'; })[0], b = X.filter(function (l) { return l.id === 'sax-1-1'; })[0]; }());
-  antes(X, 'sax-1-1', F('fam')); antes(X, 'sax-1-1', F('sax')); antes(X, 'sax-1-2', F('boq'));
+  antes(X, 'sax-1-1', F('sax')); antes(X, 'sax-1-2', F('boq'));
   function add(arr, o) { o.nivel = N; arr.push(o); }
 
   /* ================= VIOLINO ================= */
@@ -258,7 +257,7 @@
     id: 'sax-p-8', titulo: 'Alto ou tenor?', min: 5, sub: 'Os dois saxofones mais usados',
     obj: 'Perceber a diferença entre alto e tenor.',
     corpo: [
-      F('fam'),
+      F('sax'),
       L(['<b>Alto</b>: mais pequeno e leve, mais fácil para começar. Afinado em Mi♭.',
         '<b>Tenor</b>: maior e mais pesado, som mais grave e encorpado. Afinado em Si♭.',
         'Os dois usam os <b>mesmos dedos</b> para a mesma nota. O que muda é o som que sai.',
@@ -331,4 +330,9 @@
     'sax-p-7': ['boq', 'Muitos problemas de som começam na palheta e na boquilha.']
   };
   Object.keys(SX).forEach(function (id) { pos(X, id, SX[id][0], SX[id][1]); });
+  /* retira os desenhos antigos dos instrumentos: ficam só as fotos reais */
+  var VELHOS = /^(violino|arco|arcadas|pegada|contacto|braco|postura|sax|embocadura|montagem|respira|regua|animarco|animrespira)$/;
+  ['violino', 'saxofone'].forEach(function (k) {
+    (C[k] || []).forEach(function (l) { l.corpo = l.corpo.filter(function (b) { return !(b.t === 'fig' && VELHOS.test(b.n)); }); });
+  });
 })();

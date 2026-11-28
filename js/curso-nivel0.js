@@ -55,7 +55,6 @@ window.CURSO = window.CURSO || { teoria: [], violino: [], saxofone: [] };
   function lic(id) { var r = null; ['teoria', 'violino', 'saxofone'].forEach(function (k) { (C[k] || []).forEach(function (l) { if (l.id === id) r = l; }); }); return r; }
   ['vio-1-4', 'vio-1-5', 'vio-1-6', 'vio-1-7', 'vio-2-1', 'vio-2-5', 'vio-2-6', 'vio-3-1', 'sax-1-5', 'sax-1-6', 'sax-2-1', 'sax-2-2', 'sax-2-3', 'sax-2-6', 'sax-3-1'].forEach(function (id) {
     var l = lic(id);
-    if (l && id.indexOf('vio') === 0 && !l.corpo.some(function (b) { return b.n === 'regua'; })) l.corpo.push({ t: 'fig', n: 'regua', leg: 'Régua do violino à escala: onde fica cada dedo em cada corda.' });
     if (l && !l.corpo.some(function (b) { return b.a === '#mapas'; })) l.corpo.push(LK('#mapas', 'Ver onde fica cada nota'));
   });
 })();

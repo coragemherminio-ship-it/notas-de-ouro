@@ -321,22 +321,6 @@
   function lic(id) { var r = null; ['teoria', 'violino', 'saxofone'].forEach(function (k) { (C[k] || []).forEach(function (l) { if (l.id === id) r = l; }); }); return r; }
   // depois do n-ésimo bloco (1 = primeiro bloco)
   function pos(id, depois, blocos) { var l = lic(id); if (!l) return; l.corpo.splice.apply(l.corpo, [depois, 0].concat(blocos)); }
-  pos('vio-1-1', 1, [F('violino', 'Partes do violino.')]);
-  pos('vio-1-1', 4, [F('arco', 'Partes do arco.')]);   // depois da lista
-  pos('vio-1-2', 1, [F('postura', 'Em pé, com o corpo equilibrado e os ombros soltos.')]);
-  pos('vio-1-3', 2, [F('animarco')]);
-  pos('vio-2-2', 1, [F('animarco')]);
-  pos('sax-1-3', 2, [F('animrespira')]);
-  pos('sax-4-1', 1, [F('animrespira')]);
-  pos('vio-1-3', 1, [F('pegada', 'Como segurar o arco.'), F('contacto')]);
-  pos('vio-1-7', 3, [F('braco', 'Cada número é um dedo; ao lado está o nome da nota.')]);
-  pos('vio-2-2', 2, [F('arcadas')]);
-  pos('vio-2-3', 2, [F('contacto')]);
-  pos('vio-2-6', 1, [F('braco')]);
-  pos('sax-1-1', 1, [F('sax', 'Partes do saxofone.')]);
-  pos('sax-1-2', 1, [F('montagem')]);
-  pos('sax-1-3', 1, [F('respira')]);
-  pos('sax-1-4', 1, [F('embocadura'), F('montagem')]);
   pos('teo-1-3', 2, [F('duracao')]);
   pos('teo-1-6', 3, [F('teclado')]);
   pos('teo-2-4', 2, [F('teclado', 'Conta os tons e meios-tons para saber o tamanho de um intervalo.')]);
