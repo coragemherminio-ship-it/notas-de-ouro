@@ -127,7 +127,7 @@
       if (maj) { var rl = r + 18; s += '<text x="' + (cx + rl * Math.cos(a)).toFixed(1) + '" y="' + (cy + rl * Math.sin(a) + 4).toFixed(1) + '" class="gl' + col + '" text-anchor="middle">' + Math.abs(c) + '</text>'; }
     }
     s += '<g id="agulha" style="transform-origin:' + cx + 'px ' + cy + 'px"><line x1="' + cx + '" y1="' + cy + '" x2="' + cx + '" y2="' + (cy - r + 4) + '" class="gagulha"/><circle cx="' + cx + '" cy="' + cy + '" r="9" class="gpivo"/></g>';
-    return '<svg viewBox="0 0 320 196" class="gauge" aria-hidden="true">' + s + '</svg>';
+    return '<svg viewBox="0 8 320 174" class="gauge" aria-hidden="true">' + s + '</svg>';
   }
   function arco(cx, cy, r, a1, a2) {
     function p(a) { var x = (a - 90) * Math.PI / 180; return (cx + r * Math.cos(x)).toFixed(1) + ' ' + (cy + r * Math.sin(x)).toFixed(1); }
