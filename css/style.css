@@ -565,3 +565,6 @@ body.ouvindo main{padding-bottom:210px}
 .fadopg .letra{font-style:italic;margin:0;line-height:1.6}
 .agpg .card.ag h3{margin:4px 0}.agpg .card.ag .btn{margin-top:8px}
 @media (min-width:900px){body[data-rota=agenda] #view>.stack{max-width:900px;margin-left:auto;margin-right:auto}}
+.plpg .plrow{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid rgba(201,162,75,.18)}.plpg .plrow span{flex:1}.plpg .plrow input{width:22px;height:22px}
+.plpg .card.hoje{border-color:var(--accent,#c9a24b);box-shadow:0 0 0 1px var(--accent,#c9a24b)}.plbar{height:10px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:8px}.plbar div{height:100%;background:linear-gradient(90deg,#9c7a2e,#e8c970)}
+@media (min-width:900px){body[data-rota=plano] #view>.stack{max-width:900px;margin-left:auto;margin-right:auto}}
