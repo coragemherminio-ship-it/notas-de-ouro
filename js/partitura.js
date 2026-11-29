@@ -100,6 +100,16 @@
       return setTimeout(depois, n * seg * 1000);
     }
 
+    var pausaSeguir = 0;
+    ['touchstart', 'wheel', 'mousedown'].forEach(function (t) { window.addEventListener(t, function () { if (tocando) pausaSeguir = Date.now() + 4000; }, { passive: true }); });
+    function segue(ev) {
+      if (Date.now() < pausaSeguir) return;
+      var el = null, g = (ev.elements || []);
+      for (var i = 0; i < g.length && !el; i++) for (var j = 0; j < (g[i] || []).length && !el; j++) el = g[i][j];
+      if (!el || !el.getBoundingClientRect) return;
+      var r = el.getBoundingClientRect(), alvo = window.innerHeight * 0.42, d = (r.top + r.height / 2) - alvo;
+      if (Math.abs(d) > 30) { try { window.scrollBy({ top: d, behavior: 'smooth' }); } catch (e) { window.scrollBy(0, d); } }
+    }
     function fimToque() { var again = repetir && cur; parar(); if (again) arrancar(); }
     function arrancar() {
       var c = window.Som.ctx();
@@ -117,6 +127,7 @@
             limpa();
             if (!ev) { if (cur && cur.synth === synth) { clearTimeout(cur.timer); cur.timer = setTimeout(fimToque, 900); } return null; }
             (ev.elements || []).forEach(function (grupo) { (grupo || []).forEach(function (n) { n.classList.add('hl'); }); });
+            segue(ev);
           }
         });
         cur = { synth: synth, tc: tc, limpa: limpa, ui: ui, timer: null };
