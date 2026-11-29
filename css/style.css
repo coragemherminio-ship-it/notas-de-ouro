@@ -563,3 +563,5 @@ body.ouvindo main{padding-bottom:210px}
 .fadopg .card p{margin:6px 0}.fadopg .card ul{margin:6px 0 6px 18px;padding:0}.fadopg .card li{margin:6px 0}
 @media (min-width:900px){body[data-rota=fado] #view>.stack{max-width:900px;margin-left:auto;margin-right:auto}}
 .fadopg .letra{font-style:italic;margin:0;line-height:1.6}
+.agpg .card.ag h3{margin:4px 0}.agpg .card.ag .btn{margin-top:8px}
+@media (min-width:900px){body[data-rota=agenda] #view>.stack{max-width:900px;margin-left:auto;margin-right:auto}}

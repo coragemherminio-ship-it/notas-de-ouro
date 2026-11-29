@@ -29,7 +29,7 @@
   };
   var INFERIOR = [['home', 'Início', '#home'], ['learn', 'Aprender', '#learn'], ['songs', 'Músicas', '#songs'], ['forum', 'Fórum', '#forum'], ['estudio', 'Estúdio', '#estudio']];
   var GAVETA = [
-    ['Aprender', [['home', 'Início', '#home'], ['learn', 'Lições', '#learn'], ['songs', 'Músicas', '#songs'], ['fado', 'Fado', '#fado'], ['mapas', 'Onde fica cada nota', '#mapas'], ['assistente', 'Professor IA', '#assistente'], ['professores', 'Professores', '#professores'], ['salas', 'Salas de vídeo', '#salas'], ['obras', 'Obras completas', '#obras'], ['biblioteca', 'Compositores', '#biblioteca'], ['colecoes', 'Coleções', '#colecoes'], ['train', 'Treino', '#train']]],
+    ['Aprender', [['home', 'Início', '#home'], ['learn', 'Lições', '#learn'], ['songs', 'Músicas', '#songs'], ['fado', 'Fado', '#fado'], ['agenda', 'Agenda de concertos', '#agenda'], ['mapas', 'Onde fica cada nota', '#mapas'], ['assistente', 'Professor IA', '#assistente'], ['professores', 'Professores', '#professores'], ['salas', 'Salas de vídeo', '#salas'], ['obras', 'Obras completas', '#obras'], ['biblioteca', 'Compositores', '#biblioteca'], ['colecoes', 'Coleções', '#colecoes'], ['train', 'Treino', '#train']]],
     ['Ferramentas', [['tuner', 'Afinador', '#tuner'], ['mix', 'Misturador (ritmo e acordes)', '#mix'], ['metro', 'Metrónomo', '#metro'], ['estudio', 'Estúdio de composição', '#estudio']]],
     ['Comunidade', [['forum', 'Fórum', '#forum']]]
   ];
