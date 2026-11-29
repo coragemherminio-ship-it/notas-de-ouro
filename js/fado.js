@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var A = window.NDO; if (!A) return;
-  var view = A.view, $ = A.$, $$ = A.$$;
+  var view = A.view, $ = A.$, $$ = A.$$, esc = A.esc;
   var TOM = 'Am';
   var EX = [
     { id: 'f1', t: 'Frase lenta', d: 'Notas longas, sem pressa. Deixa a nota respirar e termina em silêncio, como quem acaba uma frase cantada.',
@@ -31,6 +31,18 @@
     ['Fado menor', 'Uma das formas mais clássicas, em tom menor, com uma melodia mais lenta e dramática. É aqui que se sente melhor a «saudade».'],
     ['Fado vadio', 'O fado cantado por amadores, entre amigos, em casas de fado e coletividades. Lembra que o fado é de todos, e não só dos profissionais.']
   ];
+  var VIDS = [
+    ['Para conhecer', [['JDM1iO3gxfs', 'Breve história do Fado']]],
+    ['Fado corrido', [['BbmrdMMQzIQ', 'Fado corrido (Amália Rodrigues)']]],
+    ['Guitarra portuguesa', [['v1Ev-ILUvKU', 'Custódio Castelo: a arte da guitarra portuguesa'], ['GwY_ZyUZ4hM', 'Custódio Castelo: Sobre Lisboa']]],
+    ['Violino e fado', [['CdQ6v-fsBCU', 'Natalia Juskiewicz: um violino no fado']]],
+    ['Saxofone e fado', [['7pFRewkhcSw', 'Joaquim Pederneira: Fado Cuf, ao saxofone'], ['gjC0Ns4-EL8', 'Rão Kyao: Fado bailado'], ['ZDtgBaoayeI', 'Fado português: sax e piano']]]
+  ];
+  function blocoVid() {
+    return VIDS.map(function (g) {
+      return '<h3 style="margin:14px 0 6px">' + g[0] + '</h3><div class="stack" style="gap:8px">' + g[1].map(function (v) { return '<button type="button" class="btn ghost full" data-yt="' + v[0] + '" data-yt-t="' + esc(v[1]) + '">▶ ' + esc(v[1]) + '</button>'; }).join('') + '</div>';
+    }).join('');
+  }
   function ouvir(q) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q); }
   function pgFado() {
     var voz0 = A.voz();
@@ -48,11 +60,7 @@
       '<div class="chips" id="fchips">' + [['violino', 'Violino'], ['alto', 'Saxofone alto'], ['tenor', 'Saxofone tenor']].map(function (v) { return '<button class="chip' + (v[0] === voz0 ? ' on' : '') + '" data-v="' + v[0] + '" type="button">' + v[1] + '</button>'; }).join('') + '</div>' +
       '<div class="stack" id="fex"></div>' +
       '<div class="card"><h3>Toca com acompanhamento de fado</h3><p>O Misturador tem agora o estilo <b>Fado</b>, com viola e baixo, e três sequências de acordes de fado. Escolhe e toca por cima.</p><div class="row"><button class="btn" id="fmix" type="button">Abrir no Misturador (Fado menor)</button></div></div>' +
-      '<h2>Ouvir e conhecer</h2><div class="card"><p>Ouvir muito é a melhor escola. Estas pesquisas abrem no YouTube (só carrega quando clicas):</p><div class="row">' +
-      '<a class="btn ghost" href="' + ouvir('fado corrido guitarra portuguesa') + '" target="_blank" rel="noopener">Fado corrido</a>' +
-      '<a class="btn ghost" href="' + ouvir('guitarra portuguesa fado instrumental') + '" target="_blank" rel="noopener">Guitarra portuguesa</a>' +
-      '<a class="btn ghost" href="' + ouvir('fado saxofone') + '" target="_blank" rel="noopener">Fado e saxofone</a>' +
-      '<a class="btn ghost" href="' + ouvir('fado violino') + '" target="_blank" rel="noopener">Fado e violino</a></div></div>' +
+      '<h2>Ouvir e conhecer</h2><div class="card"><p>Ouvir muito é a melhor escola. Os vídeos abrem aqui no site, numa janela que continua a tocar enquanto navegas (o YouTube só carrega depois de aceitares).</p>' + blocoVid() + '</div>' +
       '<p class="small muted">Os textos desta página são originais. Não reproduzimos letras nem partituras de autores com direitos reservados.</p>' +
       '</div>';
     function desenha(voz) {
