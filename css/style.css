@@ -547,3 +547,16 @@ body.ouvindo main{padding-bottom:210px}
   body[data-rota=home] #view>#instrumentos.stack>.grid2>.card,body[data-rota=home] #view>#instrumentos.stack>a.card[href="#mix"]{grid-column:span 2}
 }
 @media (min-width:900px){#cons{left:50%!important;right:auto!important;transform:translateX(-50%);width:min(720px,92vw);box-sizing:border-box}}
+
+/* v76 · Computador: listas e cursos sem buracos */
+@media (min-width:900px){
+  body[data-rota=songs] #view>.stack>a.lesson,body[data-rota=learn] #view>.stack>a.lesson{grid-column:auto!important}
+  body[data-rota=learn] #view>.stack>details.curso,body[data-rota=songs] #view>.stack>details.curso,body[data-rota=colecoes] #view>.stack>details.curso{grid-column:1/-1}
+  body[data-rota=learn] details.curso[open]::details-content{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px 14px;align-items:stretch}
+  body[data-rota=learn] details.curso[open]>:not(.lesson){grid-column:1/-1}
+  body[data-rota=learn] #view>.stack>.card,body[data-rota=learn] #view>.stack>.grid2{align-self:stretch}
+  body[data-rota=learn] #view>.stack>.grid2{display:contents}
+  body[data-rota=learn] details.curso[open]>summary{margin-bottom:6px}
+  body[data-rota=mix] #view>.stack{align-items:stretch!important}
+}
+@media (min-width:900px){body[data-rota=obras] .comps,body[data-rota=biblioteca] .comps,body[data-rota=colecoes] .comps{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:10px 14px;align-items:stretch}}
