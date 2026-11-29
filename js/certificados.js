@@ -39,6 +39,7 @@
   }
   function bloco(p) {
     if (!p) return '';
+    verifica(); // apanha níveis já concluídos antes de existirem certificados
     var ks = Object.keys(p.certs || {}).sort(), px = proximo(p);
     var h = '<div class="card"><h3>Os meus certificados</h3>';
     if (!ks.length) h += '<p class="muted" style="margin:6px 0">Ainda não tens nenhum. Ganhas um certificado de cada vez que terminas todas as lições de um nível.</p>';
@@ -62,6 +63,8 @@
       (px ? '<a class="btn full noprint" href="#lesson/' + px.next.id + '">Continuar a aprender</a>' : '<a class="btn full noprint" href="#learn">Ver as lições</a>') + '</div>';
     $('#cprint').onclick = function () { window.print(); };
   }
+  window.addEventListener('hashchange', function () { try { verifica(); } catch (e) {} });
+  try { verifica(); } catch (e) {}
   window.NDO_CERT = { verifica: verifica, bloco: bloco };
   window.NDO_ROTAS = window.NDO_ROTAS || {};
   window.NDO_ROTAS.certificado = pgCert;
