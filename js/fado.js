@@ -5,23 +5,23 @@
   var view = A.view, $ = A.$, $$ = A.$$, esc = A.esc;
   var TOM = 'Am';
   var EX = [
-    { id: 'f1', t: 'Frase lenta', d: 'Notas longas, sem pressa. Deixa a nota respirar e termina em silêncio, como quem acaba uma frase cantada.',
+    { id: 'f1', l: 'Toca a noite devagar<br>na corda que não adormece,<br>cada nota é um lugar<br>onde a saudade amanhece.', t: 'Frase lenta', d: 'Notas longas, sem pressa. Deixa a nota respirar e termina em silêncio, como quem acaba uma frase cantada.',
       c: '"Am"A3 B c2 B2 | "Dm"A3 G F2 E2 | "E7"^G3 A B2 c2 | "Am"A6 z2 |\n"Am"c3 d e2 d2 | "Dm"c3 B A2 F2 | "E7"E3 ^G B2 ^G2 | "Am"A6 z2 |]' },
-    { id: 'f2', t: 'A mesma frase com ornamentos', d: 'As notas pequenas são apojaturas: toca-as muito depressa, quase coladas à nota seguinte. Dão ao fado o seu «choro».',
+    { id: 'f2', l: 'Há um choro pequenino<br>escondido em cada nota,<br>que dá alma ao meu destino<br>e à voz que o vento transporta.', t: 'A mesma frase com ornamentos', d: 'As notas pequenas são apojaturas: toca-as muito depressa, quase coladas à nota seguinte. Dão ao fado o seu «choro».',
       c: '"Am"{B}A3 B {d}c2 B2 | "Dm"{B}A3 G {G}F2 E2 | "E7"{A}^G3 A {c}B2 c2 | "Am"A6 z2 |\n"Am"{d}c3 d {f}e2 d2 | "Dm"{d}c3 B {B}A2 F2 | "E7"E3 ^G {c}B2 ^G2 | "Am"A6 z2 |]' },
-    { id: 'f3', t: 'Pergunta e resposta', d: 'No fado a voz canta e o instrumento responde. Aqui tocas a «pergunta» (compassos 1 a 4) e, no compasso 5, entra a «resposta».',
+    { id: 'f3', l: 'Pergunta a voz no silêncio,<br>responde a corda a chorar;<br>entre o dizer e o ouvir<br>mora o fado a respirar.', t: 'Pergunta e resposta', d: 'No fado a voz canta e o instrumento responde. Aqui tocas a «pergunta» (compassos 1 a 4) e, no compasso 5, entra a «resposta».',
       c: '"Am"e4 d2 c2 | "Dm"d4 c2 B2 | "E7"^G4 A2 B2 | "Am"A6 z2 |\n"Am"z4 c2 d2 | "Dm"e4 d2 c2 | "E7"B4 ^G2 B2 | "Am"A8 |]' }
   ];
   var EXV = [
-    { id: 'v1', t: 'Violino: deslizar entre notas (portamento)', d: 'As ligaduras pedem que deslizes o dedo de uma nota para a outra sem cortar o arco, como a voz do fadista. Arco lento e vibrato suave nas notas longas.',
+    { id: 'v1', l: 'Desliza o arco no ar<br>como quem chama um adeus;<br>é o violino a cantar<br>o que não dizem os meus.', t: 'Violino: deslizar entre notas (portamento)', d: 'As ligaduras pedem que deslizes o dedo de uma nota para a outra sem cortar o arco, como a voz do fadista. Arco lento e vibrato suave nas notas longas.',
       c: '"Am"(A2 c2) e4 | "Dm"(d2 c2) A4 | "E7"(^G2 B2) e4 | "Am"(c2 B2) A4 |]' },
-    { id: 'v2', t: 'Violino: resposta da guitarra portuguesa', d: 'Notas curtas e brilhantes, em staccato leve, para responder à «voz» entre as frases. Toca perto da ponte do violino, com arco leve.',
+    { id: 'v2', l: 'Responde a corda ligeira<br>ao que a voz deixou dito,<br>pequena luz na ladeira<br>de um fado sem um grito.', t: 'Violino: resposta da guitarra portuguesa', d: 'Notas curtas e brilhantes, em staccato leve, para responder à «voz» entre as frases. Toca perto da ponte do violino, com arco leve.',
       c: '"Am"z2 e2 d2 c2 | "Am"B2 A2 ^G2 A2 | "E7"B2 c2 d2 B2 | "Am"A4 z4 |]' }
   ];
   var EXS = [
-    { id: 's1', t: 'Saxofone: som de voz (notas longas)', d: 'Respira fundo antes de cada frase e sustenta a nota até ao fim sem apertar. Ataque suave, quase sem a língua, como quem começa a cantar.',
+    { id: 's1', l: 'Respira fundo e começa,<br>deixa o som ser a tua voz;<br>o sax canta sem pressa<br>o que mora dentro de nós.', t: 'Saxofone: som de voz (notas longas)', d: 'Respira fundo antes de cada frase e sustenta a nota até ao fim sem apertar. Ataque suave, quase sem a língua, como quem começa a cantar.',
       c: '"Am"A8 | "Dm"d8 | "E7"^G6 B2 | "Am"A8 |]' },
-    { id: 's2', t: 'Saxofone: frase com respiração', d: 'A vírgula (") marca onde respiras. Faz a frase inteira numa só respiração e deixa um pequeno silêncio no fim, como no fado cantado.',
+    { id: 's2', l: 'Entre um fôlego e outro fôlego<br>cabe a saudade inteira;<br>o silêncio é o mais bonito<br>lugar da melodia.', t: 'Saxofone: frase com respiração', d: 'A vírgula (") marca onde respiras. Faz a frase inteira numa só respiração e deixa um pequeno silêncio no fim, como no fado cantado.',
       c: '"Am"c3 d e2 d2 | "Dm"c3 B A4 | "E7"B3 ^G E2 ^G2 | "Am"A8 |]' }
   ];
   var ESTILOS = [
@@ -61,13 +61,13 @@
       '<div class="stack" id="fex"></div>' +
       '<div class="card"><h3>Toca com acompanhamento de fado</h3><p>O Misturador tem agora o estilo <b>Fado</b>, com viola e baixo, e três sequências de acordes de fado. Escolhe e toca por cima.</p><div class="row"><button class="btn" id="fmix" type="button">Abrir no Misturador (Fado menor)</button></div></div>' +
       '<h2>Ouvir e conhecer</h2><div class="card"><p>Ouvir muito é a melhor escola. Os vídeos abrem aqui no site, numa janela que continua a tocar enquanto navegas (o YouTube só carrega depois de aceitares).</p>' + blocoVid() + '</div>' +
-      '<p class="small muted">Os textos desta página são originais. Não reproduzimos letras nem partituras de autores com direitos reservados.</p>' +
+      '<p class="small muted">Música e letras desta página: criação original do Saxovyon, escrita de raiz para ensinar. Não copiamos letras nem partituras de fadistas, compositores ou poetas. As obras de outros artistas só aparecem como ligações para os vídeos oficiais.</p>' +
       '</div>';
     function desenha(voz) {
       var sx = voz === 'alto' ? 9 : voz === 'tenor' ? 14 : 0;
       var lista = EX.concat(voz === 'violino' ? EXV : EXS);
       var dica = voz === 'violino' ? 'Violino: usa arco lento, vibrato suave e deixa as notas «chorar». Um bom ponto de partida é o 1.º dedo na corda Lá.' : (voz === 'alto' ? 'Saxofone alto (em Mi♭): as partituras aparecem já transpostas para o teu instrumento. Fica em Fá♯ menor quando soa em Lá menor.' : 'Saxofone tenor (em Si♭): as partituras aparecem já transpostas para o teu instrumento. Fica em Si menor quando soa em Lá menor.');
-      $('#fex').innerHTML = '<div class="tip">' + dica + '</div>' + lista.map(function (x) { return '<div class="card"><h3>' + x.t + '</h3><p class="muted">' + x.d + '</p><div class="fig" id="' + x.id + '"></div></div>'; }).join('');
+      $('#fex').innerHTML = '<div class="tip">' + dica + '</div>' + lista.map(function (x) { return '<div class="card"><h3>' + x.t + '</h3><p class="muted">' + x.d + '</p><div class="fig" id="' + x.id + '"></div><h4 style="margin:12px 0 4px">Letra original</h4><p class="letra">' + x.l + '</p></div>'; }).join('');
       lista.forEach(function (x) {
         var texto = window.Partitura.abc({ titulo: x.t, compositor: '', compasso: '4/4', unidade: '1/8', tempo: 66, tom: TOM, corpo: x.c }, voz);
         window.Partitura.montar($('#' + x.id), texto, voz, sx ? { render: { visualTranspose: sx }, midiTranspose: 0 } : {});
