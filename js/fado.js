@@ -74,4 +74,5 @@
   }
   window.NDO_ROTAS = window.NDO_ROTAS || {};
   window.NDO_ROTAS.fado = pgFado;
+  if (/^#fado(\/|$)/.test(location.hash)) A.route();
 })();
