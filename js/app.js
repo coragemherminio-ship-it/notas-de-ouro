@@ -302,7 +302,7 @@
       else if (b.t === 'sim') h += '<div class="simg">' + b.x.map(simCelula).join('') + '</div>';
     });
     var yq = encodeURIComponent((r.curso === 'partituras' ? 'ler partituras ' : r.curso === 'teoria' ? 'teoria musical ' : (r.curso === 'violino' ? 'violino ' : 'saxofone ')) + l.titulo + ' aula iniciante');
-    h += window.NDO_VIDEO ? window.NDO_VIDEO.cartao(l.id, yq) : '<div class="card"><h3>Ver em vídeo</h3><p class="muted small" style="margin:0 0 8px">Aulas de vídeo sobre este tema, no YouTube.</p><a class="btn ghost full" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=' + yq + '">Procurar vídeos desta lição</a></div>';
+    h += window.NDO_VIDEO ? window.NDO_VIDEO.cartao(l.id, yq, r.curso) : '<div class="card"><h3>Ver em vídeo</h3><p class="muted small" style="margin:0 0 8px">Aulas de vídeo sobre este tema, no YouTube.</p><a class="btn ghost full" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=' + yq + '">Procurar vídeos desta lição</a></div>';
     var arr = r.arr, prox = arr[r.i + 1];
     h += '<button class="btn ' + (feita ? 'ok' : '') + ' full" id="fim">' + (feita ? 'Lição concluída (tocar para desfazer)' : 'Concluir lição') + '</button>' +
       (prox ? '<a class="btn ghost full" href="#lesson/' + prox.id + '">Próxima lição ›</a>' : '') + '</div>';

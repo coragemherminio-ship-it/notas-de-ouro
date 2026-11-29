@@ -13,7 +13,51 @@
     'sax-p-3': [['iClCAdvKlAU', 'Como limpar o saxofone'], ['SBlz0MGiUmc', 'Cuidados ao guardar o saxofone']],
     'sax-p-4': [['YJzX3xOggCE', 'Como montar a palheta']],
     'sax-p-2': [['uga6-jqr71g', 'Exercícios para melhorar o som']],
+    'teo-0-1': [['r5FsoWHRoTw', 'Ritmo e pulsação'], ['v_1m31T6hQ0', 'O que é o pulso']],
+    'teo-1-1': [['v_1m31T6hQ0', 'O que é o pulso'], ['7YD-Kaqp2Zk', 'Elementos da música']],
+    'teo-1-2': [['OE3nirJQpIE', 'Pauta, claves e notas na clave de Sol'], ['S7rnmAVPsxU', 'Pauta e leitura na clave de Sol']],
+    'teo-1-3': [['Rhd_PGP9ijo', 'Figuras musicais'], ['uTuKzT4C0p8', 'Figuras musicais e tempos']],
+    'teo-1-4': [['zohKeOIARck', 'Compasso simples e composto'], ['TBfBXsoEzW0', 'Tempo, compasso e andamento']],
+    'teo-1-5': [['Rhd_PGP9ijo', 'Figuras e pausas'], ['j9xhvL4dEa8', 'Semibreve, mínima, semínima e pausas']],
+    'teo-1-6': [['6wvsxe_xRVQ', 'Tons, semitons e escala maior']],
+    'teo-2-1': [['x1gHjYZtH2A', 'Duração do tempo musical'], ['ws0U8PIrolw', 'Equivalência das figuras']],
+    'teo-2-2': [['mII1mgI3cmU', 'Compasso composto e 6/8'], ['7QKsxGQj9V0', 'Como solfejar o 6/8']],
+    'teo-2-3': [['HnvyoLq8TlQ', 'Armaduras de clave'], ['v1KTwUvcoE0', 'Escalas e armaduras maiores']],
+    'teo-2-4': [['SomH9xQ_6bU', 'Intervalos musicais'], ['uFHCKtkC_JQ', 'Conhecer os intervalos']],
+    'teo-2-5': [['giksAPP27_U', 'Andamento musical'], ['7YD-Kaqp2Zk', 'Pulso e andamento']],
+    'teo-2-6': [['sfHXFj0TuCQ', 'Sinais de articulação e fermata']],
+    'teo-3-1': [['-Mk58c1Mh3Y', 'Círculo das quintas']],
+    'teo-3-2': [['27tWm2YA6Ow', 'Escalas menores e círculo das quintas']],
+    'teo-3-4': [['zohKeOIARck', 'Compasso simples e composto'], ['mII1mgI3cmU', 'Compasso composto']],
+    'teo-4-3': [['zWqHNoXorzE', 'Modos gregos e campo harmónico']],
+    'teo-5-4': [['GJSV6PR5o4c', 'Modos gregos para improvisar']],
+    'vio-1-3': [['ebDzih1xOBk', 'Como segurar o arco'], ['ZA-rf2XLtho', 'Como passar breu no arco']],
+    'vio-1-4': [['7N2_bzay5lM', 'Exercício de cordas soltas']],
+    'vio-1-5': [['AOAym5MvXO8', 'Afinar o violino passo a passo']],
+    'vio-1-1': [['uU-mmYqomFU', 'Como segurar o violino']],
+    'vio-0-2': [['uU-mmYqomFU', 'Como segurar o violino'], ['ebDzih1xOBk', 'Como segurar o arco']],
+    'vio-2-1': [['tYKPEVbS1b8', 'Escala de Ré maior no violino'], ['c_bQD8Fi2Rc', 'Como tocar a escala de Ré maior']],
+    'vio-4-1': [['v0lIfsKCDQs', 'O jeito certo de fazer vibrato'], ['zJHQZ4df204', 'Como fazer vibrato no violino']],
+    'sax-0-2': [['3V1bYnfgfuQ', 'Como tocar saxofone: primeira aula']],
+    'sax-1-1': [['3V1bYnfgfuQ', 'Como tocar saxofone: primeira aula']],
+    'sax-1-3': [['s5wU86oPDoo', 'Postura e cuidados com o saxofone'], ['ZQwrTs1OKxI', 'Como respirar no saxofone']],
+    'sax-1-4': [['1z93XO5vS24', 'Embocadura do saxofone'], ['ojUK8xoH8lg', 'Guia de embocadura']],
+    'sax-1-5': [['htev4ZcB1FM', 'Primeiras notas: Si'], ['OLEks5ZFPnE', 'Primeiras notas na partitura']],
+    'sax-1-7': [['ZsUdAemEImw', 'Articulação descomplicada'], ['kwogFOYIQ0s', 'Golpe de língua']],
+    'sax-2-4': [['iHZnYsSj_5c', 'Legato e staccato no saxofone'], ['zjUNRZeOzAs', 'Notas ligadas e articuladas']],
+    'sax-2-5': [['ZQwrTs1OKxI', 'Como respirar no saxofone']],
+    'sax-3-3': [['BMRLDHhLQig', 'Estudo do vibrato no saxofone']],
+    'sax-3-4': [['DcNs8YpWXJ4', 'Improvisar sobre o blues no sax']],
+    'sax-4-1': [['uga6-jqr71g', 'Exercícios para melhorar o som']],
+    'sax-4-3': [['DcNs8YpWXJ4', 'Improvisar sobre o blues no sax'], ['riaEDOEPcLo', 'Exercícios de blues no sax']],
+    'sax-5-2': [['TGNsqJvwD_c', 'Subtone no saxofone'], ['Z7q_yglUen4', 'Growl no saxofone']],
     'sax-p-5': [['ZQwrTs1OKxI', 'Como respirar no saxofone'], ['GsIq2pVbYnY', 'Melhorar a respiração']]
+  };
+  var PADRAO = {
+    teo: [['OE3nirJQpIE', 'Teoria musical: pauta e clave de Sol'], ['Rhd_PGP9ijo', 'Figuras musicais']],
+    par: [['OE3nirJQpIE', 'Pauta, claves e notas'], ['Rhd_PGP9ijo', 'Figuras musicais']],
+    vio: [['uU-mmYqomFU', 'Como segurar o violino'], ['ebDzih1xOBk', 'Como segurar o arco']],
+    sax: [['3V1bYnfgfuQ', 'Como tocar saxofone: primeira aula'], ['YkqAhQk-Kaw', 'Montar a boquilha e a palheta']]
   };
   var el = null;
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -41,8 +85,8 @@
     e.preventDefault();
     abrir(b.getAttribute('data-yt'), b.getAttribute('data-yt-t'));
   });
-  function cartao(lid, pesq) {
-    var L = VID[lid] || [], h = '<div class="card"><h3>Ver em vídeo</h3>';
+  function cartao(lid, pesq, curso) {
+    var pre = String(lid).slice(0, 3), L = VID[lid] || PADRAO[PADRAO[pre] ? pre : (curso === 'violino' ? 'vio' : curso === 'saxofone' ? 'sax' : curso === 'teoria' ? 'teo' : 'par')] || [], h = '<div class="card"><h3>Ver em vídeo</h3>';
     if (L.length) {
       h += '<p class="muted small" style="margin:0 0 8px">Abre numa janela dentro do Saxovyon e continua a tocar enquanto navegas.</p><div class="stack">' +
         L.map(function (v) { return '<button type="button" class="btn ghost full" data-yt="' + v[0] + '" data-yt-t="' + esc(v[1]) + '">▶ ' + esc(v[1]) + '</button>'; }).join('') + '</div>';
