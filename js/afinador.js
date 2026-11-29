@@ -62,7 +62,7 @@
       var src = T.ctx.createMediaStreamSource(T.stream);
       T.an = T.ctx.createAnalyser(); T.an.fftSize = 4096; src.connect(T.an);
       T.buf = new Float32Array(T.an.fftSize); T.on = true; T.hist = []; T.last = 0; T.trace = [];
-      T.timer = setInterval(tick, 55); T.raf = requestAnimationFrame(anima);
+      T.timer = setInterval(tick, 33); T.raf = requestAnimationFrame(anima);
       botoes();
       return true;
     } catch (e) { parar(); erro(e); botoes(); return false; }
@@ -71,14 +71,14 @@
     if (!T.an) return;
     T.an.getFloatTimeDomainData(T.buf);
     var I = INSTS[C.inst], now = Date.now();
-    var r = P.yin(T.buf, T.ctx.sampleRate, { fmin: I.fmin, fmax: I.fmax, minRms: 0.003 });
+    var r = P.yin(T.buf, T.ctx.sampleRate, { fmin: I.fmin, fmax: I.fmax, minRms: 0.0012 });
     var rms = 0, k; for (k = 0; k < T.buf.length; k += 4) rms += T.buf[k] * T.buf[k]; rms = Math.sqrt(rms / (T.buf.length / 4));
     var nv = $('#tnivel'); if (nv) nv.style.width = Math.min(100, rms * 600) + '%';
-    if (rms > 0.003) T.semSom = 0; else T.semSom = (T.semSom || 0) + 1;
-    if (T.semSom > 60 && $('#tstatus') && T.cents === null) estado(tr('Não ouço som. Aproxima o instrumento do microfone.'), 'idle');
-    if (r && r.prob > 0.82) { T.hist.push(r.freq); if (T.hist.length > 5) T.hist.shift(); T.last = now; }
-    else if (now - T.last > 600) T.hist = [];
-    var f = T.hist.length >= 2 ? mediana(T.hist) : null;
+    if (rms > 0.0012) T.semSom = 0; else T.semSom = (T.semSom || 0) + 1;
+    if (T.semSom > 100 && $('#tstatus') && T.cents === null) estado(tr('Não ouço som. Aproxima o instrumento do microfone.'), 'idle');
+    if (r && r.prob > 0.7) { T.hist.push(r.freq); if (T.hist.length > 3) T.hist.shift(); T.last = now; }
+    else if (now - T.last > 450) T.hist = [];
+    var f = T.hist.length >= 1 ? mediana(T.hist) : null;
     leitura(f);
     T.trace.push(f === null ? null : T.cents); if (T.trace.length > 220) T.trace.shift();
   }
@@ -95,7 +95,7 @@
     if (f === null) {
       T.cents = null; big.textContent = '–'; big.className = 'tn off'; sub.textContent = ''; hzv.textContent = ''; box.textContent = '—'; alt.textContent = '';
       $$('.cordas button').forEach(function (b) { b.classList.remove('hit'); });
-      if (!(T.semSom > 60)) estado(tr('A ouvir… toca uma nota.'), 'idle'); return;
+      if (!(T.semSom > 100)) estado(tr('A ouvir… toca uma nota.'), 'idle'); return;
     }
     var m = alvoMidi(f), alvoF = freqDe(m), c = 1200 * Math.log2(f / alvoF);
     T.cents = c; T.alvo = Math.max(-50, Math.min(50, c));
@@ -136,7 +136,7 @@
   function anima() {
     if (!T.on) return;
     var alvo = T.cents === null ? 0 : T.alvo;
-    T.agulha += (alvo - T.agulha) * 0.22;
+    T.agulha += (alvo - T.agulha) * 0.5;
     var g = $('#agulha');
     if (g) { g.style.transform = 'rotate(' + (T.agulha * ANG / 50).toFixed(2) + 'deg)'; g.classList.toggle('ok', T.cents !== null && Math.abs(T.cents) <= 5); g.classList.toggle('off', T.cents === null); }
     desenha();
