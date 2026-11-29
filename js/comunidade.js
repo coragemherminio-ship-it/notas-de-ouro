@@ -91,10 +91,11 @@
   async function pgForum() {
     if (!N.sb) return semNuvem();
     await N.espera;
+    var FM = window.NDO_MAUTOR && (FC.cat === '' || FC.cat === 'musica') ? await window.NDO_MAUTOR.forum() : '';
     view.innerHTML = '<div class="stack"><div><span class="kicker">Comunidade</span><h1>Fórum</h1></div>' +
       '<p class="muted" style="margin:0">Partilha ideias, música, imagens e vídeos. Sê simpático e respeita os direitos de autor.</p>' +
       '<div class="chips"><button class="chip' + (FC.cat === '' ? ' on' : '') + '" data-c="">Tudo</button>' + Object.keys(CATS).map(function (k) { return '<button class="chip' + (FC.cat === k ? ' on' : '') + '" data-c="' + k + '">' + CATS[k] + '</button>'; }).join('') + '</div>' +
-      (N.dentro() ? '<a class="btn full" href="#novo-topico">Novo tópico</a>' : precisaConta('Para criares tópicos e responderes,')) +
+      (N.dentro() ? '<a class="btn full" href="#novo-topico">Novo tópico</a>' : precisaConta('Para criares tópicos e responderes,')) + FM +
       '<div id="lista" class="stack"><p class="muted">A carregar…</p></div><button class="btn ghost full" id="mais" hidden>Ver mais</button></div>';
     $$('[data-c]').forEach(function (b) { b.onclick = function () { FC.cat = b.dataset.c; pgForum(); }; });
     var lim = 20, desde = 0, lista = $('#lista');
