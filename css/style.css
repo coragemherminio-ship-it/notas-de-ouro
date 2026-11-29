@@ -532,3 +532,18 @@ body.ouvindo main{padding-bottom:210px}
 #cons{position:fixed;left:10px;right:10px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:9999;background:#15100a;border:1px solid #c9a43a;border-radius:16px;padding:14px 16px;box-shadow:0 10px 40px #000c;max-height:70vh;overflow:auto}
 #cons h3{margin:0 0 6px;color:#e8c766}#cons p{margin:0 0 8px}#cons .row{display:flex;gap:8px;flex-wrap:wrap}#cons .btn{flex:1;min-width:140px}
 .vcons{padding:14px}.vcons p{margin:0 0 10px}
+
+/* v76 · Início no computador: capa mais baixa, instrumentos lado a lado, ferramentas em linha */
+@media (min-width:900px){
+  .hero img{height:460px;object-position:50% 68%}
+  .hero .txt{max-width:640px;margin-left:auto;margin-right:auto;margin-top:-150px}
+  body[data-rota=home] #view>#instrumentos.stack{max-width:1000px;margin-left:auto;margin-right:auto;grid-template-columns:repeat(6,1fr);align-items:stretch}
+  body[data-rota=home] #view>#instrumentos.stack>*{grid-column:1/-1}
+  body[data-rota=home] #view>#instrumentos.stack>.card:first-child{justify-self:center;width:min(100%,560px)}
+  body[data-rota=home] #view>#instrumentos.stack>.card.photo{grid-column:span 3}
+  body[data-rota=home] #view>#instrumentos.stack>.card.photo img,body[data-rota=home] #view>#instrumentos.stack>.card.photo img.sq{height:320px;aspect-ratio:auto;object-fit:cover;object-position:50% 45%}
+  body[data-rota=home] #view>#instrumentos.stack>.card.photo .body{flex:1;justify-content:flex-end}
+  body[data-rota=home] #view>#instrumentos.stack>.grid2{display:contents}
+  body[data-rota=home] #view>#instrumentos.stack>.grid2>.card,body[data-rota=home] #view>#instrumentos.stack>a.card[href="#mix"]{grid-column:span 2}
+}
+@media (min-width:900px){#cons{left:50%!important;right:auto!important;transform:translateX(-50%);width:min(720px,92vw);box-sizing:border-box}}
