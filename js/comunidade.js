@@ -34,7 +34,7 @@
   // ---------- entrar / criar conta ----------
   var modo = 'entrar';
   function volta() {
-    try { var v = JSON.parse(localStorage.getItem('volta') || 'null'); localStorage.removeItem('volta'); if (v && /^#sala\/[0-9a-f-]{36}$/.test(v.h) && Date.now() - v.t < 7200000) return v.h; } catch (e) {}
+    try { var v = JSON.parse(localStorage.getItem('volta') || 'null'); localStorage.removeItem('volta'); if (v && /^(#sala\/[0-9a-f-]{36}|#lesson\/[\w-]+|#topico\/\d+|#estudio|#forum|#professores)$/.test(v.h) && Date.now() - v.t < 7200000) return v.h; } catch (e) {}
     return null;
   }
   async function pgEntrar() {
@@ -163,6 +163,7 @@
     if (!N.sb) return semNuvem();
     await N.espera;
     var id = parseInt(p[1], 10); if (!id) { location.hash = '#forum'; return; }
+    if (!N.dentro()) { try { localStorage.setItem('volta', JSON.stringify({ h: location.hash, t: Date.now() })); } catch (x) {} view.innerHTML = '<div class="stack"><a class="back" href="#forum">‹ Fórum</a>' + precisaConta('Para ler e participar nos tópicos do fórum,') + '</div>'; return; }
     view.innerHTML = '<div class="stack"><a class="back" href="#forum">‹ Fórum</a><div id="t"><p class="muted">A carregar…</p></div></div>';
     var r = await N.sb.from('topicos').select('id,autor,categoria,titulo,corpo,link_video,imagem,oculto,criado,profiles(nome,avatar)').eq('id', id).maybeSingle();
     var T = $('#t');
@@ -170,10 +171,12 @@
     var t = r.data, yt = ytId(t.link_video), meu = N.dentro() && t.autor === N.uid();
     var h = '<span class="kicker">' + CATS[t.categoria] + '</span><h1 style="margin:6px 0 4px">' + esc(t.titulo) + '</h1><p class="small autorlin" style="margin:0 0 10px">' + autorHtml(t) + ' · ' + data(t.criado) + (t.oculto ? ' · <b>oculto pela moderação</b>' : '') + '</p><div class="par">' + txt(t.corpo) + '</div>';
     if (t.imagem) h += '<img class="fimg" src="' + esc(imgUrl(t.imagem)) + '" alt="Imagem do tópico">';
-    if (yt) h += '<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/' + yt + '" title="Vídeo" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
+    if (yt && window.NDO_CONS && !window.NDO_CONS.yt()) h += '<div class="card"><p class="small" style="margin:0 0 8px">Vídeo do YouTube. Para o ver aqui dentro, aceita os cookies do YouTube.</p><button type="button" class="btn full" id="ytok">Aceitar e ver</button> <a class="btn ghost full" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=' + yt + '">Abrir no YouTube</a></div>';
+    else if (yt) h += '<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/' + yt + '" title="Vídeo" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
     else if (t.link_video && /^https:\/\//i.test(t.link_video)) h += '<p><a href="' + esc(t.link_video) + '" target="_blank" rel="noopener noreferrer ugc">Abrir vídeo</a></p>';
     h += '<div class="row" style="margin-top:10px"><button class="btn ghost sm" id="den">Denunciar</button>' + (meu || N.mod() ? '<button class="btn ghost sm" id="apaga">Apagar</button>' : '') + (N.mod() ? '<button class="btn ghost sm" id="ocul">' + (t.oculto ? 'Mostrar' : 'Ocultar') + '</button>' : '') + '</div><h3 style="margin-top:18px">Respostas</h3><div id="rs" class="stack"></div><div id="nova"></div>';
     T.innerHTML = h;
+    var yo = $('#ytok'); if (yo) yo.onclick = function () { window.NDO_CONS.aceitaYt(); pgTopico(p); };
     $('#den').onclick = function () { denunciar('topico', t.id); };
     if ($('#apaga')) $('#apaga').onclick = async function () { if (confirm('Apagar este tópico?')) { await N.sb.from('topicos').delete().eq('id', t.id); location.hash = '#forum'; } };
     if ($('#ocul')) $('#ocul').onclick = async function () { await N.sb.rpc('moderar', { tab: 'topicos', item: t.id, esconder: !t.oculto }); pgTopico(p); };

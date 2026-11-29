@@ -67,15 +67,17 @@
     fechar();
     el = document.createElement('div');
     el.id = 'vflut';
+    var ok = !window.NDO_CONS || window.NDO_CONS.yt();
     el.innerHTML = '<div class="vh"><span class="vt">' + esc(titulo || 'Vídeo') + '</span>' +
       '<button type="button" class="vb" data-a="min" aria-label="Minimizar">–</button>' +
       '<button type="button" class="vb" data-a="x" aria-label="Fechar">×</button></div>' +
-      '<div class="vc"><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/' + id + '?rel=0&playsinline=1" title="' + esc(titulo || 'Vídeo') + '" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' +
-      '<a class="small" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=' + id + '">Não abre? Ver no YouTube</a></div>';
+      (ok ? '<div class="vc"><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/' + id + '?rel=0&playsinline=1" title="' + esc(titulo || 'Vídeo') + '" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' +
+      '<a class="small" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=' + id + '">Não abre? Ver no YouTube</a></div>' : '<div class="vc vcons"><p>Este vídeo é do YouTube, que pode usar cookies quando o reproduzes. Para o veres aqui dentro, aceita os cookies do YouTube.</p><div class="stack"><button type="button" class="btn full" data-a="ok">Aceitar e ver aqui</button><a class="btn ghost full" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=' + id + '">Abrir no YouTube</a></div></div>');
     el.addEventListener('click', function (e) {
       var a = e.target.getAttribute && e.target.getAttribute('data-a');
       if (a === 'x') fechar();
       else if (a === 'min') el.classList.toggle('mini');
+      else if (a === 'ok') { window.NDO_CONS.aceitaYt(); abrir(id, titulo); }
     });
     document.body.appendChild(el);
   }

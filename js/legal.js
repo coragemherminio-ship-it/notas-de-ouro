@@ -36,14 +36,16 @@ window.LEGAL = (function () {
       '<h2>8. Decisões automatizadas</h2><p>Não tomamos decisões automatizadas nem fazemos definição de perfis com efeitos sobre ti.</p>' +
       '<h2>9. Alterações</h2><p>Se mudarmos esta política de forma relevante, avisamos no site. A versão em vigor é sempre a desta página.</p>' },
 
-    cookies: { titulo: 'Cookies e armazenamento local', resumo: 'Não usamos cookies de publicidade nem de análise.', html:
-      '<p>O Saxovyon não usa cookies de publicidade, de análise nem de terceiros, por isso não precisa de pedir consentimento para cookies. Usamos apenas o armazenamento do teu navegador que é <b>estritamente necessário</b> para o serviço que pedes.</p>' +
-      '<table><tr><th>O quê</th><th>Para quê</th><th>Duração</th></tr>' +
-      '<tr><td>Armazenamento local: progresso e definições</td><td>Guardar o teu progresso e preferências neste aparelho</td><td>Até o limpares</td></tr>' +
-      '<tr><td>Armazenamento local: sessão da conta</td><td>Manter-te com a conta iniciada</td><td>Até saíres ou expirar</td></tr>' +
-      '<tr><td>Armazenamento de sessão</td><td>Lembrar que já viste a capa</td><td>Até fechares o separador</td></tr>' +
-      '<tr><td>Cache do site (service worker)</td><td>Usar o site com pouca rede e carregar mais depressa</td><td>Até haver nova versão</td></tr></table>' +
-      '<p>Se abrires um vídeo do YouTube num tópico, o YouTube pode definir os seus próprios cookies depois de carregares no vídeo. Usamos o modo de privacidade reforçada, que só os define quando reproduzes.</p><p>Podes limpar tudo nas definições do navegador. Ficarás sem a sessão e sem o progresso local; o que está na nuvem mantém-se na tua conta.</p>' },
+    cookies: { titulo: 'Cookies e armazenamento local', resumo: 'Só usamos o essencial. Os vídeos do YouTube só abrem no site com a tua autorização.', html:
+      '<p>O Saxovyon não usa cookies de publicidade nem de análise. Usamos o armazenamento do teu navegador que é <b>estritamente necessário</b> para o serviço que pedes. Na primeira visita pedimos a tua escolha sobre o YouTube, e podes mudá-la quando quiseres em <a href="#" data-cons>Definições de cookies</a> (rodapé).</p>' +
+      '<table><tr><th>O quê</th><th>Para quê</th><th>Duração</th><th>Consentimento</th></tr>' +
+      '<tr><td>Armazenamento local: progresso e definições</td><td>Guardar o teu progresso e preferências neste aparelho</td><td>Até o limpares</td><td>Essencial</td></tr>' +
+      '<tr><td>Armazenamento local: sessão da conta</td><td>Manter-te com a conta iniciada</td><td>Até saíres ou expirar</td><td>Essencial</td></tr>' +
+      '<tr><td>Armazenamento local: a tua escolha de cookies</td><td>Lembrar o que escolheste</td><td>Até o limpares</td><td>Essencial</td></tr>' +
+      '<tr><td>Armazenamento de sessão</td><td>Lembrar que já viste a capa</td><td>Até fechares o separador</td><td>Essencial</td></tr>' +
+      '<tr><td>Cache do site (service worker)</td><td>Usar o site com pouca rede e carregar mais depressa</td><td>Até haver nova versão</td><td>Essencial</td></tr>' +
+      '<tr><td>YouTube (vídeos incorporados)</td><td>Reproduzir os vídeos das lições e do fórum dentro do site</td><td>Definida pelo YouTube</td><td>Só se aceitares</td></tr></table>' +
+      '<p>Se escolheres «Só o essencial», nenhum vídeo do YouTube é carregado dentro do site: podes abri-lo no YouTube. Usamos o modo de privacidade reforçada (youtube-nocookie.com), que só define cookies quando carregas em reproduzir.</p><p>Podes limpar tudo nas definições do navegador. Ficarás sem a sessão e sem o progresso local; o que está na nuvem mantém-se na tua conta.</p>' },
 
     direitos: { titulo: 'Direitos de autor e remoção de conteúdo', resumo: 'Como respeitamos os autores e como pedir a retirada de conteúdo.', html:
       '<h2>1. O que mostramos</h2><p>O Saxovyon só mostra partituras e músicas que (a) estão em <b>domínio público</b>, (b) são <b>originais nossos</b>, ou (c) foram <b>publicadas pelos próprios autores</b> com a licença que escolheram. Cada obra indica o compositor e a fonte, na página <a href="#legal/fontes">Fontes e créditos</a>.</p>' +

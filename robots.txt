@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
+Disallow: /pdf/
+Disallow: /audio/
 Sitemap: https://saxovyon.com/sitemap.xml

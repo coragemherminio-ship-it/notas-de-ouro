@@ -4,20 +4,22 @@
   var cache = null, PART = null;
   function partes() {
     if (PART) return Promise.resolve(PART);
-    return fetch('data/partituras-autor.json?v=73').then(function (r) { return r.json(); }).then(function (j) { PART = j; return j; }).catch(function () { return {}; });
+    return fetch('data/partituras-autor.json?v=74').then(function (r) { return r.json(); }).then(function (j) { PART = j; return j; }).catch(function () { return {}; });
   }
   function carrega() {
     if (cache) return Promise.resolve(cache);
-    return fetch('data/musicas-autor.json?v=73').then(function (r) { return r.json(); }).then(function (j) { cache = j; return j; }).catch(function () { return []; });
+    return fetch('data/musicas-autor.json?v=74').then(function (r) { return r.json(); }).then(function (j) { cache = j; return j; }).catch(function () { return []; });
   }
   var VN = [['violino', 'Violino'], ['sax-alto', 'Sax alto'], ['sax-tenor', 'Sax tenor']];
+  function logado() { var N = window.Nuvem; return !!(N && N.dentro && N.dentro()); }
   function pdfs(id) {
+    if (!logado()) return '<div class="tip" style="margin:6px 0">Para descarregar as partituras e a música, <a href="#entrar" data-volta>entra ou cria conta grátis</a>.</div>';
     return '<div class="row" style="margin:6px 0">' + VN.map(function (v) {
       return '<a class="btn ghost sm" download href="pdf/' + id + '-' + v[0] + '.pdf">PDF ' + v[1] + '</a>';
-    }).join('') + '</div>';
+    }).join('') + '<a class="btn ghost sm" download href="audio/' + id + '.mp3">Música completa (MP3)</a></div>';
   }
   function forum() {
-    return carrega().then(function (L) {
+    return Promise.resolve(window.Nuvem && window.Nuvem.espera).then(carrega).then(function (L) {
       if (!L.length) return '';
       return '<section class="card mautor"><img src="img/capa-musicas.jpg" alt="Violino dourado com o nome Hermínio Coragem" style="width:100%;border-radius:12px;display:block;margin-bottom:10px" loading="lazy">' +
         '<span class="kicker">Fixado</span><h3>Músicas originais de Hermínio Coragem</h3>' +
@@ -27,7 +29,7 @@
     });
   }
   function html() {
-    return Promise.all([carrega(), partes()]).then(function (R) {
+    return Promise.all([carrega(), partes(), Promise.resolve(window.Nuvem && window.Nuvem.espera)]).then(function (R) {
       var L = R[0], P = R[1];
       if (!L.length) return '';
       return '<section class="card mautor"><img src="img/capa-musicas.jpg" alt="Violino dourado com o nome Hermínio Coragem" style="width:100%;border-radius:12px;display:block;margin-bottom:10px" loading="lazy"><h3>Músicas originais</h3>' +

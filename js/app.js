@@ -282,6 +282,16 @@
   function pgLicao(id) {
     var r = lessonById(id);
     if (!r) { location.hash = '#learn'; return; }
+    var NN = window.Nuvem;
+    if (r.i > 0 && NN && NN.sb && !NN.dentro()) {
+      view.innerHTML = '<div class="stack"><a class="back" href="#learn">‹ Voltar às lições</a><p class="muted">A verificar…</p></div>';
+      Promise.resolve(NN.espera).then(function () {
+        if (NN.dentro()) return pgLicao(id);
+        try { localStorage.setItem('volta', JSON.stringify({ h: location.hash, t: Date.now() })); } catch (x) {}
+        view.innerHTML = '<div class="stack"><a class="back" href="#learn">‹ Voltar às lições</a><div><span class="kicker">Lição ' + (r.i + 1) + '</span><h1 style="margin-top:6px">' + r.l.titulo + '</h1></div><div class="card"><h3>Cria a tua conta gratuita</h3><p class="muted">A primeira lição de cada curso é livre. Para continuares a aprender, cria o teu perfil (é grátis) e aceita os Termos. Assim guardas o progresso e usas o fórum, o estúdio e as salas.</p><a class="btn full" href="#entrar">Entrar ou criar conta</a><a class="small" href="#legal/termos" style="text-align:center">Termos</a> · <a class="small" href="#legal/privacidade">Privacidade</a></div></div>';
+      });
+      return;
+    }
     var l = r.l, feita = ST.feita(id), v = r.curso === 'violino' ? 'violino' : voz(); window.__licaoAtual = l;
     var h = '<div class="stack"><a class="back" href="#learn">‹ Voltar às lições</a><div><span class="kicker">' + (l.nivel === 6 ? 'Prática' : 'Nível ' + l.nivel) + ' · ' + l.min + ' min</span><h1 style="margin-top:6px">' + l.titulo + '</h1></div>' +
       '<div class="tip"><b>Objetivo:</b> ' + l.obj + '</div><a class="btn ghost full" href="#dicionario">Não sabes uma palavra? Abre o dicionário</a>';
