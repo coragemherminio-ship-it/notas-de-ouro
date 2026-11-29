@@ -39,6 +39,7 @@ async function agendaLx(amostra) {
       if (!sec) continue;
       // só música: a categoria oficial tem de ser de música/concertos (evita fotografia, vinho, teatro, visitas...)
       if (!/m[uú]sica|concert|fado|jazz|[oó]pera|recital|sinf[oó]nic/i.test(catsMus)) continue;
+      if (/teatro|visitas|exposi|feiras|gastronomia|cinema|literatura|workshop|oficina|infantil/i.test(catsMus)) continue;
       out.push({ fonte: 'Agenda Cultural de Lisboa', sec, titulo, inicio, fim, local: venue || 'Lisboa', cidade: 'Lisboa', datas: limpa(e.string_dates || ''), url: e.link || e.url || '', img: e.featured_media_large || '', estado: '', cats: catsMus.slice(0, 80) });
     }
   }
