@@ -51,7 +51,8 @@
 
   // Desenha só a pauta (sem leitor)
   function desenhar(dest, texto, opcoes) {
-    var larg = Math.max(280, Math.min(720, dest.clientWidth || 340));
+    var cw = dest.clientWidth || (dest.parentNode && dest.parentNode.clientWidth) || (window.innerWidth - 48);
+    var larg = Math.max(280, Math.min(720, cw));
     return window.ABCJS.renderAbc(dest, texto, Object.assign({
       responsive: 'resize', add_classes: true, staffwidth: larg - 8, scale: 1.0,
       paddingtop: 6, paddingbottom: 6, paddingleft: 4, paddingright: 4,
