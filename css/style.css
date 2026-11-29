@@ -562,3 +562,4 @@ body.ouvindo main{padding-bottom:210px}
 @media (min-width:900px){body[data-rota=obras] .comps,body[data-rota=biblioteca] .comps,body[data-rota=colecoes] .comps{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:10px 14px;align-items:stretch}}
 .fadopg .card p{margin:6px 0}.fadopg .card ul{margin:6px 0 6px 18px;padding:0}.fadopg .card li{margin:6px 0}
 @media (min-width:900px){body[data-rota=fado] #view>.stack{max-width:900px;margin-left:auto;margin-right:auto}}
+.fadopg .letra{font-style:italic;margin:0;line-height:1.6}
