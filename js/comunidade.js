@@ -221,6 +221,7 @@
     }
     ed.oninput = function () { EST.texto = ed.value; clearTimeout(tm); tm = setTimeout(desenha, 700); };
     $$('[data-v]').forEach(function (b) { b.onclick = function () { EST.voz = b.dataset.v; $$('[data-v]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); desenha(); }; });
+    window.NDO_EST_APLICA = function (abc, voz) { EST.texto = abc; ed.value = abc; EST.voz = voz; $$('[data-v]').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.v === voz)); }); desenha(); };
     desenha();
     var gu = $('#gu');
     if (gu) gu.onclick = async function () {
