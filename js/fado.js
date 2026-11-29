@@ -1,0 +1,57 @@
+/* Fado: história, estilos, instrumentos e exercícios originais para violino e saxofone. */
+(function () {
+  'use strict';
+  var A = window.NDO; if (!A) return;
+  var view = A.view, $ = A.$, esc = A.esc;
+  var TOM = 'Am';
+  var EX = [
+    { id: 'f1', t: 'Frase lenta', d: 'Notas longas, sem pressa. Deixa a nota respirar e termina em silêncio, como quem acaba uma frase cantada.',
+      c: '"Am"A3 B c2 B2 | "Dm"A3 G F2 E2 | "E7"^G3 A B2 c2 | "Am"A6 z2 |\n"Am"c3 d e2 d2 | "Dm"c3 B A2 F2 | "E7"E3 ^G B2 ^G2 | "Am"A6 z2 |]' },
+    { id: 'f2', t: 'A mesma frase com ornamentos', d: 'As notas pequenas são apojaturas: toca-as muito depressa, quase coladas à nota seguinte. Dão ao fado o seu «choro».',
+      c: '"Am"{B}A3 B {d}c2 B2 | "Dm"{B}A3 G {G}F2 E2 | "E7"{A}^G3 A {c}B2 c2 | "Am"A6 z2 |\n"Am"{d}c3 d {f}e2 d2 | "Dm"{d}c3 B {B}A2 F2 | "E7"E3 ^G {c}B2 ^G2 | "Am"A6 z2 |]' },
+    { id: 'f3', t: 'Pergunta e resposta', d: 'No fado a voz canta e o instrumento responde. Aqui tocas a «pergunta» (compassos 1 a 4) e, no compasso 5, entra a «resposta».',
+      c: '"Am"e4 d2 c2 | "Dm"d4 c2 B2 | "E7"^G4 A2 B2 | "Am"A6 z2 |\n"Am"z4 c2 d2 | "Dm"e4 d2 c2 | "E7"B4 ^G2 B2 | "Am"A8 |]' }
+  ];
+  var ESTILOS = [
+    ['Fado de Lisboa', 'O mais conhecido. Nasceu em Lisboa no início do século XIX, em bairros como a Alfama e a Mouraria, e é cantado por vozes de homem e de mulher com guitarra portuguesa e viola.'],
+    ['Fado de Coimbra', 'Ligado à tradição académica da cidade, é muitas vezes cantado ao serão e em serenatas, e tem um carácter mais contido, de poesia e de serenata.'],
+    ['Fado corrido', 'Uma das formas tradicionais de acompanhamento: andamento regular e a mesma música para várias quadras do poema. É um bom ponto de partida para quem quer aprender a tocar.'],
+    ['Fado menor', 'Uma das formas mais clássicas, em tom menor, com uma melodia mais lenta e dramática. É aqui que se sente melhor a «saudade».'],
+    ['Fado vadio', 'O fado cantado por amadores, entre amigos, em casas de fado e coletividades. Lembra que o fado é de todos, e não só dos profissionais.']
+  ];
+  function ouvir(q) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q); }
+  function pgFado() {
+    view.innerHTML = '<div class="stack fadopg">' +
+      '<div><span class="kicker">Música portuguesa</span><h1>Fado</h1></div>' +
+      '<div class="card"><h3>O fado, em poucas palavras</h3><p>O fado é a canção urbana de Portugal. Junta poesia, voz e a guitarra portuguesa, e fala de saudade, amor, destino e da vida das pessoas. Em 27 de novembro de 2011 foi inscrito pela UNESCO na lista do Património Cultural Imaterial da Humanidade.</p>' +
+      '<p class="small"><a href="https://ich.unesco.org/en/RL/fado-urban-popular-song-of-portugal-00563" target="_blank" rel="noopener">Ver a inscrição na UNESCO</a> · <a href="https://museudofado.pt" target="_blank" rel="noopener">Museu do Fado, em Lisboa</a></p></div>' +
+      '<h2>Os estilos</h2>' + ESTILOS.map(function (e) { return '<div class="card"><h3>' + e[0] + '</h3><p>' + e[1] + '</p></div>'; }).join('') +
+      '<h2>Os instrumentos</h2>' +
+      '<div class="card"><h3>Guitarra portuguesa</h3><p>Tem 12 cordas de aço, em seis pares, e um som brilhante e cantante, com a forma de pera. É o instrumento que mais identifica o fado e toca as pequenas frases entre os versos.</p></div>' +
+      '<div class="card"><h3>Viola de fado</h3><p>A viola (guitarra clássica) faz o acompanhamento: o baixo e os acordes que seguram a voz. O contrabaixo juntou-se mais tarde em muitos grupos.</p></div>' +
+      '<h2>Fado com violino e saxofone</h2>' +
+      '<div class="card"><h3>Como pensar</h3><ul><li><b>Violino:</b> pode fazer o papel da guitarra portuguesa, com pequenas respostas entre as frases, ou cantar a melodia com portamento (deslizar entre notas) e vibrato lento.</li><li><b>Saxofone:</b> funciona como a própria voz do fadista. Toca com som cheio, frases longas, ataques suaves e muito silêncio entre elas.</li><li><b>Tom menor:</b> quase tudo começa em Lá menor. Sol sustenido (♯) na dominante dá aquela tensão típica.</li><li><b>Ritmo livre:</b> o fado «fala». Pode demorar um pouco numa nota e adiantar-se noutra (rubato). Primeiro toca certo, depois toca com alma.</li></ul></div>' +
+      '<h2>Exercícios</h2><p class="muted" style="margin:0">Exercícios originais no estilo do fado, escritos para este site. Toca primeiro devagar, a ouvir a frase.</p>' +
+      EX.map(function (x) { return '<div class="card"><h3>' + x.t + '</h3><p class="muted">' + x.d + '</p><div class="fig" id="' + x.id + '"></div></div>'; }).join('') +
+      '<div class="card"><h3>Toca com acompanhamento de fado</h3><p>O Misturador tem agora o estilo <b>Fado</b>, com viola e baixo, e três sequências de acordes de fado. Escolhe e toca por cima.</p><div class="row"><button class="btn" id="fmix" type="button">Abrir no Misturador (Fado menor)</button></div></div>' +
+      '<h2>Ouvir e conhecer</h2><div class="card"><p>Ouvir muito é a melhor escola. Estas pesquisas abrem no YouTube (só carrega quando clicas):</p><div class="row">' +
+      '<a class="btn ghost" href="' + ouvir('fado corrido guitarra portuguesa') + '" target="_blank" rel="noopener">Fado corrido</a>' +
+      '<a class="btn ghost" href="' + ouvir('guitarra portuguesa fado instrumental') + '" target="_blank" rel="noopener">Guitarra portuguesa</a>' +
+      '<a class="btn ghost" href="' + ouvir('fado saxofone') + '" target="_blank" rel="noopener">Fado e saxofone</a>' +
+      '<a class="btn ghost" href="' + ouvir('fado violino') + '" target="_blank" rel="noopener">Fado e violino</a></div></div>' +
+      '<p class="small muted">Os textos desta página são originais. Não reproduzimos letras nem partituras de autores com direitos reservados.</p>' +
+      '</div>';
+    var voz = A.voz();
+    var sx = voz === 'alto' ? 9 : voz === 'tenor' ? 14 : 0;
+    EX.forEach(function (x) {
+      var texto = window.Partitura.abc({ titulo: x.t, compositor: '', compasso: '4/4', unidade: '1/8', tempo: 66, tom: TOM, corpo: x.c }, voz);
+      window.Partitura.montar($('#' + x.id), texto, voz, sx ? { render: { visualTranspose: sx }, midiTranspose: 0 } : {});
+    });
+    $('#fmix').onclick = function () {
+      window.NDO_MIX_PRE = { estilo: 'fado', prog: 'fadomenor', comp: '4/4', bpm: 66, tom: 9 };
+      location.hash = '#mix';
+    };
+  }
+  window.NDO_ROTAS = window.NDO_ROTAS || {};
+  window.NDO_ROTAS.fado = pgFado;
+})();

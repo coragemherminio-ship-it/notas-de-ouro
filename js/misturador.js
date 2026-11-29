@@ -36,7 +36,10 @@
     menor2: { n: 'Menor: i – ♭VI – ♭III – ♭VII', c: [[[0, 'm']], [[8, '']], [[3, '']], [[10, '']]] },
     andaluza: { n: 'Andaluza: i – ♭VII – ♭VI – V', c: [[[0, 'm']], [[10, '']], [[8, '']], [[7, '']]] },
     uma: { n: 'Um só acorde (para improvisar)', c: [[[0, '']]] },
-    umam: { n: 'Um só acorde menor (para improvisar)', c: [[[0, 'm7']]] }
+    umam: { n: 'Um só acorde menor (para improvisar)', c: [[[0, 'm7']]] },
+    fadomenor: { n: 'Fado menor: i – iv – V7 – i – ♭VI – iv – V7 – i', c: [[[0, 'm']], [[5, 'm']], [[7, '7']], [[0, 'm']], [[8, '']], [[5, 'm']], [[7, '7']], [[0, 'm']]] },
+    fadocorrido: { n: 'Fado corrido: i – V7 – i – V7 – i – iv – V7 – i', c: [[[0, 'm']], [[7, '7']], [[0, 'm']], [[7, '7']], [[0, 'm']], [[5, 'm']], [[7, '7']], [[0, 'm']]] },
+    fadomaior: { n: 'Fado em tom maior: I – V7 – I – IV – V7 – I', c: [[[0, '']], [[7, '7']], [[0, '']], [[5, '']], [[7, '7']], [[0, '']]] }
   };
 
   /* Estilos por compasso: k bombo, s caixa, r aro (rim), h hat fechado, o hat aberto, d ride, bs baixo, ch acordes */
@@ -51,6 +54,7 @@
     bossa: { n: 'Bossa nova', sw: 0, '4/4': { k: [0, 6, 8, 14], r: [0, 6, 12], h: [0, 2, 4, 6, 8, 10, 12, 14], bs: [0, 6, 8, 14], br: 'rf', ch: [0, 3, 6, 10, 12], cm: 'stab' } },
     balada: { n: 'Balada', sw: 0, '4/4': { k: [0, 10], s: [8], h: [0, 4, 8, 12], bs: [0, 8], br: 'r', ch: [0, 2, 4, 6, 8, 10, 12, 14], cm: 'arp' } },
     samba: { n: 'Samba', sw: 0, '2/4': { k: [0, 4], r: [2, 5, 7], h: [0, 1, 2, 3, 4, 5, 6, 7], bs: [0, 3, 4, 7], br: 'rf', ch: [0, 3, 4, 6], cm: 'stab' } },
+    fado: { n: 'Fado (viola e baixo)', sw: 0, '4/4': { k: [], s: [], h: [], bs: [0, 8], br: 'r', ch: [4, 6, 12, 14], cm: 'strum' }, '2/4': { k: [], s: [], h: [], bs: [0], br: 'r', ch: [2, 3, 6, 7], cm: 'strum' } },
     tango: { n: 'Tango / habanera', sw: 0, '2/4': { k: [0, 4], s: [3, 7], h: [0, 3, 4, 6], bs: [0, 3, 4, 6], br: 'r', ch: [0, 3, 4, 6], cm: 'stab' } },
     marcha: { n: 'Marcha', sw: 0, '2/4': { k: [0, 4], s: [2, 6], h: [0, 2, 4, 6], bs: [0, 4], br: 'rf', ch: [2, 6], cm: 'stab' } },
     polca: { n: 'Polca', sw: 0, '2/4': { k: [0, 4], s: [2, 6], h: [0, 2, 4, 6], bs: [0, 4], br: 'rf', ch: [2, 6], cm: 'stab' } },
@@ -315,6 +319,7 @@
   /* ---------- página ---------- */
   function sel(id, mapa, atual) { return '<select id="' + id + '" class="mxsel">' + Object.keys(mapa).map(function (k) { return '<option value="' + k + '"' + (k === atual ? ' selected' : '') + '>' + (typeof mapa[k] === 'string' ? mapa[k] : mapa[k].n) + '</option>'; }).join('') + '</select>'; }
   function pgMix(p) {
+    if (window.NDO_MIX_PRE) { var pre = window.NDO_MIX_PRE; window.NDO_MIX_PRE = null; for (var kk in pre) cfg[kk] = pre[kk]; grava(); }
     if (p && p[1] && +p[1] >= 40 && +p[1] <= 220) cfg.bpm = +p[1];
     if (p && p[2]) { var cc = p[2].replace('-', '/'); if (COMPASSOS[cc]) cfg.comp = cc; }
     parar();
