@@ -53,6 +53,7 @@
   function desenhar(dest, texto, opcoes) {
     var cw = dest.clientWidth || (dest.parentNode && dest.parentNode.clientWidth) || (window.innerWidth - 48);
     var larg = Math.max(280, Math.min(720, cw));
+    if (!/^%%titlefont/m.test(texto)) texto = String(texto).replace(/^(X:[^\n]*\n)/m, '$1%%titlefont "Georgia,serif" 15\n%%composerfont "Georgia,serif" italic 11\n');
     return window.ABCJS.renderAbc(dest, texto, Object.assign({
       responsive: 'resize', add_classes: true, staffwidth: larg - 8, scale: 1.0,
       paddingtop: 6, paddingbottom: 6, paddingleft: 4, paddingright: 4,
