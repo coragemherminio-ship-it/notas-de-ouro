@@ -203,7 +203,8 @@
   async function pgEstudio() {
     await N.espera;
     if (!EST.voz) EST.voz = A.voz();
-    var h = '<div class="stack"><div><span class="kicker">Estúdio</span><h1>Compor</h1></div>' +
+    var MA = window.NDO_MAUTOR ? await window.NDO_MAUTOR.html() : '';
+    var h = '<div class="stack"><div><span class="kicker">Estúdio</span><h1>Compor</h1></div>' + MA +
       '<p class="muted" style="margin:0">Escreve a tua música em notação ABC. A pauta e o som aparecem enquanto escreves. Escreve as notas como o instrumento as lê.</p>' +
       '<div class="seg sm three" role="group" aria-label="Instrumento"><button data-v="violino" aria-pressed="' + (EST.voz === 'violino') + '">Violino</button><button data-v="alto" aria-pressed="' + (EST.voz === 'alto') + '">Sax alto</button><button data-v="tenor" aria-pressed="' + (EST.voz === 'tenor') + '">Sax tenor</button></div>' +
       '<textarea id="ed" class="inp mono" rows="10" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Partitura em ABC"></textarea>' +

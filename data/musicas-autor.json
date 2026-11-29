@@ -1,0 +1,274 @@
+[
+ {
+  "id": "nao-caias-natal",
+  "t": "Não Caias, é Natal",
+  "e": "Canção de Natal",
+  "audio": "audio/nao-caias-natal.mp3",
+  "sec": [
+   {
+    "t": "Verso 1",
+    "l": [
+     "Hô, hô, hô! Atenção lá em casa!",
+     "O Pai Natal traz prendas... mas os burlões também.",
+     "Jingle bells, SMS do banco a tocar,",
+     "Um link suspeito que te quer roubar!",
+     "No WhatsApp vendem o que não há,",
+     "E o dinheiro some... nem sabes onde está!"
+    ]
+   },
+   {
+    "t": "Pré-refrão",
+    "l": [
+     "Olá mãe, olá pai, preciso de ajuda já!",
+     "Antes de cederes, confirma quem cá está."
+    ]
+   },
+   {
+    "t": "Refrão",
+    "l": [
+     "Não caias, é Natal!",
+     "Há burlões a disfarçar!",
+     "Não acredites só no que vês,",
+     "Confirma sempre outra vez!",
+     "Valthoris!"
+    ]
+   },
+   {
+    "t": "Verso 2",
+    "l": [
+     "Encomenda por entregar, falso amor na net,",
+     "Oferta de emprego que é uma armadilha em bretes!",
+     "Nunca transfiras dinheiro sob pressão,",
+     "A Valthoris protege a tua informação!"
+    ]
+   },
+   {
+    "t": "Final",
+    "l": [
+     "Desconfia, confirma e vive em paz...",
+     "Com a Valthoris ponto com!",
+     "Confirma sempre outra vez!"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "valthoris-no-ar",
+  "t": "Valthoris no Ar",
+  "e": "Rap em português",
+  "audio": "audio/valthoris-no-ar.mp3",
+  "sec": [
+   {
+    "t": "Verso 1",
+    "l": [
+     "Eh pá, mano, abre os olhos,",
+     "Portugal no ar, tá tudo aos colos.",
+     "A Valthoris já veio avisar:",
+     "O Zé da Esquina quer-te tosquiar!",
+     "O “suporte” liga a inventar:",
+     "«Instala o programa pro banco salvar!»",
+     "Tu clicas todo feliz…",
+     "e o saldo a voar.",
+     "O “sobrinho” no WhatsApp a chorar:",
+     "«Manda cem por MB Way, é só emprestar!»",
+     "Tu mandas…",
+     "e ele some sem mais falar."
+    ]
+   },
+   {
+    "t": "Pré-refrão",
+    "l": [
+     "Olha bem antes de tocar,",
+     "se pedem pressa, querem levar.",
+     "Um segundo a mais pode salvar,",
+     "teu bolso e a tua paz no ar."
+    ]
+   },
+   {
+    "t": "Refrão",
+    "l": [
+     "Não caias, ó meu irmão!",
+     "Isso é burla na praça, é pura ilusão!",
+     "Abre a p’lpeira, acorda pra vida,",
+     "A Valthoris protege-te da ferida!",
+     "Guarda a carteira, evita a armadilha,",
+     "Protege o bolso e toda a família,",
+     "Não sejas otário, faz o que é bom…",
+     "Valthoris ponto com."
+    ]
+   },
+   {
+    "t": "Verso 2",
+    "l": [
+     "SMS dos CTT a mandar:",
+     "«Paga dois cêntimos pra encomenda chegar!»",
+     "Tu pagas com fé…",
+     "e o tostão a desaparecer no ar.",
+     "Tão a fingir voz de amigo,",
+     "tão a chamar-te “ganda amigo”.",
+     "Mas se a história cheira a perigo,",
+     "corta logo, não vais no embigo.",
+     "Confirma o número, vê o remetente,",
+     "não dês trela a quem mente.",
+     "Se a conversa te quer apertar,",
+     "pára um bocado, deixa passar."
+    ]
+   },
+   {
+    "t": "Pré-refrão",
+    "l": [
+     "Olha bem antes de tocar,",
+     "se pedem pressa, querem levar.",
+     "Um segundo a mais pode salvar,",
+     "teu bolso e a tua paz no ar."
+    ]
+   },
+   {
+    "t": "Refrão",
+    "l": [
+     "Não caias, ó meu irmão!",
+     "Isso é burla na praça, é pura ilusão!",
+     "Abre a p’lpeira, acorda pra vida,",
+     "A Valthoris protege-te da ferida!",
+     "Guarda a carteira, evita a armadilha,",
+     "Protege o bolso e toda a família,",
+     "Não sejas otário, faz o que é bom…",
+     "Valthoris ponto com."
+    ]
+   },
+   {
+    "t": "Ponte",
+    "l": [
+     "Se o plano vem todo bonito,",
+     "se o pedido vem mesmo esquisito,",
+     "liga, confirma, vê com atenção,",
+     "mais vale desconfiar que perder o tostão."
+    ]
+   },
+   {
+    "t": "Refrão final",
+    "l": [
+     "Não caias, ó meu irmão!",
+     "Isso é burla na praça, é pura ilusão!",
+     "Abre a p’lpeira, acorda pra vida,",
+     "A Valthoris protege-te da ferida!",
+     "Guarda a carteira, evita a armadilha,",
+     "Protege o bolso e toda a família,",
+     "Não sejas otário, faz o que é bom…",
+     "Valthoris ponto com."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "valthoris-protege",
+  "t": "Valthoris Protege",
+  "e": "Canção em português",
+  "audio": "audio/valthoris-protege.mp3",
+  "sec": [
+   {
+    "t": "Refrão",
+    "l": [
+     "Valthoris, Valthoris, guarda o amanhã",
+     "Inteligência acesa, firme na mão",
+     "Valthoris, Valthoris, escudo de luz",
+     "Prevenção e proteção, caminho que conduz"
+    ]
+   },
+   {
+    "t": "Verso",
+    "l": [
+     "No azul profundo, um brasão se ergueu",
+     "Duas asas em V desenham o céu",
+     "No centro, o infinito em cores a girar",
+     "Circuitos silenciosos começam a pulsar"
+    ]
+   },
+   {
+    "t": "Verso 2",
+    "l": [
+     "Cibernética, inteligência, blockchain em união",
+     "Cada linha no escudo vigia a conexão",
+     "Do azul ao violeta, a promessa permanece",
+     "Valthoris fica alerta, Valthoris fortalece"
+    ]
+   },
+   {
+    "t": "Refrão",
+    "l": [
+     "Valthoris, Valthoris, guarda o amanhã",
+     "Inteligência acesa, firme na mão",
+     "Valthoris, Valthoris, escudo de luz",
+     "Prevenção e proteção, caminho que conduz"
+    ]
+   },
+   {
+    "t": "Final",
+    "l": [
+     "Valthoris, Valthoris, pode confiar",
+     "Um infinito no peito, pronto para guardar"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "valthoris-blocks-the-knife",
+  "t": "Valthoris Blocks the Knife",
+  "e": "Fado em inglês",
+  "audio": "audio/valthoris-blocks-the-knife.mp3",
+  "sec": [
+   {
+    "t": "Verso 1",
+    "l": [
+     "Yo, wake up, open your eyes,",
+     "Scammers working overtime.",
+     "Valthoris dropping the cue:",
+     "Street crooks coming for you!",
+     "Fake support on the line:",
+     "“Install this app, everything’s fine!”",
+     "You click it, feeling so bright…",
+     "and your balance takes a flight."
+    ]
+   },
+   {
+    "t": "Refrão",
+    "l": [
+     "Don't fall for the trap, my friend!",
+     "It’s a scam straight to the end.",
+     "Open your eyes, wake up to life,",
+     "Valthoris blocks the knife!",
+     "Protect your cash, avoid the snare,",
+     "Keep your wallet safe and there.",
+     "Don't be a fool, do what’s right—",
+     "Valthoris dot com tonight!"
+    ]
+   },
+   {
+    "t": "Verso 2",
+    "l": [
+     "Fake text hitting your phone:",
+     "“Pay two cents to bring it home!”",
+     "You pay up, feeling so sweet…",
+     "and your money’s off the street.",
+     "They act like family and friends,",
+     "Just to reach their ugly ends.",
+     "If the story smells like a lie,",
+     "Cut them off, wave goodbye."
+    ]
+   },
+   {
+    "t": "Refrão",
+    "l": [
+     "Don't fall for the trap, my friend!",
+     "It’s a scam straight to the end.",
+     "Open your eyes, wake up to life,",
+     "Valthoris blocks the knife!",
+     "Protect your cash, avoid the snare,",
+     "Keep your wallet safe and there.",
+     "Don't be a fool, do what’s right—",
+     "Valthoris dot com tonight!"
+    ]
+   }
+  ]
+ }
+]

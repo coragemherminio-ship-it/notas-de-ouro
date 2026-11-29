@@ -526,3 +526,5 @@ body.ouvindo main{padding-bottom:210px}
 #vflut .vb{min-width:40px;min-height:40px;border:0;background:transparent;color:inherit;font-size:22px;line-height:1;border-radius:10px;cursor:pointer}
 #vflut .vc{padding:0 8px 8px}#vflut .vc .vid{margin-top:0}#vflut .vc a{display:block;text-align:center;margin-top:6px}
 #vflut.mini .vc{height:0;padding:0;overflow:hidden;position:absolute;left:0;width:100%;visibility:hidden}
+.mautor .mus{border-top:1px solid var(--line);padding:10px 0}.mautor .mus summary{display:flex;flex-direction:column;gap:2px;cursor:pointer;min-height:44px;justify-content:center}
+.mautor .letra h4{margin:12px 0 2px;font-size:13px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}.mautor .letra p{margin:0;line-height:1.5}
