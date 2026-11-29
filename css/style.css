@@ -520,3 +520,9 @@ body.ouvindo main{padding-bottom:210px}
 .sim-abc svg path[stroke],.sim-abc svg line{stroke:#2B1B12}
 
 .fig.foto img{display:block;width:100%;max-width:560px;object-fit:contain;margin:0 auto;border-radius:12px;background:#fff}.fig.foto .cred{font-size:11px;color:#6B5646;text-align:center;margin-top:4px}
+#vflut{position:fixed;right:8px;bottom:calc(66px + env(safe-area-inset-bottom));width:min(94vw,360px);background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.45);z-index:30;overflow:hidden}
+#vflut .vh{display:flex;align-items:center;gap:6px;padding:6px 8px 6px 12px}
+#vflut .vt{flex:1;font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vflut .vb{min-width:40px;min-height:40px;border:0;background:transparent;color:inherit;font-size:22px;line-height:1;border-radius:10px;cursor:pointer}
+#vflut .vc{padding:0 8px 8px}#vflut .vc .vid{margin-top:0}#vflut .vc a{display:block;text-align:center;margin-top:6px}
+#vflut.mini .vc{height:0;padding:0;overflow:hidden;position:absolute;left:0;width:100%;visibility:hidden}
