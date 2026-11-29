@@ -61,13 +61,13 @@
       '<div class="stack" id="fex"></div>' +
       '<div class="card"><h3>Toca com acompanhamento de fado</h3><p>O Misturador tem agora o estilo <b>Fado</b>, com viola e baixo, e três sequências de acordes de fado. Escolhe e toca por cima.</p><div class="row"><button class="btn" id="fmix" type="button">Abrir no Misturador (Fado menor)</button></div></div>' +
       '<h2>Ouvir e conhecer</h2><div class="card"><p>Ouvir muito é a melhor escola. Os vídeos abrem aqui no site, numa janela que continua a tocar enquanto navegas (o YouTube só carrega depois de aceitares).</p>' + blocoVid() + '</div>' +
-      '<p class="small muted">Música e letras desta página: criação original do Saxovyon, escrita de raiz para ensinar. Não copiamos letras nem partituras de fadistas, compositores ou poetas. As obras de outros artistas só aparecem como ligações para os vídeos oficiais.</p>' +
+      '<p class="small muted">Música e letras desta página: criação original de Hermínio Coragem, escrita de raiz para ensinar. Não copiamos letras nem partituras de fadistas, compositores ou poetas. As obras de outros artistas só aparecem como ligações para os vídeos oficiais.</p>' +
       '</div>';
     function desenha(voz) {
       var sx = voz === 'alto' ? 9 : voz === 'tenor' ? 14 : 0;
       var lista = EX.concat(voz === 'violino' ? EXV : EXS);
       var dica = voz === 'violino' ? 'Violino: usa arco lento, vibrato suave e deixa as notas «chorar». Um bom ponto de partida é o 1.º dedo na corda Lá.' : (voz === 'alto' ? 'Saxofone alto (em Mi♭): as partituras aparecem já transpostas para o teu instrumento. Fica em Fá♯ menor quando soa em Lá menor.' : 'Saxofone tenor (em Si♭): as partituras aparecem já transpostas para o teu instrumento. Fica em Si menor quando soa em Lá menor.');
-      $('#fex').innerHTML = '<div class="tip">' + dica + '</div>' + lista.map(function (x) { return '<div class="card"><h3>' + x.t + '</h3><p class="muted">' + x.d + '</p><div class="fig" id="' + x.id + '"></div><h4 style="margin:12px 0 4px">Letra original</h4><p class="letra">' + x.l + '</p></div>'; }).join('');
+      $('#fex').innerHTML = '<div class="tip">' + dica + '</div>' + lista.map(function (x) { return '<div class="card"><h3>' + x.t + '</h3><p class="muted">' + x.d + '</p><div class="fig" id="' + x.id + '"></div><h4 style="margin:12px 0 4px">Letra original</h4><p class="letra">' + x.l + '</p><p class="small muted" style="margin:6px 0 0">Letra e música: Hermínio Coragem</p></div>'; }).join('');
       lista.forEach(function (x) {
         var texto = window.Partitura.abc({ titulo: x.t, compositor: '', compasso: '4/4', unidade: '1/8', tempo: 66, tom: TOM, corpo: x.c }, voz);
         window.Partitura.montar($('#' + x.id), texto, voz, sx ? { render: { visualTranspose: sx }, midiTranspose: 0 } : {});
