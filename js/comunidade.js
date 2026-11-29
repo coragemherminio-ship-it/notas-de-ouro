@@ -48,7 +48,7 @@
       (cria ? '<label class="small" for="nm">Nome que aparece aos outros</label><input id="nm" class="inp" maxlength="40" autocomplete="nickname"><label class="small" for="in">O que tocas</label><select id="in" class="inp"><option value="violino">Violino</option><option value="saxofone">Saxofone</option><option value="outro">Outro</option></select>' : '') +
       '<label class="small" for="em">Email</label><input id="em" type="email" class="inp" autocomplete="email" inputmode="email">' +
       '<label class="small" for="pw">Palavra-passe' + (cria ? ' (mínimo 8 caracteres)' : '') + '</label><div class="pwbox"><input id="pw" type="password" class="inp" autocomplete="' + (cria ? 'new-password' : 'current-password') + '"><button type="button" class="ver" id="ver" aria-pressed="false">Ver</button></div>' +
-      (cria ? '<label class="chk"><input type="checkbox" id="ok"><span>Tenho 13 anos ou mais e aceito os <a href="#legal/termos">Termos de Utilização</a> e a <a href="#legal/privacidade">Política de Privacidade</a>.</span></label>' : '') +
+      (cria ? '<label class="chk"><input type="checkbox" id="ok"><span>Tenho 13 anos ou mais e aceito os <a href="#legal/termos">Termos de Utilização</a> (incluindo a <a href="#legal/isencao">Isenção de responsabilidade</a>) e a <a href="#legal/privacidade">Política de Privacidade</a>, e sei que sou o único responsável por tudo o que faço no site.</span></label>' : '') +
       '<button class="btn full" id="go" type="submit">' + (cria ? 'Criar conta' : 'Entrar') + '</button>' +
       (cria ? '' : '<button class="btn ghost full" type="button" id="esq">Esqueci a palavra-passe</button>') +
       '<p id="msg" class="fb" hidden></p></form></div>';
@@ -292,7 +292,7 @@
     var LG = window.LEGAL, L = LG && LG[p[1]];
     if (!L) {
       view.innerHTML = '<div class="stack"><a class="back" href="#home">‹ Início</a><div><span class="kicker">Transparência</span><h1>Informação legal</h1></div><p class="muted" style="margin:0">Tudo o que precisas de saber sobre os teus dados, os direitos de autor e as regras do site, em linguagem simples.</p>' +
-        Object.keys(LG).map(function (k) { return '<a class="card cardhub" href="#legal/' + k + '"><span><b>' + LG[k].titulo + '</b><span>' + LG[k].resumo + '</span></span></a>'; }).join('') + '<p class="small">Contacto: <a href="mailto:contacto@saxovyon.com">contacto@saxovyon.com</a></p></div>';
+        Object.keys(LG).map(function (k) { return '<a class="card cardhub" href="#legal/' + k + '"><span><b>' + LG[k].titulo + '</b><span>' + LG[k].resumo + '</span></span></a>'; }).join('') + '<a class="card cardhub" href="pdf/termos-legais-saxovyon.pdf" target="_blank" rel="noopener" download><span><b>Descarregar todos os termos legais (PDF)</b><span>Todos os documentos num só ficheiro, para guardares ou imprimires.</span></span></a>' + '<p class="small">Contacto: <a href="mailto:contacto@saxovyon.com">contacto@saxovyon.com</a></p></div>';
       return;
     }
     var h = L.html, toc = [], n = 0;
@@ -303,7 +303,7 @@
       h = h.replace('{{OBRAS}}', '<table><tr><th>Obra</th><th>Autoria</th><th>Estado</th></tr>' + obras + '</table>');
     }
     h = h.replace(/<h2>(.*?)<\/h2>/g, function (m, t) { n++; toc.push('<li><a href="#" data-sec="s' + n + '">' + t.replace(/^\d+\.\s*/, '') + '</a></li>'); return '<h2 id="s' + n + '">' + t + '</h2>'; });
-    view.innerHTML = '<div class="stack legal"><a class="back" href="#legal">‹ Informação legal</a><div><span class="kicker">Informação legal</span><h1>' + L.titulo + '</h1></div><p class="small" style="margin:0">Última atualização: 28 de novembro de 2026</p>' +
+    view.innerHTML = '<div class="stack legal"><a class="back" href="#legal">‹ Informação legal</a><div><span class="kicker">Informação legal</span><h1>' + L.titulo + '</h1></div><p class="small" style="margin:0">Última atualização: 29 de novembro de 2026</p>' +
       '<div class="resumo"><b>Em resumo:</b> ' + L.resumo + '</div>' + (toc.length > 2 ? '<div class="toc"><b>Neste documento</b><ol>' + toc.join('') + '</ol></div>' : '') + h + '</div>';
     $$('[data-sec]').forEach(function (a) { a.onclick = function (e) { e.preventDefault(); var t = document.getElementById(a.dataset.sec); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }; });
   }

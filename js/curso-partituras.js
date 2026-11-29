@@ -305,7 +305,7 @@ window.CURSO = window.CURSO || { teoria: [], violino: [], saxofone: [] };
         P('Alguns instrumentos escrevem-se numa nota e soam noutra. O <b>saxofone alto</b> está em Mi♭: quando lê Dó, soa um Mi♭ (uma sexta maior abaixo). O <b>tenor</b> está em Si♭: lê Dó, soa Si♭ (uma nona maior abaixo). O violino não transpõe: lê Dó e soa Dó.'),
         L(['Alto: escreve-se uma sexta maior acima do que soa.', 'Tenor: escreve-se uma nona maior acima do que soa.', 'Para tocar em conjunto com um violino, é preciso ajustar a tonalidade escrita.']),
         Q('O saxofone alto lê Dó e soa…', ['Dó', 'Mi♭ (sexta maior abaixo)', 'Si♭'], 1, 'O alto soa uma sexta maior abaixo do escrito.'),
-        D('O Paulo deve confirmar estas transposições com o professor de saxofone dele.')]),
+        D('Confirma estas transposições com o teu professor de saxofone.')]),
     Lc('ler-3-4', 3, 'Treino de ouvido', 12, 'Escrever o que ouves', 'Reconhecer intervalos e ritmos de ouvido.',
       [P('Ler música é transformar símbolos em sons; o ouvido faz o caminho contrário. Treina os dois.'),
         S(['Ouve o exemplo e canta a primeira nota.', 'Descobre se a melodia sobe ou desce.', 'Escreve as notas no caderno e confere com a partitura.']),
