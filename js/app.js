@@ -340,7 +340,7 @@
     $$('[data-ouve]').forEach(function (c) { c.onclick = function () { var vz = voz(); SOM.parar(); SOM.tocar(vz, MIDI_ESCRITA[c.dataset.ouve] + TRANS_SOA[vz], 2.5); }; });
     $('#fim').onclick = function () {
       if (!ST.atual()) { location.hash = '#profile'; return; }
-      var novo = !ST.feita(id); ST.marcar(id, novo); ST.praticar(novo ? l.min : -l.min); pgLicao(id);
+      var novo = !ST.feita(id); ST.marcar(id, novo); ST.praticar(novo ? l.min : -l.min); var nvc = novo && window.NDO_CERT ? window.NDO_CERT.verifica() : []; if (nvc.length) { location.hash = '#certificado/' + nvc[0] + '/novo'; return; } pgLicao(id);
     };
   }
 
@@ -453,6 +453,7 @@
       h += '<div class="grid2"><div class="card stat"><b>' + ST.minutosHoje() + '</b><span>min hoje</span></div><div class="card stat"><b>' + ST.minutosSemana() + '</b><span>min na semana</span></div>' +
         '<div class="card stat"><b>' + ST.sequencia() + '</b><span>dias seguidos</span></div><div class="card stat"><b>' + ST.minutosTotal() + '</b><span>min no total</span></div>' +
         '<div class="card stat"><b>' + f + '</b><span>lições feitas</span></div><div class="card stat"><b>' + ms + '</b><span>músicas que sei</span></div></div>' +
+        (window.NDO_CERT ? window.NDO_CERT.bloco(p) : '') +
         '<div class="card"><h3>Treino</h3><span class="muted">Ler notas: ' + tl.ok + ' de ' + tl.total + ' · Ouvido: ' + to.ok + ' de ' + to.total + '</span></div>' +
         '<div class="card"><h3>Estudei hoje</h3><span class="muted">Acrescenta o tempo que praticaste com o instrumento.</span><div class="row"><button class="btn ghost" data-min="5">+5 min</button><button class="btn ghost" data-min="10">+10</button><button class="btn ghost" data-min="15">+15</button><button class="btn ghost" data-min="-5">−5</button></div></div>';
     }

@@ -40,7 +40,7 @@
     return p;
   }
   var tmr = null, aSincronizar = false;
-  function dadosDe(p) { return { feitas: p.feitas, musicas: p.musicas, pratica: p.pratica, treino: p.treino }; }
+  function dadosDe(p) { return { feitas: p.feitas, musicas: p.musicas, pratica: p.pratica, treino: p.treino, certs: p.certs || {} }; }
   async function empurrar() {
     if (!N.dentro()) return;
     var p = ST.atual(); if (!p || p.id !== 'nuvem-' + N.uid()) return;
@@ -53,7 +53,8 @@
       var p = localDoUtilizador();
       var r = await sb.from('progresso').select('dados').eq('user_id', N.uid()).maybeSingle();
       var c = (r.data && r.data.dados) || {};
-      ['feitas', 'musicas'].forEach(function (k) { var o = c[k] || {}; for (var x in o) if (!p[k][x]) p[k][x] = o[x]; });
+      p.certs = p.certs || {};
+      ['feitas', 'musicas', 'certs'].forEach(function (k) { var o = c[k] || {}; for (var x in o) if (!p[k][x]) p[k][x] = o[x]; });
       var pr = c.pratica || {}; for (var d in pr) p.pratica[d] = Math.max(p.pratica[d] || 0, pr[d]);
       var tr = c.treino || {}; for (var t in tr) { var a = p.treino[t] || { ok: 0, total: 0 }; p.treino[t] = { ok: Math.max(a.ok, tr[t].ok || 0), total: Math.max(a.total, tr[t].total || 0) }; }
       ST.aoGuardar = null; ST.escolher(p.id); ST.guardar();
