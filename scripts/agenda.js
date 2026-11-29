@@ -31,12 +31,15 @@ async function agendaLx(amostra) {
       const inicio = String(e.StartDate || e.start_date || e.start || '').slice(0, 10);
       const fim = String(e.LastDate || e.end_date || e.end || inicio).slice(0, 10);
       if (!titulo || !inicio || (fim || inicio) < HOJE) continue;
-      const cats = limpa(txtDe(e.categories_name_list) + ' ' + txtDe(e.tags_name_list) + ' ' + txtDe(e.subtitle));
-      const venue = limpa(txtDe(e.venue && typeof e.venue === 'object' ? Object.values(e.venue).map(v => v && v.name ? v.name : '') : e.venue));
+      const nomes = o => o && typeof o === 'object' ? Object.values(o).map(v => v && v.name ? v.name : '').join(' ') : '';
+      const catsMus = limpa(nomes(e.categories_name_list) + ' ' + nomes(e.tags_name_list) + ' ' + txtDe(e.subject));
+      const cats = catsMus + ' ' + limpa(txtDe(e.subtitle));
+      const venue = limpa(nomes(e.venue));
       const sec = seccao(titulo + ' ' + cats + ' ' + limpa(txtDe(e.description)).slice(0, 400));
       if (!sec) continue;
-      if (!/m[uú]sica|concert|fado|jazz|festival|[oó]pera|recital/i.test(cats + ' ' + titulo)) continue;
-      out.push({ fonte: 'Agenda Cultural de Lisboa', sec, titulo, inicio, fim, local: venue || 'Lisboa', cidade: 'Lisboa', datas: limpa(e.string_dates || ''), url: e.link || e.url || '', img: e.featured_media_large || '', estado: '' });
+      // só música: a categoria oficial tem de ser de música/concertos (evita fotografia, vinho, teatro, visitas...)
+      if (!/m[uú]sica|concert|fado|jazz|[oó]pera|recital|sinf[oó]nic/i.test(catsMus)) continue;
+      out.push({ fonte: 'Agenda Cultural de Lisboa', sec, titulo, inicio, fim, local: venue || 'Lisboa', cidade: 'Lisboa', datas: limpa(e.string_dates || ''), url: e.link || e.url || '', img: e.featured_media_large || '', estado: '', cats: catsMus.slice(0, 80) });
     }
   }
   return out;

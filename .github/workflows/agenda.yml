@@ -1,5 +1,8 @@
 name: Agenda de concertos
 on:
+  push:
+    paths:
+      - 'scripts/agenda.js'
   schedule:
     - cron: '17 5 * * *'
   workflow_dispatch:
