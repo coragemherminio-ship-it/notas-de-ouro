@@ -71,12 +71,12 @@
     if (!T.an) return;
     T.an.getFloatTimeDomainData(T.buf);
     var I = INSTS[C.inst], now = Date.now();
-    var r = P.yin(T.buf, T.ctx.sampleRate, { fmin: I.fmin, fmax: I.fmax, minRms: 0.0012 });
+    var r = P.yin(T.buf, T.ctx.sampleRate, { fmin: I.fmin, fmax: I.fmax, minRms: 0.0003, threshold: 0.2, fallback: 0.65 });
     var rms = 0, k; for (k = 0; k < T.buf.length; k += 4) rms += T.buf[k] * T.buf[k]; rms = Math.sqrt(rms / (T.buf.length / 4));
-    var nv = $('#tnivel'); if (nv) nv.style.width = Math.min(100, rms * 600) + '%';
-    if (rms > 0.0012) T.semSom = 0; else T.semSom = (T.semSom || 0) + 1;
+    var nv = $('#tnivel'); if (nv) nv.style.width = Math.min(100, rms * 2500) + '%';
+    if (rms > 0.0003) T.semSom = 0; else T.semSom = (T.semSom || 0) + 1;
     if (T.semSom > 100 && $('#tstatus') && T.cents === null) estado(tr('Não ouço som. Aproxima o instrumento do microfone.'), 'idle');
-    if (r && r.prob > 0.7) { T.hist.push(r.freq); if (T.hist.length > 3) T.hist.shift(); T.last = now; }
+    if (r && r.prob > 0.35) { T.hist.push(r.freq); if (T.hist.length > 3) T.hist.shift(); T.last = now; }
     else if (now - T.last > 450) T.hist = [];
     var f = T.hist.length >= 1 ? mediana(T.hist) : null;
     leitura(f);

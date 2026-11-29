@@ -29,6 +29,11 @@
         break;
       }
     }
+    if (found < 0 && opts.fallback) {
+      var bm = 1e9, bt = -1;
+      for (tau = tauMin; tau <= tauMax; tau++) if (c[tau] < bm) { bm = c[tau]; bt = tau; }
+      if (bt > 1 && bm < opts.fallback) found = bt;
+    }
     if (found < 0) return null;
     var a = c[found - 1], b = c[found], d = c[found + 1];
     var den = a + d - 2 * b;
