@@ -34,6 +34,11 @@
     'Ainda não sei responder a essa pergunta aqui. Experimenta perguntar de outra maneira, ou toca num dos atalhos de baixo. Quanto mais concreta for a pergunta, melhor posso ajudar.',
     'Essa pergunta é maior do que o meu modo básico consegue tratar. Posso ajudar com afinação, postura, arco, respiração, notas, ritmo, harmonia, compositores e rotina de estudo.'
   ];
+  var GUIA_SITE = '[Mapa do site Saxovyon, para usares nas respostas. Quando sugerires uma página, escreve exatamente o código com #, que o site transforma em link: ' +
+    '#learn (lições do zero ao profissional), #plano (plano de estudo semanal), #songs (músicas para tocar), #obras (obras completas), #biblioteca (compositores), #mestres (grandes mestres), #colecoes (mais músicas), #fado (música portuguesa), ' +
+    '#mapas (onde fica cada nota), #tuner (afinador), #metro (metrónomo), #mix (misturador), #train (treino de ouvido e leitura de notas), #estudio (compor), #dicionario (palavras de música), ' +
+    '#forum (fórum), #salas (salas de vídeo em direto), #agenda (concertos e festivais), #professores (professores humanos), #assistente (este Professor), #profile (o teu perfil), #legal (informação legal). ' +
+    'Sempre que fizer sentido, termina a resposta com 1 ou 2 destas páginas, a que ajuda mesmo o aluno. Só usa estes códigos, nunca inventes outros.]\n\n';
   var nFall = 0;
   function local(p) {
     var q = p.toLowerCase();
@@ -43,7 +48,7 @@
 
   function bolha(m) {
     var l = m.link ? '<br><a class="btn g sm" href="' + esc(m.link) + '">' + esc(m.label || 'Abrir') + '</a>' : '';
-    return '<div class="ia-b ' + (m.papel === 'ia' ? 'ia' : 'eu') + '">' + esc(m.texto).replace(/\n/g, '<br>').replace(/(^|\s)(#(?:learn|mapas|mix|tuner|metro|obras|professores))/g, '$1<a href="$2">$2</a>') + l + '</div>';
+    return '<div class="ia-b ' + (m.papel === 'ia' ? 'ia' : 'eu') + '">' + esc(m.texto).replace(/`/g, '').replace(/\*\*/g, '').replace(/\n/g, '<br>').replace(/(^|[\s(`"'*])(#(?:learn|plano|songs|obras|biblioteca|mestres|colecoes|fado|mapas|tuner|metro|mix|train|estudio|dicionario|forum|salas|agenda|professores|assistente|profile|legal))/g, '$1<a href="$2">$2</a>') + l + '</div>';
   }
   function desenha() { var c = $('#iac'); if (!c) return; c.innerHTML = MSGS.map(bolha).join(''); c.scrollTop = c.scrollHeight; }
 
@@ -63,7 +68,7 @@
       if (N.sb && N.dentro && N.dentro()) {
         var motivo = '';
         try {
-          var r = await N.sb.functions.invoke('rapid-endpoint', { body: { mensagens: MSGS.slice(-12), instrumento: ins, nivel: String(niv) } });
+          var r = await N.sb.functions.invoke('rapid-endpoint', { body: { mensagens: MSGS.slice(-12).map(function (m, i, a) { return i === a.length - 1 ? { papel: m.papel, texto: (GUIA_SITE + m.texto).slice(0, 1500) } : m; }), instrumento: ins, nivel: String(niv) } });
           if (r.data && r.data.texto) resp = { papel: 'ia', texto: r.data.texto };
           else if (r.error && r.error.context && r.error.context.status === 429) resp = { papel: 'ia', texto: 'Já usaste as perguntas de hoje. Volta amanhã, e entretanto vê as lições e o mapa das notas.', link: '#learn', label: 'Ver lições' };
           if (!resp && r.error) { var st = r.error.context && r.error.context.status; var corpo = ''; try { corpo = await r.error.context.text(); } catch (e2) {} motivo = 'erro ' + (st || '?') + ' ' + String(corpo || r.error.message || '').slice(0, 160); }
