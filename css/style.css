@@ -610,3 +610,10 @@ body.ouvindo main{padding-bottom:210px}
 @media (min-width:1700px){html{zoom:1.2}}
 @media (min-width:2300px){html{zoom:1.5}}
 @media (min-width:3000px){html{zoom:2}}
+.bt-txt{display:none}
+@media (min-width:1100px){
+  #burger.ib{gap:8px;padding:0 18px 0 14px;border:1.5px solid #6B5428;border-radius:999px;margin-right:10px;min-height:44px}
+  #burger .bt-txt{display:inline;font-size:16px;font-weight:600;color:var(--ink)}
+  #burger.ib:hover{background:rgba(240,205,126,.12)}
+  #nav{left:360px}
+}
