@@ -28,6 +28,7 @@
       var u = seguro(e.url);
       return '<div class="card ag"><span class="kicker">' + esc(quando(e)) + (e.estado ? ' · ' + esc(e.estado) : '') + '</span><h3 data-i18n-skip>' + esc(e.titulo) + '</h3>' +
         '<p class="muted" data-i18n-skip>' + esc((e.local || '') + (e.cidade && e.cidade !== e.local ? ', ' + e.cidade : '')) + '</p>' +
+        (e.cartaz ? '<p data-i18n-skip style="margin:8px 0"><b>Cartaz / quem atua:</b> ' + esc(e.cartaz) + '</p>' : '') +
         (u ? '<a class="btn ghost" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">Ver no site oficial e bilhetes</a>' : '') +
         '<p class="small muted" style="margin:6px 0 0">Fonte: ' + esc(e.fonte) + '</p></div>';
     }).join('') + (nq ? procura() : '');
