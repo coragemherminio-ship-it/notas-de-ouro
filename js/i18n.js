@@ -72,6 +72,42 @@
     var r = trad(String(pt), IDX[lang]); return r == null ? pt : r;
   }
 
+  // ---- tradução automática (reserva) ----
+  // O que o dicionário não tem vai ao servidor, é traduzido uma só vez e fica guardado para todos (e neste aparelho).
+  var MT = {}, mtFila = {}, mtVoo = false, mtTimer = null, mtPausa = 0, mtFalhou = {};
+  function mtLer(l) { if (!MT[l]) { try { MT[l] = JSON.parse(localStorage.getItem('ndo_mt_' + l) || '{}'); } catch (e) { MT[l] = {}; } } return MT[l]; }
+  function mtGravar(l) { try { localStorage.setItem('ndo_mt_' + l, JSON.stringify(MT[l])); } catch (e) { MT[l] = {}; try { localStorage.removeItem('ndo_mt_' + l); } catch (e2) {} } }
+  function mtOk(t) { return t.length > 2 && t.length <= 1500 && /[A-Za-zÀ-ÿ]{3,}/.test(t) && !/^(https?:\/\/|www\.)/.test(t) && t.indexOf('@') < 0; }
+  function mtGet(pt) {
+    var l = lang; if (l === 'pt') return null;
+    var t = norm(pt); if (!mtOk(t)) return null;
+    var c = mtLer(l); if (c[t] != null) return c[t];
+    if (!(mtFalhou[l + t] > Date.now())) { (mtFila[l] = mtFila[l] || {})[t] = 1; mtAgenda(); }
+    return null;
+  }
+  function mtAgenda() { if (mtTimer || mtVoo) return; mtTimer = setTimeout(mtEnvia, Math.max(400, mtPausa - Date.now())); }
+  function mtReaplica() { if (obs) obs.disconnect(); varre(document.body); nota(); ligar(); }
+  function mtEnvia() {
+    mtTimer = null; var l = lang; if (l === 'pt') return;
+    var f = mtFila[l] || {}, ks = Object.keys(f); if (!ks.length) return;
+    var N = window.Nuvem; if (!N || !N.sb || !N.sb.functions) { mtTimer = setTimeout(mtEnvia, 1500); return; }
+    var lote = [], tam = 0;
+    for (var i = 0; i < ks.length && lote.length < 40 && tam < 6000; i++) { lote.push(ks[i]); tam += ks[i].length; }
+    lote.forEach(function (k) { delete f[k]; });
+    mtVoo = true;
+    N.sb.functions.invoke('rapid-endpoint', { body: { modo: 'traduzir', lang: l, textos: lote } }).then(function (r) {
+      var d = r && r.data; if (!d || !Array.isArray(d.t)) throw new Error('sem dados');
+      var c = mtLer(l), n = 0;
+      lote.forEach(function (k, j) { var v = d.t[j]; if (typeof v === 'string' && v.trim()) { c[k] = v; n++; } else mtFalhou[l + k] = Date.now() + 120000; });
+      mtGravar(l); if (d.ocupado) mtPausa = Date.now() + 20000;
+      if (n && lang === l) mtReaplica();
+    }).catch(function () {
+      lote.forEach(function (k) { mtFalhou[l + k] = Date.now() + 60000; }); mtPausa = Date.now() + 15000;
+    }).then(function () {
+      mtVoo = false; if (Object.keys(mtFila[lang] || {}).length) mtAgenda();
+    });
+  }
+
   // ---- DOM ----
   var ATTR = ['aria-label', 'placeholder', 'title', 'alt'];
   var SKIP = /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|CODE)$/;
@@ -84,7 +120,7 @@
     var o = ORIG && ORIG.get(n);
     if (!o || o.out !== v) { o = { pt: v, out: v }; if (ORIG) ORIG.set(n, o); }
     if (lang === 'pt') { if (o.out !== o.pt) { n.nodeValue = o.pt; o.out = o.pt; } return; }
-    var r = trad(o.pt, IDX[lang]); if (r == null) { if (o.out !== o.pt) { n.nodeValue = o.pt; o.out = o.pt; } return; }
+    var r = trad(o.pt, IDX[lang]); if (r == null) r = mtGet(o.pt); if (r == null) { if (o.out !== o.pt) { n.nodeValue = o.pt; o.out = o.pt; } return; }
     var m = /^(\s*)[\s\S]*?(\s*)$/.exec(o.pt);
     var nv = m[1] + r + m[2]; if (nv !== n.nodeValue) n.nodeValue = nv; o.out = nv;
   }
@@ -94,7 +130,7 @@
       var v = el.getAttribute(a); if (!v) return;
       var k = 'data-i18n-o-' + a, o = el.getAttribute(k), out = el.getAttribute(k + 'o');
       if (o === null || out !== v) { o = v; el.setAttribute(k, v); }
-      var r = lang === 'pt' ? o : trad(o, IDX[lang]); if (r == null) r = o;
+      var r = lang === 'pt' ? o : trad(o, IDX[lang]); if (r == null && lang !== 'pt') r = mtGet(o); if (r == null) r = o;
       if (r !== v) el.setAttribute(a, r);
       el.setAttribute(k + 'o', r);
     });
@@ -112,10 +148,10 @@
     var h = location.hash || '';
     var v = document.getElementById('view'); if (!v) return;
     var ex = v.querySelector('.lang-note');
-    if (/^#(legal\/|lesson\/)/.test(h)) {
+    if (/^#legal\//.test(h)) {
       if (!ex) {
         var s = v.querySelector('.stack') || v, d = document.createElement('div'); d.className = 'lang-note';
-        d.textContent = t('Esta secção ainda está disponível apenas em português. A tradução está a caminho.');
+        d.textContent = t('Tradução automática, pode conter erros. Em caso de dúvida, vale a versão em português.');
         s.insertBefore(d, s.firstChild);
       }
     } else if (ex) ex.remove();
