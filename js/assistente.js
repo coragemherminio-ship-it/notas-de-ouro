@@ -38,7 +38,7 @@
     '#learn (lições do zero ao profissional), #plano (plano de estudo semanal), #songs (músicas para tocar), #obras (obras completas), #biblioteca (compositores), #mestres (grandes mestres), #colecoes (mais músicas), #fado (música portuguesa), ' +
     '#mapas (onde fica cada nota), #tuner (afinador), #metro (metrónomo), #mix (misturador), #train (treino de ouvido e leitura de notas), #estudio (compor), #dicionario (palavras de música), ' +
     '#forum (fórum), #salas (salas de vídeo em direto), #agenda (concertos e festivais), #professores (professores humanos), #assistente (este Professor), #profile (o teu perfil), #legal (informação legal). ' +
-    'Sempre que fizer sentido, termina a resposta com 1 ou 2 destas páginas, a que ajuda mesmo o aluno. Só usa estes códigos, nunca inventes outros.]\n\n';
+    'Sempre que fizer sentido, termina a resposta com 1 ou 2 destas páginas, a que ajuda mesmo o aluno. Nunca digas ao aluno para escrever o código no chat nem para procurar no menu: ele toca no link que aparece. Não uses asteriscos nem acentos graves. Só usa estes códigos, nunca inventes outros.]\n\n';
   var nFall = 0;
   function local(p) {
     var q = p.toLowerCase();
