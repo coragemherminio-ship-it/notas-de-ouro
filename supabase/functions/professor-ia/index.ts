@@ -59,16 +59,24 @@ Deno.serve(async (req) => {
     let texto = "";
     if (USA_GEMINI) {
       if (!GEMINI_KEY) return resp({ erro: "sem_chave" }, 503);
-      const g = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODELO}:generateContent`, {
-        method: "POST",
-        headers: { "x-goog-api-key": GEMINI_KEY, "content-type": "application/json" },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: SISTEMA + "\n" + ctx }] },
-          contents: msgs.map((m: { role: string; content: string }) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] })),
-          generationConfig: { maxOutputTokens: 2000, temperature: 0.7 },
-        }),
+      const corpoG = JSON.stringify({
+        systemInstruction: { parts: [{ text: SISTEMA + "\n" + ctx }] },
+        contents: msgs.map((m: { role: string; content: string }) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] })),
+        generationConfig: { maxOutputTokens: 2000, temperature: 0.7 },
       });
-      if (!g.ok) return resp({ erro: g.status === 429 ? "ocupado" : "ia", estado: g.status }, g.status === 429 ? 503 : 502);
+      const modelos = [GEMINI_MODELO, "gemini-flash-latest", "gemini-2.5-flash", "gemini-2.0-flash", "gemini-flash-lite-latest"].filter((v, i, a) => v && a.indexOf(v) === i);
+      let g: Response | null = null, detalhe = "";
+      for (const mod of modelos) {
+        g = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${mod}:generateContent`, {
+          method: "POST",
+          headers: { "x-goog-api-key": GEMINI_KEY, "content-type": "application/json" },
+          body: corpoG,
+        });
+        if (g.ok) break;
+        detalhe = (mod + " " + g.status + " " + (await g.text()).replace(/\s+/g, " ")).slice(0, 220);
+        if (g.status !== 404 && g.status !== 400) break;
+      }
+      if (!g || !g.ok) return resp({ erro: g && g.status === 429 ? "ocupado" : "ia", estado: g?.status, detalhe }, g && g.status === 429 ? 503 : 502);
       const gj = await g.json();
       texto = ((gj.candidates?.[0]?.content?.parts ?? []) as { text?: string; thought?: boolean }[]).filter((x) => !x.thought).map((x) => x.text ?? "").join("").trim();
       if (!texto) return resp({ erro: "ia" }, 502);
