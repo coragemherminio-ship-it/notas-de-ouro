@@ -165,7 +165,7 @@
   // ---------- capa ----------
   function pgCapa() {
     document.body.classList.add('com-capa');
-    view.innerHTML = '<section class="capa"><img src="img/capa.jpg?v=5" alt="Violino e saxofone dourados sobre uma mesa de mármore preto"><div class="shade"></div><div class="txt"><span class="kicker">Violino · Saxofone</span><h1>Saxovyon</h1><p>Aprende a tocar de graça, passo a passo, mesmo sem saber música.</p><button class="btn gold full" id="entrar">Entrar</button></div></section>';
+    view.innerHTML = '<section class="capa"><img src="img/capa.jpg?v=6" alt="Piano, viola, violino e saxofone dourados sobre uma mesa de mármore preto"><img class="cl" src="img/icon-512.png?v=2" alt=""><div class="shade"></div><div class="txt"><span class="kicker">Piano · Viola · Violino · Saxofone</span><h1>Saxovyon</h1><p>Aprende a tocar de graça, passo a passo, mesmo sem saber música.</p><button class="btn gold full" id="entrar">Entrar</button></div></section>';
     $('#entrar').onclick = function () { try { sessionStorage.setItem('capa', '1'); } catch (e) {} location.hash = '#home'; };
   }
 
@@ -185,7 +185,7 @@
       '<a class="btn ghost full" href="#profile">O meu perfil</a></div>';
   }
   function pgInicio() {
-    view.innerHTML = '<section class="hero"><img src="img/capa.jpg?v=5" alt="Violino e saxofone dourados sobre uma mesa de mármore preto"><div class="shade"></div><div class="txt"><span class="kicker">Aprende de graça</span><h1>Saxovyon</h1><p>Violino e saxofone, do zero, passo a passo, mesmo sem saber música.</p><button class="btn gold full" id="comecar">Começar</button></div></section>' +
+    view.innerHTML = '<section class="hero"><img src="img/capa.jpg?v=6" alt="Piano, viola, violino e saxofone dourados sobre uma mesa de mármore preto"><div class="shade"></div><div class="txt"><span class="kicker">Aprende de graça</span><h1>Saxovyon</h1><p>Violino e saxofone, do zero, passo a passo, mesmo sem saber música.</p><button class="btn gold full" id="comecar">Começar</button></div></section>' +
       '<div class="stack" id="instrumentos" style="margin-top:26px">' + blocoPerfil() + '<h2>Escolhe o instrumento</h2>' +
       '<div class="card photo"><img src="img/violino.jpg" alt="Violino dourado"><div class="body"><span class="kicker">Cordas</span><h2>Violino</h2><div class="row"><a class="btn" href="#tuner" data-set="violino">Afinar</a><a class="btn ghost" href="#learn" data-set="violino">Aprender</a><a class="btn ghost" href="#songs" data-set="violino">Músicas</a></div></div></div>' +
       '<div class="card photo"><img class="sq" src="img/saxofone.jpg?v=5" alt="Saxofone dourado"><div class="body"><span class="kicker">Sopro</span><h2>Saxofone</h2><div class="row"><a class="btn" href="#tuner" data-set="saxofone">Afinar</a><a class="btn ghost" href="#learn" data-set="saxofone">Aprender</a><a class="btn ghost" href="#songs" data-set="saxofone">Músicas</a></div></div></div>' +
