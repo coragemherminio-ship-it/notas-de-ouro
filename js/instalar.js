@@ -37,4 +37,33 @@
   window.addEventListener('appinstalled', function () { ev = null; fecha(); });
   var ua = navigator.userAgent || '';
   if (/iphone|ipad|ipod/i.test(ua) && !instalada()) setTimeout(function () { mostra(true); }, 4000);
+
+  /* Botão permanente "Instalar a app" na gaveta do menu: funciona mesmo quando o navegador não oferece o convite. */
+  function ios() { return /iphone|ipad|ipod/i.test(navigator.userAgent || ''); }
+  function guia() {
+    if (document.getElementById('instguia')) return;
+    var d = document.createElement('div'); d.id = 'instguia'; d.setAttribute('data-i18n-skip', ''); d.setAttribute('role', 'dialog');
+    var pas = ios()
+      ? ['Abre o site no Safari.', 'Toca no botão Partilhar (o quadrado com a seta para cima).', 'Escolhe «Adicionar ao ecrã principal».', 'Toca em «Adicionar».']
+      : ['Abre o site no Chrome.', 'Toca nos três pontinhos ⋮ no canto de cima.', 'Escolhe «Instalar aplicação» ou «Adicionar ao ecrã inicial».', 'Confirma em «Instalar».'];
+    d.innerHTML = '<div class="ig"><b>Instalar Saxovyon no telemóvel</b><ol>' + pas.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol><p>Se o teu navegador for outro (Samsung, Firefox, Facebook, Instagram…), abre saxovyon.com no ' + (ios() ? 'Safari' : 'Chrome') + ' e repete.</p><button type="button" class="btn">Percebi</button></div>';
+    d.querySelector('button').onclick = function () { d.remove(); };
+    d.onclick = function (e) { if (e.target === d) d.remove(); };
+    document.body.appendChild(d);
+  }
+  function instalarAgora() {
+    var e = ev;
+    if (e) { ev = null; e.prompt(); e.userChoice.catch(function () {}); } else guia();
+  }
+  window.NDO_INSTALAR = { abre: instalarAgora };
+  function poeItem() {
+    var g = document.getElementById('gaveta');
+    if (!g || g.querySelector('.g-inst') || instalada()) return;
+    var fim = g.querySelector('.g-fim'); if (!fim) return;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'g-inst btn'; b.textContent = '⬇ Instalar a app no telemóvel';
+    b.onclick = function () { var c = document.getElementById('burger'); instalarAgora(); };
+    fim.parentNode.insertBefore(b, fim);
+  }
+  try { new MutationObserver(poeItem).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+  poeItem();
 })();
