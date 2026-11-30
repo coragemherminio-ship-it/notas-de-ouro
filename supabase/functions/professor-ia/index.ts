@@ -1,7 +1,7 @@
 // Assistente professor de violino e saxofone. Implementar no projeto Saxovyon:
 //   supabase functions deploy professor-ia
-//   supabase secrets set ANTHROPIC_API_KEY=...        (a chave fica só no servidor)
-// Só responde a quem tem sessão, aplica limite diário e pode ser desligado em config_site (ia_ativo).
+//   Gratuito: supabase secrets set GEMINI_API_KEY=...   (chave do Google AI Studio, sem cartão)
+//   Pago (opcional): supabase secrets set ANTHROPIC_API_KEY=...   (a chave fica só no servidor)
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type", "Content-Type": "application/json" };
@@ -9,6 +9,10 @@ const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers
 const MODELO = Deno.env.get("IA_MODELO") ?? "claude-sonnet-5-5";
 // Orçamento de raciocínio (tokens). 0 desliga. Mais = respostas mais pensadas, mas mais caras.
 const RACIOCINIO = Number(Deno.env.get("IA_RACIOCINIO") ?? "2000");
+// Gratuito: com o segredo GEMINI_API_KEY (chave do Google AI Studio, sem cartão) usa o Gemini. Sem ANTHROPIC_API_KEY, é o que fica ativo.
+const GEMINI_KEY = Deno.env.get("GEMINI_API_KEY") ?? "";
+const GEMINI_MODELO = Deno.env.get("IA_MODELO_GEMINI") ?? "gemini-2.5-flash";
+const USA_GEMINI = (Deno.env.get("IA_FORNECEDOR") ?? (Deno.env.get("ANTHROPIC_API_KEY") ? "anthropic" : "gemini")) === "gemini";
 
 const SISTEMA = `És o Professor da Saxovyon, uma aplicação gratuita para aprender música, com cursos de violino e saxofone do nível zero ao profissional.
 Falas sempre em português de Portugal, com tom calmo, paciente e encorajador, e explicas como a um aluno, passo a passo.
@@ -52,6 +56,23 @@ Deno.serve(async (req) => {
     if (!msgs.length || msgs[msgs.length - 1].role !== "user") return resp({ erro: "vazio" }, 400);
     const ctx = `Contexto do aluno: instrumento ${String(body.instrumento ?? "não indicado").slice(0, 20)}, nível ${String(body.nivel ?? "não indicado").slice(0, 20)}.`;
 
+    let texto = "";
+    if (USA_GEMINI) {
+      if (!GEMINI_KEY) return resp({ erro: "sem_chave" }, 503);
+      const g = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODELO}:generateContent`, {
+        method: "POST",
+        headers: { "x-goog-api-key": GEMINI_KEY, "content-type": "application/json" },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: SISTEMA + "\n" + ctx }] },
+          contents: msgs.map((m: { role: string; content: string }) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] })),
+          generationConfig: { maxOutputTokens: 2000, temperature: 0.7 },
+        }),
+      });
+      if (!g.ok) return resp({ erro: g.status === 429 ? "ocupado" : "ia", estado: g.status }, g.status === 429 ? 503 : 502);
+      const gj = await g.json();
+      texto = ((gj.candidates?.[0]?.content?.parts ?? []) as { text?: string; thought?: boolean }[]).filter((x) => !x.thought).map((x) => x.text ?? "").join("").trim();
+      if (!texto) return resp({ erro: "ia" }, 502);
+    } else {
     async function chama(comRaciocinio: boolean) {
       const corpo: Record<string, unknown> = { model: MODELO, max_tokens: comRaciocinio ? RACIOCINIO + 1500 : 1500, system: SISTEMA + "\n" + ctx, messages: msgs };
       if (comRaciocinio) corpo.thinking = { type: "enabled", budget_tokens: Math.max(1024, RACIOCINIO) };
@@ -65,7 +86,8 @@ Deno.serve(async (req) => {
     if (!r.ok && RACIOCINIO > 0) r = await chama(false); // se o raciocínio não for aceite, responde na mesma
     if (!r.ok) return resp({ erro: "ia", estado: r.status }, 502);
     const j = await r.json();
-    const texto = (j.content ?? []).map((b: { text?: string }) => b.text ?? "").join("").trim();
+      texto = (j.content ?? []).map((b: { text?: string }) => b.text ?? "").join("").trim();
+    }
     await adm.from("ia_uso").upsert({ user_id: u.user.id, dia: new Date().toISOString().slice(0, 10), n: (uso?.n ?? 0) + 1 });
     return resp({ texto, restantes: limite - (uso?.n ?? 0) - 1 });
   } catch (_e) {
