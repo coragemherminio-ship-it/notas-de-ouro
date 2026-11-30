@@ -74,7 +74,7 @@ Deno.serve(async (req) => {
         });
         if (g.ok) break;
         detalhe = (mod + " " + g.status + " " + (await g.text()).replace(/\s+/g, " ")).slice(0, 220);
-        if (g.status !== 404 && g.status !== 400) break;
+        if (![404, 400, 429, 500, 503].includes(g.status)) break;
       }
       if (!g || !g.ok) return resp({ erro: g && g.status === 429 ? "ocupado" : "ia", estado: g?.status, detalhe }, g && g.status === 429 ? 503 : 502);
       const gj = await g.json();
