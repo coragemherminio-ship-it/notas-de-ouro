@@ -3,7 +3,9 @@
 window.CURSO = window.CURSO || { teoria: [], violino: [], saxofone: [] };
 window.CURSO.viola = window.CURSO.viola || [];
 (function () {
-  function A(tit, comp, un, tempo, corpo, leg) { return { t: 'abc', s: { titulo: tit, tom: 'C', compasso: comp, unidade: un, tempo: tempo, corpo: corpo }, leg: leg }; }
+  // A viola escreve-se uma oitava acima do que soa (clave de Sol com 8 por baixo): as notas abaixo estão escritas ao som e sobem-se uma oitava na pauta.
+  function sobe(s) { return s.replace(/([_^=]*)([A-Ga-g])([,']*)/g, function (m, a, n, o) { if (o.indexOf(',') >= 0) return a + n + o.slice(1); if (n === n.toUpperCase()) return a + n.toLowerCase() + o; return a + n + o + "'"; }); }
+  function A(tit, comp, un, tempo, corpo, leg) { return { t: 'abc', s: { titulo: tit, tom: 'C', compasso: comp, unidade: un, tempo: tempo, corpo: sobe(corpo) }, leg: leg }; }
   function Q(q, o, c, e) { return { t: 'quiz', q: q, o: o, c: c, e: e }; }
   function P(x) { return { t: 'p', x: x }; }
   function L(x) { return { t: 'l', x: x }; }

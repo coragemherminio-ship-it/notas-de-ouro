@@ -201,7 +201,7 @@
 
   // ---------- estúdio de composição ----------
   var MODELO = 'X:1\nT:A minha música\nC:O meu nome\nM:4/4\nL:1/4\nQ:1/4=90\nK:C\nC D E F | G A B c | c B A G | F E D C |]\n';
-  var PROG = { violino: 40, alto: 65, tenor: 66 };
+  var PROG = { violino: 40, alto: 65, tenor: 66, piano: 0, viola: 24 };
   var EST = { id: null, voz: null };
   function injeta(t, v) { return /^%%MIDI program/m.test(t) ? t : t.replace(/^K:/m, '%%MIDI program ' + PROG[v] + '\nK:'); }
   async function pgEstudio() {
@@ -210,7 +210,7 @@
     var MA = window.NDO_MAUTOR ? await window.NDO_MAUTOR.html() : '';
     var h = '<div class="stack"><div><span class="kicker">Estúdio</span><h1>Compor</h1></div>' + MA +
       '<p class="muted" style="margin:0">Escreve a tua música em notação ABC. A pauta e o som aparecem enquanto escreves. Escreve as notas como o instrumento as lê.</p>' +
-      '<div class="seg sm three" role="group" aria-label="Instrumento"><button data-v="violino" aria-pressed="' + (EST.voz === 'violino') + '">Violino</button><button data-v="alto" aria-pressed="' + (EST.voz === 'alto') + '">Sax alto</button><button data-v="tenor" aria-pressed="' + (EST.voz === 'tenor') + '">Sax tenor</button></div>' +
+      '<div class="seg sm three" role="group" aria-label="Instrumento"><button data-v="violino" aria-pressed="' + (EST.voz === 'violino') + '">Violino</button><button data-v="alto" aria-pressed="' + (EST.voz === 'alto') + '">Sax alto</button><button data-v="tenor" aria-pressed="' + (EST.voz === 'tenor') + '">Sax tenor</button><button data-v="piano" aria-pressed="' + (EST.voz === 'piano') + '">Piano</button><button data-v="viola" aria-pressed="' + (EST.voz === 'viola') + '">Viola</button></div>' +
       '<textarea id="ed" class="inp mono" rows="10" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Partitura em ABC"></textarea>' +
       '<figure class="fig"><div class="abc" id="pv"></div></figure><p id="erro" class="small" style="color:#7A2A0C;margin:0" hidden></p>' +
       '<details class="curso"><summary><b>Como escrever (ABC)</b></summary><ul class="lst small"><li><b>C D E F G A B</b> = notas Dó a Si; <b>c d e</b> (minúsculas) = oitava acima; <b>C,</b> = oitava abaixo.</li><li><b>C2</b> dura 2 tempos; <b>C/</b> é meio tempo; <b>C3/2</b> é tempo e meio; <b>z</b> é pausa.</li><li><b>^C</b> sustenido, <b>_B</b> bemol, <b>=F</b> bequadro.</li><li><b>|</b> separa compassos; <b>|]</b> termina; <b>|: :|</b> repete.</li><li><b>M:</b> compasso, <b>L:</b> valor base, <b>Q:</b> andamento, <b>K:</b> tom (K:G, K:D, K:Am…).</li><li><b>[CEG]</b> notas em simultâneo (acorde). <b>(CDE)</b> ligadura.</li></ul></details>' +

@@ -4,7 +4,7 @@
   var A = window.NDO; if (!A) return;
   var view = A.view, $ = A.$, $$ = A.$$;
   var SOM = window.Som, PT = window.Partitura;
-  var TRANS_SOA = { violino: 0, alto: -9, tenor: -14 };
+  var TRANS_SOA = { violino: 0, alto: -9, tenor: -14, piano: 0, viola: -12 };
   var NOMES = ['Dó', 'Dó♯', 'Ré', 'Mi♭', 'Mi', 'Fá', 'Fá♯', 'Sol', 'Sol♯', 'Lá', 'Si♭', 'Si'];
   var ABCN = ['C', '^C', 'D', '_E', 'E', 'F', '^F', 'G', '^G', 'A', '_B', 'B'];
   function nome(m) { return NOMES[m % 12]; }

@@ -256,7 +256,7 @@
     E: { n: 'Mi', notas: [['ao ar', 'Mi', 76], ['dedo 1', 'Fá♯', 78], ['dedo 2', 'Sol♯', 80], ['dedo 3', 'Lá', 81], ['dedo 4', 'Si', 83]] }
   };
   var MIDI_ESCRITA = { 'Si': 71, 'Lá': 69, 'Sol': 67, 'Fá': 65, 'Mi': 64, 'Ré': 62, 'Dó agudo': 72, 'Dó grave': 60, 'Fá♯': 66, 'Si♭': 70 };
-  var TRANS_SOA = { violino: 0, alto: -9, tenor: -14 };
+  var TRANS_SOA = { violino: 0, alto: -9, tenor: -14, piano: 0, viola: -12 };
   function circ(x, on) { return '<circle cx="' + x + '" cy="15" r="10" fill="' + (on ? '#A63F18' : '#fff') + '" stroke="#A63F18" stroke-width="2"/>'; }
   function blocoDedos(notas) {
     var xs = [14, 48, 76, 104, 144, 172, 200];
@@ -435,7 +435,7 @@
       $('#ouve').onclick = function () { var vz = voz(); SOM.parar(); SOM.tocar(vz, MIDI_L[q.i] + TRANS_SOA[vz], 2); };
       $$('.opts button').forEach(function (b) { b.onclick = function () { resp(b.dataset.o === q.certo, b.dataset.o, q.certo, 'ler'); }; });
     } else {
-      var base = { violino: 60, alto: 55, tenor: 48 }[voz()];
+      var base = { violino: 60, alto: 55, tenor: 48, piano: 60, viola: 55 }[voz()];
       if (!q || q.modo !== 'ouvido') q = TR.q = { modo: 'ouvido', root: base + rnd(8), it: INTERV[rnd(INTERV.length)], resp: null };
       h += '<p class="par">Ouve as duas notas. Qual é o salto (intervalo) de subida?</p><button class="btn full" id="ouve">Ouvir</button><div class="opts">' + INTERV.map(function (o) { return '<button data-o="' + o.n + '">' + o.n + '</button>'; }).join('') + '</div><p class="fb" id="fb" hidden></p><button class="btn ghost full" id="seg">Outro intervalo</button></div>';
       view.innerHTML = h; ligaTreino();
@@ -582,7 +582,7 @@
   document.addEventListener('visibilitychange', function () { if (document.hidden) { pararMic(); pararMetro(); var m = $('#mic'); if (m) botaoMic(); } });
   if (!ST.atual() && window.Nuvem && window.Nuvem.sb) { ST.criar('Visitante', 'violino', 'tenor', 1); }
   window.__app = { S: S, route: route };
-  window.NDO = { simCelula: simCelula, simRender: simRender, view: view, $: $, $$: $$, esc: esc, voz: voz, route: route };
+  window.NDO = { setInst: function (k) { setInst(k); T.lock = -1; }, simCelula: simCelula, simRender: simRender, view: view, $: $, $$: $$, esc: esc, voz: voz, route: route };
   route();
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(function () {});
 })();

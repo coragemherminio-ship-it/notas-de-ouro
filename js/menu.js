@@ -27,11 +27,16 @@
     plano: ic('<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>'),
     agenda: ic('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
     fado: ic('<circle cx="9" cy="15" r="5"/><path d="M12.5 11.5L20 4"/><path d="M18 3l3 3"/>'),
+    'i-piano': ic('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 14v5M15 14v5M12 5v14M7.5 5v9M16.5 5v9"/>'),
+    'i-viola': ic('<path d="M20 4l-7.5 7.5"/><path d="M18 3l3 3"/><path d="M11 9.5c-2.5-1-5.5.2-6 3.2-.3 1.6-2 2-2 4 0 2.6 2 4.3 4.6 4.3 2 0 2.7-1.7 4.2-2 3.2-.6 4.3-3.8 3.2-5.8"/><circle cx="8.5" cy="15.5" r="1.4"/>'),
+    'i-violino': ic('<path d="M12 2v4"/><path d="M12 6c-2.5 0-3.5 1.6-2.8 3.4C7.3 10.4 6 12 6 14.2c0 3.2 2.5 5.8 6 5.8s6-2.6 6-5.8c0-2.2-1.3-3.8-3.200-4.8C15.5 7.6 14.5 6 12 6z"/><path d="M12 10v8M10 18h4"/>'),
+    'i-saxofone': ic('<path d="M5 3l4 2v11c0 2.8 2.2 5 5 5 2.5 0 4.5-1.800 4.5-4.300V13"/><path d="M14.5 13h6"/><circle cx="9" cy="9" r=".8"/><circle cx="9" cy="13" r=".8"/>'),
     sobre: ic('<circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.5v.5"/>')
   };
   var INFERIOR = [['home', 'Início', '#home'], ['learn', 'Aprender', '#learn'], ['songs', 'Músicas', '#songs'], ['forum', 'Fórum', '#forum'], ['estudio', 'Estúdio', '#estudio']];
   var GAVETA = [
     ['', [['home', 'Início', '#home']]],
+    ['Instrumentos', [['i-piano', 'Piano', '#instrumento/piano'], ['i-viola', 'Viola clássica', '#instrumento/viola'], ['i-violino', 'Violino', '#instrumento/violino'], ['i-saxofone', 'Saxofone', '#instrumento/saxofone']]],
     ['Aprender', [['learn', 'Lições', '#learn'], ['plano', 'Plano de estudo', '#plano'], ['train', 'Treino', '#train'], ['mapas', 'Onde fica cada nota', '#mapas'], ['assistente', 'Professor IA', '#assistente']]],
     ['Música', [['songs', 'Músicas', '#songs'], ['fado', 'Fado', '#fado'], ['obras', 'Obras completas', '#obras'], ['biblioteca', 'Compositores', '#biblioteca'], ['colecoes', 'Coleções', '#colecoes'], ['agenda', 'Agenda de concertos', '#agenda']]],
     ['Ferramentas', [['tuner', 'Afinador', '#tuner'], ['metro', 'Metrónomo', '#metro'], ['mix', 'Misturador (ritmo e acordes)', '#mix'], ['estudio', 'Estúdio de composição', '#estudio']]],
@@ -73,11 +78,12 @@
   }
 
   function item(k, t, h, ativo) { return '<a href="' + h + '" data-k="' + k + '"' + (ativo === k ? ' aria-current="page"' : '') + '>' + I[k] + '<span>' + t + '</span></a>'; }
+  function curInst() { try { return JSON.parse(localStorage.getItem('inst')) || 'violino'; } catch (e) { return 'violino'; } }
   function desenhaGaveta() {
     var dentro = N && N.dentro && N.dentro(), p = dentro ? N.perfil : null, a = ativoChave(hash0()), h = '';
     h += '<div class="g-topo"><div class="g-id">' + (dentro ? avatarHtml(p || { nome: '?' }, 'lg') + '<div><b>' + esc((p && p.nome) || 'A minha conta') + '</b><span>' + esc(N.sessao.user.email) + '</span></div>' : '<span class="av lg">' + I.perfil + '</span><div><b>Saxovyon</b><span>Violino e saxofone, de graça</span></div>') + '</div><button class="ib" id="gfecha" aria-label="Fechar menu">' + ic('<path d="M6 6l12 12M18 6L6 18"/>') + '</button></div>';
     h += '<nav class="g-nav" aria-label="Secções do site">';
-    GAVETA.forEach(function (g) { if (g[0]) h += '<div class="g-sec">' + g[0] + '</div>'; g[1].forEach(function (x) { h += item(x[0], x[1], x[2], a); }); });
+    GAVETA.forEach(function (g) { if (g[0]) h += '<div class="g-sec">' + g[0] + '</div>'; g[1].forEach(function (x) { h += item(x[0], x[1], x[2], /^i-/.test(x[0]) ? 'i-' + curInst() : a); }); });
     var jaInst = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
     if (!jaInst) h += '<div class="g-sec">Aplicação</div><a href="#" data-inst="1" data-k="instalar">' + ic('<path d="M12 3v12M7 11l5 5 5-5M5 21h14"/>') + '<span>Instalar aplicação</span></a>';
     h += '<div class="g-sec">Conta</div>' + (dentro ? item('perfil', 'O meu perfil', '#profile', hash0() === 'profile' ? 'perfil' : '') : item('perfil', 'Entrar ou criar conta', '#entrar', ''));
@@ -96,6 +102,7 @@
     nav.querySelector('.in').innerHTML = INFERIOR.map(function (x) { return '<a href="' + x[2] + '" data-n="' + x[0] + '"' + (a === x[0] ? ' aria-current="page"' : '') + '>' + I[x[0]] + '<span>' + x[1] + '</span></a>'; }).join('');
   }
   function tudo() { desenhaTopo(); desenhaGaveta(); desenhaInferior(); }
+  (window.NDO_ROTAS = window.NDO_ROTAS || {}).instrumento = function (p) { var A = window.NDO; if (A && A.setInst && /^(piano|viola|violino|saxofone)$/.test(p[1] || '')) A.setInst(p[1]); location.hash = '#learn'; };
   window.NDO_MENU = tudo;
   window.addEventListener('hashchange', function () { desenhaInferior(); desenhaGaveta(); });
   if (N) N.aoMudar(function () { desenhaTopo(); desenhaGaveta(); });

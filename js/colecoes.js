@@ -14,7 +14,7 @@
     if (DADOS[c]) return Promise.resolve(DADOS[c]);
     return fetch('data/' + c + '.json').then(function (r) { if (!r.ok) throw new Error('x'); return r.json(); }).then(function (j) { DADOS[c] = j; return j; });
   }
-  function bit() { var v = A.voz(); return v === 'violino' ? 1 : v === 'alto' ? 2 : 4; }
+  function bit() { var v = A.voz(); return (v === 'violino' || v === 'piano' || v === 'viola') ? 1 : v === 'alto' ? 2 : 4; }
   function nomeNivel(n) { return ['', 'Muito fácil', 'Fácil', 'Médio', 'Difícil', 'Muito difícil'][n]; }
   function filtra(l) {
     var q = ST.q.trim().toLowerCase();
@@ -63,7 +63,7 @@
       if (!t) { location.hash = '#colecoes'; return; }
       var voz = A.voz(), co = COL[c], comp = /^(6|9|12)\/8$/.test(t.m);
       var texto = window.Partitura.abc({ titulo: '', compositor: '', compasso: t.m, unidade: t.l, tempo: comp ? 60 : 70, tom: t.k, corpo: t.c }, voz);
-      var fora = !(t.f & (voz === 'violino' ? 1 : voz === 'alto' ? 2 : 4));
+      var fora = !(t.f & ((voz === 'violino' || voz === 'piano' || voz === 'viola') ? 1 : voz === 'alto' ? 2 : 4));
       view.innerHTML = '<div class="stack"><a class="small" href="#colecoes">‹ Coleções</a><div><span class="kicker" data-i18n-skip>' + esc(t.y || 'Melodia') + ' · ' + esc(co.nome) + '</span><h1 data-i18n-skip>' + esc(t.t) + '</h1><span class="nv n' + t.n + '">' + t.n + '</span> <span class="muted small">' + tr(nomeNivel(t.n)) + ' · <span data-i18n-skip>' + esc(t.k) + ' · ' + esc(t.m) + '</span></span></div>' +
         (fora ? '<div class="tip">Este tema sai da extensão do teu instrumento. Se não o consegues tocar todo, usa a lição de leitura ou escolhe outro tema.</div>' : '') +
         '<div class="card fig" id="tbox"></div>' +

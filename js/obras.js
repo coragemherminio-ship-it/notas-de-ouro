@@ -10,7 +10,7 @@
     return fetch('data/obras.json').then(function (r) { if (!r.ok) throw new Error('x'); return r.json(); }).then(function (j) { DADOS = j; window.NDO_OBRAS = j; return j; });
   }
   window.NDO_OBRAS_LOAD = carrega;
-  function bit() { var v = A.voz(); return v === 'violino' ? 1 : v === 'alto' ? 2 : 4; }
+  function bit() { var v = A.voz(); return (v === 'violino' || v === 'piano' || v === 'viola') ? 1 : v === 'alto' ? 2 : 4; }
   function apelido(n) { var p = n.split(' '); return p[p.length - 1]; }
   function rot(c, cl) { var a = apelido(c); return cl.filter(function (x) { return apelido(x) === a; }).length > 1 ? c : a; }
   function linha(o) {
@@ -53,7 +53,7 @@
       var voz = A.voz();
       var texto = window.Partitura.abc({ titulo: '', compositor: '', compasso: o.m, unidade: '1/32', tempo: o.q, tom: o.k, corpo: o.b }, voz);
       var osh = voz === 'alto' ? (o.oa || 0) : voz === 'tenor' ? (o.ot || 0) : 0;
-      var fora = !(o.f & (voz === 'violino' ? 1 : voz === 'alto' ? 2 : 4));
+      var fora = !(o.f & ((voz === 'violino' || voz === 'piano' || voz === 'viola') ? 1 : voz === 'alto' ? 2 : 4));
       var im = 'https://imslp.org/wiki/Category:' + encodeURI(o.c.split(' ').slice(-1)[0] + ',_' + o.c.split(' ').slice(0, -1).join('_'));
       view.innerHTML = '<div class="stack"><a class="small" href="#obras">‹ Obras completas</a><div><span class="kicker" data-i18n-skip>' + esc(o.c) + ' (' + esc(o.a) + ')</span><h1 data-i18n-skip>' + esc(o.t) + '</h1><span class="nv n' + o.lv + '">' + o.lv + '</span> <span class="muted">' + NIVEL[o.lv] + ' · <span data-i18n-skip>' + esc(o.mv) + '</span> · ' + o.n + ' compassos</span></div>' +
         (fora ? '<div class="tip">Esta peça sai da extensão do teu instrumento. Podes ouvi-la e acompanhar a partitura, mas não a toques toda.</div>' : '') +
