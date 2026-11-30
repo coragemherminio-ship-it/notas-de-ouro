@@ -20,7 +20,16 @@ window.CURSO.piano = window.CURSO.piano || [];
     obj: 'Dar nome às partes do piano e saber que tipos de piano existem.',
     corpo: [
       P('O piano é um instrumento de teclas: quando carregas numa tecla, um martelo bate numa corda e ela soa. Quanto mais fundo e mais depressa carregas, mais forte é o som.'),
-      F('img/piano.jpg', 'Piano de cauda. Imagem gerada com inteligência artificial.'),
+      { t: 'partes', f: 'img/piano.jpg', alt: 'Piano de cauda dourado', leg: 'Piano de cauda (imagem gerada com inteligência artificial). Toca num número ou numa parte da lista.', pts: [
+        [58, 11, 'Tampa', 'Cobre as cordas por cima. Aberta, projeta o som para a sala.'],
+        [69, 31, 'Vara de apoio', 'Segura a tampa aberta.'],
+        [43, 37, 'Estante', 'Onde pões a partitura.'],
+        [58, 28, 'Cordas', 'Mais de 200 cordas de aço. Os martelos batem nelas.'],
+        [67, 43, 'Harpa (estrutura)', 'A placa de ferro que aguenta a enorme tensão das cordas.'],
+        [35, 58, 'Teclado', '88 teclas: 52 brancas e 36 pretas.'],
+        [42, 89, 'Pedais', 'Mudam o som: sustentação, suave e, nalguns pianos, surdina.'],
+        [64, 67, 'Caixa (ilharga)', 'A estrutura curva de madeira que fecha o piano.'],
+        [61, 92, 'Perna', 'Um piano de cauda tem três pernas.']] },
       L(['<b>Teclado</b>: as teclas brancas e pretas. Um piano completo tem <b>88 teclas</b>.',
         '<b>Cordas e martelos</b>: dentro do piano. Cada tecla move um martelo, que bate nas cordas.',
         '<b>Abafadores</b>: pequenas peças de feltro que param o som quando largas a tecla.',

@@ -3,7 +3,7 @@
   'use strict';
   var A = window.NDO, N = window.Nuvem, view = A.view, $ = A.$, $$ = A.$$, esc = A.esc;
   var TIPOS = { estudo: 'Sala de estudo', aula: 'Aula aberta', professores: 'Sala de professores' };
-  var INS = { geral: 'Geral', violino: 'Violino', saxofone: 'Saxofone', piano: 'Piano', teoria: 'Teoria' }, NIV = { todos: 'Todos os níveis', iniciante: 'Iniciante', intermedio: 'Intermédio', avancado: 'Avançado' };
+  var INS = { geral: 'Geral', violino: 'Violino', saxofone: 'Saxofone', piano: 'Piano', viola: 'Viola', teoria: 'Teoria' }, NIV = { todos: 'Todos os níveis', iniciante: 'Iniciante', intermedio: 'Intermédio', avancado: 'Avançado' };
   var frame = null;
   function aviso(el, t, ok) { if (!el) return; el.hidden = false; el.className = ok ? 'fb' : 'note-err'; el.textContent = t; }
   function precisa(m) { return '<div class="tip">' + m + ' <a href="#entrar">Entra ou cria conta</a>.</div>'; }

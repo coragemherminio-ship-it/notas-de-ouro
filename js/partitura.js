@@ -1,8 +1,8 @@
 /* Partituras (abcjs) com leitor: acompanha a nota que toca, tempo ajustável, repetição e contagem inicial. */
 (function () {
   'use strict';
-  var PROG = { violino: 40, alto: 65, tenor: 66, piano: 0 };   // programas General MIDI
-  var TRANS = { violino: 0, alto: -9, tenor: -14, piano: 0 };   // do escrito para o que soa
+  var PROG = { violino: 40, alto: 65, tenor: 66, piano: 0, viola: 24 };   // programas General MIDI
+  var TRANS = { violino: 0, alto: -9, tenor: -14, piano: 0, viola: 0 };   // do escrito para o que soa
   var cur = null;                                       // reprodutor ativo
 
   // Monta o texto ABC completo. s = { id, titulo, compositor, compasso, unidade, tempo, tom, corpo, clave }
@@ -10,7 +10,7 @@
     var v = voz || 'violino';
     var h = 'X:1\n%%titlefont serif ' + ((s.titulo || '').length > 22 ? 12 : 16) + '\nT:' + (s.titulo || '') + '\n' + (s.compositor ? 'C:' + s.compositor + '\n' : '') +
       'M:' + (s.compasso || '4/4') + '\nL:' + (s.unidade || '1/4') + '\nQ:' + (/^(6|9|12)\/8$/.test(s.compasso || '') ? '3/8' : '1/4') + '=' + (s.tempo || 80) + '\n' +
-      '%%MIDI program ' + PROG[v] + '\nK:' + (s.tom || 'C') + (s.clave ? ' clave=' + s.clave : '') + '\n';
+      '%%MIDI program ' + PROG[v] + '\nK:' + (s.tom || 'C') + (s.clave ? ' clave=' + s.clave : '') + (v === 'viola' && !/clef=/.test(s.tom || '') ? ' clef=treble-8' : '') + '\n';
     return s.nomes === false ? h + s.corpo : nomes(h + s.corpo);
   }
 

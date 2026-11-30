@@ -272,14 +272,20 @@
       '<div class="card"><h3>Perto do Dó central</h3>' + T.html({ de: 60, ate: 72, nomes: 'todas', c4: true, seq: [60, 62, 64, 65, 67, 69, 71, 72], ms: 520, leg: 'Escala de Dó maior: só teclas brancas.' }) + '</div>' +
       '<p class="muted small">Do Dó à esquerda ao Dó seguinte há uma oitava. Quanto mais para a direita, mais agudo o som.</p>';
   }
+  function pgViola(box) {
+    var B = window.NDO_BRACO; if (!B) { box.innerHTML = ''; return; }
+    box.innerHTML = '<div class="card"><h3>O braço da viola</h3><p class="muted small" style="margin:0 0 8px">Cada ponto é uma nota: carrega para ouvir. As cordas estão numeradas à esquerda: a 1.ª é a mais fina (Mi agudo) e a 6.ª é a mais grossa (Mi grave). O número por baixo é o traste.</p>' +
+      B.html({ de: 0, ate: 5, nomes: true, marca: [[1,0],[1,1],[1,3],[1,5],[2,0],[2,1],[2,3],[2,5],[3,0],[3,2],[3,4],[3,5],[4,0],[4,2],[4,3],[4,5],[5,0],[5,2],[5,3],[5,5],[6,0],[6,1],[6,3],[6,5]], leg: 'Do traste 0 (corda ao ar) ao 5.º traste. Com isto já tocas muita música.' }) + '</div>' +
+      '<div class="card"><h3>Do 5.º ao 12.º traste</h3>' + B.html({ de: 5, ate: 12, nomes: true, marca: [[1,5],[1,7],[1,8],[1,10],[1,12],[2,5],[2,7],[2,8],[2,10],[2,12],[3,5],[3,7],[3,9],[3,10],[3,12],[4,5],[4,7],[4,9],[4,10],[4,12],[5,5],[5,7],[5,9],[5,10],[5,12],[6,5],[6,7],[6,8],[6,10],[6,12]], leg: 'No 12.º traste cada corda dá a mesma nota que ao ar, uma oitava acima.' }) + '</div>';
+  }
   function pgMapas() {
-    var inst = A.voz() === 'violino' ? 'violino' : A.voz() === 'piano' ? 'piano' : 'sax';
+    var inst = A.voz() === 'violino' ? 'violino' : A.voz() === 'piano' ? 'piano' : A.voz() === 'viola' ? 'viola' : 'sax';
     view.innerHTML = '<div class="stack"><div><span class="kicker">Aprender</span><h1>Onde fica cada nota</h1></div>' +
-      '<div class="seg" role="group" aria-label="Instrumento"><button data-i="violino" aria-pressed="' + (inst === 'violino') + '">Violino<small>Cordas e dedos</small></button><button data-i="sax" aria-pressed="' + (inst === 'sax') + '">Saxofone<small>Chaves e dedos</small></button><button data-i="piano" aria-pressed="' + (inst === 'piano') + '">Piano<small>Teclas e notas</small></button></div>' +
+      '<div class="seg" role="group" aria-label="Instrumento"><button data-i="violino" aria-pressed="' + (inst === 'violino') + '">Violino<small>Cordas e dedos</small></button><button data-i="sax" aria-pressed="' + (inst === 'sax') + '">Saxofone<small>Chaves e dedos</small></button><button data-i="piano" aria-pressed="' + (inst === 'piano') + '">Piano<small>Teclas e notas</small></button><button data-i="viola" aria-pressed="' + (inst === 'viola') + '">Viola<small>Cordas e trastes</small></button></div>' +
       '<div id="mp" class="stack"></div></div>';
     function vai(i) {
       $$('.seg [data-i]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.i === i)); });
-      (i === 'violino' ? pgViolino : i === 'piano' ? pgPiano : pgSax)($('#mp'));
+      (i === 'violino' ? pgViolino : i === 'piano' ? pgPiano : i === 'viola' ? pgViola : pgSax)($('#mp'));
     }
     $$('.seg [data-i]').forEach(function (b) { b.onclick = function () { vai(b.dataset.i); }; });
     vai(inst);

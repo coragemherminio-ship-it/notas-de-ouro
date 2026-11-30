@@ -23,10 +23,11 @@
   function nome(m) { return (NOMES[lg()] || NOMES.pt)[((m % 12) + 12) % 12]; }
   function letra(m) { return LETRAS[((m % 12) + 12) % 12] + (Math.floor(m / 12) - 1); }
 
-  var CORDAS = [{ m: 55 }, { m: 62 }, { m: 69 }, { m: 76 }];
-  var INSTS = { violino: { add: 0, fmin: 170, fmax: 1500, n: 'Violino' }, alto: { add: 9, fmin: 100, fmax: 1000, n: 'Sax alto' }, tenor: { add: 14, fmin: 85, fmax: 900, n: 'Sax tenor' }, cromatico: { add: 0, fmin: 70, fmax: 1600, n: 'Cromático' } };
+  var CS = { violino: [{ m: 55 }, { m: 62 }, { m: 69 }, { m: 76 }], viola: [{ m: 40 }, { m: 45 }, { m: 50 }, { m: 55 }, { m: 59 }, { m: 64 }] };
+  var CDEF = { violino: 2, viola: 1 };
+  var INSTS = { violino: { add: 0, fmin: 170, fmax: 1500, n: 'Violino' }, alto: { add: 9, fmin: 100, fmax: 1000, n: 'Sax alto' }, tenor: { add: 14, fmin: 85, fmax: 900, n: 'Sax tenor' }, viola: { add: 0, fmin: 70, fmax: 1400, n: 'Viola' }, piano: { add: 0, fmin: 60, fmax: 2200, n: 'Piano' }, cromatico: { add: 0, fmin: 70, fmax: 1600, n: 'Cromático' } };
   var C = { inst: ls('afin_inst', null), ref: ls('afin_ref', 440), lock: -1 };
-  if (!C.inst) { var v = NDO.voz(); C.inst = v === 'violino' ? 'violino' : v === 'piano' ? 'cromatico' : v; }
+  if (!C.inst) { var v = NDO.voz(); C.inst = (v === 'violino' || v === 'viola' || v === 'piano') ? v : v; }
   if (!INSTS[C.inst]) C.inst = 'violino';
 
   var T = { ctx: null, stream: null, an: null, buf: null, timer: null, raf: 0, hist: [], last: 0, cents: null, agulha: 0, alvo: 0, trace: [], on: false, drone: null, rec: null, recChunks: [], recT0: 0, recTimer: null };
@@ -88,7 +89,7 @@
   // ---------- leitura ----------
   function alvoMidi(f) {
     var m = midiDe(f);
-    if (C.inst === 'violino' && C.lock >= 0) return CORDAS[C.lock].m;
+    if (CS[C.inst] && C.lock >= 0) return CS[C.inst][C.lock].m;
     return Math.round(m);
   }
   function leitura(f) {
@@ -107,8 +108,8 @@
     hzv.textContent = fmt(f) + ' Hz';
     alt.textContent = letra(m) + ': ' + fmt(alvoF) + ' Hz';
     var cr = Math.round(c); box.textContent = (cr > 0 ? '+' : '') + cr + '¢';
-    if (C.inst === 'violino') {
-      var idx = 0, best = 1e9; CORDAS.forEach(function (x, i) { var d = Math.abs(m - x.m); if (d < best) { best = d; idx = i; } });
+    if (CS[C.inst]) {
+      var idx = 0, best = 1e9; CS[C.inst].forEach(function (x, i) { var d = Math.abs(m - x.m); if (d < best) { best = d; idx = i; } });
       $$('.cordas button').forEach(function (b, i) { b.classList.toggle('hit', i === idx && best === 0); });
     }
     var a = Math.abs(c);
@@ -175,8 +176,8 @@
 
   // ---------- nota de referência (diapasão) ----------
   function alvoDrone() {
-    if (C.inst === 'violino') return CORDAS[C.lock >= 0 ? C.lock : 2].m;
-    if (C.inst === 'cromatico') return 69;
+    if (CS[C.inst]) return CS[C.inst][C.lock >= 0 ? C.lock : CDEF[C.inst]].m;
+    if (C.inst === 'cromatico' || C.inst === 'piano') return 69;
     return 58;
   }
   function pararDrone() { if (T.drone) { try { T.drone.g.gain.setTargetAtTime(0.0001, T.drone.c.currentTime, 0.05); T.drone.o.stop(T.drone.c.currentTime + 0.3); } catch (e) {} T.drone = null; } var b = $('#fork'); if (b) b.setAttribute('aria-pressed', 'false'); }
@@ -262,9 +263,10 @@
     if (pl) pl.textContent = M.on ? '■' : '▶';
   }
   function pagina() {
+    var vz0 = NDO.voz(); if (vz0 !== C.seenVoz) { C.seenVoz = vz0; if (INSTS[vz0]) { C.inst = vz0; C.lock = -1; } }
     var I = INSTS[C.inst];
     var h = '<div class="afin"><div class="stack">' +
-      '<div class="seg four" role="group" aria-label="' + tr('Instrumento') + '">' + ['violino', 'alto', 'tenor', 'cromatico'].map(function (k) { return '<button data-ai="' + k + '" aria-pressed="' + (C.inst === k) + '">' + tr(INSTS[k].n) + '</button>'; }).join('') + '</div>' +
+      '<div class="seg four six" role="group" aria-label="' + tr('Instrumento') + '">' + ['violino', 'viola', 'piano', 'alto', 'tenor', 'cromatico'].map(function (k) { return '<button data-ai="' + k + '" aria-pressed="' + (C.inst === k) + '">' + tr(INSTS[k].n) + '</button>'; }).join('') + '</div>' +
       '<div class="tbar"><button type="button" id="mic" class="tbtn mic"></button><button type="button" id="rec" class="tbtn rec" aria-label="REC"></button>' +
       '<button type="button" id="fork" class="tbtn fork" aria-pressed="false" aria-label="' + tr('Ouvir a nota') + '"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3v8a4 4 0 0 0 8 0V3M12 15v6"/><path d="M4 7c-1 2-1 4 0 6M20 7c1 2 1 4 0 6" opacity=".6"/></svg></button></div>' +
       '<div class="status idle" id="tstatus" role="status" aria-live="polite">' + tr('Carrega em Ouvir e toca uma nota.') + '</div><div class="nivel" aria-hidden="true"><i id="tnivel"></i></div>' +
@@ -273,7 +275,8 @@
       '<div class="gwrap">' + gaugeSvg() + '<div class="tcents" id="tcents">—</div></div>' +
       '<div class="tn off" id="tn">–</div><div class="ts" id="ts"></div><div class="thz" id="thz"></div></div>' +
       '';
-    if (C.inst === 'violino') h += '<div class="cordas" data-i18n-skip>' + CORDAS.map(function (c, i) { return '<button type="button" data-c="' + i + '" aria-pressed="' + (C.lock === i) + '"><b>' + nome(c.m) + '</b><small>' + letra(c.m) + '</small></button>'; }).join('') + '</div><p class="muted sm">' + tr('Toca numa corda para afinar só essa.') + '</p>';
+    if (CS[C.inst]) h += '<div class="cordas c' + CS[C.inst].length + '" data-i18n-skip>' + CS[C.inst].map(function (c, i) { return '<button type="button" data-c="' + i + '" aria-pressed="' + (C.lock === i) + '"><b>' + nome(c.m) + '</b><small>' + letra(c.m) + '</small></button>'; }).join('') + '</div><p class="muted sm">' + tr('Toca numa corda para afinar só essa.') + '</p>';
+    else if (C.inst === 'piano') h += '<div class="tip">' + tr('Piano: toca uma tecla e vê se está afinada. Um piano acústico só deve ser afinado por um afinador de pianos; este afinador serve para um teclado ou piano digital, para treinar o ouvido e para confirmar a altura de uma nota. Toca no diapasão (Lá 440) para comparares.') + '</div>';
     else if (C.inst !== 'cromatico') h += '<div class="tip">' + tr('Afinação do saxofone: toca') + ' <b data-i18n-skip>' + nome((C.inst === 'alto' ? 58 + 9 : 58 + 14)) + '</b> ' + tr('no teu saxofone. Deve soar Si♭ (A4 ajustado acima). Se estiver baixo, empurra a boquilha para dentro; se estiver alto, puxa-a para fora.') + '</div>';
     h += '<div id="micerr" class="note-err" hidden role="alert"></div>' +
       '<h3>' + tr('Histórico') + '</h3><canvas id="thist" width="640" height="220" class="tcv"></canvas><canvas id="tonda" width="640" height="70" class="tcv"></canvas>' +
