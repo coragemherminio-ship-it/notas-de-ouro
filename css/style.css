@@ -639,3 +639,11 @@ body.ouvindo main{padding-bottom:210px}
 /* v107 Professor IA: com o teclado aberto, esconde o resto e deixa o chat + caixa logo acima do teclado */
 @media (max-width:899px){.stack.ia-foco>.back,.stack.ia-foco>div:first-of-type,.stack.ia-foco>.tip,.stack.ia-foco>.small,.stack.ia-foco>#iax,.stack.ia-foco>.row:not(#iaf){display:none!important}.stack.ia-foco .ia-chat{max-height:none}}
 @media (max-width:899px){#view:has(.ia-foco) .partilha{display:none!important}}
+/* v110 rodapé legal compacto e arrumado */
+.rodape{margin:20px auto 96px;padding:16px 18px 0;border-top:1px solid var(--line);font-size:12px;color:var(--muted,#9a8a6a)}
+.rodape .links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 0}
+.rodape .links a{display:inline-flex;align-items:center;min-height:32px;padding:0 10px;margin:0;border:0;border-radius:0;background:none;box-shadow:none;font-size:12.5px;font-weight:500;color:var(--muted,#b9a577);text-decoration:none}
+.rodape .links a+a{border-left:1px solid var(--line)}
+.rodape .links a:hover{color:var(--accent)}
+.rodape>div:last-child{margin-top:10px;font-size:11px;opacity:.7}
+@media (min-width:1100px){.rodape{margin-bottom:40px}}
