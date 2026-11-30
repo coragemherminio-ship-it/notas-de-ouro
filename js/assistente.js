@@ -8,6 +8,9 @@
   function guarda() { try { sessionStorage.setItem('ndo_ia', JSON.stringify(MSGS.slice(-30))); } catch (e) {} }
 
   var GUIA = [
+    [/^\s*(ol[aá]|oi|bom dia|boa tarde|boa noite|boas|hey|ei)(?![a-zà-ú])|tudo bem|como est[aá]s/, 'Olá! Tudo bem por aqui, obrigado. Em que posso ajudar hoje: violino, saxofone, ler partituras, afinar, ritmo, ou um plano de estudo? Diz-me o instrumento e há quanto tempo tocas, e eu adapto a resposta.', '#learn', 'Ver as lições'],
+    [/obrigad|valeu|gracias|thanks/, 'De nada! Se quiseres, diz-me o que vais estudar hoje e monto-te um plano curto.', '', ''],
+    [/(preciso|quero|pe[cç]o|tenho)?.{0,20}(ajuda|dificuldade|problema|n[aã]o consigo|n[aã]o sei).{0,40}(violino|saxofone|sax)|^(violino|saxofone|sax)\??$/, 'Claro, ajudo. Para te responder bem preciso de perceber onde estás a ter dificuldade. Será: 1) o som (range, assobia, fraco), 2) afinação, 3) ler a pauta e as notas, 4) ritmo e contar o tempo, 5) postura ou como segurar o instrumento, ou 6) uma música em concreto? Responde com o número ou conta-me por palavras tuas.', '', ''],
     [/afin|desafin|afina/, 'No violino afina-se em quintas: Sol, Ré, Lá, Mi (da corda mais grave à mais aguda). Começa pelo Lá, com o afinador, e afina as outras a partir dele. Gira os afinadores finos (na ponte) para pequenos ajustes; só usa as cravelhas se estiver muito desafinado. No saxofone, o som sai mais agudo se empurrares o bocal para dentro.', '#tuner', 'Abrir o afinador'],
     [/postura|segur|ombro|pesco|dor/, 'Postura: pés à largura dos ombros, costas direitas e ombros soltos. O violino assenta na clavícula e o queixo descansa sem apertar. No saxofone, o peso fica na correia, não nos dedos. Se sentires dor nas mãos, no pescoço ou nos lábios, pára e descansa; se continuar, fala com um profissional de saúde.', '#learn', 'Ver as lições de postura'],
     [/arco|corda solta|som feio|rang|assobi/, 'Arco: dedos soltos e curvos, polegar dobrado. Toca a corda solta perto do meio do arco, com o arco paralelo à ponte, e deixa o peso do braço fazer o som. Se range, estás com pouca resina ou muita pressão; se assobia, o arco está inclinado ou longe da ponte. Faz 10 arcadas longas por corda, devagar.', '#learn', 'Ver as lições de arco'],
@@ -26,9 +29,16 @@
     [/ouvido|solfejo|intona|cantar/, 'Treino de ouvido: canta cada nota antes de a tocar, aprende a reconhecer o intervalo de 5.ª (início de "Brilha, brilha, estrelinha") e a de 3.ª, e confere sempre com o afinador. 5 minutos por dia chegam.', '#tuner', 'Abrir o afinador'],
     [/professor|aulas|escola|humano/, 'Um professor humano corrige o que eu não vejo, como a postura e o arco ao vivo. Na zona de Professores podes encontrar quem dê aulas online ou presenciais.', '#professores', 'Ver professores']
   ];
+  var FALLBACK = [
+    'Não consegui responder a isso no modo básico. Escreve a pergunta com uma palavra-chave (por exemplo: afinar, arco, respiração, escalas, ritmo, acordes, Bach) ou diz o instrumento e o que queres melhorar.',
+    'Ainda não sei responder a essa pergunta aqui. Experimenta perguntar de outra maneira, ou toca num dos atalhos de baixo. Quanto mais concreta for a pergunta, melhor posso ajudar.',
+    'Essa pergunta é maior do que o meu modo básico consegue tratar. Posso ajudar com afinação, postura, arco, respiração, notas, ritmo, harmonia, compositores e rotina de estudo.'
+  ];
+  var nFall = 0;
   function local(p) {
-    for (var i = 0; i < GUIA.length; i++) if (GUIA[i][0].test(p.toLowerCase())) return { texto: GUIA[i][1], link: GUIA[i][2], label: GUIA[i][3] };
-    return { texto: 'Posso ajudar com música em geral: violino, saxofone, teoria, leitura de pauta, ritmo, harmonia, compositores, composição, ouvido e rotina de estudo. Para respostas a qualquer pergunta, o Professor completo precisa de ligação ao servidor. Diz-me o que queres aprender.', link: '#learn', label: 'Ver as lições' };
+    var q = p.toLowerCase();
+    for (var i = 0; i < GUIA.length; i++) if (GUIA[i][0].test(q)) return { texto: GUIA[i][1], link: GUIA[i][2], label: GUIA[i][3] };
+    return { texto: FALLBACK[nFall++ % FALLBACK.length], link: '#learn', label: 'Ver as lições', basico: true };
   }
 
   function bolha(m) {
@@ -57,7 +67,7 @@
           else if (r.error && r.error.context && r.error.context.status === 429) resp = { papel: 'ia', texto: 'Já usaste as perguntas de hoje. Volta amanhã, e entretanto vê as lições e o mapa das notas.', link: '#learn', label: 'Ver lições' };
         } catch (e) {}
       }
-      if (!resp) { var l = local(t); resp = { papel: 'ia', texto: l.texto, link: l.link, label: l.label }; }
+      if (!resp) { var l = local(t); resp = { papel: 'ia', texto: l.texto, link: l.link, label: l.label }; if (N.dentro && N.dentro() && !MSGS.some(function (m) { return m.aviso; })) { resp.texto += '\n\n(Estás no modo básico: o Professor completo, que responde a qualquer pergunta, ainda não está ligado no servidor.)'; resp.aviso = 1; } }
       MSGS.push(resp); guarda(); desenha(); g.disabled = false; $('#iai').focus();
     }
     $('#iaf').onsubmit = function (e) { e.preventDefault(); var i = $('#iai'), t = i.value; i.value = ''; envia(t); };

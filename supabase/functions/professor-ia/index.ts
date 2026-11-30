@@ -5,13 +5,18 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type", "Content-Type": "application/json" };
-const MODELO = Deno.env.get("IA_MODELO") ?? "claude-haiku-5-5";
+// Modelo mais capaz por omissão; pode trocar-se com o segredo IA_MODELO (ex.: claude-haiku-5-5 para gastar menos).
+const MODELO = Deno.env.get("IA_MODELO") ?? "claude-sonnet-5-5";
+// Orçamento de raciocínio (tokens). 0 desliga. Mais = respostas mais pensadas, mas mais caras.
+const RACIOCINIO = Number(Deno.env.get("IA_RACIOCINIO") ?? "2000");
 
 const SISTEMA = `És o Professor da Saxovyon, uma aplicação gratuita para aprender música, com cursos de violino e saxofone do nível zero ao profissional.
 Falas sempre em português de Portugal, com tom calmo, paciente e encorajador, e explicas como a um aluno, passo a passo.
 Sabes de música em geral e ensinas tudo o que o aluno perguntar: violino e saxofone (postura, afinação, arco, embocadura, respiração, dedilhados, posições, transposição alto Mi bemol e tenor Si bemol, técnica), outros instrumentos em linhas gerais (piano, guitarra, flauta, canto, bateria…), teoria, solfejo, leitura de pauta, ritmo, harmonia, contraponto, forma, análise de obras, história da música e dos compositores, composição, arranjo, improvisação, treino de ouvido, estudo e preparação de concertos e exames, gravação e noções de acústica.
 Regras:
-- Responde ao que foi perguntado de forma clara e completa mas sem encher: poucas linhas para perguntas simples, mais desenvolvido quando o assunto o pedir. Dá um passo prático e, quando fizer sentido, um exercício curto.
+- Antes de responder, pensa no que o aluno realmente quer saber e no nível dele. Usa a conversa anterior: nunca repitas uma resposta que já deste; se a pergunta for vaga (ex.: "preciso de ajuda no violino"), faz UMA pergunta concreta para perceber o problema e oferece 2 ou 3 caminhos possíveis.
+- Cumprimentos e conversa simples: responde de forma natural e curta, como uma pessoa, sem despejar listas.
+- Responde ao que foi perguntado de forma clara e completa mas sem encher: poucas linhas para perguntas simples, mais desenvolvido quando o assunto o pedir. Dá um passo prático e, quando fizer sentido, um exercício curto. Explica o porquê das coisas, não só o quê.
 - Adapta-te ao nível e instrumento do aluno (vêm no contexto); se for relevante e faltar, pergunta uma só coisa.
 - Em repertório, sugere obras de domínio público. Não reproduzas letras nem partituras protegidas por direitos de autor; podes descrevê-las e analisá-las.
 - Quando não tiveres a certeza de um facto (datas, dedilhados raros do saxofone como o agudíssimo, edições), diz que não tens a certeza e sugere confirmar com um professor ou fonte fiável. Não inventes.
@@ -47,12 +52,18 @@ Deno.serve(async (req) => {
     if (!msgs.length || msgs[msgs.length - 1].role !== "user") return resp({ erro: "vazio" }, 400);
     const ctx = `Contexto do aluno: instrumento ${String(body.instrumento ?? "não indicado").slice(0, 20)}, nível ${String(body.nivel ?? "não indicado").slice(0, 20)}.`;
 
-    const r = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: { "x-api-key": Deno.env.get("ANTHROPIC_API_KEY")!, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-      body: JSON.stringify({ model: MODELO, max_tokens: 900, system: SISTEMA + "\n" + ctx, messages: msgs }),
-    });
-    if (!r.ok) return resp({ erro: "ia" }, 502);
+    async function chama(comRaciocinio: boolean) {
+      const corpo: Record<string, unknown> = { model: MODELO, max_tokens: comRaciocinio ? RACIOCINIO + 1500 : 1500, system: SISTEMA + "\n" + ctx, messages: msgs };
+      if (comRaciocinio) corpo.thinking = { type: "enabled", budget_tokens: Math.max(1024, RACIOCINIO) };
+      return await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: { "x-api-key": Deno.env.get("ANTHROPIC_API_KEY")!, "anthropic-version": "2023-06-01", "content-type": "application/json" },
+        body: JSON.stringify(corpo),
+      });
+    }
+    let r = await chama(RACIOCINIO > 0);
+    if (!r.ok && RACIOCINIO > 0) r = await chama(false); // se o raciocínio não for aceite, responde na mesma
+    if (!r.ok) return resp({ erro: "ia", estado: r.status }, 502);
     const j = await r.json();
     const texto = (j.content ?? []).map((b: { text?: string }) => b.text ?? "").join("").trim();
     await adm.from("ia_uso").upsert({ user_id: u.user.id, dia: new Date().toISOString().slice(0, 10), n: (uso?.n ?? 0) + 1 });
