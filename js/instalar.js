@@ -56,14 +56,4 @@
     if (e) { ev = null; e.prompt(); e.userChoice.catch(function () {}); } else guia();
   }
   window.NDO_INSTALAR = { abre: instalarAgora };
-  function poeItem() {
-    var g = document.getElementById('gaveta');
-    if (!g || g.querySelector('.g-inst') || instalada()) return;
-    var fim = g.querySelector('.g-fim'); if (!fim) return;
-    var b = document.createElement('button'); b.type = 'button'; b.className = 'g-inst btn'; b.textContent = '⬇ Instalar a app no telemóvel';
-    b.onclick = function () { var c = document.getElementById('burger'); instalarAgora(); };
-    fim.parentNode.insertBefore(b, fim);
-  }
-  try { new MutationObserver(poeItem).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
-  poeItem();
 })();

@@ -78,6 +78,8 @@
     h += '<div class="g-topo"><div class="g-id">' + (dentro ? avatarHtml(p || { nome: '?' }, 'lg') + '<div><b>' + esc((p && p.nome) || 'A minha conta') + '</b><span>' + esc(N.sessao.user.email) + '</span></div>' : '<span class="av lg">' + I.perfil + '</span><div><b>Saxovyon</b><span>Violino e saxofone, de graça</span></div>') + '</div><button class="ib" id="gfecha" aria-label="Fechar menu">' + ic('<path d="M6 6l12 12M18 6L6 18"/>') + '</button></div>';
     h += '<nav class="g-nav" aria-label="Secções do site">';
     GAVETA.forEach(function (g) { if (g[0]) h += '<div class="g-sec">' + g[0] + '</div>'; g[1].forEach(function (x) { h += item(x[0], x[1], x[2], a); }); });
+    var jaInst = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+    if (!jaInst) h += '<div class="g-sec">Aplicação</div><a href="#" data-inst="1" data-k="instalar">' + ic('<path d="M12 3v12M7 11l5 5 5-5M5 21h14"/>') + '<span>Instalar aplicação</span></a>';
     h += '<div class="g-sec">Conta</div>' + (dentro ? item('perfil', 'O meu perfil', '#profile', hash0() === 'profile' ? 'perfil' : '') : item('perfil', 'Entrar ou criar conta', '#entrar', ''));
     var emLegal = /^(legal|about)/.test(hash0());
     h += '<details class="g-leg"' + (emLegal ? ' open' : '') + '><summary><span>Informação legal</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>';
@@ -86,6 +88,7 @@
     gav.innerHTML = h;
     document.getElementById('gfecha').onclick = fecha;
     gav.querySelectorAll('a').forEach(function (x) { x.addEventListener('click', function () { setTimeout(fecha, 0); }); });
+    var bi = gav.querySelector('a[data-inst]'); if (bi) bi.addEventListener('click', function (e) { e.preventDefault(); if (window.NDO_INSTALAR) setTimeout(window.NDO_INSTALAR.abre, 50); });
   }
 
   function desenhaInferior() {

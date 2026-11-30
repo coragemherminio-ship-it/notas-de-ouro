@@ -104,6 +104,8 @@
     v.appendChild(barra(false));
   }
   function gaveta() {
+    var g0 = document.getElementById('gaveta'); if (g0) { var x0 = g0.querySelector('.partilha'); if (x0) x0.remove(); }
+    return;
     var g = document.getElementById('gaveta'); if (!g || g.querySelector('.partilha')) return;
     var fim = g.querySelector('.g-fim'), b = barra(true), t = document.createElement('div');
     t.className = 'ptit'; t.textContent = tx(0); b.insertBefore(t, b.firstChild);

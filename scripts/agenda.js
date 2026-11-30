@@ -9,9 +9,11 @@ const SEC = {
   jazz: /jazz|saxofon|saxophon|\bsax\b/i,
   classica: /cl[aá]ssic|orquestra|[oó]pera|violino|quarteto|sinf[oó]nic|filarm[oó]nic|c[aâ]mara|recital|barroc/i,
   festivais: /festival/i,
+  musicais: /musical|espet[aá]culo musical|[oó]pera rock|op[eé]reta/i,
+  pop: /\bpop\b|\brock\b|indie|hip[ -]?hop|\brap\b|reggae|blues|\bmetal\b|punk|eletr[oó]n|soul|funk|alternativ|cantautor|banda/i,
   portuguesa: /m[uú]sica portuguesa|portuguesa|tradicional|popular|folk|cante|viola campaniça/i
 };
-const ORDEM = ['fado', 'jazz', 'classica', 'portuguesa', 'festivais'];
+const ORDEM = ['fado', 'jazz', 'classica', 'musicais', 'portuguesa', 'festivais', 'pop'];
 function seccao(txt) { for (const k of ORDEM) if (SEC[k].test(txt)) return k; return null; }
 const limpa = s => String(s || '').replace(/<[^>]*>/g, ' ').replace(/&#8217;|&rsquo;/g, "'").replace(/&#8211;|&ndash;/g, '-').replace(/&amp;/g, '&').replace(/&#038;/g, '&').replace(/\s+/g, ' ').trim();
 const txtDe = v => v == null ? '' : typeof v === 'string' ? v : Array.isArray(v) ? v.map(txtDe).join(' ') : typeof v === 'object' ? Object.values(v).map(txtDe).join(' ') : String(v);
