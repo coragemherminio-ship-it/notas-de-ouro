@@ -638,3 +638,4 @@ body.ouvindo main{padding-bottom:210px}
 @media print{.partilha{display:none!important}}
 /* v107 Professor IA: com o teclado aberto, esconde o resto e deixa o chat + caixa logo acima do teclado */
 @media (max-width:899px){.stack.ia-foco>.back,.stack.ia-foco>div:first-of-type,.stack.ia-foco>.tip,.stack.ia-foco>.small,.stack.ia-foco>#iax,.stack.ia-foco>.row:not(#iaf){display:none!important}.stack.ia-foco .ia-chat{max-height:none}}
+@media (max-width:899px){#view:has(.ia-foco) .partilha{display:none!important}}

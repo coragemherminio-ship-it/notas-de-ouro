@@ -78,7 +78,7 @@
       function ajusta() {
         if (!movel() || !st.classList.contains('ia-foco')) { ch.style.maxHeight = ''; return; }
         var vv = window.visualViewport, h = vv ? vv.height : window.innerHeight, nav = document.getElementById('nav');
-        var topo = ch.getBoundingClientRect().top, base = (nav ? nav.offsetHeight : 0) + f.offsetHeight + 28;
+        var topo = ch.getBoundingClientRect().top, nv = nav && nav.getBoundingClientRect().top < h ? nav.offsetHeight : 0, base = nv + f.offsetHeight + 24;
         ch.style.maxHeight = Math.max(120, h - topo - base) + 'px'; ch.scrollTop = ch.scrollHeight;
       }
       inp.addEventListener('focus', function () { if (!movel()) return; st.classList.add('ia-foco'); setTimeout(ajusta, 80); setTimeout(ajusta, 350); });
