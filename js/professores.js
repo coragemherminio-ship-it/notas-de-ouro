@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var A = window.NDO, N = window.Nuvem, view = A.view, $ = A.$, $$ = A.$$, esc = A.esc;
-  var INS = { violino: 'Violino', saxofone: 'Saxofone', teoria: 'Teoria e solfejo' }, NIV = { iniciante: 'Iniciante', intermedio: 'Intermédio', avancado: 'Avançado' }, MOD = { online: 'Online', presencial: 'Presencial' };
+  var INS = { violino: 'Violino', saxofone: 'Saxofone', piano: 'Piano', teoria: 'Teoria e solfejo' }, NIV = { iniciante: 'Iniciante', intermedio: 'Intermédio', avancado: 'Avançado' }, MOD = { online: 'Online', presencial: 'Presencial' };
   function aviso(el, t, ok) { if (!el) return; el.hidden = false; el.className = ok ? 'fb' : 'note-err'; el.textContent = t; }
   function etiq(lista, mapa) { return (lista || []).map(function (k) { return '<span class="pil">' + esc(mapa[k] || k) + '</span>'; }).join(' '); }
   function precisa(msg) { return '<div class="tip">' + msg + ' <a href="#entrar">Entra ou cria conta</a>.</div>'; }

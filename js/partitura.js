@@ -1,8 +1,8 @@
 /* Partituras (abcjs) com leitor: acompanha a nota que toca, tempo ajustável, repetição e contagem inicial. */
 (function () {
   'use strict';
-  var PROG = { violino: 40, alto: 65, tenor: 66 };   // programas General MIDI
-  var TRANS = { violino: 0, alto: -9, tenor: -14 };   // do escrito para o que soa
+  var PROG = { violino: 40, alto: 65, tenor: 66, piano: 0 };   // programas General MIDI
+  var TRANS = { violino: 0, alto: -9, tenor: -14, piano: 0 };   // do escrito para o que soa
   var cur = null;                                       // reprodutor ativo
 
   // Monta o texto ABC completo. s = { id, titulo, compositor, compasso, unidade, tempo, tom, corpo, clave }

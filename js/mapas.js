@@ -265,14 +265,21 @@
     mostra(SAX_NOTA.selecionada);
   }
 
+  function pgPiano(box) {
+    var T = window.NDO_TECLADO; if (!T) { box.innerHTML = ''; return; }
+    box.innerHTML = '<div class="card"><h3>O teclado do piano</h3><p class="muted small" style="margin:0 0 8px">Carrega numa tecla para ouvir. Cada tecla preta tem dois nomes: o sustenido (♯) é a nota da esquerda mais um meio-tom, e o bemol (♭) é a da direita menos um meio-tom.</p>' +
+      T.html({ de: 36, ate: 84, nomes: 'todas', oitavas: true, leg: 'Quatro oitavas, do Dó2 ao Dó6. O Dó central (Dó4) está no meio.' }) + '</div>' +
+      '<div class="card"><h3>Perto do Dó central</h3>' + T.html({ de: 60, ate: 72, nomes: 'todas', c4: true, seq: [60, 62, 64, 65, 67, 69, 71, 72], ms: 520, leg: 'Escala de Dó maior: só teclas brancas.' }) + '</div>' +
+      '<p class="muted small">Do Dó à esquerda ao Dó seguinte há uma oitava. Quanto mais para a direita, mais agudo o som.</p>';
+  }
   function pgMapas() {
-    var inst = A.voz() === 'violino' ? 'violino' : 'sax';
+    var inst = A.voz() === 'violino' ? 'violino' : A.voz() === 'piano' ? 'piano' : 'sax';
     view.innerHTML = '<div class="stack"><div><span class="kicker">Aprender</span><h1>Onde fica cada nota</h1></div>' +
-      '<div class="seg" role="group" aria-label="Instrumento"><button data-i="violino" aria-pressed="' + (inst === 'violino') + '">Violino<small>Cordas e dedos</small></button><button data-i="sax" aria-pressed="' + (inst === 'sax') + '">Saxofone<small>Chaves e dedos</small></button></div>' +
+      '<div class="seg" role="group" aria-label="Instrumento"><button data-i="violino" aria-pressed="' + (inst === 'violino') + '">Violino<small>Cordas e dedos</small></button><button data-i="sax" aria-pressed="' + (inst === 'sax') + '">Saxofone<small>Chaves e dedos</small></button><button data-i="piano" aria-pressed="' + (inst === 'piano') + '">Piano<small>Teclas e notas</small></button></div>' +
       '<div id="mp" class="stack"></div></div>';
     function vai(i) {
       $$('.seg [data-i]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.i === i)); });
-      (i === 'violino' ? pgViolino : pgSax)($('#mp'));
+      (i === 'violino' ? pgViolino : i === 'piano' ? pgPiano : pgSax)($('#mp'));
     }
     $$('.seg [data-i]').forEach(function (b) { b.onclick = function () { vai(b.dataset.i); }; });
     vai(inst);

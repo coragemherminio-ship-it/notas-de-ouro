@@ -26,7 +26,7 @@
   var CORDAS = [{ m: 55 }, { m: 62 }, { m: 69 }, { m: 76 }];
   var INSTS = { violino: { add: 0, fmin: 170, fmax: 1500, n: 'Violino' }, alto: { add: 9, fmin: 100, fmax: 1000, n: 'Sax alto' }, tenor: { add: 14, fmin: 85, fmax: 900, n: 'Sax tenor' }, cromatico: { add: 0, fmin: 70, fmax: 1600, n: 'Cromático' } };
   var C = { inst: ls('afin_inst', null), ref: ls('afin_ref', 440), lock: -1 };
-  if (!C.inst) { var v = NDO.voz(); C.inst = v === 'violino' ? 'violino' : v; }
+  if (!C.inst) { var v = NDO.voz(); C.inst = v === 'violino' ? 'violino' : v === 'piano' ? 'cromatico' : v; }
   if (!INSTS[C.inst]) C.inst = 'violino';
 
   var T = { ctx: null, stream: null, an: null, buf: null, timer: null, raf: 0, hist: [], last: 0, cents: null, agulha: 0, alvo: 0, trace: [], on: false, drone: null, rec: null, recChunks: [], recT0: 0, recTimer: null };

@@ -2,9 +2,9 @@
 (function () {
   'use strict';
   var BASE = 'snd/FluidR3_GM/';
-  var PASTA = { violino: 'violin', alto: 'alto_sax', tenor: 'tenor_sax' };
+  var PASTA = { violino: 'violin', alto: 'alto_sax', tenor: 'tenor_sax', piano: 'acoustic_grand_piano' };
   var NOMES = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
-  var FAIXA = { violino: [53, 103], alto: [45, 86], tenor: [40, 82] };
+  var FAIXA = { violino: [53, 103], alto: [45, 86], tenor: [40, 82], piano: [36, 96] };
   var ctx = null, cache = {}, atual = [];
 
   function ac() {
@@ -13,7 +13,7 @@
     return ctx;
   }
   function nomeNota(m) { return NOMES[m % 12] + (Math.floor(m / 12) - 1); }
-  function chave(voz) { return voz === 'violino' ? 'violino' : (voz === 'tenor' ? 'tenor' : 'alto'); }
+  function chave(voz) { return voz === 'piano' ? 'piano' : voz === 'violino' ? 'violino' : (voz === 'tenor' ? 'tenor' : 'alto'); }
 
   // carrega uma amostra (devolve Promise<AudioBuffer> ou null)
   function carregar(voz, midi) {
