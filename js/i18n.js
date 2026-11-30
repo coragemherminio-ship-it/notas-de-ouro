@@ -1,9 +1,9 @@
 /* Idiomas: português (original), inglês, francês, espanhol, italiano e russo. Bandeiras em vez de palavras. */
 (function () {
   'use strict';
-  var LANGS = ['pt', 'en', 'fr', 'es', 'it', 'ru'], IDX = { en: 0, fr: 1, es: 2, it: 3, ru: 4 };
-  var NOMES = { pt: 'Português', en: 'English', fr: 'Français', es: 'Español', it: 'Italiano', ru: 'Русский' };
-  var HTMLLANG = { pt: 'pt-PT', en: 'en', fr: 'fr', es: 'es', it: 'it', ru: 'ru' };
+  var LANGS = ['pt', 'en', 'fr', 'es', 'it', 'ru', 'de', 'zh'], IDX = { en: 0, fr: 1, es: 2, it: 3, ru: 4 };
+  var NOMES = { pt: 'Português', en: 'English', fr: 'Français', es: 'Español', it: 'Italiano', ru: 'Русский', de: 'Deutsch', zh: '中文' };
+  var HTMLLANG = { pt: 'pt-PT', en: 'en', fr: 'fr', es: 'es', it: 'it', ru: 'ru', de: 'de', zh: 'zh-CN' };
   var lang = 'pt';
   function norm(s) { return s.replace(/\s+/g, ' ').trim(); }
   function key(s) { return s.replace(/\d+/g, '{n}'); }
@@ -49,6 +49,7 @@
   var SUBS = [[/\(c\. (\d+)\)/g, ['(c. $1)', '(v. $1)', '(h. $1)', '(ca. $1)', '(ок. $1)']]];
 
   function trad(txt, i) {
+    if (i == null) return null; // alemão e chinês: só tradução automática
     var t = norm(txt); if (!t) return null;
     var d = D[t], nums, k, v;
     if (d) return d[i];
@@ -185,6 +186,8 @@
     fr: '<rect width="20" height="40" fill="#0055A4"/><rect x="20" width="20" height="40" fill="#fff"/><rect x="40" width="20" height="40" fill="#EF4135"/>',
     es: '<rect width="60" height="40" fill="#AA151B"/><rect y="10" width="60" height="20" fill="#F1BF00"/>',
     it: '<rect width="20" height="40" fill="#009246"/><rect x="20" width="20" height="40" fill="#fff"/><rect x="40" width="20" height="40" fill="#CE2B37"/>',
+    de: '<rect width="60" height="14" fill="#000"/><rect y="13" width="60" height="14" fill="#DD0000"/><rect y="27" width="60" height="13" fill="#FFCE00"/>',
+    zh: '<rect width="60" height="40" fill="#DE2910"/><path d="M12 5l2.4 7.2h7.6l-6.1 4.4 2.3 7.2-6.2-4.5-6.2 4.5 2.4-7.2-6.1-4.4h7.6z" fill="#FFDE00"/><circle cx="27" cy="6" r="1.6" fill="#FFDE00"/><circle cx="31" cy="11" r="1.6" fill="#FFDE00"/><circle cx="31" cy="17" r="1.6" fill="#FFDE00"/><circle cx="27" cy="22" r="1.6" fill="#FFDE00"/>',
     ru: '<rect width="60" height="14" fill="#fff"/><rect y="13" width="60" height="14" fill="#0039A6"/><rect y="27" width="60" height="13" fill="#D52B1E"/>'
   };
   function bandeira(l, cls) { return '<span class="flag ' + (cls || '') + '" aria-hidden="true"><svg viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" focusable="false">' + F[l] + '</svg></span>'; }
@@ -209,6 +212,8 @@
     fr: 'Apprends le violon et le saxophone de zéro, gratuitement : accordeur à micro, leçons, partitions, morceaux et métronome.',
     es: 'Aprende violín y saxofón desde cero, gratis: afinador con micrófono, lecciones, partituras, piezas y metrónomo.',
     it: 'Impara violino e sassofono da zero, gratis: accordatore con microfono, lezioni, spartiti, brani e metronomo.',
+    de: 'Lerne Geige und Saxofon von Grund auf, kostenlos: Stimmgerät mit Mikrofon, Lektionen, Noten, Stücke und Metronom.',
+    zh: '免费从零开始学习小提琴和萨克斯：麦克风调音器、课程、乐谱、曲目和节拍器。',
     ru: 'Учитесь играть на скрипке и саксофоне с нуля, бесплатно: тюнер с микрофоном, уроки, ноты, пьесы и метроном.'
   };
   function meta() {

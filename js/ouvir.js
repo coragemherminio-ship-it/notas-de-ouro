@@ -8,7 +8,8 @@
   if (!SS || typeof window.SpeechSynthesisUtterance === 'undefined') return;
 
   var view = document.getElementById('view');
-  var LANGS = { pt: 'pt-PT', en: 'en-GB', fr: 'fr-FR', es: 'es-ES', it: 'it-IT', ru: 'ru-RU' };
+  var LANGS = { pt: 'pt-PT', en: 'en-GB', fr: 'fr-FR', es: 'es-ES', it: 'it-IT', ru: 'ru-RU', de: 'de-DE', zh: 'zh-CN' };
+  function vl() { var l = (document.documentElement.lang || 'pt').slice(0, 2); return LANGS[l] ? l : 'pt'; }
   var TXT = {
     pt: { ouvir: 'Ouvir', fechar: 'Parar e fechar', min: 'Minimizar', parar: 'Pausa', tocar: 'Continuar', ant: 'Anterior', seg: 'Seguinte', mais: 'Definições de voz', vel: 'Velocidade', voz: 'Voz', livres: 'Mãos livres: toca os exemplos e diz as respostas das perguntas', cont: 'Passar sozinho para a lição seguinte', sempre: 'Ler sempre que abro uma página', ecra: 'Manter o ecrã ligado', pensa: 'Tens uns segundos para pensar.', certa: 'A resposta certa é', pergunta: 'Pergunta.', opcao: 'Opção', exemplo: 'Ouve o exemplo.', proxima: 'Próxima lição.', fim: 'Fim da página.', semvoz: 'Este telemóvel não tem voz em português de Portugal. Em Definições › Sistema › Idioma › Texto para voz, instala a voz portuguesa da Google.', vazio: 'Não há texto para ler nesta página.', passo: 'Passo', por: 'por', sust: 'sustenido', bem: 'bemol', beq: 'bequadro', bpm: 'batidas por minuto', figura: 'Figura.', cap: 'Opção', a: 'A', b: 'B', c: 'C', d: 'D' },
     en: { ouvir: 'Listen', fechar: 'Stop and close', min: 'Minimise', parar: 'Pause', tocar: 'Resume', ant: 'Previous', seg: 'Next', mais: 'Voice settings', vel: 'Speed', voz: 'Voice', livres: 'Hands-free: plays the examples and says the quiz answers', cont: 'Go on to the next lesson automatically', sempre: 'Read every page I open', ecra: 'Keep the screen on', pensa: 'You have a few seconds to think.', certa: 'The right answer is', pergunta: 'Question.', opcao: 'Option', exemplo: 'Listen to the example.', proxima: 'Next lesson.', fim: 'End of the page.', semvoz: 'This phone has no voice for this language. Install a text-to-speech voice in Settings.', vazio: 'There is no text to read on this page.', passo: 'Step', por: 'over', sust: 'sharp', bem: 'flat', beq: 'natural', bpm: 'beats per minute', figura: 'Figure.', cap: 'Option', a: 'A', b: 'B', c: 'C', d: 'D' },
@@ -84,7 +85,7 @@
   /* ---------- motor de voz ---------- */
   function vozes() { try { return SS.getVoices() || []; } catch (e) { return []; } }
   function escolheVoz() {
-    var l = LANGS[lg()], pre = l.slice(0, 2).toLowerCase(), vs = vozes();
+    var l = LANGS[vl()], pre = l.slice(0, 2).toLowerCase(), vs = vozes();
     if (C.voz) { var f = vs.filter(function (v) { return v.voiceURI === C.voz; })[0]; if (f) return f; }
     var m = vs.filter(function (v) { return v.lang && v.lang.replace('_', '-').toLowerCase() === l.toLowerCase(); }), o = vs.filter(function (v) { return v.lang && v.lang.toLowerCase().indexOf(pre) === 0; });
     var pick = m[0] || o[0] || null;
@@ -97,7 +98,7 @@
       if (g !== geracao) return;
       if (i >= partes.length) { fim && fim(); return; }
       var u = new SpeechSynthesisUtterance(partes[i++]);
-      u.lang = LANGS[lg()]; var v = escolheVoz(); if (v) u.voice = v; u.rate = C.rate; u.pitch = 1;
+      u.lang = LANGS[vl()]; var v = escolheVoz(); if (v) u.voice = v; u.rate = C.rate; u.pitch = 1;
       var feito = false, seguro = setTimeout(function () { fin(); }, Math.max(4000, partes[i - 1].length * 140 / C.rate));
       function fin() { if (feito) return; feito = true; clearTimeout(seguro); if (g === geracao) setTimeout(prox, 30); }
       u.onend = fin; u.onerror = fin;
@@ -240,9 +241,9 @@
   function velo() { var v = barra && barra.querySelector('.ob-v'); if (v) v.textContent = C.rate.toFixed(1) + '×'; }
   function abreBarra() { barra.hidden = false; fab.hidden = false; document.body.classList.add('ouvindo'); medida(); sync(); }
   function desenhaDefs() {
-    var vs = vozes().filter(function (v) { return v.lang && v.lang.toLowerCase().indexOf(LANGS[lg()].slice(0, 2).toLowerCase()) === 0; }), at = escolheVoz();
+    var vs = vozes().filter(function (v) { return v.lang && v.lang.toLowerCase().indexOf(LANGS[vl()].slice(0, 2).toLowerCase()) === 0; }), at = escolheVoz();
     var h = '<label>' + T('voz') + '<select id="ob-voz">' + vs.map(function (v) { return '<option value="' + v.voiceURI + '"' + (at && at.voiceURI === v.voiceURI ? ' selected' : '') + '>' + v.name + ' (' + v.lang + ')</option>'; }).join('') + '</select></label>';
-    if (!vs.length || (at && at.lang && at.lang.replace('_', '-').toLowerCase() !== LANGS[lg()].toLowerCase() && lg() === 'pt')) h += '<p class="ob-n">' + T('semvoz') + '</p>';
+    if (!vs.length || (at && at.lang && at.lang.replace('_', '-').toLowerCase() !== LANGS[vl()].toLowerCase() && lg() === 'pt')) h += '<p class="ob-n">' + T('semvoz') + '</p>';
     [['livres', 'livres'], ['cont', 'cont'], ['sempre', 'sempre'], ['ecra', 'ecra']].forEach(function (k) { h += '<label class="ob-k"><input type="checkbox" data-k="' + k[0] + '"' + (C[k[0]] ? ' checked' : '') + '> <span>' + T(k[1]) + '</span></label>'; });
     defs.innerHTML = h;
     var sv = defs.querySelector('#ob-voz'); if (sv) sv.onchange = function () { C.voz = sv.value; guarda(); if (ativo && !pausado) salta(0); };

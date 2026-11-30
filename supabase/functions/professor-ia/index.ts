@@ -22,7 +22,7 @@ async function gemini(corpo: unknown) {
   return { g, detalhe };
 }
 
-const IDIOMAS: Record<string, string> = { en: "inglês", fr: "francês", es: "espanhol (Espanha)", it: "italiano", ru: "russo" };
+const IDIOMAS: Record<string, string> = { en: "inglês", fr: "francês", es: "espanhol (Espanha)", it: "italiano", ru: "russo", de: "alemão", zh: "chinês simplificado" };
 async function hash(t: string) {
   const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t));
   return Array.from(new Uint8Array(b)).slice(0, 16).map((x) => x.toString(16).padStart(2, "0")).join("");
