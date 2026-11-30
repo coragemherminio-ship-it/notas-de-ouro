@@ -578,3 +578,6 @@ body.ouvindo main{padding-bottom:210px}
 @media (min-width:900px){body[data-rota=certificado] #view>.stack{max-width:760px;margin-left:auto;margin-right:auto}}
 .g-nav .g-sec{margin-top:6px;border-top:1px solid rgba(201,162,75,.22);padding-top:18px}
 .g-nav>a:first-child{margin-top:4px}
+#topo .marca{display:flex;align-items:center;gap:8px}
+#topo .marca .lg{width:42px;height:42px;flex:none;overflow:hidden;display:block}
+#topo .marca .lg img{width:128%;height:128%;margin:-12% 0 0 -14%;display:block;max-width:none;mix-blend-mode:screen}
