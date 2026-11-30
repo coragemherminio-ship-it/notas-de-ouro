@@ -31,9 +31,11 @@
   };
   var INFERIOR = [['home', 'Início', '#home'], ['learn', 'Aprender', '#learn'], ['songs', 'Músicas', '#songs'], ['forum', 'Fórum', '#forum'], ['estudio', 'Estúdio', '#estudio']];
   var GAVETA = [
-    ['Aprender', [['home', 'Início', '#home'], ['learn', 'Lições', '#learn'], ['plano', 'Plano de estudo', '#plano'], ['songs', 'Músicas', '#songs'], ['fado', 'Fado', '#fado'], ['agenda', 'Agenda de concertos', '#agenda'], ['mapas', 'Onde fica cada nota', '#mapas'], ['assistente', 'Professor IA', '#assistente'], ['professores', 'Professores', '#professores'], ['salas', 'Salas de vídeo', '#salas'], ['obras', 'Obras completas', '#obras'], ['biblioteca', 'Compositores', '#biblioteca'], ['colecoes', 'Coleções', '#colecoes'], ['train', 'Treino', '#train']]],
-    ['Ferramentas', [['tuner', 'Afinador', '#tuner'], ['mix', 'Misturador (ritmo e acordes)', '#mix'], ['metro', 'Metrónomo', '#metro'], ['estudio', 'Estúdio de composição', '#estudio']]],
-    ['Comunidade', [['forum', 'Fórum', '#forum']]]
+    ['', [['home', 'Início', '#home']]],
+    ['Aprender', [['learn', 'Lições', '#learn'], ['plano', 'Plano de estudo', '#plano'], ['train', 'Treino', '#train'], ['mapas', 'Onde fica cada nota', '#mapas'], ['assistente', 'Professor IA', '#assistente']]],
+    ['Música', [['songs', 'Músicas', '#songs'], ['fado', 'Fado', '#fado'], ['obras', 'Obras completas', '#obras'], ['biblioteca', 'Compositores', '#biblioteca'], ['colecoes', 'Coleções', '#colecoes'], ['agenda', 'Agenda de concertos', '#agenda']]],
+    ['Ferramentas', [['tuner', 'Afinador', '#tuner'], ['metro', 'Metrónomo', '#metro'], ['mix', 'Misturador (ritmo e acordes)', '#mix'], ['estudio', 'Estúdio de composição', '#estudio']]],
+    ['Comunidade', [['forum', 'Fórum', '#forum'], ['professores', 'Professores', '#professores'], ['salas', 'Salas de vídeo', '#salas']]]
   ];
   var LEGAL = [['Termos de Utilização', 'termos'], ['Política de Privacidade', 'privacidade'], ['Cookies', 'cookies'], ['Direitos de autor', 'direitos'], ['Regras da comunidade', 'comunidade'], ['Fontes e créditos', 'fontes'], ['Aviso legal', 'aviso'], ['Acessibilidade', 'acessibilidade']];
 
@@ -60,7 +62,7 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && gav.classList.contains('on')) fecha(); });
 
   function hash0() { return (location.hash || '#home').replace('#', '').split('/')[0] || 'home'; }
-  function ativoChave(h) { return { home: 'home', learn: 'learn', lesson: 'learn', songs: 'songs', song: 'songs', mestres: 'mestres', obras: 'obras', obra: 'obras', mapas: 'mapas', assistente: 'assistente', salas: 'salas', sala: 'salas', 'nova-sala': 'salas', professores: 'professores', professor: 'professores', 'ser-professor': 'professores', mix: 'mix', colecoes: 'colecoes', tema: 'colecoes', biblioteca: 'biblioteca', compositor: 'biblioteca', forum: 'forum', topico: 'forum', 'novo-topico': 'forum', estudio: 'estudio', tuner: 'tuner', metro: 'metro', train: 'train' }[h] || ''; }
+  function ativoChave(h) { return { plano: 'plano', fado: 'fado', agenda: 'agenda', certificado: 'perfil', train: 'train', home: 'home', learn: 'learn', lesson: 'learn', songs: 'songs', song: 'songs', mestres: 'mestres', obras: 'obras', obra: 'obras', mapas: 'mapas', assistente: 'assistente', salas: 'salas', sala: 'salas', 'nova-sala': 'salas', professores: 'professores', professor: 'professores', 'ser-professor': 'professores', mix: 'mix', colecoes: 'colecoes', tema: 'colecoes', biblioteca: 'biblioteca', compositor: 'biblioteca', forum: 'forum', topico: 'forum', 'novo-topico': 'forum', estudio: 'estudio', tuner: 'tuner', metro: 'metro', train: 'train' }[h] || ''; }
 
   function desenhaTopo() {
     var dentro = N && N.dentro && N.dentro(), p = dentro ? N.perfil : null;
@@ -75,7 +77,7 @@
     var dentro = N && N.dentro && N.dentro(), p = dentro ? N.perfil : null, a = ativoChave(hash0()), h = '';
     h += '<div class="g-topo"><div class="g-id">' + (dentro ? avatarHtml(p || { nome: '?' }, 'lg') + '<div><b>' + esc((p && p.nome) || 'A minha conta') + '</b><span>' + esc(N.sessao.user.email) + '</span></div>' : '<span class="av lg">' + I.perfil + '</span><div><b>Saxovyon</b><span>Violino e saxofone, de graça</span></div>') + '</div><button class="ib" id="gfecha" aria-label="Fechar menu">' + ic('<path d="M6 6l12 12M18 6L6 18"/>') + '</button></div>';
     h += '<nav class="g-nav" aria-label="Secções do site">';
-    GAVETA.forEach(function (g) { h += '<div class="g-sec">' + g[0] + '</div>'; g[1].forEach(function (x) { h += item(x[0], x[1], x[2], a); }); });
+    GAVETA.forEach(function (g) { if (g[0]) h += '<div class="g-sec">' + g[0] + '</div>'; g[1].forEach(function (x) { h += item(x[0], x[1], x[2], a); }); });
     h += '<div class="g-sec">Conta</div>' + (dentro ? item('perfil', 'O meu perfil', '#profile', hash0() === 'profile' ? 'perfil' : '') : item('perfil', 'Entrar ou criar conta', '#entrar', ''));
     var emLegal = /^(legal|about)/.test(hash0());
     h += '<details class="g-leg"' + (emLegal ? ' open' : '') + '><summary><span>Informação legal</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>';

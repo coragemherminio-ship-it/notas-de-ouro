@@ -576,3 +576,5 @@ body.ouvindo main{padding-bottom:210px}
 .certpg .cd{font-size:1.1rem;margin:4px 0 16px}.certpg .cf{font-size:.72rem;color:#a89a78;margin:14px 0 0}
 @media print{body *{visibility:hidden!important}.certpg .cert,.certpg .cert *{visibility:visible!important}.certpg .cert{position:absolute;left:0;top:0;width:100%;background:#fff!important;border-color:#8a6a1f!important}.certpg .cert *{color:#222!important}.noprint{display:none!important}}
 @media (min-width:900px){body[data-rota=certificado] #view>.stack{max-width:760px;margin-left:auto;margin-right:auto}}
+.g-nav .g-sec{margin-top:6px;border-top:1px solid rgba(201,162,75,.22);padding-top:18px}
+.g-nav>a:first-child{margin-top:4px}
