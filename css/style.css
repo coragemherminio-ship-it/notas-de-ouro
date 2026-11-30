@@ -587,3 +587,24 @@ body.ouvindo main{padding-bottom:210px}
 .capa .txt{top:0;justify-content:center;max-width:none;margin:0;padding:0 0 0 8vw;width:min(560px,46vw)}
 .capa h1{font-size:clamp(64px,6vw,96px)}.capa p{font-size:20px}
 }
+
+/* v98 · Computador: menu lateral fixo, conteúdo largo e ampliação em ecrãs grandes */
+@media (min-width:1000px){
+  #app{max-width:none;width:100%}
+  #topo{padding-left:28px;padding-right:28px}
+  #topo .marca{font-size:24px}
+  #nav{top:60px;bottom:0;left:0;right:auto;width:232px;flex-direction:column;justify-content:flex-start;border-top:0;border-right:1px solid #6B5428;background:linear-gradient(#14100A,#0B0804);padding:18px 12px;z-index:15;overflow-y:auto}
+  #nav .in{flex-direction:column;max-width:none!important;width:100%;gap:6px;padding:0;margin:0;justify-content:flex-start}
+  #nav a,#nav a[aria-current=page]{flex:none;flex-direction:row;justify-content:flex-start;gap:14px;min-height:50px;padding:0 16px;font-size:16px;border-radius:12px;text-align:left}
+  #nav a svg{width:24px;height:24px}
+  #view{margin-left:232px;padding:36px 56px 56px}
+  .hero{margin:-36px -56px 0}
+  body[data-rota] #view>.stack{max-width:1180px;margin-left:auto;margin-right:auto}
+  body.com-capa #view{margin-left:0;padding:0}
+  .rodape{margin-bottom:40px}
+  #ouvir-bar{left:248px;bottom:16px}
+}
+@media (min-width:1700px){html{zoom:1.2}}
+@media (min-width:2300px){html{zoom:1.5}}
+@media (min-width:3000px){html{zoom:2}}
+@media (min-width:1000px){#ouvir-fab{bottom:24px!important;right:24px}#vflut{bottom:24px}#cons{bottom:24px}}
