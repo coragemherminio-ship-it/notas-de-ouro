@@ -72,6 +72,20 @@
       if (!resp) { var l = local(t); resp = { papel: 'ia', texto: l.texto, link: l.link, label: l.label }; if (N.dentro && N.dentro() && !MSGS.some(function (m) { return m.aviso; })) { resp.texto += '\n\n(Estás no modo básico: o Professor completo, que responde a qualquer pergunta, ainda não está ligado no servidor.)' + (motivo ? '\n[' + motivo + ']' : ''); resp.aviso = 1; } }
       MSGS.push(resp); guarda(); desenha(); g.disabled = false; $('#iai').focus();
     }
+    (function () {
+      var st = view.querySelector('.stack'), ch = $('#iac'), inp = $('#iai'), f = $('#iaf');
+      function movel() { return window.innerWidth < 900; }
+      function ajusta() {
+        if (!movel() || !st.classList.contains('ia-foco')) { ch.style.maxHeight = ''; return; }
+        var vv = window.visualViewport, h = vv ? vv.height : window.innerHeight, nav = document.getElementById('nav');
+        var topo = ch.getBoundingClientRect().top, base = (nav ? nav.offsetHeight : 0) + f.offsetHeight + 28;
+        ch.style.maxHeight = Math.max(120, h - topo - base) + 'px'; ch.scrollTop = ch.scrollHeight;
+      }
+      inp.addEventListener('focus', function () { if (!movel()) return; st.classList.add('ia-foco'); setTimeout(ajusta, 80); setTimeout(ajusta, 350); });
+      inp.addEventListener('blur', function () { setTimeout(function () { if (document.activeElement !== inp) { st.classList.remove('ia-foco'); ajusta(); } }, 200); });
+      $('#iag').addEventListener('pointerdown', function (e) { if (st.classList.contains('ia-foco')) e.preventDefault(); });
+      if (window.visualViewport) window.visualViewport.addEventListener('resize', ajusta);
+    })();
     $('#iaf').onsubmit = function (e) { e.preventDefault(); var i = $('#iai'), t = i.value; i.value = ''; envia(t); };
     Array.prototype.forEach.call(document.querySelectorAll('.ia-q'), function (b) { b.onclick = function () { envia(b.textContent); }; });
     $('#iax').onclick = function () { MSGS = []; guarda(); pgAssistente(); };
