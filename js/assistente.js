@@ -61,13 +61,15 @@
       t = t.trim(); if (!t) return; MSGS.push({ papel: 'eu', texto: t }); desenha(); var g = $('#iag'); g.disabled = true;
       var resp = null;
       if (N.sb && N.dentro && N.dentro()) {
+        var motivo = '';
         try {
           var r = await N.sb.functions.invoke('rapid-endpoint', { body: { mensagens: MSGS.slice(-12), instrumento: ins, nivel: String(niv) } });
           if (r.data && r.data.texto) resp = { papel: 'ia', texto: r.data.texto };
           else if (r.error && r.error.context && r.error.context.status === 429) resp = { papel: 'ia', texto: 'Já usaste as perguntas de hoje. Volta amanhã, e entretanto vê as lições e o mapa das notas.', link: '#learn', label: 'Ver lições' };
-        } catch (e) {}
+          if (!resp && r.error) { var st = r.error.context && r.error.context.status; var corpo = ''; try { corpo = await r.error.context.text(); } catch (e2) {} motivo = 'erro ' + (st || '?') + ' ' + String(corpo || r.error.message || '').slice(0, 160); }
+        } catch (e) { motivo = 'falha: ' + (e && e.message ? e.message : e); }
       }
-      if (!resp) { var l = local(t); resp = { papel: 'ia', texto: l.texto, link: l.link, label: l.label }; if (N.dentro && N.dentro() && !MSGS.some(function (m) { return m.aviso; })) { resp.texto += '\n\n(Estás no modo básico: o Professor completo, que responde a qualquer pergunta, ainda não está ligado no servidor.)'; resp.aviso = 1; } }
+      if (!resp) { var l = local(t); resp = { papel: 'ia', texto: l.texto, link: l.link, label: l.label }; if (N.dentro && N.dentro() && !MSGS.some(function (m) { return m.aviso; })) { resp.texto += '\n\n(Estás no modo básico: o Professor completo, que responde a qualquer pergunta, ainda não está ligado no servidor.)' + (motivo ? '\n[' + motivo + ']' : ''); resp.aviso = 1; } }
       MSGS.push(resp); guarda(); desenha(); g.disabled = false; $('#iai').focus();
     }
     $('#iaf').onsubmit = function (e) { e.preventDefault(); var i = $('#iai'), t = i.value; i.value = ''; envia(t); };
