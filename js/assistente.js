@@ -62,7 +62,7 @@
       var resp = null;
       if (N.sb && N.dentro && N.dentro()) {
         try {
-          var r = await N.sb.functions.invoke('professor-ia', { body: { mensagens: MSGS.slice(-12), instrumento: ins, nivel: String(niv) } });
+          var r = await N.sb.functions.invoke('rapid-endpoint', { body: { mensagens: MSGS.slice(-12), instrumento: ins, nivel: String(niv) } });
           if (r.data && r.data.texto) resp = { papel: 'ia', texto: r.data.texto };
           else if (r.error && r.error.context && r.error.context.status === 429) resp = { papel: 'ia', texto: 'Já usaste as perguntas de hoje. Volta amanhã, e entretanto vê as lições e o mapa das notas.', link: '#learn', label: 'Ver lições' };
         } catch (e) {}
