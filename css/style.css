@@ -581,3 +581,9 @@ body.ouvindo main{padding-bottom:210px}
 #topo .marca{display:flex;align-items:center;gap:4px;flex:1}
 #topo .marca .lg{width:28px;height:34px;flex:none;overflow:hidden;display:block;position:relative}
 #topo .marca .lg img{position:absolute;width:44px;height:44px;left:-8px;top:-4px;max-width:none;display:block;mix-blend-mode:screen}
+@media (min-width:900px){
+.capa img{left:auto;right:6vw;transform:none;width:auto;max-width:none;height:100%;object-fit:contain}
+.capa .shade{background:linear-gradient(to right,#0b0705 0,#0b0705 52%,rgba(11,7,5,0) 72%),linear-gradient(to left,#0b0705 0,rgba(11,7,5,0) 14%)}
+.capa .txt{top:0;justify-content:center;max-width:none;margin:0;padding:0 0 0 8vw;width:min(560px,46vw)}
+.capa h1{font-size:clamp(64px,6vw,96px)}.capa p{font-size:20px}
+}
