@@ -222,7 +222,7 @@
     return s + '</svg>';
   }
   function pgSax(caixa) {
-    var voz = A.voz() === 'violino' ? 'alto' : A.voz();
+    var voz = (A.voz() === 'alto' || A.voz() === 'tenor') ? A.voz() : (function () { try { return JSON.parse(localStorage.getItem('sax')) === 'tenor' ? 'tenor' : 'alto'; } catch (e) { return 'alto'; } })();
     var h = '<div class="card"><h3>Escolhe a nota</h3><p class="muted small" style="margin:0 0 8px">As notas estão escritas como as lês na pauta. Vale para o saxofone alto e para o tenor (o som é que muda).</p>';
     REG.forEach(function (g) {
       h += '<div class="small" style="margin:6px 0 4px"><b>' + g[0] + '</b></div><div class="chips">' + SAX.filter(function (r) { return r[0] >= g[1] && r[0] <= g[2]; }).map(function (r) { return '<button class="chip sxn" data-m="' + r[0] + '" aria-pressed="false">' + nome(r[0]) + '</button>'; }).join('') + '</div>';

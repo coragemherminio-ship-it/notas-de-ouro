@@ -1,4 +1,4 @@
-/* Grandes mestres do violino e do saxofone. Textos próprios; sem fotografias nem gravações de terceiros. */
+/* Grandes mestres do violino, saxofone, piano e viola. Textos próprios; sem fotografias nem gravações de terceiros. */
 (function () {
   'use strict';
   var A = window.NDO, view = A.view, $ = A.$, $$ = A.$$, esc = A.esc;
@@ -38,6 +38,29 @@
     { n: 'Stan Getz', a: '1927–1991', p: 'EUA', pd: false, t: 'Saxofonista tenor de som macio. Ajudou a levar a bossa nova ao mundo, com João Gilberto.', o: ['Getz/Gilberto (1964)'] },
     { n: 'Cannonball Adderley', a: '1928–1975', p: 'EUA', pd: false, t: 'Saxofonista alto de swing e calor invulgares. Tocou no célebre disco Kind of Blue, de Miles Davis.', o: ['Somethin\' Else (1958)', 'Kind of Blue (1959), com Miles Davis'] }
   ];
+
+  var P = [
+    { n: 'Johann Sebastian Bach', a: '1685–1750', p: 'Alemanha', pd: true, s: 'Bach,_Johann_Sebastian', t: 'O Cravo Bem Temperado percorre as 24 tonalidades e é a grande escola de quem toca teclado. As Invenções a duas vozes treinam a independência das duas mãos.', o: ['O Cravo Bem Temperado, BWV 846–893', 'Invenções a duas vozes, BWV 772–786', 'Pequeno Caderno de Anna Magdalena Bach'] },
+    { n: 'Domenico Scarlatti', a: '1685–1757', p: 'Itália / Espanha', pd: true, s: 'Scarlatti,_Domenico', t: 'Escreveu mais de 500 sonatas em um andamento, curtas e cheias de energia, que desenvolvem muito a técnica das mãos.', o: ['Sonata em Ré menor, K. 9', 'Sonata em Mi maior, K. 380'] },
+    { n: 'Wolfgang Amadeus Mozart', a: '1756–1791', p: 'Áustria', pd: true, s: 'Mozart,_Wolfgang_Amadeus', t: 'Tocava piano desde criança. As sonatas e os concertos para piano unem clareza e canto, e as sonatas fáceis são muito usadas no estudo.', o: ['Sonata fácil em Dó, K. 545', 'Sonata em Lá, K. 331 (com a "Marcha Turca")', 'Ah! vous dirai-je, maman, K. 265'] },
+    { n: 'Ludwig van Beethoven', a: '1770–1827', p: 'Alemanha', pd: true, s: 'Beethoven,_Ludwig_van', t: 'Foi um grande pianista e levou a sonata para piano a um novo nível de drama. As 32 sonatas acompanham toda a sua vida de compositor.', o: ['Sonata "Ao Luar", Op. 27 n.º 2', 'Para Elisa, WoO 59', 'Sonata "Patética", Op. 13'] },
+    { n: 'Muzio Clementi', a: '1752–1832', p: 'Itália / Inglaterra', pd: true, s: 'Clementi,_Muzio', t: 'Pianista, compositor e professor. As suas Sonatinas, Op. 36, continuam a ser repertório de iniciação ao piano.', o: ['Sonatinas, Op. 36', 'Gradus ad Parnassum'] },
+    { n: 'Franz Schubert', a: '1797–1828', p: 'Áustria', pd: true, s: 'Schubert,_Franz', t: 'Compôs sonatas, impromptus e peças curtas para piano de grande lirismo, além de centenas de canções.', o: ['Impromptus, D. 899 e D. 935', 'Momentos Musicais, D. 780'] },
+    { n: 'Frédéric Chopin', a: '1810–1849', p: 'Polónia / França', pd: true, s: 'Chopin,_Frédéric', t: 'Escreveu quase só para piano. Os seus Noturnos, Valsas, Mazurcas e Estudos fizeram do piano um instrumento cantante e muito expressivo.', o: ['Noturno em Mi bemol, Op. 9 n.º 2', 'Valsa do Minuto, Op. 64 n.º 1', 'Prelúdio, Op. 28 n.º 4'] },
+    { n: 'Robert Schumann', a: '1810–1856', p: 'Alemanha', pd: true, s: 'Schumann,_Robert', t: 'O seu Álbum para a Juventude tem peças curtas pensadas para quem está a aprender, e Cenas de Crianças tem uma poesia única.', o: ['Álbum para a Juventude, Op. 68', 'Cenas de Crianças, Op. 15 (inclui "Träumerei")'] },
+    { n: 'Franz Liszt', a: '1811–1886', p: 'Hungria', pd: true, s: 'Liszt,_Franz', t: 'O grande virtuoso do piano do séc. XIX. Inventou o recital a solo e escreveu estudos de enorme exigência técnica.', o: ['Sonho de Amor n.º 3', 'Estudos de Paganini', 'Rapsódias Húngaras'] },
+    { n: 'Claude Debussy', a: '1862–1918', p: 'França', pd: true, s: 'Debussy,_Claude', t: 'Abriu o piano a novas cores e ao uso do pedal, num estilo ligado ao impressionismo.', o: ['Clair de Lune', 'Children\'s Corner'] },
+    { n: 'Erik Satie', a: '1866–1925', p: 'França', pd: true, s: 'Satie,_Erik', t: 'As suas Gymnopédies e Gnossiennes usam poucas notas e muito silêncio, e são um bom ponto de partida para o piano calmo.', o: ['Gymnopédie n.º 1', 'Gnossienne n.º 1'] }
+  ];
+  var G = [
+    { n: 'Fernando Sor', a: '1778–1839', p: 'Espanha', pd: true, s: 'Sor,_Fernando', t: 'Guitarrista e compositor espanhol, chamado por vezes "o Beethoven da viola". Os seus estudos e peças são a base do repertório clássico.', o: ['Estudos, Op. 6, Op. 29 e Op. 35', 'Variações sobre um tema de Mozart, Op. 9'] },
+    { n: 'Mauro Giuliani', a: '1781–1829', p: 'Itália', pd: true, s: 'Giuliani,_Mauro', t: 'Virtuoso italiano que viveu em Viena. Os seus estudos de arpejos treinam a mão direita de forma muito completa.', o: ['Estudos de arpejos, Op. 1', 'Concerto para viola n.º 1, Op. 30'] },
+    { n: 'Dionisio Aguado', a: '1784–1849', p: 'Espanha', pd: true, s: 'Aguado,_Dionisio', t: 'Autor de um dos métodos mais influentes do séc. XIX e amigo de Sor. Deixou estudos e peças curtas de grande clareza.', o: ['Nuevo Método para Guitarra', 'Estudos e Lições'] },
+    { n: 'Matteo Carcassi', a: '1792–1853', p: 'Itália', pd: true, s: 'Carcassi,_Matteo', t: 'Os seus 25 Estudos Melódicos e Progressivos continuam a ser usados em muitas escolas de viola.', o: ['25 Estudos Melódicos, Op. 60'] },
+    { n: 'Francisco Tárrega', a: '1852–1909', p: 'Espanha', pd: true, s: 'Tárrega,_Francisco', t: 'Pai da viola clássica moderna. Escreveu peças curtas e delicadas e transcreveu muitas obras de outros compositores.', o: ['Recuerdos de la Alhambra', 'Lágrima', 'Adelita'] },
+    { n: 'Miguel Llobet', a: '1878–1938', p: 'Espanha (Catalunha)', pd: true, s: 'Llobet,_Miguel', t: 'Aluno de Tárrega, ficou conhecido pelas suas harmonizações de canções populares catalãs.', o: ['El Testament d\'Amèlia', 'La Canço del Lladre'] },
+    { n: 'Agustín Barrios Mangoré', a: '1885–1944', p: 'Paraguai', pd: true, s: 'Barrios_Mangoré,_Agustín', t: 'Violonista e compositor paraguaio de grande poesia, hoje um dos mais tocados no repertório clássico.', o: ['Una Limosna por el Amor de Dios', 'La Catedral'] }
+  ];
   var aba = 'v';
 
   function card(m) {
@@ -49,9 +72,9 @@
       '<a class="btn ghost sm" target="_blank" rel="noopener noreferrer" href="' + yt + '">Procurar gravações</a></div></div></details>';
   }
   function pgMestres() {
-    var lst = aba === 'v' ? V : S;
+    var lst = aba === 'v' ? V : aba === 's' ? S : aba === 'p' ? P : G;
     view.innerHTML = '<div class="stack"><div><span class="kicker">Aprender com os melhores</span><h1>Grandes mestres</h1></div>' +
-      '<div class="seg sm" role="group" aria-label="Instrumento"><button type="button" data-a="v" aria-pressed="' + (aba === 'v') + '">Violino</button><button type="button" data-a="s" aria-pressed="' + (aba === 's') + '">Saxofone</button></div>' +
+      '<div class="seg sm" role="group" aria-label="Instrumento"><button type="button" data-a="v" aria-pressed="' + (aba === 'v') + '">Violino</button><button type="button" data-a="s" aria-pressed="' + (aba === 's') + '">Saxofone</button><button type="button" data-a="p" aria-pressed="' + (aba === 'p') + '">Piano</button><button type="button" data-a="g" aria-pressed="' + (aba === 'g') + '">Viola</button></div>' +
       '<p class="muted" style="margin:0">Quem foram, o que escreveram e onde ouvir. Textos escritos por nós; não usamos fotografias nem gravações de terceiros. Os autores em domínio público têm ligação às partituras livres no IMSLP, onde cada edição indica a sua licença.</p>' +
       lst.map(card).join('') +
       '<div class="soon">Mais mestres e músicos portugueses a caminho.</div></div>';
@@ -59,5 +82,5 @@
   }
   (window.NDO_ROTAS = window.NDO_ROTAS || {}).mestres = pgMestres;
   window.NDO_NAV = window.NDO_NAV || {}; window.NDO_NAV.mestres = 'songs';
-  window.NDO_MESTRES = { violino: V, saxofone: S };
+  window.NDO_MESTRES = { violino: V, saxofone: S, piano: P, viola: G };
 })();

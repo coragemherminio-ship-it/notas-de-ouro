@@ -29,7 +29,7 @@
   var WIKI = { 'Niccolò Paganini': 'Niccolò_Paganini', 'Joseph Joachim': 'Joseph_Joachim', 'Henryk Wieniawski': 'Henryk_Wieniawski', 'Pablo de Sarasate': 'Pablo_de_Sarasate', 'Eugène Ysaÿe': 'Eugène_Ysaÿe', 'Alexander Glazunov': 'Alexander_Glazunov' };
   function lista() {
     var seen = {}, out = [];
-    (MES.violino || []).concat(MES.saxofone || []).concat(EXTRA).forEach(function (m) {
+    (MES.violino || []).concat(MES.saxofone || []).concat(MES.piano || []).concat(MES.viola || []).concat(EXTRA).forEach(function (m) {
       if (!m.pd && !m.w && m.pd !== undefined) return;     // só domínio público
       if (m.pd === false) return;
       if (seen[m.n]) return; seen[m.n] = 1;

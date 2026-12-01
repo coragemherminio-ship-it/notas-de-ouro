@@ -706,3 +706,6 @@ body.ouvindo main{padding-bottom:210px}
 .pts .pt{width:18px;height:18px;font-size:10px;border-width:1.5px}
 .ptl li{color:#F3E7D3}.ptl li b{color:#F0C987;font-size:16px}.ptl li span.d{color:#E6D6B8}
 .ptl .n{flex:0 0 22px;height:22px;font-size:11px}
+
+/* v127 treino: seletor de instrumento */
+.seg.five{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.seg.five button{min-height:44px;padding:6px 4px;font-size:14px}

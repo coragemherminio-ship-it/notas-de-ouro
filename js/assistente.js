@@ -8,9 +8,9 @@
   function guarda() { try { sessionStorage.setItem('ndo_ia', JSON.stringify(MSGS.slice(-30))); } catch (e) {} }
 
   var GUIA = [
-    [/^\s*(ol[aá]|oi|bom dia|boa tarde|boa noite|boas|hey|ei)(?![a-zà-ú])|tudo bem|como est[aá]s/, 'Olá! Tudo bem por aqui, obrigado. Em que posso ajudar hoje: violino, saxofone, ler partituras, afinar, ritmo, ou um plano de estudo? Diz-me o instrumento e há quanto tempo tocas, e eu adapto a resposta.', '#learn', 'Ver as lições'],
+    [/^\s*(ol[aá]|oi|bom dia|boa tarde|boa noite|boas|hey|ei)(?![a-zà-ú])|tudo bem|como est[aá]s/, 'Olá! Tudo bem por aqui, obrigado. Em que posso ajudar hoje: piano, viola, violino, saxofone, ler partituras, afinar, ritmo, ou um plano de estudo? Diz-me o instrumento e há quanto tempo tocas, e eu adapto a resposta.', '#learn', 'Ver as lições'],
     [/obrigad|valeu|gracias|thanks/, 'De nada! Se quiseres, diz-me o que vais estudar hoje e monto-te um plano curto.', '', ''],
-    [/(preciso|quero|pe[cç]o|tenho)?.{0,20}(ajuda|dificuldade|problema|n[aã]o consigo|n[aã]o sei).{0,40}(violino|saxofone|sax)|^(violino|saxofone|sax)\??$/, 'Claro, ajudo. Para te responder bem preciso de perceber onde estás a ter dificuldade. Será: 1) o som (range, assobia, fraco), 2) afinação, 3) ler a pauta e as notas, 4) ritmo e contar o tempo, 5) postura ou como segurar o instrumento, ou 6) uma música em concreto? Responde com o número ou conta-me por palavras tuas.', '', ''],
+    [/(preciso|quero|pe[cç]o|tenho)?.{0,20}(ajuda|dificuldade|problema|n[aã]o consigo|n[aã]o sei).{0,40}(piano|viola|violino|saxofone|sax)|^(piano|viola|violino|saxofone|sax)\??$/, 'Claro, ajudo. Para te responder bem preciso de perceber onde estás a ter dificuldade. Será: 1) o som (range, assobia, fraco), 2) afinação, 3) ler a pauta e as notas, 4) ritmo e contar o tempo, 5) postura ou como segurar o instrumento, ou 6) uma música em concreto? Responde com o número ou conta-me por palavras tuas.', '', ''],
     [/piano|teclado digital|teclas/, 'No piano, as teclas brancas e pretas repetem-se em grupos de 2 e 3 pretas. O Dó é a branca logo à esquerda do grupo de 2. A mão direita costuma ler a clave de Sol e a esquerda a clave de Fá. Começa pela lição "Conhecer o piano" e pela posição de Dó (Dó Ré Mi Fá Sol, dedos 1 a 5).'],
     [/viola|guitarra cl[aá]ssica|trastes?/, 'A viola clássica tem seis cordas de nylon: Mi, Lá, Ré, Sol, Si, Mi (da 6.ª, mais grave, à 1.ª, mais aguda). Toca-se sentado, com a viola na perna esquerda. A mão esquerda carrega nos trastes e a direita toca as cordas com p, i, m, a. Abre o curso de viola, na lição "As partes da viola".'],
     [/afin|desafin|afina/, 'No violino afina-se em quintas: Sol, Ré, Lá, Mi (da corda mais grave à mais aguda). Começa pelo Lá, com o afinador, e afina as outras a partir dele. Gira os afinadores finos (na ponte) para pequenos ajustes; só usa as cravelhas se estiver muito desafinado. No saxofone, o som sai mais agudo se empurrares o bocal para dentro.', '#tuner', 'Abrir o afinador'],
@@ -41,9 +41,28 @@
     '#mapas (onde fica cada nota), #tuner (afinador), #metro (metrónomo), #mix (misturador), #train (treino de ouvido e leitura de notas), #estudio (compor), #dicionario (palavras de música), ' +
     '#forum (fórum), #salas (salas de vídeo em direto), #agenda (concertos e festivais), #professores (professores humanos), #assistente (este Professor), #profile (o teu perfil), #legal (informação legal). ' +
     'Sempre que fizer sentido, termina a resposta com 1 ou 2 destas páginas, a que ajuda mesmo o aluno. Nunca digas ao aluno para escrever o código no chat nem para procurar no menu: ele toca no link que aparece. Não uses asteriscos nem acentos graves. Só usa estes códigos, nunca inventes outros.]\n\n';
+  var NOMEI = { violino: 'violino', saxofone: 'saxofone', piano: 'piano', viola: 'viola clássica (guitarra clássica de 6 cordas de nylon e trastes, não a viola de arco)' };
+  function ctxAluno(ins, niv) {
+    return '[Contexto: o Saxovyon ensina 4 instrumentos, cada um com curso do nível 0 ao 5: piano, viola clássica (guitarra clássica de 6 cordas de nylon, com trastes; não é a viola de arco), violino e saxofone (alto e tenor). ' +
+      'O aluno está agora a estudar ' + (NOMEI[ins] || ins) + (niv !== '' ? ', nível ' + niv : '') + ', mas pode perguntar sobre qualquer instrumento: responde sempre sobre o instrumento que ele nomeia na pergunta, sem misturar instrumentos. Se ele só disser o nome de um instrumento, explica o que o Saxovyon ensina nesse instrumento, por níveis. Responde em português de Portugal, curto.]\n\n';
+  }
   var nFall = 0;
+  var ENSINA = {
+    piano: 'No Saxovyon o piano vai do nível 0 ao 5: conhecer o teclado e a postura, notas e posição de Dó, duas mãos, acordes, escalas maiores e menores, pedal, legato e staccato, inversões, progressões, leitura à primeira vista, polifonia e preparar uma atuação. Há teclado interativo, partituras com som e treino de ouvido.',
+    viola: 'No Saxovyon a viola clássica (guitarra clássica) vai do nível 0 ao 5: partes da viola, afinação, notas nas cordas e trastes, acordes, arpejos com p-i-m-a, escalas, barra, ligados, baixo alternado, harmónicos, tremolo e preparar uma atuação. Há braço interativo, diagramas de acordes e afinador.',
+    violino: 'No Saxovyon o violino vai do nível 0 ao 5: postura e arco, cordas soltas, notas e dedos, escalas, posições, vibrato, estudos clássicos e Bach. Há mapa de dedos, partituras com som e afinador.',
+    saxofone: 'No Saxovyon o saxofone (alto e tenor) vai do nível 0 ao 5: montar e segurar, embocadura e respiração, notas e dedilhados, escalas, articulação, registo agudo, jazz e blues. Há mapa de chaves e dedos e partituras com som.'
+  };
+  var ESP = {
+    piano: [[/afin/, 'O piano acústico afina-se com um técnico afinador, normalmente uma ou duas vezes por ano. O piano digital nunca precisa de afinação. Na app, o afinador aceita piano para conferires uma nota de cada vez.', '#tuner', 'Abrir o afinador'], [/postura|sentar|banco|m[aã]o|dedos/, 'Piano: senta-te na ponta do banco, com os antebraços na horizontal e os pulsos soltos. Os dedos ficam curvos, como se segurasses uma bola, e o polegar cai de lado. Não aperteis os ombros.'], [/escala|arpej/, 'Piano: começa por Dó maior (só teclas brancas) com a digitação 1 2 3 1 2 3 4 5 na mão direita. Depois Sol e Fá maior, e Lá menor.', '#learn', 'Ver as lições']],
+    viola: [[/afin/, 'A viola afina-se, da corda mais grave à mais aguda, em Mi, Lá, Ré, Sol, Si, Mi. Abre o afinador, escolhe Viola e afina uma corda de cada vez, de baixo para cima.', '#tuner', 'Abrir o afinador'], [/postura|segur|sentar|m[aã]o|dedos|unhas/, 'Viola: senta-te com a viola apoiada na perna esquerda, o braço inclinado para cima, e o pé esquerdo num apoio. A mão esquerda carrega perto do traste, com o polegar atrás do braço. A direita toca com p, i, m, a.'], [/escala|arpej|acorde/, 'Viola: os primeiros acordes são Mi menor e Lá menor. Para arpejos usa o padrão p-i-m-a, devagar. As escalas começam em Dó maior na primeira posição.', '#learn', 'Ver as lições']]
+  };
+  function instDe(q) { return /piano|teclado|teclas/.test(q) ? 'piano' : /viola|guitarra cl[aá]ssica|trastes?/.test(q) ? 'viola' : /violino|arco/.test(q) ? 'violino' : /saxofone|\bsax\b|palheta|bocal/.test(q) ? 'saxofone' : null; }
   function local(p) {
-    var q = p.toLowerCase();
+    var q = p.toLowerCase(), ik = instDe(q), vz = window.NDO && window.NDO.voz ? window.NDO.voz() : 'violino', atual = (vz === 'alto' || vz === 'tenor') ? 'saxofone' : vz;
+    if (/(o que|que|como).{0,30}(ensin|aprend|curso|ajud)|^\s*(piano|viola|violino|saxofone|sax|teclado)\s*\??\s*$/.test(q) && (ik || /o que (me )?(podes )?ensinar/.test(q))) return { texto: ENSINA[ik || atual], link: '#learn', label: 'Ver as lições' };
+    var k2 = ik || atual;
+    if (ESP[k2]) for (var j = 0; j < ESP[k2].length; j++) if (ESP[k2][j][0].test(q)) return { texto: ESP[k2][j][1], link: ESP[k2][j][2] || '', label: ESP[k2][j][3] || '' };
     for (var i = 0; i < GUIA.length; i++) if (GUIA[i][0].test(q)) return { texto: GUIA[i][1], link: GUIA[i][2], label: GUIA[i][3] };
     return { texto: FALLBACK[nFall++ % FALLBACK.length], link: '#learn', label: 'Ver as lições', basico: true };
   }
@@ -57,11 +76,11 @@
   async function pgAssistente() {
     await N.espera;
     var p = ST.atual(), ins = (p && p.inst) || 'violino', niv = (p && p.nivel) != null ? p.nivel : '';
-    if (!MSGS.length) MSGS.push({ papel: 'ia', texto: 'Olá! Sou o Professor da Saxovyon, uma inteligência artificial. Sei de música em geral: violino, saxofone, teoria, leitura de pauta, ritmo, harmonia, história, compositores, composição, ouvido e como estudar. Pergunta-me o que quiseres. Um professor humano ajuda no que eu não consigo ver, como a postura ao vivo.' });
+    if (!MSGS.length) MSGS.push({ papel: 'ia', texto: 'Olá! Sou o Professor da Saxovyon, uma inteligência artificial. Sei de música em geral: piano, viola clássica, violino, saxofone, teoria, leitura de pauta, ritmo, harmonia, história, compositores, composição, ouvido e como estudar. Pergunta-me o que quiseres. Um professor humano ajuda no que eu não consigo ver, como a postura ao vivo.' });
     view.innerHTML = '<div class="stack"><a class="back" href="#learn">‹ Aprender</a><div><span class="kicker">Professor IA</span><h1>Pergunta ao Professor</h1></div>' +
       (N.dentro && N.dentro() ? '' : '<div class="tip">Para conversar livremente com o Professor, <a href="#entrar">entra ou cria conta</a>. Sem conta tens respostas guiadas.</div>') +
       '<div id="iac" class="ia-chat" aria-live="polite"></div><form id="iaf" class="row"><input id="iai" class="inp" maxlength="500" placeholder="Escreve a tua pergunta…" aria-label="Pergunta" autocomplete="off"><button class="btn" type="submit" id="iag">Enviar</button></form>' +
-      '<div class="row" style="flex-wrap:wrap">' + ['Como afino?', 'Como respiro no saxofone?', 'O que são acordes?', 'Quem foi Bach?', 'Como estudo 20 minutos?'].map(function (q) { return '<button type="button" class="btn g sm ia-q">' + q + '</button>'; }).join('') + '</div>' +
+      '<div class="row" style="flex-wrap:wrap">' + ['Como afino?', 'O que ensinas de piano?', 'O que ensinas de viola?', 'Como respiro no saxofone?', 'O que são acordes?', 'Quem foi Bach?', 'Como estudo 20 minutos?'].map(function (q) { return '<button type="button" class="btn g sm ia-q">' + q + '</button>'; }).join('') + '</div>' +
       '<p class="small muted">Sou uma IA e posso errar. Em caso de dor, pára e fala com um profissional. <a href="#professores">Procurar um professor</a></p><button class="btn g sm" id="iax" type="button">Nova conversa</button></div>';
     desenha();
     async function envia(t) {
@@ -70,7 +89,7 @@
       if (N.sb && N.dentro && N.dentro()) {
         var motivo = '';
         try {
-          var r = await N.sb.functions.invoke('rapid-endpoint', { body: { mensagens: MSGS.slice(-12).map(function (m, i, a) { return i === a.length - 1 ? { papel: m.papel, texto: (GUIA_SITE + m.texto).slice(0, 1500) } : m; }), instrumento: ins, nivel: String(niv) } });
+          var r = await N.sb.functions.invoke('rapid-endpoint', { body: { mensagens: MSGS.slice(-12).map(function (m, i, a) { return i === a.length - 1 ? { papel: m.papel, texto: (GUIA_SITE + ctxAluno(ins, niv) + m.texto).slice(0, 2400) } : m; }), instrumento: ins, nivel: String(niv) } });
           if (r.data && r.data.texto) resp = { papel: 'ia', texto: r.data.texto };
           else if (r.error && r.error.context && r.error.context.status === 429) resp = { papel: 'ia', texto: 'Já usaste as perguntas de hoje. Volta amanhã, e entretanto vê as lições e o mapa das notas.', link: '#learn', label: 'Ver lições' };
           if (!resp && r.error) { var st = r.error.context && r.error.context.status; var corpo = ''; try { corpo = await r.error.context.text(); } catch (e2) {} motivo = 'erro ' + (st || '?') + ' ' + String(corpo || r.error.message || '').slice(0, 160); }

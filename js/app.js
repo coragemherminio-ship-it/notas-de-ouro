@@ -423,6 +423,7 @@
     var q = TR.q;
     var h = '<div class="stack"><div><span class="kicker">Treino</span><h1>' + (TR.modo === 'ler' ? 'Ler notas' : 'Treinar o ouvido') + '</h1></div>' +
       '<div class="seg sm" role="group"><button data-modo="ler" aria-pressed="' + (TR.modo === 'ler') + '">Ler notas</button><button data-modo="ouvido" aria-pressed="' + (TR.modo === 'ouvido') + '">Ouvido</button></div>' +
+      '<div class="seg five" role="group" aria-label="Instrumento do treino">' + [['violino', 'Violino'], ['alto', 'Sax alto'], ['tenor', 'Sax tenor'], ['piano', 'Piano'], ['viola', 'Viola']].map(function (x) { return '<button data-ti="' + x[0] + '" aria-pressed="' + (voz() === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>' +
       '<p class="muted" style="margin:0">' + TR.ac + ' certas em ' + TR.tot + ' nesta sessão</p>';
     if (TR.modo === 'ler') {
       var vio = S.inst !== 'saxofone', ini = vio ? 1 : 0;
@@ -452,6 +453,7 @@
   }
   function ligaTreino() {
     $$('[data-modo]').forEach(function (b) { b.onclick = function () { TR.modo = b.dataset.modo; TR.q = null; pgTreino(); }; });
+    $$('[data-ti]').forEach(function (b) { b.onclick = function () { var k = b.dataset.ti; if (k === 'alto' || k === 'tenor') { setInst('saxofone'); setSax(k); } else setInst(k); T.lock = -1; TR.q = null; pgTreino(); }; });
     $('#seg').onclick = function () { TR.q = null; pgTreino(); };
   }
 
