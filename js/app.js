@@ -234,6 +234,7 @@
     var aviso = ST.atual() ? '' : '<div class="tip">Cria um <a href="#profile">perfil</a> para guardares o teu progresso.</div>';
     view.innerHTML = '<div class="stack"><div><span class="kicker">Aprender</span><h1>Do zero ao profissional</h1></div>' + segInst() + aviso +
       '<a class="card" href="#lesson/' + (S.inst === 'saxofone' ? 'sax-1-1' : S.inst === 'piano' ? 'pia-1-1' : S.inst === 'viola' ? 'via-1-1' : 'vio-1-1') + '" style="text-decoration:none;color:inherit"><h3>' + (S.inst === 'saxofone' ? 'As partes do saxofone' : S.inst === 'piano' ? 'Conhecer o piano' : S.inst === 'viola' ? 'As partes da viola' : 'As partes do violino') + '</h3><span class="muted">Fotos com o nome de cada parte. Começa aqui.</span></a>' +
+      (window.NDO_VIRTUAL ? window.NDO_VIRTUAL.card(S.inst) : '') +
       '<a class="card" href="#dicionario" style="text-decoration:none;color:inherit"><h3>Dicionário de música</h3><span class="muted">Clave, compasso, nota… cada palavra explicada de forma simples.</span></a>' +
       '<details class="curso" ' + (CURSO_ABERTO === 'par' || !CURSO_ABERTO ? 'open' : '') + ' data-c="par"><summary><b>Ler partituras: do zero ao professor</b><span>' + feitasDe(par) + ' de ' + par.length + '</span></summary><p class="muted small" style="margin:6px 0">Desde nunca ter tido música até ensinar: notas, claves, valores, compassos, tons e muito mais. Tudo com som, imagens e leitura em voz alta (botão Ouvir).</p>' + listaNiveis(par) + '</details>' +
       (nx ? '<a class="btn full" href="#lesson/' + nx.id + '">Próxima lição: ' + nx.titulo + '</a>' : '') +
@@ -305,6 +306,8 @@
     var h = '<div class="stack"><a class="back" href="#learn">‹ Voltar às lições</a><div><span class="kicker">' + (l.nivel === 6 ? 'Prática' : 'Nível ' + l.nivel) + ' · ' + l.min + ' min</span><h1 style="margin-top:6px">' + l.titulo + '</h1></div>' +
       '<div class="tip"><b>Objetivo:</b> ' + l.obj + '</div><a class="btn ghost full" href="#dicionario">Não sabes uma palavra? Abre o dicionário</a>';
     l.corpo.forEach(function (b, k) {
+      if (b.so && b.so.indexOf(r.curso === 'violino' || r.curso === 'saxofone' || r.curso === 'piano' || r.curso === 'viola' ? r.curso : S.inst) < 0) return;
+      if (b.t === 'virtual') { h += window.NDO_VIRTUAL ? window.NDO_VIRTUAL.card(r.curso === 'violino' || r.curso === 'saxofone' || r.curso === 'piano' || r.curso === 'viola' ? r.curso : S.inst) : ''; return; }
       if (b.t === 'p') h += '<p class="par">' + b.x + '</p>';
       else if (b.t === 'l') h += '<ul class="lst">' + b.x.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
       else if (b.t === 'passos') h += b.x.map(function (p, i) { return '<div class="step"><span class="n">' + (i + 1) + '</span><span>' + p + '</span></div>'; }).join('');
@@ -584,7 +587,7 @@
   document.addEventListener('visibilitychange', function () { if (document.hidden) { pararMic(); pararMetro(); var m = $('#mic'); if (m) botaoMic(); } });
   if (!ST.atual() && window.Nuvem && window.Nuvem.sb) { ST.criar('Visitante', 'violino', 'tenor', 1); }
   window.__app = { S: S, route: route };
-  window.NDO = { setInst: function (k) { setInst(k); T.lock = -1; }, simCelula: simCelula, simRender: simRender, view: view, $: $, $$: $$, esc: esc, voz: voz, route: route };
+  window.NDO = { setInst: function (k) { setInst(k); T.lock = -1; }, setSax: function (k) { setSax(k); }, simCelula: simCelula, simRender: simRender, view: view, $: $, $$: $$, esc: esc, voz: voz, route: route };
   route();
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(function () {});
 })();

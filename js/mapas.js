@@ -195,6 +195,7 @@
     if (r[0] >= 74 && r[0] <= 84) { var base = SAX.filter(function (q) { return q[0] === r[0] - 12; })[0]; if (base) r[1] = [1].concat(base[1].slice(1)); }
   });
   SAX[SAX.length - 1][1] = [1, 0, 1, 0, 0, 0, 0];
+  window.NDO_SAXDATA = SAX;
   var SESC = {
     sol: { n: 'Sol maior (do Sol ao Sol)', s: [67, 69, 71, 72, 74, 76, 78, 79, 78, 76, 74, 72, 71, 69, 67] },
     do: { n: 'Dó maior (do Dó grave ao Dó)', s: [60, 62, 64, 65, 67, 69, 71, 72, 71, 69, 67, 65, 64, 62, 60] },
@@ -232,7 +233,7 @@
         return '<button class="sxl" data-m="' + r[0] + '"><b>' + nome(r[0]) + '</b>' + miniSax(r[1]) + '<span class="small muted">' + (r[2] ? r[2] : '') + '</span></button>';
       }).join('') + '</div><p class="muted small" style="margin:8px 0 0">Círculo cheio = dedo a tapar o buraco/chave. Da esquerda para a direita: polegar (chave da oitava), 3 dedos da mão esquerda, 3 dedos da mão direita.</p></div>' +
       '<div class="card"><h3>Notas por cima do Fá♯ agudo</h3><p class="muted small" style="margin:0">Ré, Mi♭, Mi e Fá agudos tocam-se com as chaves de palma (as chaves de cima, que se carregam com a mão esquerda aberta) e a chave da oitava. É o registo "altíssimo": aprende-o depois de dominares tudo o que está acima e com a ajuda do professor.</p></div>';
-    caixa.innerHTML = h;
+    caixa.innerHTML = (window.NDO_VIRTUAL ? window.NDO_VIRTUAL.card('saxofone') : '') + h;
     function mostra(m) {
       var r = SAX.filter(function (q) { return q[0] === m; })[0]; if (!r) return;
       SAX_NOTA.selecionada = m;

@@ -84,7 +84,7 @@ window.CURSO = window.CURSO || { teoria: [], violino: [], saxofone: [] };
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('.tk'); if (!b || !window.Som) return;
     var n = document.getElementById('tk-nome'); if (n) n.textContent = b.dataset.n;
-    try { window.Som.parar(); window.Som.tocar('violino', +b.dataset.m, 1.6); } catch (x) {}
+    try { window.Som.parar(); window.Som.tocar('piano', +b.dataset.m, 1.6); } catch (x) {}
   });
 
   function figDuas() {

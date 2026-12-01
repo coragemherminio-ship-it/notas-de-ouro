@@ -709,3 +709,37 @@ body.ouvindo main{padding-bottom:210px}
 
 /* v127 treino: seletor de instrumento */
 .seg.five{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.seg.five button{min-height:44px;padding:6px 4px;font-size:14px}
+
+/* v131 instrumentos virtuais */
+.vi h4{font-size:15px}
+.vi-go{display:flex;gap:8px;margin:0 0 8px;flex-wrap:wrap}
+.vi-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:14px;margin:0 -2px;padding-bottom:6px;scrollbar-width:thin;touch-action:pan-x pan-y}
+.vi-wrap .fig,.vi-wrap figure{margin:0;padding:6px 6px 2px;background:#F6EBD3;border-radius:14px}
+.vi-wrap .tcl .k{cursor:pointer}
+.vi-b .bcw,.vi-b figure{min-width:600px}
+.vsv .vb{fill:#2b1608;stroke:#C9A24B;stroke-width:2}
+.vsv .vnut{stroke:#F6D79B;stroke-width:4}
+.vsv .vst{stroke:#E8D8A8}
+.vsv .vcn{fill:#F6D79B;font:700 13px Inter,system-ui,sans-serif}
+.vsv .vdd{fill:#F6D79B;font:600 11px Inter,system-ui,sans-serif}
+.vsv .vv{cursor:pointer}
+.vsv .vv circle{fill:#2b1608;stroke:#C9A24B;stroke-width:1.5;stroke-opacity:.55;transition:fill .15s}
+.vsv .vv.nat circle{fill:#C9A24B;stroke-opacity:1}
+.vsv .vv text{fill:#E8D8A8;font:700 9px Inter,system-ui,sans-serif;pointer-events:none}
+.vsv .vv.nat text{fill:#1a1006}
+.vsv .vv.on circle,.vsv .vv:focus circle{fill:#F3D27F;stroke:#fff;stroke-opacity:1}
+.vsv .vv.on text{fill:#1a1006}
+.vsx-box{max-width:300px;margin:0 auto}
+.vsx{width:100%;height:auto;display:block;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.vsx .vk{cursor:pointer}
+.vsx .vk circle,.vsx .vk rect{fill:#fff;stroke:#A63F18;stroke-width:3}
+.vsx .vk text{fill:#A63F18;font:700 14px Inter,system-ui,sans-serif;pointer-events:none}
+.vsx .vk.on circle,.vsx .vk.on rect{fill:#A63F18}
+.vsx .vk.on text{fill:#fff}
+.vsx .vsl{fill:#F6D79B;font:600 11px Inter,system-ui,sans-serif}
+.vsx-nota{text-align:center;margin-top:8px;min-height:64px}
+.vsx-nota b{display:block;font:700 34px Fraunces,Georgia,serif;color:var(--gold-2,#F6D79B)}
+.vsx-nota span{font-size:14px;color:var(--muted)}
+.vsx-extra{text-align:center;margin-top:6px}
+.vsx-lista{margin-top:10px}.vsx-lista summary{cursor:pointer;font-weight:600;padding:6px 0}
+.vsx-tipo{max-width:240px;margin:0 auto 8px}

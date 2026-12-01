@@ -63,6 +63,7 @@
 
   document.addEventListener('pointerdown', function (e) {
     var k = e.target.closest && e.target.closest('.tcl .k'); if (!k) return;
+    if (k.closest('.vi-wrap')) return;
     acende(k); toca(+k.getAttribute("data-n"));
   });
   document.addEventListener('keydown', function (e) {
