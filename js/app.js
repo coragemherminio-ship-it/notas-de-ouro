@@ -165,7 +165,7 @@
   // ---------- capa ----------
   function pgCapa() {
     document.body.classList.add('com-capa');
-    view.innerHTML = '<section class="capa"><img src="img/capa.jpg?v=6" alt="Piano, viola, violino e saxofone dourados sobre uma mesa de mármore preto"><img class="cl" src="img/icon-512.png?v=2" alt=""><div class="shade"></div><div class="txt"><span class="kicker">Piano · Viola · Violino · Saxofone</span><h1>Saxovyon</h1><p>Aprende a tocar de graça, passo a passo, mesmo sem saber música.</p><button class="btn gold full" id="entrar">Entrar</button></div></section>';
+    view.innerHTML = '<section class="capa"><img src="img/capa.jpg?v=6" alt="Piano, viola, violino e saxofone dourados sobre uma mesa de mármore preto"><div class="shade"></div><div class="txt"><span class="kicker">Piano · Viola · Violino · Saxofone</span><h1>Saxovyon</h1><p>Aprende a tocar de graça, passo a passo, mesmo sem saber música.</p><button class="btn gold full" id="entrar">Entrar</button></div></section>';
     $('#entrar').onclick = function () { try { sessionStorage.setItem('capa', '1'); } catch (e) {} location.hash = '#home'; };
   }
 

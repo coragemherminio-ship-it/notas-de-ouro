@@ -60,7 +60,7 @@
   function instDe(q) { return /piano|teclado|teclas/.test(q) ? 'piano' : /viola|guitarra cl[aá]ssica|trastes?/.test(q) ? 'viola' : /violino|arco/.test(q) ? 'violino' : /saxofone|\bsax\b|palheta|bocal/.test(q) ? 'saxofone' : null; }
   function local(p) {
     var q = p.toLowerCase(), ik = instDe(q), vz = window.NDO && window.NDO.voz ? window.NDO.voz() : 'violino', atual = (vz === 'alto' || vz === 'tenor') ? 'saxofone' : vz;
-    if (/(o que|que|como).{0,30}(ensin|aprend|curso|ajud)|^\s*(piano|viola|violino|saxofone|sax|teclado)\s*\??\s*$/.test(q) && (ik || /o que (me )?(podes )?ensinar/.test(q))) return { texto: ENSINA[ik || atual], link: '#learn', label: 'Ver as lições' };
+    if (/(o que|que|como|quero|queria|gostava).{0,30}(ensin|aprend|curso|ajud|come[cç]ar)|^\s*(piano|viola|violino|saxofone|sax|teclado)\s*\??\s*$/.test(q) && (ik || /o que (me )?(podes )?ensinar/.test(q))) return { texto: ENSINA[ik || atual], link: '#learn', label: 'Ver as lições' };
     var k2 = ik || atual;
     if (ESP[k2]) for (var j = 0; j < ESP[k2].length; j++) if (ESP[k2][j][0].test(q)) return { texto: ESP[k2][j][1], link: ESP[k2][j][2] || '', label: ESP[k2][j][3] || '' };
     for (var i = 0; i < GUIA.length; i++) if (GUIA[i][0].test(q)) return { texto: GUIA[i][1], link: GUIA[i][2], label: GUIA[i][3] };
@@ -71,7 +71,7 @@
     var l = m.link ? '<br><a class="btn g sm" href="' + esc(m.link) + '">' + esc(m.label || 'Abrir') + '</a>' : '';
     return '<div class="ia-b ' + (m.papel === 'ia' ? 'ia' : 'eu') + '">' + esc(m.texto).replace(/`/g, '').replace(/\*\*/g, '').replace(/\n/g, '<br>').replace(/(^|[\s(`"'*])(#(?:learn|plano|songs|obras|biblioteca|mestres|colecoes|fado|mapas|tuner|metro|mix|train|estudio|dicionario|forum|salas|agenda|professores|assistente|profile|legal))/g, '$1<a href="$2">$2</a>') + l + '</div>';
   }
-  function desenha() { var c = $('#iac'); if (!c) return; c.innerHTML = MSGS.map(bolha).join(''); c.scrollTop = c.scrollHeight; }
+  function desenha() { var c = $('#iac'); if (!c) return; c.innerHTML = MSGS.map(bolha).join(''); var b = c.querySelectorAll('.ia-b'), u = b[b.length - 1]; c.scrollTop = (u && u.classList.contains('ia')) ? Math.max(0, u.offsetTop - c.offsetTop - 8) : c.scrollHeight; }
 
   async function pgAssistente() {
     await N.espera;
@@ -86,10 +86,11 @@
     async function envia(t) {
       t = t.trim(); if (!t) return; MSGS.push({ papel: 'eu', texto: t }); desenha(); var g = $('#iag'); g.disabled = true;
       var resp = null;
-      if (N.sb && N.dentro && N.dentro()) {
+      var ql = t.toLowerCase(), simples = instDe(ql) && /(o que|quero|queria|gostava).{0,30}(ensin|aprend|come[cç]ar)|^\s*(piano|viola|violino|saxofone|sax)\s*\??\s*$/.test(ql);
+      if (N.sb && N.dentro && N.dentro() && !simples) {
         var motivo = '';
         try {
-          var r = await N.sb.functions.invoke('rapid-endpoint', { body: { mensagens: MSGS.slice(-12).map(function (m, i, a) { return i === a.length - 1 ? { papel: m.papel, texto: (GUIA_SITE + ctxAluno(ins, niv) + m.texto).slice(0, 2400) } : m; }), instrumento: ins, nivel: String(niv) } });
+          var r = await N.sb.functions.invoke('rapid-endpoint', { body: { mensagens: MSGS.slice(-12).map(function (m, i, a) { return i === a.length - 1 ? { papel: m.papel, texto: (GUIA_SITE + ctxAluno(ins, niv) + m.texto).slice(0, 2400) } : m; }), instrumento: instDe(t.toLowerCase()) || ins, nivel: String(niv) } });
           if (r.data && r.data.texto) resp = { papel: 'ia', texto: r.data.texto };
           else if (r.error && r.error.context && r.error.context.status === 429) resp = { papel: 'ia', texto: 'Já usaste as perguntas de hoje. Volta amanhã, e entretanto vê as lições e o mapa das notas.', link: '#learn', label: 'Ver lições' };
           if (!resp && r.error) { var st = r.error.context && r.error.context.status; var corpo = ''; try { corpo = await r.error.context.text(); } catch (e2) {} motivo = 'erro ' + (st || '?') + ' ' + String(corpo || r.error.message || '').slice(0, 160); }
@@ -105,7 +106,7 @@
         if (!movel() || !st.classList.contains('ia-foco')) { ch.style.maxHeight = ''; return; }
         var vv = window.visualViewport, h = vv ? vv.height : window.innerHeight, nav = document.getElementById('nav');
         var topo = ch.getBoundingClientRect().top, nv = nav && nav.getBoundingClientRect().top < h ? nav.offsetHeight : 0, base = nv + f.offsetHeight + 24;
-        ch.style.maxHeight = Math.max(120, h - topo - base) + 'px'; ch.scrollTop = ch.scrollHeight;
+        ch.style.maxHeight = Math.max(120, h - topo - base) + 'px'; desenha();
       }
       inp.addEventListener('focus', function () { if (!movel()) return; st.classList.add('ia-foco'); setTimeout(ajusta, 80); setTimeout(ajusta, 350); });
       inp.addEventListener('blur', function () { setTimeout(function () { if (document.activeElement !== inp) { st.classList.remove('ia-foco'); ajusta(); } }, 200); });
