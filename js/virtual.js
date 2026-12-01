@@ -36,49 +36,50 @@
       '<h4 style="margin:12px 0 4px">Acordes para experimentar</h4>' + B.acordes(ACORDES, 'Carrega num acorde para o ouvir, nota a nota.'));
   }
 
-  /* ---------- violino: 4 cordas, sem trastes ---------- */
-  var VC = [['Mi', 76, 28], ['Lá', 69, 62], ['Ré', 62, 96], ['Sol', 55, 130]];
-  var VDEDO = { 0: 'ar', 1: '1♭', 2: '1', 3: '2♭', 4: '2', 5: '3', 6: '3♯', 7: '4', 8: '', 9: '', 10: '', 11: '', 12: '' };
-  var VNAT = { 0: 1, 2: 1, 4: 1, 5: 1, 7: 1 };
+  /* ---------- violino: foto real, toca na corda ---------- */
+  var VS = [['Sol', 55, 484, -0.0278], ['Ré', 62, 512, -0.0086], ['Lá', 69, 540, 0.0111], ['Mi', 76, 566, 0.0296]];
+  var VY0 = 475, VL = 1650, VMAX = 19, VDED = { 2: '1', 4: '2', 5: '3', 7: '4' };
+  function vx(j, y) { return VS[j][2] + VS[j][3] * (y - 480); }
+  function vy(n) { return VY0 + VL * (1 - Math.pow(2, -n / 12)); }
   function violino() {
-    var X0 = 48, W = 34, n = 13, w = X0 + n * W + 10, h = 168, i, j, g = '';
-    g += '<rect x="' + (X0 - 2) + '" y="6" width="' + (n * W + 6) + '" height="150" rx="10" class="vb"/>';
-    g += '<line x1="' + X0 + '" y1="6" x2="' + X0 + '" y2="156" class="vnut"/>';
-    for (j = 0; j < 4; j++) {
-      g += '<line x1="' + (X0 - 2) + '" y1="' + VC[j][2] + '" x2="' + (X0 + n * W + 2) + '" y2="' + VC[j][2] + '" class="vst" style="stroke-width:' + (1 + j * 0.55) + '"/>';
-      g += '<text x="14" y="' + (VC[j][2] + 4) + '" class="vcn">' + VC[j][0] + '</text>';
-    }
-    for (i = 0; i < n; i++) g += '<text x="' + (X0 + i * W + W / 2 + (i ? 0 : -2)) + '" y="' + (h - 2) + '" text-anchor="middle" class="vdd">' + VDEDO[i] + '</text>';
-    for (j = 0; j < 4; j++) for (i = 0; i < n; i++) {
-      var m = VC[j][1] + i, cx = X0 + i * W + W / 2 - (i ? 0 : 10);
-      g += '<g class="vv' + (VNAT[i] ? ' nat' : '') + '" data-vm="' + m + '" data-vs="' + j + '" tabindex="0" role="button" aria-label="' + esc(nm(m)) + '"><circle cx="' + cx + '" cy="' + VC[j][2] + '" r="14"/><text x="' + cx + '" y="' + (VC[j][2] + 3.5) + '" text-anchor="middle">' + nm(m) + '</text></g>';
-    }
-    var svg = '<svg class="vsv" viewBox="0 0 ' + w + ' ' + h + '" style="width:' + w + 'px;max-width:none;display:block" role="group" aria-label="Braço do violino">' + g + '</svg>';
-    return cartao('Violino virtual', 'As 4 cordas do violino (Mi, Lá, Ré, Sol). O violino não tem trastes: cada dedo vai a um sítio certo da corda. Toca num ponto para ouvir. Os pontos dourados são as notas da 1.ª posição, e o número por baixo é o dedo.',
-      '<button type="button" class="btn gold sm" data-vesc="62,64,66,67,69,71,73,74">▶ Ouvir a escala de Ré maior</button><div class="vi-wrap">' + svg + '</div>',
-      'Desliza para os lados para ver as notas mais agudas. Sons do violino: FluidR3_GM (CC BY 3.0).');
+    var g = '<image href="img/violino-braco.jpg" x="340" y="400" width="400" height="1360"/>', j, n;
+    [0, 2, 4, 5, 7].forEach(function (k) {
+      var y = vy(k);
+      g += '<text x="352" y="' + (y + 5) + '" class="vdd">' + (k ? 'dedo ' + VDED[k] : 'ar') + '</text>';
+      for (j = 0; j < 4; j++) g += '<g class="vv" data-vm="' + (VS[j][1] + k) + '" data-vs="' + j + '"><circle cx="' + vx(j, y).toFixed(1) + '" cy="' + y.toFixed(1) + '" r="11"/><text x="' + vx(j, y).toFixed(1) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="middle">' + nm(VS[j][1] + k) + '</text></g>';
+    });
+    g += '<circle id="vtap" r="16" class="vtap" cx="-50" cy="-50"/>';
+    for (j = 0; j < 4; j++) g += '<text x="' + (vx(j, 462) - 9).toFixed(1) + '" y="458" class="vcn">' + VS[j][0] + '</text>';
+    g += '<rect x="340" y="400" width="400" height="1300" fill="transparent" class="vhit"/>';
+    var svg = '<svg class="vsv" viewBox="340 400 400 1300" role="group" aria-label="Violino: toca nas cordas">' + g + '</svg>';
+    return cartao('Violino virtual', 'O violino a sério, visto de frente. Toca numa corda: perto do topo sai a nota solta e, quanto mais abaixo tocares, mais aguda é a nota. Os círculos mostram as notas da 1.ª posição e o dedo que as toca.',
+      '<button type="button" class="btn gold sm" data-vesc="62,64,66,67,69,71,73,74">▶ Ouvir a escala de Ré maior</button><div class="vsv-box">' + svg + '</div><div class="vsx-nota vv-nota" aria-live="polite"><b>—</b><span>Toca numa corda.</span></div>',
+      'Sons do violino: FluidR3_GM (CC BY 3.0).');
+  }
+  function violinoToca(svg, e) {
+    var r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal;
+    var X = vb.x + (e.clientX - r.left) * vb.width / r.width, Y = vb.y + (e.clientY - r.top) * vb.height / r.height;
+    var j, best = 0, bd = 1e9;
+    for (j = 0; j < 4; j++) { var d = Math.abs(vx(j, Y) - X); if (d < bd) { bd = d; best = j; } }
+    var n = 0, nd = 1e9, k; for (k = 0; k <= VMAX; k++) { var dd = Math.abs(vy(k) - Y); if (dd < nd) { nd = dd; n = k; } }
+    if (Y < VY0 - 12) n = 0;
+    var m = VS[best][1] + n, t = svg.querySelector('#vtap');
+    t.setAttribute('cx', vx(best, vy(n)).toFixed(1)); t.setAttribute('cy', vy(n).toFixed(1)); t.classList.add('on'); setTimeout(function () { t.classList.remove('on'); }, 600);
+    var o = svg.closest('.vi').querySelector('.vv-nota'); if (o) o.innerHTML = '<b>' + nm(m) + '</b><span>Corda ' + VS[best][0] + (n ? ', ' + n + ' meio-tom' + (n > 1 ? 's' : '') + ' acima da corda solta' : ' solta') + '.</span>';
+    toca('violino', m, 2.6);
   }
 
-  /* ---------- saxofone: dedilhados com sopro ---------- */
-  var SXK = [[0, 74, 62, 'oitava', 1], [1, 78, 112, '1', 0], [2, 78, 158, '2', 0], [3, 78, 204, '3', 0], [4, 214, 246, '1', 0], [5, 214, 292, '2', 0], [6, 214, 338, '3', 0]];
+  /* ---------- saxofone: foto real, toca nas chaves ---------- */
+  var SXK = [[0, 378, 214, 'oitava'], [1, 362, 372, '1'], [2, 358, 430, '2'], [3, 366, 483, '3'], [4, 356, 523, '1'], [5, 352, 586, '2'], [6, 354, 662, '3']];
   function saxofone() {
-    var g = '<defs><linearGradient id="vsxg" x1="0" x2="1"><stop offset="0" stop-color="#7a4d0e"/><stop offset=".45" stop-color="#f3d27f"/><stop offset="1" stop-color="#7a4d0e"/></linearGradient></defs>';
-    g += '<path d="M118 22 C112 6 128 -2 150 6 L184 14 C206 20 206 44 196 50 L186 40 C180 34 168 30 150 28 L134 28 Z" fill="url(#vsxg)" stroke="#5b3a08" stroke-width="2"/>';
-    g += '<rect x="112" y="44" width="68" height="290" rx="24" fill="url(#vsxg)" stroke="#5b3a08" stroke-width="2.5"/>';
-    g += '<path d="M112 320 L180 320 C186 380 160 420 112 420 C70 420 52 392 66 366 L90 376 C88 390 100 398 112 394 C120 392 120 350 112 320 Z" fill="url(#vsxg)" stroke="#5b3a08" stroke-width="2.5"/>';
-    g += '<ellipse cx="130" cy="402" rx="40" ry="8" fill="#3a2406" opacity=".45"/>';
+    var g = '<image href="img/saxofone.jpg" x="0" y="0" width="740" height="740"/>';
     SXK.forEach(function (k) {
-      var ov = k[0] === 0;
-      g += '<g class="vk" data-vi="' + k[0] + '" tabindex="0" role="button" aria-pressed="false" aria-label="' + (ov ? 'Chave da oitava' : 'Dedo ' + k[3]) + '">' +
-        (ov ? '<rect x="' + (k[1] - 34) + '" y="' + (k[2] - 15) + '" width="68" height="30" rx="15"/><text x="' + k[1] + '" y="' + (k[2] + 5) + '" text-anchor="middle">oitava</text>'
-          : '<circle cx="' + k[1] + '" cy="' + k[2] + '" r="19"/><text x="' + k[1] + '" y="' + (k[2] + 5) + '" text-anchor="middle">' + k[3] + '</text>') + '</g>';
+      g += '<g class="vk" data-vi="' + k[0] + '" tabindex="0" role="button" aria-pressed="false" aria-label="' + (k[0] === 0 ? 'Chave da oitava' : (k[0] < 4 ? 'Mão esquerda, dedo ' : 'Mão direita, dedo ') + k[3]) + '"><circle cx="' + k[1] + '" cy="' + k[2] + '" r="' + (k[0] === 0 ? 17 : 24) + '"/><text x="' + k[1] + '" y="' + (k[2] + 5) + '" text-anchor="middle">' + (k[0] === 0 ? 'O' : k[3]) + '</text></g>';
     });
-    g += '<text x="30" y="150" class="vsl" text-anchor="middle">mão</text><text x="30" y="164" class="vsl" text-anchor="middle">esquerda</text>';
-    g += '<text x="262" y="284" class="vsl" text-anchor="middle">mão</text><text x="262" y="298" class="vsl" text-anchor="middle">direita</text>';
-    var svg = '<svg class="vsx" viewBox="0 0 300 430" role="group" aria-label="Saxofone virtual">' + g + '</svg>';
+    g += '<text x="252" y="400" class="vsl">mão</text><text x="252" y="414" class="vsl">esquerda</text><text x="252" y="560" class="vsl">mão</text><text x="252" y="574" class="vsl">direita</text><text x="398" y="212" class="vsl">oitava (polegar)</text>';
+    var svg = '<svg class="vsx" viewBox="240 170 200 540" role="group" aria-label="Saxofone virtual">' + g + '</svg>';
     var voz = saxVoz();
-    var chips = '';
-    return cartao('Saxofone virtual', 'Carrega nos dedos e na chave da oitava para os "tapar", como num saxofone a sério. Depois carrega em Soprar (ou nos dedos) para ouvir a nota que sai.',
+    return cartao('Saxofone virtual', 'Carrega nas chaves do saxofone para as "tapar", como se pusesses os dedos. Os números 1, 2 e 3 de cima são a mão esquerda, os de baixo a direita, e o "O" é a chave da oitava. Depois carrega em Soprar para ouvir.',
       '<div class="seg sm vsx-tipo" role="group" aria-label="Tipo de saxofone"><button type="button" data-vsv="alto" aria-pressed="' + (voz === 'alto') + '">Alto</button><button type="button" data-vsv="tenor" aria-pressed="' + (voz === 'tenor') + '">Tenor</button></div>' +
       '<div class="vsx-box">' + svg + '</div>' +
       '<div class="vsx-nota" aria-live="polite"><b>—</b><span>Tapa os dedos e sopra.</span></div>' +
@@ -132,13 +133,12 @@
   });
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Enter' && e.key !== ' ') return;
-    var v = e.target.closest && e.target.closest('.vsv .vv'); if (v) { e.preventDefault(); acende(v, 420); toca('violino', +v.getAttribute('data-vm'), 2.6); return; }
     var k = e.target.closest && e.target.closest('.vsx .vk'); if (k) { e.preventDefault(); var c = saxCard(k); k.classList.toggle('on'); saxMostra(c, null, true); }
   });
   document.addEventListener('click', function (e) {
     var t = e.target; if (!t.closest) return;
-    var v = t.closest('.vsv .vv');
-    if (v) { acende(v, 420); toca('violino', +v.getAttribute('data-vm'), 2.6); return; }
+    var vh = t.closest('.vsv');
+    if (vh) { violinoToca(vh, e); return; }
     var kp = t.closest('.vi-wrap .tcl .k');
     if (kp) { acende(kp, 380); try { window.Som.tocar('piano', +kp.getAttribute('data-n'), 2.6); } catch (x) {} return; }
     var go = t.closest('[data-vgo]');

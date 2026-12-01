@@ -743,3 +743,18 @@ body.ouvindo main{padding-bottom:210px}
 .vsx-extra{text-align:center;margin-top:6px}
 .vsx-lista{margin-top:10px}.vsx-lista summary{cursor:pointer;font-weight:600;padding:6px 0}
 .vsx-tipo{max-width:240px;margin:0 auto 8px}
+
+/* v132 instrumentos sobre fotografia */
+.vsv-box{max-width:300px;margin:0 auto;border-radius:12px;overflow:hidden}
+.vsv{width:100%;height:auto;display:block;touch-action:pan-y;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vsv .vv circle{fill:rgba(26,16,6,.55);stroke:#F3D27F;stroke-width:1.6;stroke-opacity:.9}
+.vsv .vv text{fill:#fff;font:700 9px Inter,system-ui,sans-serif;pointer-events:none}
+.vsv .vdd{fill:#F6D79B;font:700 11px Inter,system-ui,sans-serif}
+.vsv .vcn{fill:#fff;font:700 13px Inter,system-ui,sans-serif;paint-order:stroke;stroke:#000;stroke-width:3}
+.vsv .vtap{fill:rgba(243,210,127,.55);stroke:#fff;stroke-width:2;opacity:0;pointer-events:none;transition:opacity .15s}
+.vsv .vtap.on{opacity:1}
+.vsx-box{max-width:260px}
+.vsx .vk circle{fill:rgba(255,255,255,.22);stroke:#F3D27F;stroke-width:3}
+.vsx .vk text{fill:#fff;font:700 18px Inter,system-ui,sans-serif;paint-order:stroke;stroke:#000;stroke-width:3;pointer-events:none}
+.vsx .vk.on circle{fill:rgba(210,40,20,.78);stroke:#fff}
+.vsx .vsl{fill:#fff;font:600 10px Inter,system-ui,sans-serif;paint-order:stroke;stroke:#000;stroke-width:2.5}
