@@ -25,15 +25,35 @@
       '<div class="vi-wrap" data-vc="60">' + s + '</div>', 'As teclas pretas têm dois nomes: o sustenido (♯) é a nota da esquerda mais um meio-tom.');
   }
 
-  /* ---------- viola: braço completo + acordes ---------- */
+  /* ---------- viola: foto real, toca na corda e no traste ---------- */
   var ACORDES = [['Mi menor', [0, 2, 2, 0, 0, 0], [0, 2, 3, 0, 0, 0]], ['Lá menor', [-1, 0, 2, 2, 1, 0], [0, 0, 2, 3, 1, 0]], ['Dó', [-1, 3, 2, 0, 1, 0], [0, 3, 2, 0, 1, 0]],
     ['Sol', [3, 2, 0, 0, 0, 3], [2, 1, 0, 0, 0, 3]], ['Ré', [-1, -1, 0, 2, 3, 2], [0, 0, 0, 1, 3, 2]], ['Mi', [0, 2, 2, 1, 0, 0], [0, 2, 3, 1, 0, 0]]];
+  var GS = [['Mi', 40, 477, -0.0167], ['Lá', 45, 510, -0.011], ['Ré', 50, 544, -0.0078], ['Sol', 55, 576, -0.0022], ['Si', 59, 609, 0.001], ['Mi', 64, 642, 0.0044]];
+  var GF = [108, 241, 360, 473, 580, 680, 776, 866, 952, 1032, 1107, 1180, 1248];
+  function gx(j, y) { return GS[j][2] + GS[j][3] * (y - 200); }
   function viola() {
     var B = window.NDO_BRACO; if (!B) return '';
-    var s = B.html({ de: 0, ate: 12, nomes: true, leg: '' });
-    return cartao('Viola virtual', 'O braço da viola até ao 12.º traste. Cada ponto é uma nota: toca para ouvir. As cordas estão numeradas à esquerda (1.ª = a mais fina). Desliza para os lados para ver mais trastes.',
-      '<button type="button" class="btn gold sm" data-vstrum="1">▶ Tocar as 6 cordas ao ar</button><div class="vi-wrap vi-b">' + s + '</div>' +
-      '<h4 style="margin:12px 0 4px">Acordes para experimentar</h4>' + B.acordes(ACORDES, 'Carrega num acorde para o ouvir, nota a nota.'));
+    var g = '<image href="img/viola-braco.jpg" x="380" y="0" width="360" height="1300"/>', j, n;
+    [1, 2, 3, 4, 5, 7, 9, 12].forEach(function (k) { g += '<text x="388" y="' + (((GF[k - 1] + GF[k]) / 2) + 5).toFixed(0) + '" class="vdd">traste ' + k + '</text>'; });
+    for (n = 1; n <= 3; n++) { var yc = (GF[n - 1] + GF[n]) / 2; for (j = 0; j < 6; j++) g += '<g class="vv"><circle cx="' + gx(j, yc).toFixed(1) + '" cy="' + yc.toFixed(1) + '" r="10"/><text x="' + gx(j, yc).toFixed(1) + '" y="' + (yc + 3.5).toFixed(1) + '" text-anchor="middle">' + nm(GS[j][1] + n) + '</text></g>'; }
+    g += '<circle id="vtap" r="15" class="vtap" cx="-50" cy="-50"/>';
+    for (j = 0; j < 6; j++) g += '<text x="' + (gx(j, 60) - 8).toFixed(1) + '" y="70" class="vcn">' + GS[j][0] + '</text>';
+    g += '<rect x="380" y="0" width="360" height="1290" fill="transparent"/>';
+    var svg = '<svg class="vsv vgt" viewBox="380 0 360 1290" role="group" aria-label="Viola: toca nas cordas">' + g + '</svg>';
+    return cartao('Viola virtual', 'A viola clássica vista de frente, com os trastes verdadeiros. Toca numa corda: no topo (junto aos nomes) sai a corda solta; quanto mais abaixo tocares, mais trastes subes e mais aguda é a nota. A corda da esquerda é a mais grave.',
+      '<button type="button" class="btn gold sm" data-vstrum="1">▶ Tocar as 6 cordas ao ar</button><div class="vsv-box">' + svg + '</div><div class="vsx-nota vv-nota" aria-live="polite"><b>—</b><span>Toca numa corda.</span></div>' +
+      '<h4 style="margin:12px 0 4px">Acordes para experimentar</h4>' + B.acordes(ACORDES, 'Carrega num acorde para o ouvir, nota a nota.'), 'Sons da viola: FluidR3_GM (CC BY 3.0).');
+  }
+  function violaToca(svg, e) {
+    var r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal;
+    var X = vb.x + (e.clientX - r.left) * vb.width / r.width, Y = vb.y + (e.clientY - r.top) * vb.height / r.height;
+    var j, best = 0, bd = 1e9; for (j = 0; j < 6; j++) { var d = Math.abs(gx(j, Y) - X); if (d < bd) { bd = d; best = j; } }
+    var n = 0; if (Y >= GF[0] - 125 + 10) { n = 12; for (var k = 1; k <= 12; k++) if (Y < GF[k]) { n = k; break; } } 
+    if (Y < 115) n = 0;
+    var yy = n ? (GF[n - 1] + GF[n]) / 2 : 70, m = GS[best][1] + n, t = svg.querySelector('#vtap');
+    t.setAttribute('cx', gx(best, yy).toFixed(1)); t.setAttribute('cy', yy.toFixed(1)); t.classList.add('on'); setTimeout(function () { t.classList.remove('on'); }, 600);
+    var o = svg.closest('.vi').querySelector('.vv-nota'); if (o) o.innerHTML = '<b>' + nm(m) + '</b><span>Corda ' + (6 - best) + ' (' + GS[best][0] + ')' + (n ? ', traste ' + n : ' solta') + '.</span>';
+    toca('viola', m, 2.8);
   }
 
   /* ---------- violino: foto real, toca na corda ---------- */
@@ -138,6 +158,8 @@
   });
   document.addEventListener('click', function (e) {
     var t = e.target; if (!t.closest) return;
+    var vg = t.closest('.vgt');
+    if (vg) { violaToca(vg, e); return; }
     var vh = t.closest('.vsv');
     if (vh) { violinoToca(vh, e); return; }
     var kp = t.closest('.vi-wrap .tcl .k');
