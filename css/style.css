@@ -760,3 +760,9 @@ body.ouvindo main{padding-bottom:210px}
 .vsx .vsl{fill:#fff;font:600 10px Inter,system-ui,sans-serif;paint-order:stroke;stroke:#000;stroke-width:2.5}
 
 .vsv .vdd{fill:#2A1608;font:800 15px Inter,system-ui,sans-serif}
+
+/* v135 PC: o piano virtual não alarga a página; só as teclas deslizam */
+.vi{min-width:0;max-width:100%;box-sizing:border-box}
+.vi-wrap{max-width:100%;min-width:0}
+#view .grid>*,#view .cards>*,#view [class*="grid"]>*{min-width:0}
+.vi{grid-column:1/-1}
