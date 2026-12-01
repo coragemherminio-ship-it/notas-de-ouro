@@ -4,13 +4,13 @@
   var cache = null, PART = null;
   function partes() {
     if (PART) return Promise.resolve(PART);
-    return fetch('data/partituras-autor.json?v=135').then(function (r) { return r.json(); }).then(function (j) { PART = j; return j; }).catch(function () { return {}; });
+    return fetch('data/partituras-autor.json?v=136').then(function (r) { return r.json(); }).then(function (j) { PART = j; return j; }).catch(function () { return {}; });
   }
   function carrega() {
     if (cache) return Promise.resolve(cache);
-    return fetch('data/musicas-autor.json?v=135').then(function (r) { return r.json(); }).then(function (j) { cache = j; return j; }).catch(function () { return []; });
+    return fetch('data/musicas-autor.json?v=136').then(function (r) { return r.json(); }).then(function (j) { cache = j; return j; }).catch(function () { return []; });
   }
-  var VN = [['violino', 'Violino'], ['sax-alto', 'Sax alto'], ['sax-tenor', 'Sax tenor']];
+  var VN = [['violino', 'Violino'], ['sax-alto', 'Sax alto'], ['sax-tenor', 'Sax tenor'], ['piano', 'Piano'], ['viola', 'Viola']];
   function logado() { var N = window.Nuvem; return !!(N && N.dentro && N.dentro()); }
   function pdfs(id) {
     if (!logado()) return '<div class="tip" style="margin:6px 0">Para descarregar as partituras e a música, <a href="#entrar" data-volta>entra ou cria conta grátis</a>.</div>';
