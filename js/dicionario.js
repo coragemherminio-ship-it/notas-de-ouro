@@ -21,7 +21,7 @@
     ['Bequadro (♮)', 'Símbolo que cancela um sustenido ou um bemol e põe a nota normal outra vez.'],
     ['Cabeça da nota', 'A parte redonda da nota. Se é vazia ou cheia, diz quanto tempo ela dura.'],
     ['Cadência', 'Duas ou três notas ou acordes que fazem a música "descansar" ou terminar, como o ponto final numa frase.'],
-    ['Clave', 'O desenho no início da pauta que diz como ler as notas, ou seja, que nome tem cada linha e espaço. As mais usadas são a clave de Sol (para sons agudos, violino e saxofone) e a clave de Fá (para sons graves).'],
+    ['Clave', 'O desenho no início da pauta que diz como ler as notas, ou seja, que nome tem cada linha e espaço. As mais usadas são a clave de Sol (para sons agudos: violino, saxofone, mão direita do piano e viola) e a clave de Fá (para sons graves).'],
     ['Clave de Fá', 'Clave dos sons graves: tem dois pontinhos à volta da 4.ª linha (a nota Fá). É a do violoncelo, fagote e mão esquerda do piano.'],
     ['Clave de Dó', 'Clave que marca a linha onde está o Dó central. A de alto (3.ª linha) é a da viola.'],
     ['Clave de Sol', 'Clave com um desenho em espiral que se enrola na segunda linha, dizendo "esta linha é a nota Sol". É a do violino e do saxofone.'],

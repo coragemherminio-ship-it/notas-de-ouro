@@ -16,7 +16,7 @@
 
   async function pgLista() {
     await N.espera;
-    var topo = '<div class="stack"><a class="back" href="#learn">‹ Aprender</a><div><span class="kicker">Comunidade</span><h1>Professores</h1><p class="muted">Professores de violino e saxofone que querem ajudar quem está a aprender.</p></div>';
+    var topo = '<div class="stack"><a class="back" href="#learn">‹ Aprender</a><div><span class="kicker">Comunidade</span><h1>Professores</h1><p class="muted">Professores de piano, viola, violino e saxofone que querem ajudar quem está a aprender.</p></div>';
     if (!N.sb) { view.innerHTML = topo + '<div class="note-err">Serviço indisponível agora.</div></div>'; return; }
     if (!N.dentro()) { view.innerHTML = topo + precisa('Para ver os professores') + '<a class="btn full" href="#ser-professor">Quero ser professor</a></div>'; return; }
     view.innerHTML = topo + '<p class="muted">A carregar…</p></div>';

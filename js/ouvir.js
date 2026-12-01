@@ -215,7 +215,7 @@
     min: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
     x: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>'
   };
-  function temFab() { return !document.body.classList.contains('com-capa') && !!view && !!view.firstElementChild; }
+  function temFab() { return !document.body.classList.contains('com-capa') && !/^#assistente/.test(location.hash) && !!view && !!view.firstElementChild; }
   function nav() { var n = document.getElementById('nav'); return n ? n.offsetHeight : 70; }
   function medida() { document.documentElement.style.setProperty('--ouvir-b', (nav() + 10) + 'px'); }
 

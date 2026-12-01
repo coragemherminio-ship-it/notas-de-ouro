@@ -19,7 +19,9 @@
   var NOME = { C: 'Dó', D: 'Ré', E: 'Mi', F: 'Fá', G: 'Sol', A: 'Lá', B: 'Si' };
   function nomes(texto) {
     if (!window.ABCJS || /\nw:/.test(texto)) return texto;
-    var L = texto.split('\n'), out = [], head = [], noK = true, v1 = true;
+    var L0 = texto.split('\n'), L = [];
+    L0.forEach(function (ln) { if (L.length && /\\\s*$/.test(L[L.length - 1])) L[L.length - 1] = L[L.length - 1].replace(/\\\s*$/, ' ') + ln; else L.push(ln); });
+    var out = [], head = [], noK = true, v1 = true;
     L.forEach(function (ln) {
       out.push(ln);
       if (noK) { head.push(ln); if (/^K:/.test(ln)) noK = false; return; }

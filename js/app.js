@@ -297,7 +297,7 @@
       Promise.resolve(NN.espera).then(function () {
         if (NN.dentro()) return pgLicao(id);
         try { localStorage.setItem('volta', JSON.stringify({ h: location.hash, t: Date.now() })); } catch (x) {}
-        view.innerHTML = '<div class="stack"><a class="back" href="#learn">‹ Voltar às lições</a><div><span class="kicker">Lição ' + (r.i + 1) + '</span><h1 style="margin-top:6px">' + r.l.titulo + '</h1></div><div class="card"><h3>Cria a tua conta gratuita</h3><p class="muted">A primeira lição de cada curso é livre. Para continuares a aprender, cria o teu perfil (é grátis) e aceita os Termos. Assim guardas o progresso e usas o fórum, o estúdio e as salas.</p><a class="btn full" href="#entrar">Entrar ou criar conta</a><a class="small" href="#legal/termos" style="text-align:center">Termos</a> · <a class="small" href="#legal/privacidade">Privacidade</a></div></div>';
+        view.innerHTML = '<div class="stack"><a class="back" href="#learn">‹ Voltar às lições</a><div><span class="kicker">Lição ' + (r.i + 1) + '</span><h1 style="margin-top:6px">' + r.l.titulo + '</h1></div><div class="card"><h3>Cria a tua conta gratuita</h3><p class="muted">A primeira lição de cada curso é livre. Para continuares a aprender, cria o teu perfil (é grátis) e aceita os Termos. Assim guardas o progresso e usas o fórum, o estúdio e as salas.</p><a class="btn full" href="#entrar">Entrar ou criar conta</a><p class="small" style="text-align:center;margin:0"><a href="#legal/termos">Termos</a> · <a href="#legal/privacidade">Privacidade</a></p></div></div>';
       });
       return;
     }
@@ -496,7 +496,7 @@
   // ---------- sobre ----------
   function pgSobre() {
     view.innerHTML = '<div class="stack"><a class="back" href="#home">‹ Início</a><div><span class="kicker">Sobre</span><h1>Saxovyon</h1></div>' +
-      '<p class="par">Um site gratuito para aprender violino e saxofone, do zero.</p>' +
+      '<p class="par">Um site gratuito para aprender piano, viola, violino e saxofone, do zero.</p>' +
       '<div class="card"><h3>Créditos</h3><p class="small" style="margin:0"><b>Sons:</b> amostras FluidR3_GM de Frank Wen, licença Creative Commons Atribuição 3.0 (CC BY 3.0), em formato mp3 do projeto midi-js-soundfonts.</p><p class="small" style="margin:0"><b>Partituras:</b> abcjs, licença MIT.</p><p class="small" style="margin:0"><b>Músicas:</b> melodias tradicionais e de domínio público.</p></div>' +
       '<p class="muted small">Um site não substitui um professor. Para chegar ao nível profissional, as aulas presenciais e muitas horas de prática são essenciais.</p></div>';
   }
