@@ -88,7 +88,7 @@
     abrir(b.getAttribute('data-yt'), b.getAttribute('data-yt-t'));
   });
   function cartao(lid, pesq, curso) {
-    var pre = String(lid).slice(0, 3), L = VID[lid] || PADRAO[PADRAO[pre] ? pre : (curso === 'violino' ? 'vio' : curso === 'saxofone' ? 'sax' : curso === 'teoria' ? 'teo' : 'par')] || [], h = '<div class="card"><h3>Ver em vídeo</h3>';
+    var pre = String(lid).slice(0, 3), L = VID[lid] || (window.NDO_VID_EXTRA && window.NDO_VID_EXTRA[lid]) || PADRAO[PADRAO[pre] ? pre : (curso === 'violino' ? 'vio' : curso === 'saxofone' ? 'sax' : curso === 'teoria' ? 'teo' : 'par')] || [], h = '<div class="card"><h3>Ver em vídeo</h3>';
     if (L.length) {
       h += '<p class="muted small" style="margin:0 0 8px">Abre numa janela dentro do Saxovyon e continua a tocar enquanto navegas.</p><div class="stack">' +
         L.map(function (v) { return '<button type="button" class="btn ghost full" data-yt="' + v[0] + '" data-yt-t="' + esc(v[1]) + '">▶ ' + esc(v[1]) + '</button>'; }).join('') + '</div>';
