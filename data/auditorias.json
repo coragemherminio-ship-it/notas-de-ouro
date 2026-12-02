@@ -1,6 +1,23 @@
 [
  {
   "d": "2026-12-02",
+  "t": "Carregamento do site mais rápido e fiável",
+  "v": "v178",
+  "ok": [
+   "Ficheiros da mesma versão ficam no telemóvel e não voltam a ser descarregados (testado: 3.ª carga com 0 de 90 pedidos à rede; funciona sem internet)",
+   "Deixou de descarregar 3,8 MB em segundo plano a cada versão nova",
+   "Rede lenta: passados 4 s usa a cópia guardada",
+   "Se um ficheiro falhar, o site recarrega uma vez sozinho",
+   "Enquanto carrega mostra 'A carregar…' em vez de 'Erro 404'",
+   "Texto do 404 sem 'sítio'"
+  ],
+  "pend": [
+   "Confirmar no telemóvel com rede móvel fraca",
+   "Outras ocorrências de 'sítio' nas lições têm o sentido de lugar (não são o site)"
+  ]
+ },
+ {
+  "d": "2026-12-02",
   "t": "Afinador mais compacto",
   "v": "v177",
   "ok": [

@@ -569,7 +569,8 @@
 
   // ---------- rotas ----------
   function pgNaoExiste() {
-    view.innerHTML = '<div class="stack" style="text-align:center;padding-top:30px"><span class="kicker">Erro 404</span><h1>Página não encontrada</h1><p class="muted">O endereço que abriste não existe ou mudou de sítio.</p><a class="btn full" href="#home">Ir para o início</a><a class="btn ghost full" href="#learn">Ver as lições</a></div>';
+    if (document.readyState !== 'complete') { view.innerHTML = '<div class="stack" style="text-align:center;padding-top:60px"><p class="muted">A carregar…</p></div>'; window.addEventListener('load', function () { setTimeout(route, 50); }, { once: true }); return; }
+    view.innerHTML = '<div class="stack" style="text-align:center;padding-top:30px"><span class="kicker">Erro 404</span><h1>Página não encontrada</h1><p class="muted">O endereço que abriste não existe ou já não está neste site.</p><a class="btn full" href="#home">Ir para o início</a><a class="btn ghost full" href="#learn">Ver as lições</a></div>';
   }
   function route() {
     pararMic(); pararMetro();
