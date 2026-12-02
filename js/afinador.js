@@ -74,14 +74,16 @@
     if (!T.an) return;
     T.an.getFloatTimeDomainData(T.buf);
     var I = INSTS[C.inst], now = Date.now();
-    var r = P.yin(T.buf, T.ctx.sampleRate, { fmin: I.fmin, fmax: I.fmax, minRms: 0.0003, threshold: 0.2, fallback: 0.65 });
+    var r = P.yin(T.buf, T.ctx.sampleRate, { fmin: I.fmin, fmax: I.fmax, minRms: 0.0015, threshold: 0.15, fallback: 0.65 });
     var rms = 0, k; for (k = 0; k < T.buf.length; k += 4) rms += T.buf[k] * T.buf[k]; rms = Math.sqrt(rms / (T.buf.length / 4));
     var nv = $('#tnivel'); if (nv) nv.style.width = Math.min(100, rms * 2500) + '%';
-    if (rms > 0.0003) T.semSom = 0; else T.semSom = (T.semSom || 0) + 1;
+    if (rms > 0.0015) T.semSom = 0; else T.semSom = (T.semSom || 0) + 1;
     if (T.semSom > 100 && $('#tstatus') && T.cents === null) estado(tr('Não ouço som. Aproxima o instrumento do microfone.'), 'idle');
-    if (r && r.prob > 0.35) { T.hist.push(r.freq); if (T.hist.length > 3) T.hist.shift(); T.last = now; }
-    else if (now - T.last > 450) T.hist = [];
-    var f = T.hist.length >= 1 ? mediana(T.hist) : null;
+    if (r && r.prob > 0.5) { T.hist.push(r.freq); if (T.hist.length > 7) T.hist.shift(); T.last = now; }
+    else if (now - T.last > 700) { T.hist = []; T.fs = null; }
+    var f = T.hist.length >= 3 ? mediana(T.hist) : null;
+    // suaviza a frequência para o ponteiro não tremer
+    if (f !== null) { if (T.fs && Math.abs(1200 * Math.log2(f / T.fs)) < 80) T.fs = Math.exp(Math.log(T.fs) + 0.25 * (Math.log(f) - Math.log(T.fs))); else T.fs = f; f = T.fs; } else T.fs = null;
     leitura(f);
     T.trace.push(f === null ? null : T.cents); if (T.trace.length > 220) T.trace.shift();
   }
@@ -90,13 +92,14 @@
   function alvoMidi(f) {
     var m = midiDe(f);
     if (CS[C.inst] && C.lock >= 0) return CS[C.inst][C.lock].m;
-    return Math.round(m);
+    if (T.nota != null && Math.abs(m - T.nota) < 0.7) return T.nota; // não muda de nota por oscilações pequenas
+    T.nota = Math.round(m); return T.nota;
   }
   function leitura(f) {
     var big = $('#tn'), sub = $('#ts'), hzv = $('#thz'), alt = $('#talvo'), box = $('#tcents');
     if (!big) return;
     if (f === null) {
-      T.cents = null; big.textContent = '–'; big.className = 'tn off'; sub.textContent = ''; hzv.textContent = ''; box.textContent = '—'; alt.textContent = '';
+      T.cents = null; T.nota = null; big.textContent = '–'; big.className = 'tn off'; sub.textContent = ''; hzv.textContent = ''; box.textContent = '—'; alt.textContent = '';
       $$('.cordas button').forEach(function (b) { b.classList.remove('hit'); });
       if (!(T.semSom > 100)) estado(tr('A ouvir… toca uma nota.'), 'idle'); return;
     }
@@ -139,7 +142,7 @@
   function anima() {
     if (!T.on) return;
     var alvo = T.cents === null ? 0 : T.alvo;
-    T.agulha += (alvo - T.agulha) * 0.5;
+    T.agulha += (alvo - T.agulha) * 0.18;
     var g = $('#agulha');
     if (g) { g.style.transform = 'rotate(' + (T.agulha * ANG / 50).toFixed(2) + 'deg)'; g.classList.toggle('ok', T.cents !== null && Math.abs(T.cents) <= 5); g.classList.toggle('off', T.cents === null); }
     desenha();

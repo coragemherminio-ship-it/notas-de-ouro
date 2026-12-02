@@ -1,6 +1,19 @@
 [
  {
   "d": "2026-12-02",
+  "t": "Afinador menos sensível",
+  "v": "v175",
+  "ok": [
+   "Ponteiro e nota mais estáveis (média de mais leituras, suavização, nota só muda com diferença real)",
+   "Ignora ruído de fundo fraco",
+   "Testado com um tom com vibrato e ruído: a nota ficou fixa e os cents entre -1 e +2"
+  ],
+  "pend": [
+   "Confirmar com instrumento real (violino, saxofone, viola, piano) no telemóvel"
+  ]
+ },
+ {
+  "d": "2026-12-02",
   "t": "Professor IA: a pergunta do aluno chegava cortada",
   "v": "v174",
   "ok": [
