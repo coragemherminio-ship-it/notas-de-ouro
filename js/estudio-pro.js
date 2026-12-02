@@ -1,7 +1,7 @@
 /* Estúdio completo: teclado de notas, gravação multipista, mistura, exportação (WAV, MIDI, PDF) e vídeo clipe. */
 (function () {
   'use strict';
-  var AC = null, TR = [], REC = null, VIVO = null, STREAM = null, ID = 0, ANA = null;
+  var IMGBG = null, AC = null, TR = [], REC = null, VIVO = null, STREAM = null, ID = 0, ANA = null;
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   function ctx() { if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); return AC; }
@@ -19,7 +19,7 @@
   }
   function carrega(src) { return new Promise(function (ok, no) { if (window.lamejs) return ok(); var e = document.createElement('script'); e.src = src; e.onload = ok; e.onerror = no; document.head.appendChild(e); }); }
   async function mp3(buf) {
-    await carrega("js/lame.min.js?v=167"); var ch = Math.min(2, buf.numberOfChannels), enc = new lamejs.Mp3Encoder(ch, buf.sampleRate, 160), out = [], n = buf.length;
+    await carrega("js/lame.min.js?v=168"); var ch = Math.min(2, buf.numberOfChannels), enc = new lamejs.Mp3Encoder(ch, buf.sampleRate, 160), out = [], n = buf.length;
     function pcm(a) { var r = new Int16Array(a.length); for (var i = 0; i < a.length; i++) { var v = Math.max(-1, Math.min(1, a[i])); r[i] = v < 0 ? v * 0x8000 : v * 0x7fff; } return r; }
     var L = pcm(buf.getChannelData(0)), R = ch > 1 ? pcm(buf.getChannelData(1)) : null;
     for (var i = 0, k = 0; i < n; i += 1152, k++) { var a = enc.encodeBuffer(L.subarray(i, i + 1152), R ? R.subarray(i, i + 1152) : undefined); if (a.length) out.push(new Uint8Array(a)); if (k % 60 === 0) await new Promise(function (r) { setTimeout(r, 0); }); }
@@ -100,7 +100,7 @@
   function dur(n) { return n === 1 ? '' : String(n); }
   // opcoes: {titulo, estilo, chave, q, compassos, semente, prog (instrumento), melodia: [graus] opcional}
   function gera(o) {
-    var E = ESTILOS[o.estilo] || ESTILOS.pop, c = CHAVES[o.chave] || CHAVES.C, tl = LET.indexOf(c[0]), R = rng(o.semente || 1), minor = c[2], P = minor ? E.min : E.maj;
+    var E = ESTILOS[o.estilo] || ESTILOS.pop, c = CHAVES[o.chave] || CHAVES.C, tl = LET.indexOf(c[0]), R = rng(o.semente || 1), minor = c[2], P = o.progressao || (minor ? E.min : E.maj);
     var u = E.m === '3/4' ? 6 : 8, N = Math.max(4, o.compassos || 16), melG = [], acordes = [], ac = o.melodia || null;
     var ult = 4;
     function nearest(alvos, ref) { var b = alvos[0], bd = 99; alvos.forEach(function (a) { var d = Math.abs(a - ref); if (d < bd) { bd = d; b = a; } }); return b; }
@@ -140,15 +140,18 @@
   // Imagem -> música: cor, brilho e formas viram tom, andamento e melodia.
   function daImagem(img) {
     var cv = document.createElement('canvas'); cv.width = 32; cv.height = 24; var g = cv.getContext('2d'); g.drawImage(img, 0, 0, 32, 24); var d = g.getImageData(0, 0, 32, 24).data;
-    var sr = 0, sg = 0, sb = 0, lum = [], col = [];
-    for (var x = 0; x < 32; x++) { var best = 0, by = 12; for (var y = 0; y < 24; y++) { var i = (y * 32 + x) * 4, L = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]; sr += d[i]; sg += d[i + 1]; sb += d[i + 2]; if (L > best) { best = L; by = y; } } col.push(by); lum.push(best); }
-    var n = 32 * 24, r = sr / n / 255, gg = sg / n / 255, b = sb / n / 255, mx = Math.max(r, gg, b), mn = Math.min(r, gg, b), l = (mx + mn) / 2, sat = mx === mn ? 0 : (mx - mn) / (1 - Math.abs(2 * l - 1)), h = 0;
-    if (mx !== mn) { h = mx === r ? ((gg - b) / (mx - mn)) % 6 : mx === gg ? (b - r) / (mx - mn) + 2 : (r - gg) / (mx - mn) + 4; h = (h * 60 + 360) % 360; }
+    var col = [], Ls = [], seg = [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]], sr = 0, sg = 0, sb = 0;
+    for (var x = 0; x < 32; x++) { var best = 0, by = 12; for (var y = 0; y < 24; y++) { var i = (y * 32 + x) * 4, r = d[i], gg = d[i + 1], b = d[i + 2], L = 0.299 * r + 0.587 * gg + 0.114 * b; sr += r; sg += gg; sb += b; Ls.push(L); var S = seg[Math.floor(x / 8)]; S[0] += r; S[1] += gg; S[2] += b; S[3]++; if (L > best) { best = L; by = y; } } col.push(by); }
+    function hsl(r, g2, b) { r /= 255; g2 /= 255; b /= 255; var mx = Math.max(r, g2, b), mn = Math.min(r, g2, b), l = (mx + mn) / 2, s2 = mx === mn ? 0 : (mx - mn) / (1 - Math.abs(2 * l - 1)), h = 0; if (mx !== mn) { h = mx === r ? ((g2 - b) / (mx - mn)) % 6 : mx === g2 ? (b - r) / (mx - mn) + 2 : (r - g2) / (mx - mn) + 4; h = (h * 60 + 360) % 360; } return [h, s2, l]; }
+    var n = 32 * 24, tot = hsl(sr / n, sg / n, sb / n), h = tot[0], sat = tot[1], l = tot[2], mean = Ls.reduce(function (a, v) { return a + v; }, 0) / n, sd = Math.sqrt(Ls.reduce(function (a, v) { return a + (v - mean) * (v - mean); }, 0) / n) / 255;
     var maj = ['C', 'G', 'D', 'A', 'F', 'Bb', 'Eb'], min = ['Am', 'Em', 'Dm', 'Gm', 'Bm'], menor = l < 0.42, chave = menor ? min[Math.floor(h / 360 * min.length) % min.length] : maj[Math.floor(h / 360 * maj.length) % maj.length];
+    var estilo = sd > 0.26 && !menor ? 'marcha' : sat > 0.45 ? 'pop' : menor ? 'balada' : 'classico', q = Math.round(56 + l * 70 + sat * 18 + sd * 40);
+    var prog = seg.map(function (S) { var c = hsl(S[0] / S[3], S[1] / S[3], S[2] / S[3]); return [0, 3, 4, 5, 1, 2, 6][Math.floor(c[0] / 360 * 7) % 7]; }); if (prog[0] !== 0) prog[0] = 0;
     var graus = col.map(function (y) { return Math.round((1 - y / 23) * 9); });
-    return { chave: chave, q: Math.round(58 + l * 70 + sat * 20), estilo: sat > 0.45 ? 'pop' : 'balada', melodia: graus, descr: (menor ? 'imagem escura → tom menor' : 'imagem clara → tom maior') + ', cor dominante define o tom (' + chave + '), brilho define o andamento (' + Math.round(58 + l * 70 + sat * 20) + ' BPM)' };
+    var porque = [menor ? 'A imagem é escura, por isso a música ficou em tom menor (' + chave + ').' : 'A imagem é clara, por isso a música ficou em tom maior (' + chave + ').', 'A cor dominante escolheu o tom e as cores de cada quarto da imagem escolheram os acordes (' + prog.map(function (g) { return nomeAcorde(chave, g); }).join(' – ') + ').', 'O brilho e a cor definiram o andamento (' + q + ' BPM) e ' + (sd > 0.26 && !menor ? 'o forte contraste pediu um estilo de marcha.' : 'o estilo ficou ' + (ESTILOS[estilo].nome.toLowerCase()) + '.'), 'O contorno dos pontos mais luminosos, da esquerda para a direita, desenhou a melodia.'];
+    return { chave: chave, q: q, estilo: estilo, melodia: graus, progressao: prog, descr: porque.join(' ') };
   }
-  function gerar(box, ed, redesenha, irCompor) {
+  function gerar(box, ed, redesenha, irCompor, irVideo) {
     box.innerHTML = '<div class="card"><h3>Gerar música</h3><p class="small muted">O Estúdio compõe uma peça completa (melodia, acordes e baixo) a partir das escolhas que fizeres. Podes depois mudar tudo no separador Compor, gravar por cima e criar o vídeo. É composição automática por regras musicais: não gera voz cantada nem som realista como outros serviços.</p>' +
       '<label class="small" for="gn-t">Título</label><input id="gn-t" class="inp" maxlength="80" value="A minha música">' +
       '<div class="row" style="flex-wrap:wrap;gap:10px;margin-top:8px"><label class="small">Estilo<br><select id="gn-e" class="inp">' + Object.keys(ESTILOS).map(function (k) { return '<option value="' + k + '">' + ESTILOS[k].nome + '</option>'; }).join('') + '</select></label>' +
@@ -157,9 +160,9 @@
       '<label class="small">Instrumento<br><select id="gn-i" class="inp"><option value="0">Piano</option><option value="40">Violino</option><option value="65">Saxofone alto</option><option value="24">Viola (guitarra clássica)</option><option value="73">Flauta</option></select></label></div>' +
       '<div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><button class="btn" id="gn-go">Gerar música</button><button class="btn g" id="gn-ou">Gerar outra versão</button><button class="btn g" id="gn-ia">Gerar com o Professor IA</button></div>' +
       '<label class="small" for="gn-d" style="display:block;margin-top:10px">Para o Professor IA: descreve a música (ex.: valsa alegre em Ré maior, para violino)</label><input id="gn-d" class="inp" maxlength="200" placeholder="Estilo, ambiente, instrumento…">' +
-      '</div><div class="card"><h3>Música a partir de uma imagem</h3><p class="small muted">Escolhe uma fotografia ou desenho. A cor define o tom, o brilho define o andamento e o contorno da imagem desenha a melodia. A mesma imagem dá sempre a mesma música.</p><input type="file" id="gn-im" accept="image/*"><p class="small" id="gn-id"></p><button class="btn" id="gn-ig" disabled>Gerar música da imagem</button></div>' +
+      '</div><div class="card"><h3>Música a partir de uma imagem</h3><p class="small muted">Escolhe uma fotografia ou desenho. A cor define o tom, o brilho define o andamento e o contorno da imagem desenha a melodia. A mesma imagem dá sempre a mesma música.</p><input type="file" id="gn-im" accept="image/*"><p class="small" id="gn-id"></p><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" id="gn-ig" disabled>Gerar música da imagem</button><button class="btn g" id="gn-iv" disabled>Criar música + vídeo da imagem</button></div></div>' +
       '<div id="gn-r"></div><p class="small" id="gn-m" aria-live="polite"></p>';
-    var seed = 1, imgM = null, ultimo = '';
+    var seed = 1, imgM = null, ultimo = '', imgEl = null;
     function m(t) { $('#gn-m', box).textContent = t || ''; }
     function mostra(abc) {
       ultimo = abc; var r = $('#gn-r', box); r.innerHTML = '<div class="card"><h3>Resultado</h3><figure class="fig"><div id="gn-pv" class="abc"></div></figure><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" id="gn-ouvir">Ouvir</button><button class="btn g" id="gn-usa">Abrir no Compor</button><button class="btn g" id="gn-pista">Adicionar como pista</button></div></div>';
@@ -171,8 +174,10 @@
     function opts(extra) { return Object.assign({ titulo: $('#gn-t', box).value.trim() || 'Música gerada', estilo: $('#gn-e', box).value, chave: $('#gn-k', box).value, compassos: +$('#gn-c', box).value, prog: +$('#gn-i', box).value, semente: seed }, extra || {}); }
     $('#gn-go', box).onclick = function () { seed = Math.floor(Math.random() * 1e9); mostra(gera(opts())); m(''); };
     $('#gn-ou', box).onclick = function () { seed = Math.floor(Math.random() * 1e9); mostra(gera(opts())); m(''); };
-    $('#gn-im', box).onchange = function (e) { var f = e.target.files[0]; if (!f) return; var i = new Image(); i.onload = function () { imgM = daImagem(i); $('#gn-id', box).textContent = 'Lido: ' + imgM.descr + '.'; $('#gn-ig', box).disabled = false; $('#gn-k', box).value = imgM.chave; $('#gn-e', box).value = imgM.estilo; }; i.src = URL.createObjectURL(f); };
-    $('#gn-ig', box).onclick = function () { if (!imgM) return; mostra(gera(opts({ chave: imgM.chave, q: imgM.q, estilo: imgM.estilo, melodia: imgM.melodia, semente: 7 }))); m(''); };
+    $('#gn-im', box).onchange = function (e) { var f = e.target.files[0]; if (!f) return; var i = new Image(); i.onload = function () { imgEl = i; imgM = daImagem(i); $('#gn-id', box).textContent = imgM.descr; $('#gn-ig', box).disabled = false; $('#gn-iv', box).disabled = false; $('#gn-k', box).value = imgM.chave; $('#gn-e', box).value = imgM.estilo; }; i.src = URL.createObjectURL(f); };
+    function daImg() { return gera(opts({ chave: imgM.chave, q: imgM.q, estilo: imgM.estilo, melodia: imgM.melodia, progressao: imgM.progressao, semente: 7 })); }
+    $('#gn-ig', box).onclick = function () { if (!imgM) return; mostra(daImg()); m(''); };
+    $('#gn-iv', box).onclick = async function () { if (!imgM) return; var abc = daImg(); mostra(abc); m('A criar a música e o vídeo da imagem…'); try { TR = []; TR.push({ id: ++ID, nome: $('#gn-t', box).value || 'Música da imagem', buf: await partituraAudioAbc(abc), vol: 1, pan: 0, rev: 15, atraso: 0, mudo: false, solo: false }); IMGBG = imgEl; irVideo($('#gn-t', box).value || 'Música da imagem'); } catch (e) { m(e.message || 'Não foi possível criar o vídeo.'); } };
     $('#gn-ia', box).onclick = async function () {
       var d = $('#gn-d', box).value.trim(); if (!d) { m('Descreve a música que queres.'); return; }
       var N = window.Nuvem; if (!(N && N.sb && N.dentro && N.dentro())) { m('Para usar o Professor IA, entra na tua conta.'); return; }
@@ -188,6 +193,22 @@
   }
   async function partituraAudioAbc(abc) { var f = { value: abc }; return partituraAudio(f); }
 
+
+  // Obriga a entrar na conta: qualquer toque no Estúdio abre o convite para iniciar sessão.
+  function porta(paineis, tabs) {
+    function modal() {
+      if ($('#est-login')) return; var m = document.createElement('div'); m.id = 'est-login'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true');
+      m.style.cssText = 'position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:20px';
+      m.innerHTML = '<div class="card" style="max-width:420px;width:100%"><h3>Entra para usar o Estúdio</h3><p class="muted">Para compor, gerar, gravar, criar vídeos e exportar, precisas de uma conta gratuita. Assim as tuas criações ficam ligadas a ti.</p><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" id="el-e">Entrar</button><button class="btn g" id="el-c">Criar conta</button><button class="btn g" id="el-n">Agora não</button></div></div>';
+      document.body.appendChild(m);
+      function vai() { try { localStorage.setItem('volta', JSON.stringify({ h: '#estudio', t: Date.now() })); } catch (x) {} m.remove(); location.hash = '#entrar'; }
+      $('#el-e', m).onclick = vai; $('#el-c', m).onclick = vai; $('#el-n', m).onclick = function () { m.remove(); };
+      m.onclick = function (e) { if (e.target === m) m.remove(); };
+    }
+    paineis.forEach(function (p) { p.style.position = 'relative'; var o = document.createElement('div'); o.className = 'est-lock'; o.style.cssText = 'position:absolute;inset:0;z-index:4;cursor:pointer;background:transparent'; o.setAttribute('role', 'button'); o.setAttribute('aria-label', 'Entra na conta para usar o Estúdio'); o.onclick = function (e) { e.preventDefault(); e.stopPropagation(); modal(); }; p.appendChild(o); });
+    tabs.addEventListener('click', function (e) { var b = e.target.closest('button[data-t]'); if (b) { e.preventDefault(); e.stopImmediatePropagation(); modal(); } }, true);
+  }
+
   // ---------- interface ----------
   function init(view, ed, redesenha) {
     var st = $('.stack', view); if (!st || $('#est-tabs', view)) return; var cab = st.firstElementChild;
@@ -202,7 +223,9 @@
     st.appendChild(tabs); st.appendChild(comp); st.appendChild(ger); st.appendChild(grav); st.appendChild(vid); st.appendChild(exp);
     var P = { comp: comp, ger: ger, grav: grav, vid: vid, exp: exp };
     tabs.onclick = function (e) { var b = e.target.closest('button[data-t]'); if (!b) return; $$('button', tabs).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); Object.keys(P).forEach(function (k) { P[k].hidden = k !== b.dataset.t; }); if (b.dataset.t !== 'grav') para(); };
-    teclado(comp, ed, redesenha); gerar(ger, ed, redesenha, function () { var b = $('button[data-t=comp]', tabs); b.click(); window.scrollTo(0, 0); }); gravar(grav, ed, redesenha); video(vid, ed); exportar(exp, ed);
+    teclado(comp, ed, redesenha); gerar(ger, ed, redesenha, function () { var b = $('button[data-t=comp]', tabs); b.click(); window.scrollTo(0, 0); }, function (tit) { $('button[data-t=vid]', tabs).click(); $('#vd-t', vid).value = tit; setTimeout(function () { var go = $('#vd-go', vid); if (go) go.click(); }, 200); }); gravar(grav, ed, redesenha); video(vid, ed); exportar(exp, ed);
+    if (!(window.Nuvem && window.Nuvem.dentro && window.Nuvem.dentro())) porta([comp, ger, grav, vid, exp], tabs);
+
   }
 
   // Teclado de notas: escreve ABC por ti.
@@ -305,8 +328,7 @@
       '<label class="small" for="vd-l">Letra (uma linha por verso, opcional)</label><textarea id="vd-l" class="inp" rows="5" placeholder="Escreve aqui a letra"></textarea>' +
       '<div class="row" style="flex-wrap:wrap;gap:10px;margin-top:8px"><label class="small">Formato<br><select id="vd-f" class="inp"><option value="16x9">Horizontal 16:9 (YouTube)</option><option value="9x16">Vertical 9:16 (Reels, TikTok)</option><option value="1x1">Quadrado 1:1</option></select></label><label class="small">Ficheiro<br><select id="vd-x" class="inp"><option value="mp4">MP4 (recomendado)</option><option value="webm">WebM</option></select></label><label class="small">Estilo<br><select id="vd-e" class="inp"><option value="ouro">Ouro e preto</option><option value="azul">Azul noite</option><option value="claro">Claro</option></select></label><label class="small">Imagem de fundo (opcional)<br><input type="file" id="vd-i" accept="image/*"></label></div>' +
       '<div class="row" style="margin-top:10px;gap:8px"><button class="btn" id="vd-go">Criar vídeo</button><button class="btn g" id="vd-stop" hidden>Cancelar</button></div><p class="small" id="vd-m" aria-live="polite"></p><canvas id="vd-c" style="width:100%;max-width:560px;border-radius:10px;background:#0d0a05;display:none"></canvas><div id="vd-r"></div></div>';
-    var img = null;
-    $('#vd-i', box).onchange = function (e) { var f = e.target.files[0]; if (!f) { img = null; return; } var i = new Image(); i.onload = function () { img = i; }; i.src = URL.createObjectURL(f); };
+    $('#vd-i', box).onchange = function (e) { var f = e.target.files[0]; if (!f) { IMGBG = null; return; } var i = new Image(); i.onload = function () { IMGBG = i; }; i.src = URL.createObjectURL(f); };
     var parar = null;
     $('#vd-stop', box).onclick = function () { if (parar) parar(); };
     $('#vd-go', box).onclick = async function () {
@@ -331,7 +353,7 @@
       function quadro() {
         var t = Math.max(0, c.currentTime - t0), p = Math.min(1, t / dur);
         g.fillStyle = est[0]; g.fillRect(0, 0, W, H);
-        if (img) { var r = Math.max(W / img.width, H / img.height), w = img.width * r, h = img.height * r; g.globalAlpha = 0.55; g.drawImage(img, (W - w) / 2, (H - h) / 2, w, h); g.globalAlpha = 1; var gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, 'rgba(0,0,0,.55)'); gr.addColorStop(1, 'rgba(0,0,0,.75)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
+        if (IMGBG) { var r = Math.max(W / IMGBG.width, H / IMGBG.height), w = IMGBG.width * r, h = IMGBG.height * r; g.globalAlpha = 0.55; g.drawImage(IMGBG, (W - w) / 2, (H - h) / 2, w, h); g.globalAlpha = 1; var gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, 'rgba(0,0,0,.55)'); gr.addColorStop(1, 'rgba(0,0,0,.75)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
         var d = new Uint8Array(an.frequencyBinCount); an.getByteFrequencyData(d); var n = 48, bw = W / n; g.fillStyle = est[1]; g.globalAlpha = 0.85;
         for (var i = 0; i < n; i++) { var h2 = d[i % d.length] / 255 * H * 0.28; g.fillRect(i * bw + 3, H - 30 - h2, bw - 6, h2); } g.globalAlpha = 1;
         g.textAlign = 'center'; g.fillStyle = est[2]; g.font = 'bold ' + Math.round(W * 0.055) + 'px Georgia,serif'; var yy = quebra(tit, W / 2, H * 0.2, W * 0.86, W * 0.065);

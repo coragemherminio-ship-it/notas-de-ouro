@@ -1,8 +1,8 @@
 [
  {
   "d": "2026-12-02",
-  "t": "Estúdio completo (v165–v167)",
-  "v": "167",
+  "t": "Estúdio completo (v165–v168)",
+  "v": "168",
   "ok": [
    "Teclado de notas para escrever a partitura sem saber ABC (duração, ponto, sustenido/bemol, oitavas, pausas, compassos)",
    "Gravação multipista com metrónomo, contagem de 4 tempos, volume, balanço, reverb, atraso, silêncio e solo",
@@ -12,7 +12,9 @@
    "MP3 por pista, da partitura e da mistura; vídeo clipe em MP4 (ou WebM se o browser não gravar MP4)",
    "Separador Gerar: compõe música completa (melodia, acordes e baixo) em 6 estilos e 12 tons, 72 combinações testadas sem erros de pauta",
    "Música a partir de uma imagem (cor→tom, brilho→andamento, contorno→melodia)",
-   "Gerar com o Professor IA (precisa de conta e de quota do Gemini; ainda não testado)"
+   "Gerar com o Professor IA (precisa de conta e de quota do Gemini; ainda não testado)",
+   "Login obrigatório: qualquer toque no Estúdio (separadores, teclado, gerar, gravar, vídeo, exportar) abre o convite para entrar e volta ao Estúdio depois",
+   "Imagem: tom, andamento, estilo e acordes decididos pela cor, brilho e contraste, com explicação escrita; botão que cria música e vídeo da imagem de uma só vez"
   ],
   "pend": [
    "Testar a gravação com microfone real e auscultadores no telemóvel e no computador",
