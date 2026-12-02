@@ -89,4 +89,37 @@
       Q('O que rende mais a quem começa?', ['10 a 15 minutos todos os dias', '2 horas só ao domingo', 'Estudar só quando apetece'], 0, 'A regularidade é o que fixa a aprendizagem.'),
       D('Marca no calendário o teu horário de estudo desta semana. Se falhares um dia, não desistas: continua no seguinte.')])
   ]);
+
+  /* Plano dos primeiros 30 dias para os outros instrumentos (o do violino está em "Prática e conselhos"). */
+  function S(x) { return { t: 'passos', x: x }; }
+  function K(a, x) { return { t: 'link', a: a, x: x }; }
+  function plano(k, id, passos, links, q) {
+    var a = C[k]; if (!a || a.some(function (x) { return x.id === id; })) return;
+    var corpo = [S(passos)].concat(links.map(function (l) { return K('#lesson/' + l[0], l[1]); }));
+    corpo.push(Q(q[0], q[1], q[2], q[3]));
+    corpo.push(D('Cada pessoa tem o seu ritmo. Se precisares de mais tempo numa semana, repete-a. Não há pressa. O Percurso (em Aprender) já põe todas as aulas por ordem.'));
+    corpo.push(K('#percurso', 'Abrir o percurso completo'));
+    a.push({ id: id, nivel: 6, titulo: 'Plano dos primeiros 30 dias', min: 5, sub: 'Semana a semana', obj: 'Saber o que fazer em cada semana.', corpo: corpo });
+  }
+  plano('saxofone', 'sax-p-10', [
+    '<b>Semana 1</b>: montar o saxofone, postura e respiração, embocadura e o primeiro som.',
+    '<b>Semana 2</b>: as primeiras notas, Si, Lá e Sol, e tons longos.',
+    '<b>Semana 3</b>: Fá, Mi e Ré, e a articulação com a língua.',
+    '<b>Semana 4</b>: Dó e a escala de Dó maior, devagar, e uma peça curta completa.'
+  ], [['sax-p-1', 'Montar o saxofone passo a passo'], ['sax-1-4', 'Embocadura e o primeiro som'], ['sax-1-5', 'As primeiras notas: Si, Lá e Sol'], ['sax-1-6', 'Fá, Mi e Ré']],
+  ['Que notas se aprendem na semana 2?', ['Si, Lá e Sol', 'Fá, Mi e Ré', 'Só Dó'], 0, 'A semana 2 é de Si, Lá e Sol. Fá, Mi e Ré vêm na semana 3.']);
+  plano('piano', 'pia-6-6', [
+    '<b>Semana 1</b>: postura, encontrar o Dó e a posição de Dó com a mão direita (cinco notas).',
+    '<b>Semana 2</b>: a mão esquerda (clave de Fá) e as duas mãos juntas.',
+    '<b>Semana 3</b>: tons e meios-tons, e a escala de Dó maior devagar.',
+    '<b>Semana 4</b>: a escala de Dó maior com as duas mãos e o tema da Ode à Alegria.'
+  ], [['pia-1-3', 'Postura, mãos e dedos'], ['pia-1-6', 'Mão direita: a posição de Dó'], ['pia-1-7', 'Mão esquerda: clave de Fá'], ['pia-1-10', 'A escala de Dó maior']],
+  ['Em que semana começas a mão esquerda?', ['Semana 1', 'Semana 2', 'Semana 4'], 1, 'A mão esquerda e as duas mãos juntas são da semana 2.']);
+  plano('viola', 'via-6-5', [
+    '<b>Semana 1</b>: as partes da viola, a postura, as seis cordas ao ar e afinar.',
+    '<b>Semana 2</b>: a mão direita (polegar, i, m, a), os trastes e as primeiras notas Mi, Fá e Sol na 1.ª corda.',
+    '<b>Semana 3</b>: notas na 2.ª e na 3.ª corda e a primeira melodia.',
+    '<b>Semana 4</b>: os acordes de Mi menor e Lá menor e mudar de um para o outro sem parar.'
+  ], [['via-1-2', 'Postura: como segurar a viola'], ['via-1-4', 'Afinar a viola'], ['via-1-8', 'Primeiras notas: Mi, Fá, Sol'], ['via-1-11', 'Os primeiros acordes: Mi menor e Lá menor']],
+  ['Que acordes se aprendem na semana 4?', ['Mi menor e Lá menor', 'Dó e Sol', 'Só Mi menor'], 0, 'A semana 4 junta Mi menor e Lá menor, com mudança sem parar.']);
 })();
