@@ -766,3 +766,14 @@ body.ouvindo main{padding-bottom:210px}
 .vi-wrap{max-width:100%;min-width:0}
 #view .grid>*,#view .cards>*,#view [class*="grid"]>*{min-width:0}
 .vi{grid-column:1/-1}
+
+/* v137: percurso e página Aprender organizada */
+.sec-h{font-family:Fraunces,Georgia,serif;font-size:22px;margin:18px 0 0;color:var(--accent)}
+.pc-hero{border:1px solid var(--accent)}
+.pc-hero .btn{margin-top:10px}
+.pc-bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:10px 0 6px}
+.pc-bar i{display:block;height:100%;background:linear-gradient(90deg,#B8860B,#E8C766);border-radius:99px}
+.pc-test{border-color:var(--accent)}
+.pc-q .opts button[aria-pressed=true]{outline:2px solid var(--accent)}
+.pc-q .opts button.ok{background:rgba(60,160,90,.25)}
+.pc-q .opts button.no{background:rgba(190,60,50,.28)}
