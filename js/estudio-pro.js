@@ -19,7 +19,7 @@
   }
   function carrega(src) { return new Promise(function (ok, no) { if (window.lamejs) return ok(); var e = document.createElement('script'); e.src = src; e.onload = ok; e.onerror = no; document.head.appendChild(e); }); }
   async function mp3(buf) {
-    await carrega("js/lame.min.js?v=166"); var ch = Math.min(2, buf.numberOfChannels), enc = new lamejs.Mp3Encoder(ch, buf.sampleRate, 160), out = [], n = buf.length;
+    await carrega("js/lame.min.js?v=167"); var ch = Math.min(2, buf.numberOfChannels), enc = new lamejs.Mp3Encoder(ch, buf.sampleRate, 160), out = [], n = buf.length;
     function pcm(a) { var r = new Int16Array(a.length); for (var i = 0; i < a.length; i++) { var v = Math.max(-1, Math.min(1, a[i])); r[i] = v < 0 ? v * 0x8000 : v * 0x7fff; } return r; }
     var L = pcm(buf.getChannelData(0)), R = ch > 1 ? pcm(buf.getChannelData(1)) : null;
     for (var i = 0, k = 0; i < n; i += 1152, k++) { var a = enc.encodeBuffer(L.subarray(i, i + 1152), R ? R.subarray(i, i + 1152) : undefined); if (a.length) out.push(new Uint8Array(a)); if (k % 60 === 0) await new Promise(function (r) { setTimeout(r, 0); }); }
@@ -75,20 +75,134 @@
     w.document.close(); setTimeout(function () { w.focus(); w.print(); }, 500);
   }
 
+
+  // ---------- Gerador de música (regras musicais, sem IA) ----------
+  var LET = 'CDEFGAB', NOTAS12 = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+  var CHAVES = { 'C': ['C', 0, 0], 'G': ['G', 7, 0], 'D': ['D', 2, 0], 'A': ['A', 9, 0], 'F': ['F', 5, 0], 'Bb': ['B', 10, 0], 'Eb': ['E', 3, 0], 'Am': ['A', 9, 1], 'Em': ['E', 4, 1], 'Dm': ['D', 2, 1], 'Gm': ['G', 7, 1], 'Bm': ['B', 11, 1] };
+  var ESCALA = [[0, 2, 4, 5, 7, 9, 11], [0, 2, 3, 5, 7, 8, 10]];
+  var ESTILOS = {
+    pop: { nome: 'Pop', m: '4/4', q: 100, maj: [0, 4, 5, 3], min: [0, 5, 2, 6], rit: [[2, 2, 2, 2], [4, 2, 2], [2, 1, 1, 2, 2], [3, 1, 2, 2], [2, 2, 4]], baixo: 'raiz' },
+    balada: { nome: 'Balada', m: '4/4', q: 72, maj: [0, 5, 3, 4], min: [0, 3, 5, 4], rit: [[4, 4], [4, 2, 2], [6, 2], [3, 1, 4], [2, 2, 4]], baixo: 'raiz' },
+    classico: { nome: 'Clássico', m: '4/4', q: 108, maj: [0, 3, 4, 0], min: [0, 3, 4, 0], rit: [[2, 2, 2, 2], [2, 1, 1, 2, 2], [4, 2, 2], [1, 1, 1, 1, 2, 2], [3, 1, 2, 2]], baixo: 'alberti' },
+    valsa: { nome: 'Valsa', m: '3/4', q: 120, maj: [0, 3, 4, 0], min: [0, 3, 4, 0], rit: [[2, 2, 2], [4, 2], [2, 1, 1, 2], [3, 1, 2]], baixo: 'valsa' },
+    marcha: { nome: 'Marcha', m: '4/4', q: 112, maj: [0, 3, 0, 4], min: [0, 3, 0, 4], rit: [[3, 1, 2, 2], [2, 2, 2, 2], [3, 1, 3, 1], [4, 2, 2]], baixo: 'marcha' },
+    blues: { nome: 'Blues', m: '4/4', q: 92, maj: [0, 0, 0, 0, 3, 3, 0, 0, 4, 3, 0, 4], min: [0, 0, 0, 0, 3, 3, 0, 0, 4, 3, 0, 4], rit: [[3, 1, 2, 2], [2, 1, 1, 2, 2], [3, 1, 4], [4, 2, 2]], baixo: 'raiz' }
+  };
+  function rng(seed) { var a = seed >>> 0; return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  // grau (0..) e oitava -> símbolo ABC (a armadura trata dos sustenidos/bemóis)
+  function tok(tl, grau, oit) { var i = tl + grau, l = LET[i % 7], o = oit + Math.floor(i / 7); if (o >= 1) { var r = l.toLowerCase(); for (var k = 1; k < o; k++) r += "'"; return r; } var r2 = l; for (var j = 0; j < -o; j++) r2 += ','; return r2; }
+  function tokB(tl, grau) { var i = tl + grau, l = LET[i % 7], o = -1 + Math.floor(i / 7); if (o >= 0) o -= 1; var r = l; for (var j = 0; j < -o; j++) r += ','; return r; }
+  function nomeAcorde(chave, grau) {
+    var c = CHAVES[chave], esc = ESCALA[c[2]], tl = LET.indexOf(c[0]), d = grau % 7, rs = (c[1] + esc[d]) % 12, letra = LET[(tl + d) % 7], dif = ((rs - NOTAS12[letra]) % 12 + 12) % 12;
+    var nm = letra + (dif === 1 ? '#' : dif === 11 ? 'b' : ''), t = (esc[(d + 2) % 7] - esc[d] + 12) % 12, q = (esc[(d + 4) % 7] - esc[d] + 12) % 12;
+    return nm + (q === 6 ? 'dim' : t === 3 ? 'm' : '');
+  }
+  function dur(n) { return n === 1 ? '' : String(n); }
+  // opcoes: {titulo, estilo, chave, q, compassos, semente, prog (instrumento), melodia: [graus] opcional}
+  function gera(o) {
+    var E = ESTILOS[o.estilo] || ESTILOS.pop, c = CHAVES[o.chave] || CHAVES.C, tl = LET.indexOf(c[0]), R = rng(o.semente || 1), minor = c[2], P = minor ? E.min : E.maj;
+    var u = E.m === '3/4' ? 6 : 8, N = Math.max(4, o.compassos || 16), melG = [], acordes = [], ac = o.melodia || null;
+    var ult = 4;
+    function nearest(alvos, ref) { var b = alvos[0], bd = 99; alvos.forEach(function (a) { var d = Math.abs(a - ref); if (d < bd) { bd = d; b = a; } }); return b; }
+    var barras = [];
+    for (var b = 0; b < N; b++) {
+      var g = b === N - 1 ? 0 : P[b % P.length], tri = [g % 7, (g + 2) % 7, (g + 4) % 7], alvos = []; for (var oo = 0; oo < 2; oo++) tri.forEach(function (t) { alvos.push(t + oo * 7); });
+      acordes.push(g);
+      var rit, ultima = b === N - 1;
+      if (ultima) rit = [u]; else if (b % 4 === 2 && b >= 2 && barras[b - 2]) rit = barras[b - 2].rit; else rit = E.rit[Math.floor(R() * E.rit.length)].slice();
+      var notas = [];
+      rit.forEach(function (d, k) {
+        var p;
+        if (ac) { p = ac[(b * 4 + k) % ac.length]; if (k === 0) p = nearest(alvos, p); }
+        else if (ultima) p = 0;
+        else if (k === 0) p = nearest(alvos, ult + (R() < 0.5 ? 0 : (R() < 0.5 ? 1 : -1)));
+        else if (R() < 0.35) p = nearest(alvos, ult + Math.round((R() - 0.5) * 6)); else p = ult + (R() < 0.5 ? 1 : -1) * (R() < 0.7 ? 1 : 2);
+        p = Math.max(0, Math.min(9, p)); ult = p; notas.push({ p: p, d: d });
+      });
+      barras.push({ rit: rit, notas: notas, g: g });
+    }
+    var m1 = '', m2 = '';
+    barras.forEach(function (B, b) {
+      var s = '"' + nomeAcorde(o.chave, B.g) + '"';
+      B.notas.forEach(function (n, k) { s += (k ? '' : '') + tok(tl, n.p % 14, 0) + dur(n.d) + ' '; });
+      m1 += s.trim() + ' | ' + ((b % 4 === 3 && b < N - 1) ? '\n' : '');
+      var r = tokB(tl, B.g % 7), q5 = tokB(tl, B.g % 7 + 4), t3 = tokB(tl, B.g % 7 + 2), bs;
+      if (E.baixo === 'alberti') bs = r + '2 ' + q5 + '2 ' + t3 + '2 ' + q5 + '2';
+      else if (E.baixo === 'valsa') bs = r + '2 ' + t3 + q5 + '2 ' + t3 + q5 + '2';
+      else if (E.baixo === 'marcha') bs = r + '2 ' + q5 + '2 ' + r + '2 ' + q5 + '2';
+      else bs = r + '4 ' + q5 + '4';
+      if (b === N - 1) bs = r + String(u);
+      m2 += bs + ' | ' + ((b % 4 === 3 && b < N - 1) ? '\n' : '');
+    });
+    m1 = m1.replace(/\|\s*$/, '|]'); m2 = m2.replace(/\|\s*$/, '|]');
+    return 'X:1\nT:' + (o.titulo || 'Música gerada') + '\nC:Estúdio Saxovyon\nM:' + E.m + '\nL:1/8\nQ:1/4=' + (o.q || E.q) + '\n%%staves {1 2}\nK:' + o.chave + '\nV:1 clef=treble\n%%MIDI program ' + (o.prog == null ? 0 : o.prog) + '\n' + m1 + '\nV:2 clef=bass\n%%MIDI program 32\n' + m2 + '\n';
+  }
+  // Imagem -> música: cor, brilho e formas viram tom, andamento e melodia.
+  function daImagem(img) {
+    var cv = document.createElement('canvas'); cv.width = 32; cv.height = 24; var g = cv.getContext('2d'); g.drawImage(img, 0, 0, 32, 24); var d = g.getImageData(0, 0, 32, 24).data;
+    var sr = 0, sg = 0, sb = 0, lum = [], col = [];
+    for (var x = 0; x < 32; x++) { var best = 0, by = 12; for (var y = 0; y < 24; y++) { var i = (y * 32 + x) * 4, L = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]; sr += d[i]; sg += d[i + 1]; sb += d[i + 2]; if (L > best) { best = L; by = y; } } col.push(by); lum.push(best); }
+    var n = 32 * 24, r = sr / n / 255, gg = sg / n / 255, b = sb / n / 255, mx = Math.max(r, gg, b), mn = Math.min(r, gg, b), l = (mx + mn) / 2, sat = mx === mn ? 0 : (mx - mn) / (1 - Math.abs(2 * l - 1)), h = 0;
+    if (mx !== mn) { h = mx === r ? ((gg - b) / (mx - mn)) % 6 : mx === gg ? (b - r) / (mx - mn) + 2 : (r - gg) / (mx - mn) + 4; h = (h * 60 + 360) % 360; }
+    var maj = ['C', 'G', 'D', 'A', 'F', 'Bb', 'Eb'], min = ['Am', 'Em', 'Dm', 'Gm', 'Bm'], menor = l < 0.42, chave = menor ? min[Math.floor(h / 360 * min.length) % min.length] : maj[Math.floor(h / 360 * maj.length) % maj.length];
+    var graus = col.map(function (y) { return Math.round((1 - y / 23) * 9); });
+    return { chave: chave, q: Math.round(58 + l * 70 + sat * 20), estilo: sat > 0.45 ? 'pop' : 'balada', melodia: graus, descr: (menor ? 'imagem escura → tom menor' : 'imagem clara → tom maior') + ', cor dominante define o tom (' + chave + '), brilho define o andamento (' + Math.round(58 + l * 70 + sat * 20) + ' BPM)' };
+  }
+  function gerar(box, ed, redesenha, irCompor) {
+    box.innerHTML = '<div class="card"><h3>Gerar música</h3><p class="small muted">O Estúdio compõe uma peça completa (melodia, acordes e baixo) a partir das escolhas que fizeres. Podes depois mudar tudo no separador Compor, gravar por cima e criar o vídeo. É composição automática por regras musicais: não gera voz cantada nem som realista como outros serviços.</p>' +
+      '<label class="small" for="gn-t">Título</label><input id="gn-t" class="inp" maxlength="80" value="A minha música">' +
+      '<div class="row" style="flex-wrap:wrap;gap:10px;margin-top:8px"><label class="small">Estilo<br><select id="gn-e" class="inp">' + Object.keys(ESTILOS).map(function (k) { return '<option value="' + k + '">' + ESTILOS[k].nome + '</option>'; }).join('') + '</select></label>' +
+      '<label class="small">Tom<br><select id="gn-k" class="inp">' + Object.keys(CHAVES).map(function (k) { return '<option>' + k + '</option>'; }).join('') + '</select></label>' +
+      '<label class="small">Compassos<br><select id="gn-c" class="inp"><option>8</option><option selected>16</option><option>32</option></select></label>' +
+      '<label class="small">Instrumento<br><select id="gn-i" class="inp"><option value="0">Piano</option><option value="40">Violino</option><option value="65">Saxofone alto</option><option value="24">Viola (guitarra clássica)</option><option value="73">Flauta</option></select></label></div>' +
+      '<div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><button class="btn" id="gn-go">Gerar música</button><button class="btn g" id="gn-ou">Gerar outra versão</button><button class="btn g" id="gn-ia">Gerar com o Professor IA</button></div>' +
+      '<label class="small" for="gn-d" style="display:block;margin-top:10px">Para o Professor IA: descreve a música (ex.: valsa alegre em Ré maior, para violino)</label><input id="gn-d" class="inp" maxlength="200" placeholder="Estilo, ambiente, instrumento…">' +
+      '</div><div class="card"><h3>Música a partir de uma imagem</h3><p class="small muted">Escolhe uma fotografia ou desenho. A cor define o tom, o brilho define o andamento e o contorno da imagem desenha a melodia. A mesma imagem dá sempre a mesma música.</p><input type="file" id="gn-im" accept="image/*"><p class="small" id="gn-id"></p><button class="btn" id="gn-ig" disabled>Gerar música da imagem</button></div>' +
+      '<div id="gn-r"></div><p class="small" id="gn-m" aria-live="polite"></p>';
+    var seed = 1, imgM = null, ultimo = '';
+    function m(t) { $('#gn-m', box).textContent = t || ''; }
+    function mostra(abc) {
+      ultimo = abc; var r = $('#gn-r', box); r.innerHTML = '<div class="card"><h3>Resultado</h3><figure class="fig"><div id="gn-pv" class="abc"></div></figure><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" id="gn-ouvir">Ouvir</button><button class="btn g" id="gn-usa">Abrir no Compor</button><button class="btn g" id="gn-pista">Adicionar como pista</button></div></div>';
+      try { ABCJS.renderAbc($('#gn-pv', box), abc, { responsive: 'resize', staffwidth: 600 }); } catch (e) {}
+      $('#gn-ouvir', box).onclick = async function () { m('A preparar o som…'); try { var b = await partituraAudioAbc(abc); var c = ctx(), s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.start(); m('A tocar.'); } catch (e) { m(e.message || 'Não foi possível.'); } };
+      $('#gn-usa', box).onclick = function () { ed.value = abc; ed.dispatchEvent(new Event('input')); irCompor(); };
+      $('#gn-pista', box).onclick = async function () { m('A criar a pista…'); try { TR.push({ id: ++ID, nome: ($('#gn-t', box).value || 'Música gerada'), buf: await partituraAudioAbc(abc), vol: 1, pan: 0, rev: 0, atraso: 0, mudo: false, solo: false }); m('Pista adicionada: vai ao separador Gravar para gravar por cima ou ao Vídeo clipe.'); } catch (e) { m(e.message || 'Não foi possível.'); } };
+    }
+    function opts(extra) { return Object.assign({ titulo: $('#gn-t', box).value.trim() || 'Música gerada', estilo: $('#gn-e', box).value, chave: $('#gn-k', box).value, compassos: +$('#gn-c', box).value, prog: +$('#gn-i', box).value, semente: seed }, extra || {}); }
+    $('#gn-go', box).onclick = function () { seed = Math.floor(Math.random() * 1e9); mostra(gera(opts())); m(''); };
+    $('#gn-ou', box).onclick = function () { seed = Math.floor(Math.random() * 1e9); mostra(gera(opts())); m(''); };
+    $('#gn-im', box).onchange = function (e) { var f = e.target.files[0]; if (!f) return; var i = new Image(); i.onload = function () { imgM = daImagem(i); $('#gn-id', box).textContent = 'Lido: ' + imgM.descr + '.'; $('#gn-ig', box).disabled = false; $('#gn-k', box).value = imgM.chave; $('#gn-e', box).value = imgM.estilo; }; i.src = URL.createObjectURL(f); };
+    $('#gn-ig', box).onclick = function () { if (!imgM) return; mostra(gera(opts({ chave: imgM.chave, q: imgM.q, estilo: imgM.estilo, melodia: imgM.melodia, semente: 7 }))); m(''); };
+    $('#gn-ia', box).onclick = async function () {
+      var d = $('#gn-d', box).value.trim(); if (!d) { m('Descreve a música que queres.'); return; }
+      var N = window.Nuvem; if (!(N && N.sb && N.dentro && N.dentro())) { m('Para usar o Professor IA, entra na tua conta.'); return; }
+      m('O Professor está a compor…');
+      try {
+        var q = 'Compõe uma peça curta (8 a 16 compassos) em notação ABC, original, com acordes entre aspas, sobre este pedido: ' + d + '. Usa os campos X:1, T:, M:, L:, Q:, K: e as notas. Responde APENAS com o código ABC, sem explicações e sem formatação.';
+        var r = await N.sb.functions.invoke('rapid-endpoint', { body: { mensagens: [{ papel: 'eu', texto: q }], instrumento: 'violino', nivel: '1' } });
+        var tx = r.data && r.data.texto; if (!tx) { m('O Professor IA não respondeu agora (pode ter acabado o limite diário). Usa “Gerar música”, que funciona sempre.'); return; }
+        var mm = tx.replace(/```[a-z]*/gi, '').match(/X:\s*1[\s\S]*/); var abc = (mm ? mm[0] : '').trim(); if (!/^K:/m.test(abc)) { m('A resposta não veio em ABC válido. Tenta outra vez ou usa “Gerar música”.'); return; }
+        mostra(abc + '\n'); m('Composição do Professor IA. Confere e ajusta no Compor.');
+      } catch (e) { m('Não foi possível falar com o Professor IA agora. Usa “Gerar música”, que funciona sempre.'); }
+    };
+  }
+  async function partituraAudioAbc(abc) { var f = { value: abc }; return partituraAudio(f); }
+
   // ---------- interface ----------
   function init(view, ed, redesenha) {
     var st = $('.stack', view); if (!st || $('#est-tabs', view)) return; var cab = st.firstElementChild;
     var comp = document.createElement('div'); comp.id = 'est-comp'; comp.className = 'stack';
     while (cab.nextSibling) comp.appendChild(cab.nextSibling);
-    var tabs = document.createElement('div'); tabs.id = 'est-tabs'; tabs.className = 'seg sm four'; tabs.setAttribute('role', 'tablist');
-    tabs.innerHTML = '<button data-t="comp" aria-pressed="true">Compor</button><button data-t="grav" aria-pressed="false">Gravar</button><button data-t="vid" aria-pressed="false">Vídeo clipe</button><button data-t="exp" aria-pressed="false">Exportar</button>';
+    var tabs = document.createElement('div'); tabs.id = 'est-tabs'; tabs.className = 'seg sm five'; tabs.setAttribute('role', 'tablist');
+    tabs.innerHTML = '<button data-t="comp" aria-pressed="true">Compor</button><button data-t="ger" aria-pressed="false">Gerar</button><button data-t="grav" aria-pressed="false">Gravar</button><button data-t="vid" aria-pressed="false">Vídeo clipe</button><button data-t="exp" aria-pressed="false">Exportar</button>';
+    var ger = document.createElement('div'); ger.id = 'est-ger'; ger.className = 'stack'; ger.hidden = true;
     var grav = document.createElement('div'); grav.id = 'est-grav'; grav.className = 'stack'; grav.hidden = true;
     var vid = document.createElement('div'); vid.id = 'est-vid'; vid.className = 'stack'; vid.hidden = true;
     var exp = document.createElement('div'); exp.id = 'est-exp'; exp.className = 'stack'; exp.hidden = true;
-    st.appendChild(tabs); st.appendChild(comp); st.appendChild(grav); st.appendChild(vid); st.appendChild(exp);
-    var P = { comp: comp, grav: grav, vid: vid, exp: exp };
+    st.appendChild(tabs); st.appendChild(comp); st.appendChild(ger); st.appendChild(grav); st.appendChild(vid); st.appendChild(exp);
+    var P = { comp: comp, ger: ger, grav: grav, vid: vid, exp: exp };
     tabs.onclick = function (e) { var b = e.target.closest('button[data-t]'); if (!b) return; $$('button', tabs).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); Object.keys(P).forEach(function (k) { P[k].hidden = k !== b.dataset.t; }); if (b.dataset.t !== 'grav') para(); };
-    teclado(comp, ed, redesenha); gravar(grav, ed, redesenha); video(vid, ed); exportar(exp, ed);
+    teclado(comp, ed, redesenha); gerar(ger, ed, redesenha, function () { var b = $('button[data-t=comp]', tabs); b.click(); window.scrollTo(0, 0); }); gravar(grav, ed, redesenha); video(vid, ed); exportar(exp, ed);
   }
 
   // Teclado de notas: escreve ABC por ti.
@@ -246,5 +360,5 @@
     $('#ex-mix', box).onclick = async function () { if (!TR.length) { m('Ainda não tens pistas no separador Gravar.'); return; } m('A misturar…'); try { baixa(wav(await mistura()), nome() + '-mistura.wav'); m('Mistura descarregada.'); } catch (e) { m('A mistura falhou.'); } };
   }
 
-  window.NDO_ESTPRO = { init: init, _wav: wav, _pistas: function () { return TR; } };
+  window.NDO_ESTPRO = { init: init, _gera: gera, _img: daImagem, _wav: wav, _pistas: function () { return TR; } };
 })();

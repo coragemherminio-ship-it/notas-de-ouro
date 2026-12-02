@@ -1,21 +1,26 @@
 [
  {
   "d": "2026-12-02",
-  "t": "Estúdio completo (v165–v166)",
-  "v": "166",
+  "t": "Estúdio completo (v165–v167)",
+  "v": "167",
   "ok": [
    "Teclado de notas para escrever a partitura sem saber ABC (duração, ponto, sustenido/bemol, oitavas, pausas, compassos)",
    "Gravação multipista com metrónomo, contagem de 4 tempos, volume, balanço, reverb, atraso, silêncio e solo",
    "Importar áudio e adicionar a partitura como pista",
    "Exportar: PDF da partitura, ABC, MIDI, WAV da partitura e WAV da mistura",
    "Vídeo clipe: título, autor, letra a acompanhar, animação do som, imagem de fundo; formatos 16:9, 9:16 e 1:1 (testado em Chrome)",
-   "MP3 por pista, da partitura e da mistura; vídeo clipe em MP4 (ou WebM se o browser não gravar MP4)"
+   "MP3 por pista, da partitura e da mistura; vídeo clipe em MP4 (ou WebM se o browser não gravar MP4)",
+   "Separador Gerar: compõe música completa (melodia, acordes e baixo) em 6 estilos e 12 tons, 72 combinações testadas sem erros de pauta",
+   "Música a partir de uma imagem (cor→tom, brilho→andamento, contorno→melodia)",
+   "Gerar com o Professor IA (precisa de conta e de quota do Gemini; ainda não testado)"
   ],
   "pend": [
    "Testar a gravação com microfone real e auscultadores no telemóvel e no computador",
    "As pistas não ficam guardadas na conta: têm de ser exportadas antes de sair da página",
    "Textos novos do Estúdio ainda sem tradução estática (a tradução automática trata disso quando houver quota)",
-   "MP4 depende do browser (Chrome/Edge recentes, Safari); noutros sai em WebM e o Estúdio avisa"
+   "MP4 depende do browser (Chrome/Edge recentes, Safari); noutros sai em WebM e o Estúdio avisa",
+   "Não gera voz cantada nem áudio realista como o Suno: isso exige um serviço de IA pago",
+   "O som da música gerada usa os mesmos instrumentos do resto do site; não consegui ouvir daqui"
   ]
  },
  {
