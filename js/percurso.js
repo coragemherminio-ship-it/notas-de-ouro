@@ -55,7 +55,8 @@
       var plano = pr.filter(function (l) { return /plano dos primeiros/i.test(l.titulo); });
       pr = pr.filter(function (l) { return plano.indexOf(l) < 0; });
       if (f === 0) ins.sort(function (a, b) { return chave1(a, pf) - chave1(b, pf); });
-      var lista = junta(par.filter(function (l) { return l.nivel === f; }), ins.concat(pr));
+      var teoX = teo.filter(function (l) { return l.cam && l.nivel === f; });
+      var lista = junta(junta(par.filter(function (l) { return l.nivel === f; }), teoX), ins.concat(pr));
       if (f === 0) { var t0 = porId(teo, 'teo-0-1'); lista = plano.concat(t0 ? [t0] : [], lista); }
       fases.push(lista);
     }
