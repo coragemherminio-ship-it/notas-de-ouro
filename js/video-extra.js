@@ -5,7 +5,9 @@
     via: { 'gL2IKYqzTYU': 'Violão: postura correta', 'uNqLnSE9QfY': 'Violão clássico: postura das mãos', 'c57PDxpTvGE': 'Som das seis cordas ao ar (afinação padrão)', 'mdSdvti7JmY': 'Como afinar o violão passo a passo', 'gwcfmVZetJk': 'Violão clássico: mão direita e toque apoiado', 'c4RLDm2jEUA': 'Toque com apoio no violão clássico', 'm8UspsW22gI': 'Arpejo de mão direita', 'Bl307xCkUZ4': 'Primeiro arpejo: p-i-m-a', '03qrEpaumjo': 'Arpejos: técnica da mão direita', 'XwGcLA2YJXw': 'Tremolo no violão', 'CbvmWmI44No': 'Exercício de tremolo', 'asN-FAphhIY': 'Pestanas: as 4 posições', 'DkXRQAmwlAY': 'Acordes de barra mais fáceis', 'NPKUbKrsPcg': 'Harmónicos naturais e artificiais', 'YBpA1gDCUgY': 'Harmónicos naturais: como e quando usar', 'kO3jixi1YxI': 'Ligados: o hammer-on' },
     vio: { 'j8MN8Xw4Xu8': 'O détaché', 'zy-mcuGxgZg': 'Golpes de arco: détaché, spiccato, martelé', '0XwD0NoYvY0': 'Mudar da 1.ª para a 3.ª posição', 'cCb2jprbKS0': 'Como fazer a 3.ª posição no violino', 'YxCW7o9IKCE': 'Movimentos para mudar de posição', 'zQ0KW7F8WCc': 'Como estudar escalas no violino (básico)', 'bCSO27K5K78': 'Como estudar escalas no violino (intermédio)', 'SQpsUzVVuno': 'Harmónicos no violino', 'LaYyDFxACdM': 'O spiccato', 'Vc6OOg7SsVk': 'Spiccato: 4 dicas rápidas' },
     sax: { 'ZQwrTs1OKxI': 'Como respirar no saxofone', 'RhVADV3Uark': 'Respiração diafragmática', 'IXbfVMjM0J0': 'As primeiras notas no saxofone', 'lnG1B5ZDydc': 'Dicionário de digitações do saxofone', 'bbaVxcgiBN8': 'Notas naturais e chave de oitava', '92owEKssy5Y': 'A escala cromática no saxofone', 'ZsUdAemEImw': 'Articulação no saxofone: exercícios', 'kwogFOYIQ0s': 'O golpe de língua', 'iHZnYsSj_5c': 'Legato e staccato no saxofone' },
-    ens: { 'j2OyTfwTYAg': 'Método Dalcroze', '35dnR6xNRyU': 'Método Kodály' }
+    ens: { 'j2OyTfwTYAg': 'Método Dalcroze', '35dnR6xNRyU': 'Método Kodály', 'PE0zaCFCGsM': 'Planeamento anual e de aula de música', '9BqWBxga0g8': '5 dicas para dar aulas de música online', 'ykXtnHY-NOY': 'Como dar aula de música online em 5 passos', 'PkbKp4yDRhU': '6 passos para ser professor de instrumento', 'crmjx3PGLOE': 'Prática deliberada: estratégias de estudo', 'mt1nLbFgzzo': 'Prática deliberada' },
+    teo: { 'q1l0N9-l_qw': 'Tétrades: acordes de sétima', 'J0KzxuM8zhQ': 'Acordes com sétima maior e menor', 's1XeazoIMDo': 'Os instrumentos da orquestra: as famílias', 'ql0u-2w2118': 'Apresentação dos instrumentos da orquestra', 'rWIu12FGXmY': 'Ornamentos musicais: trilo, mordente, apojatura', 'f5f8FqcVyDs': 'Os ornamentos musicais', 'xfmDLjRG9BM': 'Fórmulas de compasso irregular', 'rVpQsX_R2t8': 'Acidentes: sustenido, bemol e bequadro', '5eX7ZDwxyIU': 'Sustenido, bemol e bequadro', 'GCUA3V1Cz98': 'Acidentes musicais', 'XyKzon-zT6A': 'Ponto de aumento: o que é e para que serve', 'vmmMO2ug9V4': 'Ponto de aumento e ligadura', 'c_RH5Pa1cCs': 'Ligadura e ponto de aumento', 'rL5s1EgLXz4': 'A transposição no saxofone', 'Nl0asiN-hTY': 'Instrumentos transpositores: dicas básicas', 'WVFNI2OrvxM': 'Como ler partitura à primeira vista', '_dxYfeFnm60': 'Como solfejar uma música' },
+    sup: { 'e_BwEmMzrZU': 'Harmonia funcional 101', 'dHYRl2HuYjs': 'Funções harmónicas', 'L5MtSsz5SAI': 'Dominantes secundários', '7hnejalarAw': 'Modulação: guia prático', 'Lxfi5Eus7mM': 'Três tipos de modulação', '8OpNTplis94': 'Contraponto de 1.ª espécie', '5jqe4YAPNIY': 'Contraponto de 2.ª espécie', '0uelBm55oLY': 'Contraponto de 4.ª espécie', '4x7tC7pxIOA': 'Formas musicais: a sonata', 'QjT3x4YcKrQ': 'Formas musicais: o rondó', '7-b3gsR5Prs': 'Regência binária, ternária e quaternária', 'OQWrjiqeK5Y': 'Entradas e compassos na regência', 'cZoJZsb0ldQ': 'Série harmónica', 'U45paNYaTVQ': 'Série harmónica e timbres' }
   };
   function v(g, ids) { return ids.map(function (i) { return [i, A[g][i]]; }); }
   var M = {};
@@ -44,5 +46,30 @@
   m(['sax-3-7'], 'sax', ['iHZnYsSj_5c', 'kwogFOYIQ0s']);
   m(['sax-4-2'], 'sax', ['ZsUdAemEImw', 'iHZnYsSj_5c']);
   m(['ens-3-3'], 'ens', ['j2OyTfwTYAg', '35dnR6xNRyU']);
+  m(['ens-2-1'], 'ens', ['PE0zaCFCGsM']);
+  m(['ens-4-2'], 'ens', ['9BqWBxga0g8', 'ykXtnHY-NOY']);
+  m(['ens-1-1'], 'ens', ['PkbKp4yDRhU']);
+  m(['ens-3-1'], 'ens', ['crmjx3PGLOE', 'mt1nLbFgzzo']);
+  m(['sup-1-1'], 'sup', ['e_BwEmMzrZU', 'dHYRl2HuYjs']);
+  m(['sup-2-1'], 'sup', ['L5MtSsz5SAI', '7hnejalarAw', 'Lxfi5Eus7mM']);
+  m(['sup-2-2'], 'sup', ['8OpNTplis94', '5jqe4YAPNIY', '0uelBm55oLY']);
+  m(['sup-2-3'], 'sup', ['4x7tC7pxIOA', 'QjT3x4YcKrQ']);
+  m(['sup-4-2'], 'sup', ['7-b3gsR5Prs', 'OQWrjiqeK5Y']);
+  m(['sup-3-3'], 'sup', ['cZoJZsb0ldQ', 'U45paNYaTVQ']);
+  m(['sup-4-1'], 'ens', ['crmjx3PGLOE', 'mt1nLbFgzzo']);
+  m(['teo-4-2'], 'teo', ['q1l0N9-l_qw', 'J0KzxuM8zhQ']);
+  m(['teo-1-7'], 'teo', ['s1XeazoIMDo', 'ql0u-2w2118']);
+  m(['teo-3-5'], 'teo', ['rWIu12FGXmY', 'f5f8FqcVyDs']);
+  m(['teo-5-1'], 'teo', ['xfmDLjRG9BM']);
+  m(['ler-1-4'], 'teo', ['rVpQsX_R2t8', '5eX7ZDwxyIU', 'GCUA3V1Cz98']);
+  m(['ler-1-5'], 'teo', ['XyKzon-zT6A', 'vmmMO2ug9V4']);
+  m(['ler-3-3'], 'teo', ['rL5s1EgLXz4', 'Nl0asiN-hTY']);
+  m(['ler-5-1', 'ler-1-7'], 'teo', ['WVFNI2OrvxM']);
+  m(['teo-2-7'], 'teo', ['_dxYfeFnm60']);
+  m(['ler-1-1'], 'pia', ['be3QNKChJ5A']);
+  m(['teo-4-1'], 'sup', ['e_BwEmMzrZU', 'dHYRl2HuYjs']);
+  m(['teo-4-4', 'teo-5-2'], 'sup', ['L5MtSsz5SAI', '7hnejalarAw']);
+  m(['teo-4-5'], 'sup', ['4x7tC7pxIOA', 'QjT3x4YcKrQ']);
+  m(['teo-3-3'], 'pia', ['zUlxYnFKreM']);
   window.NDO_VID_EXTRA = M;
 })();
