@@ -83,7 +83,7 @@
   var ST = {}, STp = {};
   function stCarrega(l) {
     if (l === 'pt' || ST[l] || STp[l]) return; STp[l] = 1;
-    try { fetch('i18n/' + l + '.json?v=156').then(function (r) { return r.ok ? r.json() : {}; }).then(function (d) { ST[l] = d || {}; if (lang === l) mtReaplica(); }).catch(function () { ST[l] = {}; }); } catch (e) { ST[l] = {}; }
+    try { fetch('i18n/' + l + '.json?v=157').then(function (r) { return r.ok ? r.json() : {}; }).then(function (d) { ST[l] = d || {}; if (lang === l) mtReaplica(); }).catch(function () { ST[l] = {}; }); } catch (e) { ST[l] = {}; }
   }
   function mtGet(pt) {
     var l = lang; if (l === 'pt') return null;
