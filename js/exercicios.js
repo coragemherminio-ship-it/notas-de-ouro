@@ -71,3 +71,28 @@
     });
   });
 })();
+
+/* "Teoria extra": as aulas que repetem "Ler partituras" ficam assinaladas (nada é retirado) com ligação à aula equivalente. */
+(function () {
+  'use strict';
+  var C = window.CURSO; if (!C || !C.teoria) return;
+  var M = {
+    'teo-1-1': ['ler-0-0', 'O que é tudo isto? As palavras básicas'],
+    'teo-1-2': ['ler-0-3', 'A clave de Sol'],
+    'teo-1-3': ['ler-0-4', 'Quanto dura cada nota: tempos e figuras'],
+    'teo-1-4': ['ler-0-5', 'Compassos e a pulsação'],
+    'teo-1-5': ['ler-1-3', 'Pausas: o silêncio também se escreve'],
+    'teo-1-6': ['ler-1-4', 'Sustenidos, bemóis e bequadros'],
+    'teo-2-1': ['ler-1-5', 'Ponto de aumento e ligadura'],
+    'teo-2-2': ['ler-2-2', 'Semicolcheias e subdivisão'],
+    'teo-2-3': ['ler-1-6', 'Tonalidades e armação de clave'],
+    'teo-2-4': ['ler-2-4', 'Intervalos'],
+    'teo-2-5': ['ler-2-5', 'Dinâmica, andamento e articulação'],
+    'teo-2-6': ['ler-2-6', 'Repetições, anacruse e caminho da partitura']
+  };
+  C.teoria.forEach(function (l) {
+    var m = M[l.id]; if (!m || l.rep) return;
+    l.rep = m[0]; l.sub = (l.sub ? l.sub + ' · ' : '') + 'repete "Ler partituras"';
+    l.corpo.unshift({ t: 'link', a: '#lesson/' + m[0], x: 'Esta aula repete o tema de "' + m[1] + '" (Ler partituras). Podes ir direto a essa.' });
+  });
+})();
