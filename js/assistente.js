@@ -64,6 +64,33 @@
     piano: [[/afin/, 'O piano acústico afina-se com um técnico afinador, normalmente uma ou duas vezes por ano. O piano digital nunca precisa de afinação. Na app, o afinador aceita piano para conferires uma nota de cada vez.', '#tuner', 'Abrir o afinador'], [/postura|sentar|banco|m[aã]o|dedos/, 'Piano: senta-te na ponta do banco, com os antebraços na horizontal e os pulsos soltos. Os dedos ficam curvos, como se segurasses uma bola, e o polegar cai de lado. Não aperteis os ombros.'], [/escala|arpej/, 'Piano: começa por Dó maior (só teclas brancas) com a digitação 1 2 3 1 2 3 4 5 na mão direita. Depois Sol e Fá maior, e Lá menor.', '#learn', 'Ver as lições']],
     viola: [[/afin/, 'A viola afina-se, da corda mais grave à mais aguda, em Mi, Lá, Ré, Sol, Si, Mi. Abre o afinador, escolhe Viola e afina uma corda de cada vez, de baixo para cima.', '#tuner', 'Abrir o afinador'], [/postura|segur|sentar|m[aã]o|dedos|unhas/, 'Viola: senta-te com a viola apoiada na perna esquerda, o braço inclinado para cima, e o pé esquerdo num apoio. A mão esquerda carrega perto do traste, com o polegar atrás do braço. A direita toca com p, i, m, a.'], [/escala|arpej|acorde/, 'Viola: os primeiros acordes são Mi menor e Lá menor. Para arpejos usa o padrão p-i-m-a, devagar. As escalas começam em Dó maior na primeira posição.', '#learn', 'Ver as lições']]
   };
+  var ESP2 = {
+    piano: [
+      [/sent|postura|banco/, 'Piano: senta-te na ponta do banco, com as costas direitas e os antebraços na horizontal. Os pulsos ficam soltos e os dedos curvos, como se segurasses uma bola pequena. Os pés assentam no chão (ou no pedal).', '#learn', 'Ver as lições de piano'],
+      [/pedal/, 'O pedal da direita (de sustain) prolonga o som das notas. Carrega logo depois de tocares o acorde e levanta quando mudas de harmonia, para o som não ficar empastado. Mantém o calcanhar no chão. Começa a estudar sem pedal e acrescenta-o quando a música já estiver segura.', '#learn', 'Ver as lições de piano'],
+      [/acorde|tr[ií]ade/, 'No piano, uma tríade maior é a nota de partida, mais 4 meios-tons, mais 3 meios-tons. Dó maior é Dó Mi Sol, tocado com os dedos 1, 3 e 5 da mão direita. Uma tríade menor troca a ordem: 3 meios-tons e depois 4 (Lá menor é Lá Dó Mi).', '#mix', 'Ouvir acordes no misturador'],
+      [/escala/, 'A escala de Dó maior só usa teclas brancas: Dó Ré Mi Fá Sol Lá Si Dó. Na mão direita, usa os dedos 1 2 3, passa o polegar por baixo e continua 1 2 3 4 5. Toca devagar, com som igual em todas as notas.', '#learn', 'Ver as lições de piano'],
+      [/ler|leio|nota|pauta|clave/, 'No piano, a mão direita costuma ler a clave de Sol e a esquerda a clave de Fá. O Dó central fica no meio do teclado e escreve-se numa linha pequena entre as duas pautas. Lê uma nota de cada vez, diz o nome e só depois toca.', '#train', 'Treinar a leitura de notas']
+    ],
+    viola: [
+      [/traste/, 'Os trastes são as barras de metal no braço da viola. Carrega a corda mesmo antes do traste (não em cima dele), com a ponta do dedo, para o som sair limpo. O traste 12 fica a meio da corda e dá a nota uma oitava acima da corda solta.', '#learn', 'Ver as lições de viola'],
+      [/barra|pestana/, 'A barra é quando o indicador carrega várias cordas ao mesmo tempo no mesmo traste, por exemplo no acorde de Fá maior. Usa o lado do dedo, perto do traste, e carrega só o necessário. É normal custar no início: treina poucos minutos de cada vez.', '#learn', 'Ver as lições de viola'],
+      [/corda|nota|afina/, 'A viola clássica tem seis cordas de nylon: Mi, Lá, Ré, Sol, Si, Mi (da 6.ª, mais grave, à 1.ª, mais aguda). O mapa mostra onde fica cada nota nos trastes e o afinador tem a opção Viola.', '#mapas', 'Abrir o mapa das notas']
+    ],
+    saxofone: [
+      [/afin|desafin/, 'No saxofone afina-se movendo o bocal na rolha do pescoço: empurrado para dentro o som sobe, puxado para fora desce. Aquece o instrumento, toca uma nota longa e confere com o afinador da app. Se estiver baixo, empurra um pouco o bocal; se estiver alto, puxa-o.', '#tuner', 'Abrir o afinador'],
+      [/segur|\bmont|postura|correia/, 'Montagem: põe a correia ao pescoço, encaixa o pescoço no corpo sem forçar as chaves, e depois o bocal com a palheta bem alinhada com a ponta. A correia segura o peso do saxofone e o polegar direito apoia no gancho. Mantém as costas direitas e os ombros soltos.', '#learn', 'Ver as lições de saxofone'],
+      [/som limpo|som sujo|chia|abafad|som feio|embocadura|palheta/, 'Para um som limpo no saxofone: palheta bem humedecida e alinhada, lábio inferior sobre os dentes de baixo e ar constante apoiado no abdómen. Se chia, a palheta pode estar rachada ou mal posta; se soa abafado, estás a apertar demais. Treina notas longas todos os dias.', '#learn', 'Ver as lições de saxofone'],
+      [/limp|guardar|esfreg/, 'Depois de tocar: passa o esfregão pelo corpo e pelo pescoço, seca o bocal, tira a palheta e guarda-a num estojo próprio. Nunca deixes a palheta no bocal.', '', ''],
+      [/dedilh|dedos|chave|nota/, 'O mapa mostra as chaves e os dedos de cada nota: escolhe alto ou tenor, carrega na nota e vês as chaves a carregar, com o som.', '#mapas', 'Abrir o mapa das notas'],
+      [/escala/, 'Começa pelas escalas com poucas alterações, devagar, em notas longas e com som estável. O saxofone alto e o tenor são instrumentos transpositores: na app a pauta já vem escrita para o teu. O mapa mostra a sequência de dedos de cada nota.', '#mapas', 'Ver as notas do saxofone']
+    ],
+    violino: [
+      [/quais.*corda|cordas do violino|n[uú]mero de cordas/, 'O violino tem quatro cordas, afinadas em quintas: Sol (a mais grave), Ré, Lá e Mi (a mais aguda).', '#tuner', 'Abrir o afinador'],
+      [/resina|pez/, 'A resina passa-se nos pelos do arco, de uma ponta à outra, só quando o arco deixa de agarrar a corda. Em arcos novos é preciso mais. Demasiada resina deixa pó e som áspero. No fim, afrouxa o arco.', '', ''],
+      [/primeira posi|1\.?ª posi|1a posi/, 'A 1.ª posição é a posição base da mão esquerda, perto da pestana: os dedos 1, 2, 3 e 4 tocam as notas mais próximas das cordas soltas. É onde começas e onde está quase tudo no início.', '#mapas', 'Ver o mapa de dedos']
+    ]
+  };
   function instDe(q) { return /piano|teclado|teclas/.test(q) ? 'piano' : /viola|guitarra cl[aá]ssica|trastes?/.test(q) ? 'viola' : /violino|arco/.test(q) ? 'violino' : /saxofone|\bsax\b|palheta|bocal/.test(q) ? 'saxofone' : null; }
   function local(p) {
     var q = p.toLowerCase(), ik = instDe(q), vz = window.NDO && window.NDO.voz ? window.NDO.voz() : 'violino', atual = (vz === 'alto' || vz === 'tenor') ? 'saxofone' : vz;
@@ -72,6 +99,7 @@
     if (!longo && ik && /ensin|aprend|adoro|gosto|ent[aã]o|quero|come[cç]ar/.test(q) && !/afin|postura|\barco\b|\bdor\b|ritmo|escala|acorde/.test(q)) return { texto: ENSINA[ik], link: '#learn', label: 'Ver as lições' };
     if (!ik && /^\s*ensinas(-me)?\s*\??\s*$/.test(q)) return { texto: ENSINA[atual], link: '#learn', label: 'Ver as lições' };
     var k2 = ik || atual;
+    if (ESP2[k2]) for (var j2 = 0; j2 < ESP2[k2].length; j2++) if (ESP2[k2][j2][0].test(q)) return { texto: ESP2[k2][j2][1], link: ESP2[k2][j2][2] || '', label: ESP2[k2][j2][3] || '' };
     if (ESP[k2]) for (var j = 0; j < ESP[k2].length; j++) if (ESP[k2][j][0].test(q)) return { texto: ESP[k2][j][1], link: ESP[k2][j][2] || '', label: ESP[k2][j][3] || '' };
     for (var i = 0; i < GUIA.length; i++) if (GUIA[i][0].test(q)) return { texto: GUIA[i][1], link: GUIA[i][2], label: GUIA[i][3] };
     return { texto: FALLBACK[nFall++ % FALLBACK.length], link: '#learn', label: 'Ver as lições', basico: true };
