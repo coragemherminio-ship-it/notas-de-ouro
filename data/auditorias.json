@@ -1,6 +1,17 @@
 [
  {
   "d": "2026-12-02",
+  "t": "Afinador mais compacto",
+  "v": "v177",
+  "ok": [
+   "Botões e mostrador mais baixos: as cordas ficam completas no ecrã sem deslizar (medido num ecrã estreito: fim das cordas 580 px, barra inferior 601 px; antes 643 px)"
+  ],
+  "pend": [
+   "Confirmar no telemóvel do Hermínio"
+  ]
+ },
+ {
+  "d": "2026-12-02",
   "t": "Afinador com bemóis",
   "v": "v176",
   "ok": [

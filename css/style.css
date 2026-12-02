@@ -793,3 +793,13 @@ body.ouvindo main{padding-bottom:210px}
 .seg.four{grid-template-columns:repeat(4,1fr)}.seg.four button{font-size:13px;padding:2px 4px}
 #est-tabs{position:sticky;top:0;z-index:5}
 .seg.five{grid-template-columns:repeat(5,1fr)}.seg.five button{font-size:12px;padding:2px 2px}
+/* afinador mais compacto: as cordas ficam visíveis no ecrã sem deslizar */
+.afin .stack{gap:5px}
+.afin .seg.six{gap:5px}.afin .seg.six button{min-height:30px;font-size:13px}
+.afin .tbtn{min-height:38px}
+.afin .tmet button{min-height:30px;min-width:36px}
+.afin .gwrap{max-width:270px}
+.afin .tn{font-size:42px}
+.afin .tcard{padding:6px 10px 8px}
+.afin .cordas button{min-height:52px;border-radius:14px}
+.afin .cordas.c6 button{min-height:48px}
