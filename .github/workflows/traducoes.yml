@@ -1,0 +1,33 @@
+name: Traduções do site
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '40 4 * * 1'
+permissions:
+  contents: write
+jobs:
+  traduzir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Extrair textos do site
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+          (python3 -m http.server 8099 >/dev/null 2>&1 &)
+          sleep 2
+          node scripts/extrair.js
+      - name: Traduzir
+        run: node scripts/traduzir.js
+        env:
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+      - name: Guardar
+        run: |
+          git config user.name "Traduções automáticas"
+          git config user.email "actions@users.noreply.github.com"
+          git add i18n data
+          git diff --cached --quiet || (git commit -m "Traduções: atualização automática" && git pull -q --rebase && git push)

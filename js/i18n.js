@@ -79,9 +79,17 @@
   function mtLer(l) { if (!MT[l]) { try { MT[l] = JSON.parse(localStorage.getItem('ndo_mt_' + l) || '{}'); } catch (e) { MT[l] = {}; } } return MT[l]; }
   function mtGravar(l) { try { localStorage.setItem('ndo_mt_' + l, JSON.stringify(MT[l])); } catch (e) { MT[l] = {}; try { localStorage.removeItem('ndo_mt_' + l); } catch (e2) {} } }
   function mtOk(t) { return t.length > 2 && t.length <= 1500 && /[A-Za-zÀ-ÿ]{3,}/.test(t) && !/^(https?:\/\/|www\.)/.test(t) && t.indexOf('@') < 0; }
+  // ficheiros estáticos i18n/<idioma>.json (gerados em avanço, sem depender do servidor)
+  var ST = {}, STp = {};
+  function stCarrega(l) {
+    if (l === 'pt' || ST[l] || STp[l]) return; STp[l] = 1;
+    try { fetch('i18n/' + l + '.json?v=151').then(function (r) { return r.ok ? r.json() : {}; }).then(function (d) { ST[l] = d || {}; if (lang === l) mtReaplica(); }).catch(function () { ST[l] = {}; }); } catch (e) { ST[l] = {}; }
+  }
   function mtGet(pt) {
     var l = lang; if (l === 'pt') return null;
     var t = norm(pt); if (!mtOk(t)) return null;
+    stCarrega(l); if (ST[l] && ST[l][t] != null) return ST[l][t];
+    if (!ST[l]) return null;
     var c = mtLer(l); if (c[t] != null) return c[t];
     if (!(mtFalhou[l + t] > Date.now())) { (mtFila[l] = mtFila[l] || {})[t] = 1; mtAgenda(); }
     return null;
