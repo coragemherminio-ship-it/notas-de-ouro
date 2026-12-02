@@ -1,6 +1,24 @@
 [
  {
   "d": "2026-12-02",
+  "t": "Estúdio completo (v165)",
+  "v": "165",
+  "ok": [
+   "Teclado de notas para escrever a partitura sem saber ABC (duração, ponto, sustenido/bemol, oitavas, pausas, compassos)",
+   "Gravação multipista com metrónomo, contagem de 4 tempos, volume, balanço, reverb, atraso, silêncio e solo",
+   "Importar áudio e adicionar a partitura como pista",
+   "Exportar: PDF da partitura, ABC, MIDI, WAV da partitura e WAV da mistura",
+   "Vídeo clipe: título, autor, letra a acompanhar, animação do som, imagem de fundo; formatos 16:9, 9:16 e 1:1 (testado em Chrome)"
+  ],
+  "pend": [
+   "Testar a gravação com microfone real e auscultadores no telemóvel e no computador",
+   "Vídeo em MP4 e gravação em MP3 não existem (só WebM e WAV)",
+   "As pistas não ficam guardadas na conta: têm de ser exportadas antes de sair da página",
+   "Textos novos do Estúdio ainda sem tradução estática (a tradução automática trata disso quando houver quota)"
+  ]
+ },
+ {
+  "d": "2026-12-02",
   "t": "Auditoria completa 4 (v164)",
   "v": "164",
   "ok": [

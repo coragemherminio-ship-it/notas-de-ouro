@@ -789,3 +789,6 @@ body.ouvindo main{padding-bottom:210px}
 .ta-ops{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .ta-ops button{flex:1 1 90px;min-height:52px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:17px}
 .ta-ops button.okk{background:rgba(60,160,90,.3)}.ta-ops button.nok{background:rgba(190,60,50,.3)}
+
+.seg.four{grid-template-columns:repeat(4,1fr)}.seg.four button{font-size:13px;padding:2px 4px}
+#est-tabs{position:sticky;top:0;z-index:5}

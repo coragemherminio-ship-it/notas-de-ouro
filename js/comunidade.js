@@ -218,6 +218,7 @@
       '<div id="minhas"></div><div id="comu"></div>' + nivelLegal() + '</div>';
     view.innerHTML = h;
     var ed = $('#ed'); ed.value = EST.texto || MODELO; var tm = null;
+    if (window.NDO_ESTPRO) window.NDO_ESTPRO.init(view, ed, function () { if (ed.oninput) ed.oninput(); });
     function desenha() {
       var pv = $('#pv'); if (!pv) return; var er = $('#erro'); er.hidden = true;
       try { PT.parar(); if (!/^X:/m.test(ed.value)) throw new Error('A partitura tem de começar por X:1'); if (!/^K:/m.test(ed.value)) throw new Error('Falta a linha K: (tom), por exemplo K:C'); PT.montar(pv, injeta(ed.value, EST.voz), EST.voz); }
