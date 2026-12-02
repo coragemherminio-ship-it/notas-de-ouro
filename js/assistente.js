@@ -96,7 +96,7 @@
           if (!resp && r.error) { var st = r.error.context && r.error.context.status; var corpo = ''; try { corpo = await r.error.context.text(); } catch (e2) {} motivo = 'erro ' + (st || '?') + ' ' + String(corpo || r.error.message || '').slice(0, 160); }
         } catch (e) { motivo = 'falha: ' + (e && e.message ? e.message : e); }
       }
-      if (!resp) { var l = local(t); resp = { papel: 'ia', texto: l.texto, link: l.link, label: l.label }; if (N.dentro && N.dentro() && (motivo || !MSGS.some(function (m) { return m.aviso; }))) { resp.texto += '\n\n(Estás no modo básico: o Professor completo, que responde a qualquer pergunta, ainda não está ligado no servidor.)' + (motivo ? '\n[' + motivo + ']' : ''); resp.aviso = 1; } }
+      if (!resp) { var l = local(t); resp = { papel: 'ia', texto: l.texto, link: l.link, label: l.label }; if (!(N.dentro && N.dentro()) && !MSGS.some(function (m) { return m.aviso; })) { resp.texto += '\n\nPara o Professor responder a qualquer pergunta, entra na tua conta (botão Entrar, em cima). Sem conta só tenho respostas guiadas.'; resp.aviso = 1; } if (N.dentro && N.dentro() && (motivo || !MSGS.some(function (m) { return m.aviso; }))) { resp.texto += '\n\n(Estás no modo básico: o Professor completo, que responde a qualquer pergunta, ainda não está ligado no servidor.)' + (motivo ? '\n[' + motivo + ']' : ''); resp.aviso = 1; } }
       MSGS.push(resp); guarda(); desenha(); g.disabled = false; $('#iai').focus();
     }
     (function () {
