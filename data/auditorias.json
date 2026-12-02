@@ -1,6 +1,18 @@
 [
  {
   "d": "2026-12-02",
+  "t": "Afinador com bemóis",
+  "v": "v176",
+  "ok": [
+   "Notas intermédias passam a aparecer com bemol (Ré♭, Mi♭, Sol♭, Lá♭, Si♭) em vez de sustenido, nos 8 idiomas",
+   "Mesma altura de som: Dó♯ = Ré♭, por isso a afinação não muda"
+  ],
+  "pend": [
+   "Confirmar no telemóvel com um instrumento real"
+  ]
+ },
+ {
+  "d": "2026-12-02",
   "t": "Afinador menos sensível",
   "v": "v175",
   "ok": [
