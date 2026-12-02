@@ -101,5 +101,54 @@
   add(['sax-p-10'], [['5R6nACnbgCo', 'Aprender a tocar saxofone: aula completa para iniciantes'], ['N5TnTwkciWA', 'Aula de saxofone para iniciantes: dicas práticas']]);
   add(['sax-3-8'], [['TwHS9UphSyI', 'Aprender a tocar em naipe'], ['kFwX2YXIXR4', 'O que é preciso para tocar saxofone numa banda']]);
   add(['sax-2-8'], [['16_Lb9G5rHg', 'Divisão rítmica das colcheias e semicolcheias']]);
+  /* Viola clássica (violão) */
+  add(['via-2-6', 'via-4-8'], [['MgiB6zKXOdc', 'Violão iniciante: cada acorde aplicado a uma canção'], ['Oe0ABleVjmI', 'Ritmos e acordes: aula de violão #08'], ['KfakD7w_zAc', 'Só 3 acordes: música fácil para iniciantes']]);
+  add(['via-2-7'], [['jRRqs56cd_E', 'Como fazer Lá maior com sétima maior (A7M)'], ['ytN5GfrI3dM', 'Mi maior com sétima maior (E7M)'], ['TafHy5Tl_Bw', 'Mi maior com sétima menor (E7)']]);
+  add(['via-4-5'], [['eJLV8daVW9A', '5 acordes fáceis maiores com sétima maior'], ['gASQcbVXIK4', 'Todos os acordes com sétima maior e menor'], ['0-zhRLPgBR0', 'Todos os acordes com sétima maior']]);
+  add(['via-6-2', 'via-6-5'], [['DE4JI--7cZ8', 'O que estudar a cada dia da semana: rotina de estudos'], ['RFaHi-NBZfs', 'Como estudar para evoluir: rotina passo a passo'], ['sBOUUCA7TEo', 'Iniciante: rotina diária para evoluir mais depressa']]);
+  add(['via-0-3'], [['MCP2CmWgvD4', 'Nomenclatura dos dedos da mão esquerda e direita'], ['6zmeKqL_Muo', 'Mão esquerda: dicas iniciais'], ['_gMr4pz646I', 'Como posicionar a mão esquerda no violão']]);
+  add(['via-3-1'], [['VwFDkuOZIGw', 'Notas do violão: todas no braço em poucos minutos'], ['Bp_-MRsk95A', 'Aprenda as notas do violão'], ['zbasmR_wsak', 'Como decorar todas as notas no braço']]);
+  add(['via-2-9'], [['qeo_3bfZMMc', 'O ritmo bossa nova no violão'], ['tXIZCixSSbY', 'Valsa: a batida mais fácil no violão'], ['cawzowl55MY', 'Batida de valsa: passo a passo']]);
+  add(['via-3-5'], [['e1cF6RheVnM', 'Posições no braço do violão'], ['NfNQIBdERMI', 'As 4 posições que formam o mapa do violão']]);
+  add(['via-3-8'], [['ZwpexiCRU9g', 'Sul ponticello e sul tasto, com James Ehnes (em inglês)'], ['RrDw3FRQRWE', 'Ponticello, sul tasto e flautando (em inglês)']]);
+  add(['via-4-6'], [['8k25RDZfbxA', 'Lágrima, de Francisco Tárrega'], ['4ba9k7MBNXI', 'Lágrima de Tárrega para iniciantes']]);
+  add(['via-5-6', 'via-5-4'], [['Qptf6Li38I4', 'Como estudar uma obra desde o zero (em espanhol)'], ['XLXurbU95A8', 'Como memorizar música (em inglês)']]);
+  add(['via-4-7'], [['VwFDkuOZIGw', 'Notas do violão: todas no braço em poucos minutos']]);
+  add(['via-2-10'], [['U-2kQugiUxA', 'Encontrar as notas no violão: exercícios']]);
+  /* Violino */
+  add(['vio-2-3'], [['F6wjvFThHrg', 'Produção do som: ponto de contacto, velocidade e pressão do arco']]);
+  add(['vio-5-6'], [['Qptf6Li38I4', 'Como estudar uma obra de violino desde o zero (em espanhol)'], ['k-PPPwvT23s', 'Técnica para memorizar partituras de violino']]);
+  add(['vio-5-4'], [['bzbIDaHhkkg', 'Como organizar o estudo diário de violino em 20 minutos']]);
+  /* Ensino e superior */
+  add(['ens-2-2', 'ens-1-2'], [['0Vh7Afrnb3Q', 'Como trabalhar a musicalidade com crianças em sala de aula'], ['r8GAhAgRouc', 'Musicalização infantil: parte I'], ['M9o5OODr2Wo', 'Como ensinar piano a uma criança']]);
+  add(['ens-4-4', 'ens-2-3'], [['YShv9gu9Dlg', 'Adaptar a aula de música para crianças autistas']]);
+  add(['sup-1-2'], [['VS8TwbbVxs4', 'Harmonia a 4 vozes: aula 1'], ['HDk8jzCBzFo', 'Harmonia a 4 vozes: progressões I-IV-V'], ['oZ2fm41AdoI', 'Bases da harmonia a 4 vozes (em inglês)']]);
+  add(['teo-3-7', 'teo-4-6'], [['NTaszsewfaI', 'Breve história da música: Renascimento e Barroco'], ['eJ0NZ632vHI', 'História da música ocidental: resumo dos períodos'], ['ok62FnzN-lY', 'Resumo da história da música: Idade Média']]);
+  /* Restantes saxofone, partituras, piano, teoria, ensino, superior */
+  add(['sax-3-5'], [['Ch6PqjOJVH4', 'Escalas menores: natural, harmónica e melódica'], ['MfHQJGo1Wo4', 'Escala menor harmónica para saxofone (em inglês)'], ['Vp4NsB-zONw', 'Escala de Mi menor natural no sax alto (em espanhol)']]);
+  add(['sax-3-6'], [['qJo3YkQcMiU', 'Arpejos no saxofone e exercício simples'], ['3i8TM7Ge7hA', 'Como estudar arpejos no saxofone (em inglês)'], ['4joNHLAg06U', 'Rotinas de estudo: intervalos (em inglês)']]);
+  add(['sax-4-7'], [['_60OUhxSPNg', 'A história do saxofone, inventado por Adolphe Sax'], ['OTcb262rqRA', 'A história completa do saxofone (em inglês)']]);
+  add(['sax-4-8'], [['_Ea1vB3NmRc', 'Como improvisar sobre os acordes no saxofone'], ['rEGwyx3mXPU', 'Improvisar sobre qualquer acorde (em inglês)']]);
+  add(['sax-5-5', 'sax-5-7', 'sax-4-4'], [['Qptf6Li38I4', 'Como estudar uma obra desde o zero (em espanhol)'], ['XLXurbU95A8', 'Como memorizar música (em inglês)']]);
+  add(['ler-4-1'], [['-RAGTSvOVCA', 'Cadências musicais: harmonia funcional'], ['XTopEeGeHMQ', 'O que é uma cadência na música'], ['_DnanH568Yk', 'Função de cada acorde e cadências']]);
+  add(['ler-4-3'], [['vegsy2znhYs', 'Como ler a partitura do maestro'], ['ujuxddjOV5g', 'Como ler uma partitura de orquestra (em inglês)']]);
+  add(['ler-5-2'], [['pCB_61d3rBw', 'Como ler partitura: o pentagrama']]);
+  add(['pia-0-1'], [['YYkygceyHjU', 'Postura correta e posição das mãos no piano e teclado'], ['RoFeiEHWWII', 'O seu primeiro exercício no piano ou teclado'], ['c-ZmdifFU3k', 'Piano e teclado: qual a melhor posição das mãos']]);
+  add(['teo-3-6'], [['jce026zJkPo', 'Andamento: a velocidade da música'], ['W9BpbUz7GDw', 'Italiano para músicos: dinâmicas (em inglês)'], ['7KG1eWoysoI', 'Largo, andante, moderato, allegro, presto (em inglês)']]);
+  add(['teo-4-7'], [['UWJZGS9XBcI', 'Como ouvir música: escuta ativa e passiva'], ['wapK2Bjy9Bw', 'Escuta ativa e passiva para músicos (em inglês)']]);
+  add(['teo-5-5'], [['4oKLFqAgLPU', 'Como compor uma boa melodia'], ['M5GnOujBqUE', 'Como criar uma melodia fácil'], ['LqwnL-2_83s', 'Comece a compor: crie a melodia']]);
+  add(['sup-3-2'], [['ZiNQcgXD2fA', 'Como fazer um ditado melódico (em espanhol)'], ['fWgEyIdqPKE', 'Treino auditivo melódico (em inglês)']]);
+  add(['sup-3-1', 'teo-5-3'], [['-slVyzHQOas', 'Análise de um exercício de harmonia: estrutura e cadências (em espanhol)'], ['9sIAjZ4-8wE', 'Forma e cadências: bases da análise (em inglês)']]);
+  add(['sup-4-4'], [['lrCh0ftDMjM', 'Direitos de autor na música: o que todo artista deve saber'], ['nxABB3MaCk0', 'Direitos de autor para músicos'], ['Y-3NNNsvIaQ', 'Contratos para músicos (em inglês)']]);
+  /* Últimos: ensino, repertório, carreira */
+  add(['ens-5-2'], [['mGYdcHCnhUM', 'A avaliação em educação musical (em espanhol)'], ['c-41DKImOWA', 'O que avaliar em música (em espanhol)'], ['zQIq9byAtiI', 'A observação direta como instrumento de avaliação (em espanhol)']]);
+  add(['ens-4-1'], [['GzXS3JTaq_E', 'O ensemble musical na aula (em espanhol)'], ['DAAEb--l4dA', 'Prática de conjunto popular']]);
+  add(['ens-5-3', 'teo-5-6'], [['FWb2Risi2CI', 'Tornar-se professor de música'], ['ZCqtCIe10-8', '6 dicas para ser um bom professor de música'], ['qFhRuS_aWVE', 'A importância da formação dos professores de música']]);
+  add(['ens-4-3', 'pia-5-4'], [['cGambH_Ey8o', 'Como superar o nervosismo antes de se apresentar em público'], ['4KYKjLCa-No', 'Como preparar os alunos de piano para um recital (em inglês)'], ['r_IBBRVCcRw', '7 dicas para lidar com o nervosismo (em inglês)']]);
+  add(['ens-5-1'], [['ADG4aamDRxU', '12 peças clássicas que todo professor de piano deve conhecer (em inglês)'], ['880MerqCd24', 'Dica de repertório didático: 100 peças clássicas fáceis para piano'], ['4yt4yu_dHwI', 'Novo repertório para piano iniciante']]);
+  add(['ens-3-2'], [['0Vh7Afrnb3Q', 'Como trabalhar a musicalidade em sala de aula'], ['UWJZGS9XBcI', 'Como ouvir música: escuta ativa e passiva']]);
+  add(['pia-4-7'], [['TJ-Jivka9A0', '17 peças clássicas de piano que deve conhecer (em inglês)'], ['-2kP0Ebn2nQ', 'A evolução da música clássica para piano, de 1600 aos dias de hoje (em inglês)']]);
+  add(['vio-4-7'], [['Qdnbgs1YpgY', 'Os 15 maiores concertos para violino da história (em espanhol)'], ['pmlv57gzjks', 'Repertório: concertos românticos para violino (em inglês)']]);
+  add(['sup-4-3'], [['NBXvdeN6Pb8', 'Provas de acesso a um conservatório superior (Espanha, em espanhol)'], ['PpTfK3tDeXU', 'Acesso ao conservatório: como preparar a prova (Espanha, em espanhol)']]);
   window.NDO_VID_EXTRA = M;
 })();
