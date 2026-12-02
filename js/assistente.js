@@ -3,9 +3,20 @@
 (function () {
   'use strict';
   var A = window.NDO, N = window.Nuvem, ST = window.Store, view = A.view, $ = A.$, esc = A.esc;
-  var MSGS = [];
-  try { MSGS = JSON.parse(sessionStorage.getItem('ndo_ia') || '[]'); } catch (e) {}
-  function guarda() { try { sessionStorage.setItem('ndo_ia', JSON.stringify(MSGS.slice(-30))); } catch (e) {} }
+  var MSGS = [], DONO = null;
+  // A conversa só existe enquanto a sessão está iniciada, é só desta conta e apaga-se ao sair.
+  function chave() { return N && N.dentro && N.dentro() && N.uid ? 'ndo_ia_' + N.uid() : null; }
+  function apagaTudo() {
+    MSGS = []; DONO = null;
+    try { ['sessionStorage', 'localStorage'].forEach(function (a) { var S = window[a], k = []; for (var i = 0; i < S.length; i++) { var n = S.key(i); if (n && /^ndo_ia/.test(n)) k.push(n); } k.forEach(function (n) { S.removeItem(n); }); }); } catch (e) {}
+  }
+  apagaTudo();   // o que existisse antes (conversas antigas sem sessão) é apagado
+  function carrega() {
+    var k = chave(); if (!k) { if (MSGS.length || DONO) apagaTudo(); return; }
+    if (DONO !== k) { MSGS = []; try { MSGS = JSON.parse(sessionStorage.getItem(k) || '[]'); } catch (e) {} DONO = k; }
+  }
+  function guarda() { var k = chave(); if (!k) return; try { sessionStorage.setItem(k, JSON.stringify(MSGS.slice(-30))); } catch (e) {} }
+  if (N && N.aoMudar) N.aoMudar(function () { if (!chave()) apagaTudo(); else carrega(); });
 
   var GUIA = [
     [/quanto tempo|em quanto tempo|demora a aprender|quantos (meses|anos)/, 'Depende do tempo que estudares e do instrumento, por isso não prometo prazos. Com 20 minutos por dia, a maioria dos alunos nota progresso nas primeiras semanas e toca peças simples ao fim de alguns meses. Estudar pouco todos os dias vale mais do que muito num só dia.', '#learn', 'Ver a próxima lição'],
@@ -114,6 +125,7 @@
   async function pgAssistente() {
     await N.espera;
     var p = ST.atual(), ins = (p && p.inst) || 'violino', niv = (p && p.nivel) != null ? p.nivel : '';
+    carrega();
     if (!MSGS.length) MSGS.push({ papel: 'ia', texto: 'Olá! Sou o Professor da Saxovyon, uma inteligência artificial. Sei de música em geral: piano, viola clássica, violino, saxofone, teoria, leitura de pauta, ritmo, harmonia, história, compositores, composição, ouvido e como estudar. Pergunta-me o que quiseres. Um professor humano ajuda no que eu não consigo ver, como a postura ao vivo.' });
     view.innerHTML = '<div class="stack"><a class="back" href="#learn">‹ Aprender</a><div><span class="kicker">Professor IA</span><h1>Pergunta ao Professor</h1></div>' +
       (N.dentro && N.dentro() ? '' : '<div class="tip">Para conversar livremente com o Professor, <a href="#entrar">entra ou cria conta</a>. Sem conta tens respostas guiadas.</div>') +

@@ -1,6 +1,17 @@
 [
  {
   "d": "2026-12-02",
+  "t": "Privacidade do Professor IA (v171)",
+  "v": "171",
+  "ok": [
+   "A conversa só é guardada com sessão iniciada, é separada por conta e é apagada ao sair",
+   "Conversas antigas guardadas sem sessão são apagadas ao abrir o site",
+   "Testado: sem sessão não aparece nada; conta B não vê a conversa da conta A; depois de sair não fica nada guardado"
+  ],
+  "pend": []
+ },
+ {
+  "d": "2026-12-02",
   "t": "Estúdio completo (v165–v170)",
   "v": "170",
   "ok": [
