@@ -19,7 +19,7 @@
   }
   function carrega(src) { return new Promise(function (ok, no) { if (window.lamejs) return ok(); var e = document.createElement('script'); e.src = src; e.onload = ok; e.onerror = no; document.head.appendChild(e); }); }
   async function mp3(buf) {
-    await carrega("js/lame.min.js?v=172"); var ch = Math.min(2, buf.numberOfChannels), enc = new lamejs.Mp3Encoder(ch, buf.sampleRate, 160), out = [], n = buf.length;
+    await carrega("js/lame.min.js?v=173"); var ch = Math.min(2, buf.numberOfChannels), enc = new lamejs.Mp3Encoder(ch, buf.sampleRate, 160), out = [], n = buf.length;
     function pcm(a) { var r = new Int16Array(a.length); for (var i = 0; i < a.length; i++) { var v = Math.max(-1, Math.min(1, a[i])); r[i] = v < 0 ? v * 0x8000 : v * 0x7fff; } return r; }
     var L = pcm(buf.getChannelData(0)), R = ch > 1 ? pcm(buf.getChannelData(1)) : null;
     for (var i = 0, k = 0; i < n; i += 1152, k++) { var a = enc.encodeBuffer(L.subarray(i, i + 1152), R ? R.subarray(i, i + 1152) : undefined); if (a.length) out.push(new Uint8Array(a)); if (k % 60 === 0) await new Promise(function (r) { setTimeout(r, 0); }); }
@@ -160,7 +160,7 @@
       '<label class="small">Instrumento<br><select id="gn-i" class="inp"><option value="0">Piano</option><option value="40">Violino</option><option value="65">Saxofone alto</option><option value="24">Viola (guitarra clássica)</option><option value="73">Flauta</option></select></label></div>' +
       '<div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><button class="btn" id="gn-go">Gerar música</button><button class="btn g" id="gn-ou">Gerar outra versão</button><button class="btn g" id="gn-ia">Compor com IA (texto)</button></div>' +
       '<label class="small" for="gn-d" style="display:block;margin-top:10px">Para a IA: descreve a música (ex.: valsa alegre em Ré maior, para violino)</label><input id="gn-d" class="inp" maxlength="200" placeholder="Estilo, ambiente, instrumento…">' +
-      '</div><div class="card"><h3>Música a partir de uma imagem</h3><p class="small muted">Escolhe uma fotografia ou desenho. A cor define o tom, o brilho define o andamento e o contorno da imagem desenha a melodia. A mesma imagem dá sempre a mesma música.</p><input type="file" id="gn-im" accept="image/*"><p class="small" id="gn-id"></p><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" id="gn-ig" disabled>Gerar música da imagem</button><button class="btn g" id="gn-iv" disabled>Criar música + vídeo da imagem</button><button class="btn" id="gn-ii" disabled>Compor com IA a partir da imagem</button></div></div>' +
+      '</div><div class="card"><h3>Música a partir de uma imagem</h3><p class="small muted">Escolhe uma fotografia ou desenho. A cor define o tom, o brilho define o andamento e o contorno da imagem desenha a melodia. A mesma imagem dá sempre a mesma música.</p><input type="file" id="gn-im" accept="image/*"><p class="small" id="gn-id"></p><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" id="gn-ig" disabled>Gerar música da imagem</button><button class="btn g" id="gn-iv" disabled>Criar música + vídeo da imagem</button><button class="btn" id="gn-ii" disabled>Compor com IA a partir da imagem</button></div><p class="small muted">O vídeo mostra a tua imagem inteira, com a música gerada por baixo e a animação do som. Não cria cenas nem animações novas.</p></div>' +
       '<div id="gn-r"></div><p class="small" id="gn-m" aria-live="polite"></p>';
     var seed = 1, imgM = null, ultimo = '', imgEl = null;
     function m(t) { $('#gn-m', box).textContent = t || ''; }
@@ -332,7 +332,7 @@
 
   // Vídeo clipe.
   function video(box, ed) {
-    box.innerHTML = '<div class="card"><h3>Vídeo clipe</h3><p class="small muted">Cria um vídeo com a tua música (as pistas do separador Gravar), título, letra a acompanhar e animação de som. Usa só música, imagens e letras que sejam tuas ou que tenhas autorização para usar. O vídeo é gerado neste dispositivo, em tempo real, e fica em WebM.</p>' +
+    box.innerHTML = '<div class="card"><h3>Vídeo clipe</h3><p class="small muted">Cria um vídeo com a tua música (as pistas do separador Gravar), título, letra a acompanhar e animação de som. Usa só música, imagens e letras que sejam tuas ou que tenhas autorização para usar. O vídeo é gerado neste dispositivo, em tempo real, e sai em MP4 (ou em WebM, se o teu browser não suportar MP4).</p><p class="small muted">O que é: uma apresentação das tuas imagens (ou, sem imagens, um fundo com a animação do som) com a tua música por baixo. O que não é: não cria cenas, personagens nem animações com inteligência artificial.</p>' +
       '<label class="small" for="vd-t">Título</label><input id="vd-t" class="inp" maxlength="80" placeholder="Nome da música">' +
       '<label class="small" for="vd-a">Autor</label><input id="vd-a" class="inp" maxlength="80" placeholder="O teu nome">' +
       '<label class="small" for="vd-l">Letra (uma linha por verso, opcional)</label><textarea id="vd-l" class="inp" rows="5" placeholder="Escreve aqui a letra"></textarea>' +

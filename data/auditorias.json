@@ -1,6 +1,19 @@
 [
  {
   "d": "2026-12-02",
+  "t": "Estúdio: textos do vídeo clipe mais claros",
+  "v": "v173",
+  "ok": [
+   "Formato corrigido (MP4, ou WebM se o browser não suportar)",
+   "Explicado o que o vídeo é (imagens + música) e o que não é (sem cenas nem animação por IA)",
+   "Textos novos traduzidos nos 7 idiomas"
+  ],
+  "pend": [
+   "Ouvir o som do vídeo e da música gerada no telemóvel (não testado no ambiente de teste)"
+  ]
+ },
+ {
+  "d": "2026-12-02",
   "t": "IA no Estúdio e conversa do Professor (v172)",
   "v": "172",
   "ok": [
