@@ -42,3 +42,32 @@
     });
   });
 })();
+
+/* Ritmo e ouvido logo no princípio do percurso (e nas aulas onde fazem sentido). */
+(function () {
+  'use strict';
+  var C = window.CURSO; if (!C) return;
+  var X = {
+    'teo-0-1': [{ t: 'ritmo', titulo: 'Bate o pulso', x: 'Ouve os 4 tempos de contagem e bate no botão a cada tempo, sempre igual, como o coração.', p: [1, 1, 1, 1, 1, 1, 1, 1], bpm: 60 }, { t: 'ouvido', tipo: 'dir', n: 5 }],
+    'ler-0-1': [{ t: 'ouvido', tipo: 'nota', n: 5, titulo: 'Que nota é?' }],
+    'ler-0-4': [{ t: 'ritmo', titulo: 'Bate: semínima, semínima, mínima', p: [1, 1, 2], bpm: 60 }, { t: 'ritmo', titulo: 'Bate: duas colcheias', x: 'Duas colcheias fazem um tempo: bate duas vezes dentro de cada tempo.', p: [1, 0.5, 0.5, 1, 1], bpm: 60 }],
+    'ler-0-5': [{ t: 'ritmo', titulo: 'Bate um compasso de 4 tempos', p: [2, 1, 1, 4], bpm: 60 }, { t: 'ritmo', titulo: 'Bate um compasso de 3 tempos', m: '3/4', p: [2, 1, 1, 1, 1], bpm: 60 }],
+    'ler-1-3': [{ t: 'ritmo', titulo: 'Bate com pausas', x: 'Na pausa não bates, mas continuas a contar o tempo.', p: [1, -1, 1, 1, 1, -1, 2], bpm: 60 }],
+    'ler-2-2': [{ t: 'ritmo', titulo: 'Bate semicolcheias', p: [1, 0.25, 0.25, 0.25, 0.25, 1, 1], bpm: 50 }],
+    'ler-2-4': [{ t: 'ouvido', tipo: 'dir', n: 6 }],
+    'ler-3-4': [{ t: 'ouvido', tipo: 'dir', n: 6 }, { t: 'ouvido', tipo: 'nota', n: 6, titulo: 'Que nota é?' }],
+    'vio-1-6': [{ t: 'ritmo', titulo: 'Bate o ritmo do pizzicato', p: [1, 1, 0.5, 0.5, 1], bpm: 60 }],
+    'pia-2-2': [{ t: 'ritmo', titulo: 'Bate um compasso de 4/4', p: [1, 1, 2, 1, 1, 1, 1], bpm: 60 }, { t: 'ritmo', titulo: 'Bate um compasso de 3/4', m: '3/4', p: [2, 1, 1, 1, 1], bpm: 60 }],
+    'via-2-3': [{ t: 'ritmo', titulo: 'Bate o ritmo da mão direita', p: [1, 0.5, 0.5, 1, 1], bpm: 60 }],
+    'sax-1-7': [{ t: 'ritmo', titulo: 'Bate o ritmo da articulação', x: 'Cada batida é uma nota com a língua ("tu"). Ouve a contagem e bate a tempo.', p: [1, 1, 1, 1, 2, 2], bpm: 60 }]
+  };
+  Object.keys(X).forEach(function (id) {
+    ['partituras', 'teoria', 'violino', 'saxofone', 'piano', 'viola'].forEach(function (k) {
+      (C[k] || []).forEach(function (l) {
+        if (l.id !== id || l.corpo.some(function (b) { return b.t === 'ritmo' || b.t === 'ouvido'; })) return;
+        var q = -1; l.corpo.forEach(function (b, i) { if (q < 0 && b.t === 'quiz') q = i; });
+        if (q < 0) l.corpo.push.apply(l.corpo, X[id]); else l.corpo.splice.apply(l.corpo, [q, 0].concat(X[id]));
+      });
+    });
+  });
+})();

@@ -783,3 +783,9 @@ body.ouvindo main{padding-bottom:210px}
 .mic-c.ok{background:rgba(60,160,90,.25);color:var(--ink);border-color:rgba(60,160,90,.6)}
 .mic-big{font-family:Fraunces,Georgia,serif;font-size:44px;text-align:center;margin:6px 0}
 .mic-msg{text-align:center;min-height:22px;margin:0 0 8px}
+.ta-bate{display:block;width:100%;min-height:96px;margin:10px 0;border-radius:22px;border:2px solid var(--accent);background:var(--card);color:var(--ink);font:700 24px Fraunces,Georgia,serif;touch-action:manipulation}
+.ta-bate:disabled{opacity:.45}.ta-bate.on{background:var(--accent);color:#1a1408}
+.ta-msg{text-align:center;min-height:22px;margin:4px 0 8px}
+.ta-ops{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.ta-ops button{flex:1 1 90px;min-height:52px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:17px}
+.ta-ops button.okk{background:rgba(60,160,90,.3)}.ta-ops button.nok{background:rgba(190,60,50,.3)}
