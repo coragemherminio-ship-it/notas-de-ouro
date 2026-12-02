@@ -19,7 +19,7 @@
   }
   function carrega(src) { return new Promise(function (ok, no) { if (window.lamejs) return ok(); var e = document.createElement('script'); e.src = src; e.onload = ok; e.onerror = no; document.head.appendChild(e); }); }
   async function mp3(buf) {
-    await carrega("js/lame.min.js?v=168"); var ch = Math.min(2, buf.numberOfChannels), enc = new lamejs.Mp3Encoder(ch, buf.sampleRate, 160), out = [], n = buf.length;
+    await carrega("js/lame.min.js?v=169"); var ch = Math.min(2, buf.numberOfChannels), enc = new lamejs.Mp3Encoder(ch, buf.sampleRate, 160), out = [], n = buf.length;
     function pcm(a) { var r = new Int16Array(a.length); for (var i = 0; i < a.length; i++) { var v = Math.max(-1, Math.min(1, a[i])); r[i] = v < 0 ? v * 0x8000 : v * 0x7fff; } return r; }
     var L = pcm(buf.getChannelData(0)), R = ch > 1 ? pcm(buf.getChannelData(1)) : null;
     for (var i = 0, k = 0; i < n; i += 1152, k++) { var a = enc.encodeBuffer(L.subarray(i, i + 1152), R ? R.subarray(i, i + 1152) : undefined); if (a.length) out.push(new Uint8Array(a)); if (k % 60 === 0) await new Promise(function (r) { setTimeout(r, 0); }); }
@@ -353,13 +353,15 @@
       function quadro() {
         var t = Math.max(0, c.currentTime - t0), p = Math.min(1, t / dur);
         g.fillStyle = est[0]; g.fillRect(0, 0, W, H);
-        if (IMGBG) { var r = Math.max(W / IMGBG.width, H / IMGBG.height), w = IMGBG.width * r, h = IMGBG.height * r; g.globalAlpha = 0.55; g.drawImage(IMGBG, (W - w) / 2, (H - h) / 2, w, h); g.globalAlpha = 1; var gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, 'rgba(0,0,0,.55)'); gr.addColorStop(1, 'rgba(0,0,0,.75)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
-        var d = new Uint8Array(an.frequencyBinCount); an.getByteFrequencyData(d); var n = 48, bw = W / n; g.fillStyle = est[1]; g.globalAlpha = 0.85;
-        for (var i = 0; i < n; i++) { var h2 = d[i % d.length] / 255 * H * 0.28; g.fillRect(i * bw + 3, H - 30 - h2, bw - 6, h2); } g.globalAlpha = 1;
+        if (IMGBG) { var zz = 1 + 0.08 * p, r = Math.max(W / IMGBG.width, H / IMGBG.height) * zz, w = IMGBG.width * r, h = IMGBG.height * r; g.drawImage(IMGBG, (W - w) / 2, (H - h) / 2, w, h);
+          var gt = g.createLinearGradient(0, 0, 0, H * 0.4); gt.addColorStop(0, 'rgba(0,0,0,.55)'); gt.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gt; g.fillRect(0, 0, W, H * 0.4);
+          var gb = g.createLinearGradient(0, H * 0.7, 0, H); gb.addColorStop(0, 'rgba(0,0,0,0)'); gb.addColorStop(1, 'rgba(0,0,0,.6)'); g.fillStyle = gb; g.fillRect(0, H * 0.7, W, H * 0.3); g.shadowColor = 'rgba(0,0,0,.8)'; g.shadowBlur = 12; }
+        var d = new Uint8Array(an.frequencyBinCount); an.getByteFrequencyData(d); var n = 56, bw = W / n; g.fillStyle = est[1]; g.globalAlpha = 0.7;
+        for (var i = 0; i < n; i++) { var h2 = d[i % d.length] / 255 * H * 0.16; g.fillRect(i * bw + 4, H - 24 - h2, bw - 8, h2); } g.globalAlpha = 1;
         g.textAlign = 'center'; g.fillStyle = est[2]; g.font = 'bold ' + Math.round(W * 0.055) + 'px Georgia,serif'; var yy = quebra(tit, W / 2, H * 0.2, W * 0.86, W * 0.065);
         if (aut) { g.fillStyle = est[1]; g.font = Math.round(W * 0.026) + 'px sans-serif'; g.fillText(aut, W / 2, yy + W * 0.05); }
         if (ver.length) { var k = Math.min(ver.length - 1, Math.floor(p * ver.length)); g.font = 'bold ' + Math.round(W * 0.04) + 'px sans-serif'; g.fillStyle = est[2]; quebra(ver[k], W / 2, H * 0.52, W * 0.84, W * 0.055); if (ver[k + 1]) { g.globalAlpha = 0.5; g.font = Math.round(W * 0.03) + 'px sans-serif'; quebra(ver[k + 1], W / 2, H * 0.52 + W * 0.17, W * 0.8, W * 0.045); g.globalAlpha = 1; } }
-        g.fillStyle = est[1]; g.fillRect(0, H - 8, W * p, 8); g.fillStyle = est[2]; g.globalAlpha = 0.5; g.font = Math.round(W * 0.02) + 'px sans-serif'; g.textAlign = 'right'; g.fillText('Estúdio Saxovyon', W - 16, H - 20); g.globalAlpha = 1;
+        g.fillStyle = est[1]; g.shadowBlur = 0; g.fillRect(0, H - 8, W * p, 8); g.fillStyle = est[2]; g.globalAlpha = 0.5; g.font = Math.round(W * 0.02) + 'px sans-serif'; g.textAlign = 'right'; g.fillText('Estúdio Saxovyon', W - 16, H - 20); g.globalAlpha = 1;
         if (t < dur + 1 && !fim) requestAnimationFrame(quadro); else if (!fim) { fim = true; setTimeout(function () { try { rec.stop(); } catch (e) {} }, 400); }
       }
       parar = function () { cancel = true; fim = true; srcs.forEach(function (s) { try { s.stop(); } catch (e) {} }); try { rec.stop(); } catch (e) {} };
