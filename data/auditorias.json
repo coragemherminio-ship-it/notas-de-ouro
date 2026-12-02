@@ -1,6 +1,19 @@
 [
  {
   "d": "2026-12-02",
+  "t": "Professor IA: a pergunta do aluno chegava cortada",
+  "v": "v174",
+  "ok": [
+   "Causa: o servidor corta cada mensagem a 1500 caracteres e o texto de instruções (1619) empurrava a pergunta para fora",
+   "A pergunta passa para o início da mensagem e as instruções ficam mais curtas (máx. 1480)",
+   "Testado: a pergunta chega sempre inteira ao servidor"
+  ],
+  "pend": [
+   "Confirmar com o Gemini real quando a quota renovar (amanhã por volta das 08:00)"
+  ]
+ },
+ {
+  "d": "2026-12-02",
   "t": "Estúdio: textos do vídeo clipe mais claros",
   "v": "v173",
   "ok": [

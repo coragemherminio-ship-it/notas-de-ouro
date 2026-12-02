@@ -58,8 +58,8 @@
     'Sempre que fizer sentido, termina a resposta com 1 ou 2 destas páginas, a que ajuda mesmo o aluno. Nunca digas ao aluno para escrever o código no chat nem para procurar no menu: ele toca no link que aparece. Não uses asteriscos nem acentos graves. Só usa estes códigos, nunca inventes outros.]\n\n';
   var NOMEI = { violino: 'violino', saxofone: 'saxofone', piano: 'piano', viola: 'viola clássica (guitarra clássica de 6 cordas de nylon e trastes, não a viola de arco)' };
   function ctxAluno(ins, niv) {
-    return '[Contexto: o Saxovyon ensina 4 instrumentos, cada um com curso do nível 0 ao 5: piano, viola clássica (guitarra clássica de 6 cordas de nylon, com trastes; não é a viola de arco), violino e saxofone (alto e tenor). ' +
-      'O aluno está agora a estudar ' + (NOMEI[ins] || ins) + (niv !== '' ? ', nível ' + niv : '') + ', mas pode perguntar sobre qualquer instrumento: responde sempre sobre o instrumento que ele nomeia na pergunta, sem misturar instrumentos. Se ele só disser o nome de um instrumento, explica o que o Saxovyon ensina nesse instrumento, por níveis. Responde em português de Portugal, curto.]\n\n';
+    return '[Contexto: 4 instrumentos, cada um com curso do nível 0 ao 5: piano, viola clássica (guitarra clássica de nylon, não a viola de arco), violino e saxofone. ' +
+      'O aluno estuda ' + (NOMEI[ins] || ins) + (niv !== '' ? ', nível ' + niv : '') + ', mas responde sempre sobre o instrumento que ele nomeia na pergunta. Responde à pergunta do aluno, em português de Portugal, curto.]';
   }
   var nFall = 0;
   var ENSINA = {
@@ -137,7 +137,7 @@
       if (N.sb && N.dentro && N.dentro() && !simples) {
         var motivo = '';
         try {
-          var r = await N.sb.functions.invoke('rapid-endpoint', { body: { mensagens: MSGS.slice(-12).map(function (m, i, a) { return i === a.length - 1 ? { papel: m.papel, texto: (GUIA_SITE + ctxAluno(ins, niv) + m.texto).slice(0, 2400) } : m; }), instrumento: instDe(t.toLowerCase()) || ins, nivel: String(niv) } });
+          var r = await N.sb.functions.invoke('rapid-endpoint', { body: { mensagens: MSGS.slice(-12).map(function (m, i, a) { return i === a.length - 1 ? { papel: m.papel, texto: ('Pergunta do aluno: ' + m.texto.slice(0, 600) + '\n\n' + GUIA_SITE + ctxAluno(ins, niv)).slice(0, 1480) } : m; }), instrumento: instDe(t.toLowerCase()) || ins, nivel: String(niv) } });
           if (r.data && r.data.texto) resp = { papel: 'ia', texto: r.data.texto };
           else if (r.error && r.error.context && r.error.context.status === 429) resp = { papel: 'ia', texto: 'Já usaste as perguntas de hoje. Volta amanhã, e entretanto vê as lições e o mapa das notas.', link: '#learn', label: 'Ver lições' };
           if (!resp && r.error) { var st = r.error.context && r.error.context.status; var corpo = ''; try { corpo = await r.error.context.text(); } catch (e2) {} motivo = 'erro ' + (st || '?') + ' ' + String(corpo || r.error.message || '').slice(0, 160); }
