@@ -1,8 +1,8 @@
 [
  {
   "d": "2026-12-02",
-  "t": "Estúdio completo (v165–v169)",
-  "v": "169",
+  "t": "Estúdio completo (v165–v170)",
+  "v": "170",
   "ok": [
    "Teclado de notas para escrever a partitura sem saber ABC (duração, ponto, sustenido/bemol, oitavas, pausas, compassos)",
    "Gravação multipista com metrónomo, contagem de 4 tempos, volume, balanço, reverb, atraso, silêncio e solo",
@@ -15,7 +15,8 @@
    "Gerar com o Professor IA (precisa de conta e de quota do Gemini; ainda não testado)",
    "Login obrigatório: qualquer toque no Estúdio (separadores, teclado, gerar, gravar, vídeo, exportar) abre o convite para entrar e volta ao Estúdio depois",
    "Imagem: tom, andamento, estilo e acordes decididos pela cor, brilho e contraste, com explicação escrita; botão que cria música e vídeo da imagem de uma só vez",
-   "Vídeo clipe: imagem mostrada com a luz original (antes aparecia muito escurecida), zoom lento e animação do som mais discreta"
+   "Vídeo clipe: imagem mostrada com a luz original (antes aparecia muito escurecida), zoom lento e animação do som mais discreta",
+   "Vídeo clipe: imagem inteira, sem cortes (fundo desfocado nas margens), várias imagens em sequência com transição e opção de mostrar o título só no início"
   ],
   "pend": [
    "Testar a gravação com microfone real e auscultadores no telemóvel e no computador",
@@ -23,7 +24,8 @@
    "Textos novos do Estúdio ainda sem tradução estática (a tradução automática trata disso quando houver quota)",
    "MP4 depende do browser (Chrome/Edge recentes, Safari); noutros sai em WebM e o Estúdio avisa",
    "Não gera voz cantada nem áudio realista como o Suno: isso exige um serviço de IA pago",
-   "O som da música gerada usa os mesmos instrumentos do resto do site; não consegui ouvir daqui"
+   "O som da música gerada usa os mesmos instrumentos do resto do site; não consegui ouvir daqui",
+   "O vídeo é uma apresentação das tuas imagens com a música e animação do som; não cria cenas novas com IA"
   ]
  },
  {

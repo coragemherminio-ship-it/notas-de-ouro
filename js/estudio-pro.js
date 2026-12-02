@@ -1,7 +1,7 @@
 /* Estúdio completo: teclado de notas, gravação multipista, mistura, exportação (WAV, MIDI, PDF) e vídeo clipe. */
 (function () {
   'use strict';
-  var IMGBG = null, AC = null, TR = [], REC = null, VIVO = null, STREAM = null, ID = 0, ANA = null;
+  var IMGS = [], AC = null, TR = [], REC = null, VIVO = null, STREAM = null, ID = 0, ANA = null;
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   function ctx() { if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); return AC; }
@@ -19,7 +19,7 @@
   }
   function carrega(src) { return new Promise(function (ok, no) { if (window.lamejs) return ok(); var e = document.createElement('script'); e.src = src; e.onload = ok; e.onerror = no; document.head.appendChild(e); }); }
   async function mp3(buf) {
-    await carrega("js/lame.min.js?v=169"); var ch = Math.min(2, buf.numberOfChannels), enc = new lamejs.Mp3Encoder(ch, buf.sampleRate, 160), out = [], n = buf.length;
+    await carrega("js/lame.min.js?v=170"); var ch = Math.min(2, buf.numberOfChannels), enc = new lamejs.Mp3Encoder(ch, buf.sampleRate, 160), out = [], n = buf.length;
     function pcm(a) { var r = new Int16Array(a.length); for (var i = 0; i < a.length; i++) { var v = Math.max(-1, Math.min(1, a[i])); r[i] = v < 0 ? v * 0x8000 : v * 0x7fff; } return r; }
     var L = pcm(buf.getChannelData(0)), R = ch > 1 ? pcm(buf.getChannelData(1)) : null;
     for (var i = 0, k = 0; i < n; i += 1152, k++) { var a = enc.encodeBuffer(L.subarray(i, i + 1152), R ? R.subarray(i, i + 1152) : undefined); if (a.length) out.push(new Uint8Array(a)); if (k % 60 === 0) await new Promise(function (r) { setTimeout(r, 0); }); }
@@ -177,7 +177,7 @@
     $('#gn-im', box).onchange = function (e) { var f = e.target.files[0]; if (!f) return; var i = new Image(); i.onload = function () { imgEl = i; imgM = daImagem(i); $('#gn-id', box).textContent = imgM.descr; $('#gn-ig', box).disabled = false; $('#gn-iv', box).disabled = false; $('#gn-k', box).value = imgM.chave; $('#gn-e', box).value = imgM.estilo; }; i.src = URL.createObjectURL(f); };
     function daImg() { return gera(opts({ chave: imgM.chave, q: imgM.q, estilo: imgM.estilo, melodia: imgM.melodia, progressao: imgM.progressao, semente: 7 })); }
     $('#gn-ig', box).onclick = function () { if (!imgM) return; mostra(daImg()); m(''); };
-    $('#gn-iv', box).onclick = async function () { if (!imgM) return; var abc = daImg(); mostra(abc); m('A criar a música e o vídeo da imagem…'); try { TR = []; TR.push({ id: ++ID, nome: $('#gn-t', box).value || 'Música da imagem', buf: await partituraAudioAbc(abc), vol: 1, pan: 0, rev: 15, atraso: 0, mudo: false, solo: false }); IMGBG = imgEl; irVideo($('#gn-t', box).value || 'Música da imagem'); } catch (e) { m(e.message || 'Não foi possível criar o vídeo.'); } };
+    $('#gn-iv', box).onclick = async function () { if (!imgM) return; var abc = daImg(); mostra(abc); m('A criar a música e o vídeo da imagem…'); try { TR = []; TR.push({ id: ++ID, nome: $('#gn-t', box).value || 'Música da imagem', buf: await partituraAudioAbc(abc), vol: 1, pan: 0, rev: 15, atraso: 0, mudo: false, solo: false }); IMGS = [imgEl]; irVideo($('#gn-t', box).value || 'Música da imagem'); } catch (e) { m(e.message || 'Não foi possível criar o vídeo.'); } };
     $('#gn-ia', box).onclick = async function () {
       var d = $('#gn-d', box).value.trim(); if (!d) { m('Descreve a música que queres.'); return; }
       var N = window.Nuvem; if (!(N && N.sb && N.dentro && N.dentro())) { m('Para usar o Professor IA, entra na tua conta.'); return; }
@@ -326,9 +326,9 @@
       '<label class="small" for="vd-t">Título</label><input id="vd-t" class="inp" maxlength="80" placeholder="Nome da música">' +
       '<label class="small" for="vd-a">Autor</label><input id="vd-a" class="inp" maxlength="80" placeholder="O teu nome">' +
       '<label class="small" for="vd-l">Letra (uma linha por verso, opcional)</label><textarea id="vd-l" class="inp" rows="5" placeholder="Escreve aqui a letra"></textarea>' +
-      '<div class="row" style="flex-wrap:wrap;gap:10px;margin-top:8px"><label class="small">Formato<br><select id="vd-f" class="inp"><option value="16x9">Horizontal 16:9 (YouTube)</option><option value="9x16">Vertical 9:16 (Reels, TikTok)</option><option value="1x1">Quadrado 1:1</option></select></label><label class="small">Ficheiro<br><select id="vd-x" class="inp"><option value="mp4">MP4 (recomendado)</option><option value="webm">WebM</option></select></label><label class="small">Estilo<br><select id="vd-e" class="inp"><option value="ouro">Ouro e preto</option><option value="azul">Azul noite</option><option value="claro">Claro</option></select></label><label class="small">Imagem de fundo (opcional)<br><input type="file" id="vd-i" accept="image/*"></label></div>' +
+      '<div class="row" style="flex-wrap:wrap;gap:10px;margin-top:8px"><label class="small">Formato<br><select id="vd-f" class="inp"><option value="16x9">Horizontal 16:9 (YouTube)</option><option value="9x16">Vertical 9:16 (Reels, TikTok)</option><option value="1x1">Quadrado 1:1</option></select></label><label class="small">Ficheiro<br><select id="vd-x" class="inp"><option value="mp4">MP4 (recomendado)</option><option value="webm">WebM</option></select></label><label class="small">Título<br><select id="vd-ti" class="inp"><option value="ini">Só no início</option><option value="sem">Sempre visível</option><option value="nao">Não mostrar</option></select></label><label class="small">Estilo<br><select id="vd-e" class="inp"><option value="ouro">Ouro e preto</option><option value="azul">Azul noite</option><option value="claro">Claro</option></select></label><label class="small">Imagens (uma ou várias, opcional)<br><input type="file" id="vd-i" accept="image/*" multiple></label></div>' +
       '<div class="row" style="margin-top:10px;gap:8px"><button class="btn" id="vd-go">Criar vídeo</button><button class="btn g" id="vd-stop" hidden>Cancelar</button></div><p class="small" id="vd-m" aria-live="polite"></p><canvas id="vd-c" style="width:100%;max-width:560px;border-radius:10px;background:#0d0a05;display:none"></canvas><div id="vd-r"></div></div>';
-    $('#vd-i', box).onchange = function (e) { var f = e.target.files[0]; if (!f) { IMGBG = null; return; } var i = new Image(); i.onload = function () { IMGBG = i; }; i.src = URL.createObjectURL(f); };
+    $('#vd-i', box).onchange = function (e) { var fs = Array.prototype.slice.call(e.target.files || []).slice(0, 20); IMGS = []; fs.forEach(function (f) { var i = new Image(); i.onload = function () { IMGS.push(i); }; i.src = URL.createObjectURL(f); }); };
     var parar = null;
     $('#vd-stop', box).onclick = function () { if (parar) parar(); };
     $('#vd-go', box).onclick = async function () {
@@ -353,13 +353,21 @@
       function quadro() {
         var t = Math.max(0, c.currentTime - t0), p = Math.min(1, t / dur);
         g.fillStyle = est[0]; g.fillRect(0, 0, W, H);
-        if (IMGBG) { var zz = 1 + 0.08 * p, r = Math.max(W / IMGBG.width, H / IMGBG.height) * zz, w = IMGBG.width * r, h = IMGBG.height * r; g.drawImage(IMGBG, (W - w) / 2, (H - h) / 2, w, h);
-          var gt = g.createLinearGradient(0, 0, 0, H * 0.4); gt.addColorStop(0, 'rgba(0,0,0,.55)'); gt.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gt; g.fillRect(0, 0, W, H * 0.4);
-          var gb = g.createLinearGradient(0, H * 0.7, 0, H); gb.addColorStop(0, 'rgba(0,0,0,0)'); gb.addColorStop(1, 'rgba(0,0,0,.6)'); g.fillStyle = gb; g.fillRect(0, H * 0.7, W, H * 0.3); g.shadowColor = 'rgba(0,0,0,.8)'; g.shadowBlur = 12; }
+        if (IMGS.length) {
+          var T = dur / IMGS.length, ix = Math.min(IMGS.length - 1, Math.floor(t / T)), fr = (t - ix * T) / T;
+          var desenhaI = function (im, alfa, pr) {
+            g.globalAlpha = alfa;
+            var rc = Math.max(W / im.width, H / im.height), wc = im.width * rc, hc = im.height * rc; g.filter = 'blur(28px) brightness(.7)'; g.drawImage(im, (W - wc) / 2 - 20, (H - hc) / 2 - 20, wc + 40, hc + 40); g.filter = 'none';
+            var zz = 1 + 0.04 * pr, ri = Math.min(W / im.width, H / im.height) * zz, wi = im.width * ri, hi = im.height * ri; g.drawImage(im, (W - wi) / 2, (H - hi) / 2, wi, hi); g.globalAlpha = 1;
+          };
+          desenhaI(IMGS[ix], 1, fr);
+          if (ix < IMGS.length - 1 && fr > 0.9) desenhaI(IMGS[ix + 1], (fr - 0.9) / 0.1, 0);
+          var gb = g.createLinearGradient(0, H * 0.75, 0, H); gb.addColorStop(0, 'rgba(0,0,0,0)'); gb.addColorStop(1, 'rgba(0,0,0,.55)'); g.fillStyle = gb; g.fillRect(0, H * 0.75, W, H * 0.25); g.shadowColor = 'rgba(0,0,0,.85)'; g.shadowBlur = 12; }
         var d = new Uint8Array(an.frequencyBinCount); an.getByteFrequencyData(d); var n = 56, bw = W / n; g.fillStyle = est[1]; g.globalAlpha = 0.7;
         for (var i = 0; i < n; i++) { var h2 = d[i % d.length] / 255 * H * 0.16; g.fillRect(i * bw + 4, H - 24 - h2, bw - 8, h2); } g.globalAlpha = 1;
-        g.textAlign = 'center'; g.fillStyle = est[2]; g.font = 'bold ' + Math.round(W * 0.055) + 'px Georgia,serif'; var yy = quebra(tit, W / 2, H * 0.2, W * 0.86, W * 0.065);
-        if (aut) { g.fillStyle = est[1]; g.font = Math.round(W * 0.026) + 'px sans-serif'; g.fillText(aut, W / 2, yy + W * 0.05); }
+        var mt = $('#vd-ti', box).value, vt = mt === 'sem' || (mt === 'ini' && t < 6); g.textAlign = 'center'; var yy = H * 0.2;
+        if (vt) { g.fillStyle = est[2]; g.font = 'bold ' + Math.round(W * 0.055) + 'px Georgia,serif'; yy = quebra(tit, W / 2, H * 0.2, W * 0.86, W * 0.065); }
+        if (aut && vt) { g.fillStyle = est[1]; g.font = Math.round(W * 0.026) + 'px sans-serif'; g.fillText(aut, W / 2, yy + W * 0.05); }
         if (ver.length) { var k = Math.min(ver.length - 1, Math.floor(p * ver.length)); g.font = 'bold ' + Math.round(W * 0.04) + 'px sans-serif'; g.fillStyle = est[2]; quebra(ver[k], W / 2, H * 0.52, W * 0.84, W * 0.055); if (ver[k + 1]) { g.globalAlpha = 0.5; g.font = Math.round(W * 0.03) + 'px sans-serif'; quebra(ver[k + 1], W / 2, H * 0.52 + W * 0.17, W * 0.8, W * 0.045); g.globalAlpha = 1; } }
         g.fillStyle = est[1]; g.shadowBlur = 0; g.fillRect(0, H - 8, W * p, 8); g.fillStyle = est[2]; g.globalAlpha = 0.5; g.font = Math.round(W * 0.02) + 'px sans-serif'; g.textAlign = 'right'; g.fillText('Estúdio Saxovyon', W - 16, H - 20); g.globalAlpha = 1;
         if (t < dur + 1 && !fim) requestAnimationFrame(quadro); else if (!fim) { fim = true; setTimeout(function () { try { rec.stop(); } catch (e) {} }, 400); }
