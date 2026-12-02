@@ -328,6 +328,7 @@
       else if (b.t === 'dica') h += '<div class="tip"><b>Dica:</b> ' + b.x + '</div>';
       else if (b.t === 'abc') h += '<figure class="fig"><div class="abc" data-k="' + k + '"></div>' + (b.leg ? '<figcaption>' + b.leg + '</figcaption>' : '') + '</figure>';
       else if (b.t === 'quiz') h += blocoQuiz(b, k);
+      else if (b.t === 'ouve') h += window.NDO_MIC ? window.NDO_MIC.html(b, r.curso === 'violino' || r.curso === 'saxofone' || r.curso === 'piano' || r.curso === 'viola' ? r.curso : S.inst) : '';
       else if (b.t === 'link') h += '<a class="btn ghost full" href="' + b.a + '">' + b.x + '</a>';
       else if (b.t === 'fig' && /^(violino|arco|arcadas|pegada|contacto|braco|postura|sax|embocadura|montagem|respira|regua|animarco|animrespira)$/.test(b.n)) { /* desenhos de instrumentos retirados: só fotos reais */ }
       else if (b.t === 'fig') h += '<figure class="fig fig-svg">' + (window.NDO_FIG_X && window.NDO_FIG_X[b.n] ? window.NDO_FIG_X[b.n]() : (window.NDO_FIG ? window.NDO_FIG(b.n) : '')) + (b.leg ? '<figcaption>' + b.leg + '</figcaption>' : '') + '</figure>';

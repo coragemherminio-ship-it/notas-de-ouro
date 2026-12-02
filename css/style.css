@@ -777,3 +777,9 @@ body.ouvindo main{padding-bottom:210px}
 .pc-q .opts button[aria-pressed=true]{outline:2px solid var(--accent)}
 .pc-q .opts button.ok{background:rgba(60,160,90,.25)}
 .pc-q .opts button.no{background:rgba(190,60,50,.28)}
+.mic-n{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.mic-c{border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:15px;color:var(--muted)}
+.mic-c.now{border-color:var(--accent);color:var(--ink);font-weight:700}
+.mic-c.ok{background:rgba(60,160,90,.25);color:var(--ink);border-color:rgba(60,160,90,.6)}
+.mic-big{font-family:Fraunces,Georgia,serif;font-size:44px;text-align:center;margin:6px 0}
+.mic-msg{text-align:center;min-height:22px;margin:0 0 8px}
