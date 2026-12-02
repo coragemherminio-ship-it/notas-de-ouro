@@ -1,6 +1,22 @@
 [
  {
   "d": "2026-12-02",
+  "t": "Auditoria completa 4 (v164)",
+  "v": "164",
+  "ok": [
+   "41 páginas abertas nos 4 instrumentos: sem erros de JavaScript nem páginas 404",
+   "312 lições: todas com objetivo, vídeo e secção Para aprofundar/Para professores; sem lições duplicadas",
+   "Professor IA: respostas guiadas corrigidas nos 4 instrumentos",
+   "Traduções: o processo passou a guardar o progresso idioma a idioma, a retomar de onde parou e a parar sozinho se o limite do Gemini acabar"
+  ],
+  "pend": [
+   "Traduções: correm sozinhas todas as noites (00:30), antes de a quota do Gemini renovar, para não afetar o Professor de dia; falta ver os ficheiros de idiomas preenchidos nos próximos dias",
+   "Professor completo com sessão: aguarda a nota de erro, se houver",
+   "Revisão por professor humano do conteúdo de Ensino e Superior e dos 288 vídeos"
+  ]
+ },
+ {
+  "d": "2026-12-02",
   "t": "Professor IA (v159–v162)",
   "v": "162",
   "ok": [
