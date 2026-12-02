@@ -19,7 +19,7 @@
   }
   function carrega(src) { return new Promise(function (ok, no) { if (window.lamejs) return ok(); var e = document.createElement('script'); e.src = src; e.onload = ok; e.onerror = no; document.head.appendChild(e); }); }
   async function mp3(buf) {
-    await carrega("js/lame.min.js?v=171"); var ch = Math.min(2, buf.numberOfChannels), enc = new lamejs.Mp3Encoder(ch, buf.sampleRate, 160), out = [], n = buf.length;
+    await carrega("js/lame.min.js?v=172"); var ch = Math.min(2, buf.numberOfChannels), enc = new lamejs.Mp3Encoder(ch, buf.sampleRate, 160), out = [], n = buf.length;
     function pcm(a) { var r = new Int16Array(a.length); for (var i = 0; i < a.length; i++) { var v = Math.max(-1, Math.min(1, a[i])); r[i] = v < 0 ? v * 0x8000 : v * 0x7fff; } return r; }
     var L = pcm(buf.getChannelData(0)), R = ch > 1 ? pcm(buf.getChannelData(1)) : null;
     for (var i = 0, k = 0; i < n; i += 1152, k++) { var a = enc.encodeBuffer(L.subarray(i, i + 1152), R ? R.subarray(i, i + 1152) : undefined); if (a.length) out.push(new Uint8Array(a)); if (k % 60 === 0) await new Promise(function (r) { setTimeout(r, 0); }); }
@@ -158,9 +158,9 @@
       '<label class="small">Tom<br><select id="gn-k" class="inp">' + Object.keys(CHAVES).map(function (k) { return '<option>' + k + '</option>'; }).join('') + '</select></label>' +
       '<label class="small">Compassos<br><select id="gn-c" class="inp"><option>8</option><option selected>16</option><option>32</option></select></label>' +
       '<label class="small">Instrumento<br><select id="gn-i" class="inp"><option value="0">Piano</option><option value="40">Violino</option><option value="65">Saxofone alto</option><option value="24">Viola (guitarra clássica)</option><option value="73">Flauta</option></select></label></div>' +
-      '<div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><button class="btn" id="gn-go">Gerar música</button><button class="btn g" id="gn-ou">Gerar outra versão</button><button class="btn g" id="gn-ia">Gerar com o Professor IA</button></div>' +
-      '<label class="small" for="gn-d" style="display:block;margin-top:10px">Para o Professor IA: descreve a música (ex.: valsa alegre em Ré maior, para violino)</label><input id="gn-d" class="inp" maxlength="200" placeholder="Estilo, ambiente, instrumento…">' +
-      '</div><div class="card"><h3>Música a partir de uma imagem</h3><p class="small muted">Escolhe uma fotografia ou desenho. A cor define o tom, o brilho define o andamento e o contorno da imagem desenha a melodia. A mesma imagem dá sempre a mesma música.</p><input type="file" id="gn-im" accept="image/*"><p class="small" id="gn-id"></p><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" id="gn-ig" disabled>Gerar música da imagem</button><button class="btn g" id="gn-iv" disabled>Criar música + vídeo da imagem</button></div></div>' +
+      '<div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><button class="btn" id="gn-go">Gerar música</button><button class="btn g" id="gn-ou">Gerar outra versão</button><button class="btn g" id="gn-ia">Compor com IA (texto)</button></div>' +
+      '<label class="small" for="gn-d" style="display:block;margin-top:10px">Para a IA: descreve a música (ex.: valsa alegre em Ré maior, para violino)</label><input id="gn-d" class="inp" maxlength="200" placeholder="Estilo, ambiente, instrumento…">' +
+      '</div><div class="card"><h3>Música a partir de uma imagem</h3><p class="small muted">Escolhe uma fotografia ou desenho. A cor define o tom, o brilho define o andamento e o contorno da imagem desenha a melodia. A mesma imagem dá sempre a mesma música.</p><input type="file" id="gn-im" accept="image/*"><p class="small" id="gn-id"></p><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" id="gn-ig" disabled>Gerar música da imagem</button><button class="btn g" id="gn-iv" disabled>Criar música + vídeo da imagem</button><button class="btn" id="gn-ii" disabled>Compor com IA a partir da imagem</button></div></div>' +
       '<div id="gn-r"></div><p class="small" id="gn-m" aria-live="polite"></p>';
     var seed = 1, imgM = null, ultimo = '', imgEl = null;
     function m(t) { $('#gn-m', box).textContent = t || ''; }
@@ -174,22 +174,32 @@
     function opts(extra) { return Object.assign({ titulo: $('#gn-t', box).value.trim() || 'Música gerada', estilo: $('#gn-e', box).value, chave: $('#gn-k', box).value, compassos: +$('#gn-c', box).value, prog: +$('#gn-i', box).value, semente: seed }, extra || {}); }
     $('#gn-go', box).onclick = function () { seed = Math.floor(Math.random() * 1e9); mostra(gera(opts())); m(''); };
     $('#gn-ou', box).onclick = function () { seed = Math.floor(Math.random() * 1e9); mostra(gera(opts())); m(''); };
-    $('#gn-im', box).onchange = function (e) { var f = e.target.files[0]; if (!f) return; var i = new Image(); i.onload = function () { imgEl = i; imgM = daImagem(i); $('#gn-id', box).textContent = imgM.descr; $('#gn-ig', box).disabled = false; $('#gn-iv', box).disabled = false; $('#gn-k', box).value = imgM.chave; $('#gn-e', box).value = imgM.estilo; }; i.src = URL.createObjectURL(f); };
+    $('#gn-im', box).onchange = function (e) { var f = e.target.files[0]; if (!f) return; var i = new Image(); i.onload = function () { imgEl = i; imgM = daImagem(i); $('#gn-id', box).textContent = imgM.descr; $('#gn-ig', box).disabled = false; $('#gn-iv', box).disabled = false; $('#gn-ii', box).disabled = false; $('#gn-k', box).value = imgM.chave; $('#gn-e', box).value = imgM.estilo; }; i.src = URL.createObjectURL(f); };
     function daImg() { return gera(opts({ chave: imgM.chave, q: imgM.q, estilo: imgM.estilo, melodia: imgM.melodia, progressao: imgM.progressao, semente: 7 })); }
     $('#gn-ig', box).onclick = function () { if (!imgM) return; mostra(daImg()); m(''); };
     $('#gn-iv', box).onclick = async function () { if (!imgM) return; var abc = daImg(); mostra(abc); m('A criar a música e o vídeo da imagem…'); try { TR = []; TR.push({ id: ++ID, nome: $('#gn-t', box).value || 'Música da imagem', buf: await partituraAudioAbc(abc), vol: 1, pan: 0, rev: 15, atraso: 0, mudo: false, solo: false }); IMGS = [imgEl]; irVideo($('#gn-t', box).value || 'Música da imagem'); } catch (e) { m(e.message || 'Não foi possível criar o vídeo.'); } };
-    $('#gn-ia', box).onclick = async function () {
-      var d = $('#gn-d', box).value.trim(); if (!d) { m('Descreve a música que queres.'); return; }
-      var N = window.Nuvem; if (!(N && N.sb && N.dentro && N.dentro())) { m('Para usar o Professor IA, entra na tua conta.'); return; }
-      m('O Professor está a compor…');
+    function reduz(img) { var cv = document.createElement('canvas'), r = Math.min(1, 768 / Math.max(img.width, img.height)); cv.width = Math.round(img.width * r); cv.height = Math.round(img.height * r); cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height); return cv.toDataURL('image/jpeg', 0.8).split(',')[1]; }
+    async function compoeIA(comImagem) {
+      var d = $('#gn-d', box).value.trim(); if (!d && !comImagem) { m('Descreve a música que queres ou escolhe uma imagem.'); return; }
+      var N = window.Nuvem; if (!(N && N.sb && N.dentro && N.dentro())) { m('Entra na tua conta para usar a IA.'); return; }
+      m('A IA está a compor… pode demorar uns segundos.');
       try {
-        var q = 'Compõe uma peça curta (8 a 16 compassos) em notação ABC, original, com acordes entre aspas, sobre este pedido: ' + d + '. Usa os campos X:1, T:, M:, L:, Q:, K: e as notas. Responde APENAS com o código ABC, sem explicações e sem formatação.';
-        var r = await N.sb.functions.invoke('rapid-endpoint', { body: { mensagens: [{ papel: 'eu', texto: q }], instrumento: 'violino', nivel: '1' } });
-        var tx = r.data && r.data.texto; if (!tx) { m('O Professor IA não respondeu agora (pode ter acabado o limite diário). Usa “Gerar música”, que funciona sempre.'); return; }
-        var mm = tx.replace(/```[a-z]*/gi, '').match(/X:\s*1[\s\S]*/); var abc = (mm ? mm[0] : '').trim(); if (!/^K:/m.test(abc)) { m('A resposta não veio em ABC válido. Tenta outra vez ou usa “Gerar música”.'); return; }
-        mostra(abc + '\n'); m('Composição do Professor IA. Confere e ajusta no Compor.');
-      } catch (e) { m('Não foi possível falar com o Professor IA agora. Usa “Gerar música”, que funciona sempre.'); }
-    };
+        var corpo = { modo: 'compor', pedido: d + ($('#gn-e', box).value ? ' Estilo: ' + ESTILOS[$('#gn-e', box).value].nome + '.' : '') + ' Tom preferido: ' + $('#gn-k', box).value + '.' };
+        if (comImagem && imgEl) corpo.imagem = { mime: 'image/jpeg', data: reduz(imgEl) };
+        var r = await N.sb.functions.invoke('rapid-endpoint', { body: corpo });
+        var o = r.data; if (!o || !o.abc) {
+          var st = r.error && r.error.context && r.error.context.status, tx = ''; try { tx = r.error && r.error.context ? await r.error.context.text() : ''; } catch (e2) {}
+          if (st === 429) m('Já usaste as composições de hoje. Volta amanhã ou usa “Gerar música”.'); else if (st === 503 || /ocupado/.test(tx)) m('A IA está ocupada neste momento (limite do Gemini). Tenta daqui a pouco ou usa “Gerar música”.'); else if (st === 400 || /vazio/.test(tx)) m('O servidor ainda não tem o modo de composição com IA. É preciso colar a versão nova da função na Supabase.'); else m('A IA não respondeu (' + (st || 'erro') + '). Usa “Gerar música”, que funciona sempre.');
+          return;
+        }
+        mostra(o.abc.trim() + '\n'); if (o.titulo) $('#gn-t', box).value = o.titulo;
+        $('#gn-r', box).insertAdjacentHTML('beforeend', '<div class="card"><h3>Sobre esta música</h3><p>' + esc(o.explicacao || '') + '</p>' + (o.letra ? '<h3>Letra</h3><p style="white-space:pre-line">' + esc(o.letra) + '</p><button class="btn g sm" id="gn-lv">Usar a letra no vídeo</button>' : '') + '</div>');
+        var lv = $('#gn-lv', box); if (lv) lv.onclick = function () { var t = $('#vd-l'); if (t) t.value = o.letra; m('Letra copiada para o separador Vídeo clipe.'); };
+        m('Composição da IA. Ouve, ajusta no Compor e cria o vídeo.');
+      } catch (e) { m('Não foi possível falar com a IA agora. Usa “Gerar música”, que funciona sempre.'); }
+    }
+    $('#gn-ia', box).onclick = function () { compoeIA(false); };
+    $('#gn-ii', box).onclick = function () { compoeIA(true); };
   }
   async function partituraAudioAbc(abc) { var f = { value: abc }; return partituraAudio(f); }
 

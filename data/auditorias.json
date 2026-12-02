@@ -1,6 +1,19 @@
 [
  {
   "d": "2026-12-02",
+  "t": "IA no Estúdio e conversa do Professor (v172)",
+  "v": "172",
+  "ok": [
+   "Conversa do Professor IA: guardada por conta neste dispositivo, só visível quando a mesma conta volta a entrar, sem misturas entre contas e sem nada visível sem sessão",
+   "Estúdio: Compor com IA (texto e imagem) com a mesma chave do Professor; mostra explicação e letra, que se pode usar no vídeo"
+  ],
+  "pend": [
+   "A função nova (modo de composição) tem de ser colada na Supabase para a IA do Estúdio responder; até lá o Estúdio avisa",
+   "Partilham a mesma quota do Gemini: se acabar, ambos ficam ocupados até renovar"
+  ]
+ },
+ {
+  "d": "2026-12-02",
   "t": "Privacidade do Professor IA (v171)",
   "v": "171",
   "ok": [

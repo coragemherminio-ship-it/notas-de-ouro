@@ -108,6 +108,34 @@ Deno.serve(async (req) => {
     const { data: uso } = await adm.from("ia_uso").select("n").eq("user_id", u.user.id).eq("dia", dia).maybeSingle();
     if ((uso?.n ?? 0) >= limite) return resp({ erro: "limite", limite }, 429);
 
+    // Estúdio: compõe uma peça em ABC (e letra), a partir de texto e, opcionalmente, de uma imagem.
+    if (body.modo === "compor") {
+      if (!GEMINI_KEY) return resp({ erro: "sem_chave" }, 503);
+      const pedido = String(body.pedido ?? "").slice(0, 600);
+      const img = body.imagem && typeof body.imagem.data === "string" && body.imagem.data.length < 1_500_000 ? body.imagem : null;
+      if (!pedido.trim() && !img) return resp({ erro: "vazio" }, 400);
+      const instr = `És o compositor do Estúdio da Saxovyon. Compões música original, simples e tocável, em notação ABC válida para o abcjs, em português de Portugal nos textos.
+Regras do ABC: começa por X:1, depois T: (título), C:Estúdio Saxovyon, M:, L:1/8, Q:1/4=<bpm>, K:<tom>. Põe os acordes entre aspas antes das notas (ex.: "Am"). Usa 8 a 16 compassos, termina na tónica com |]. Não uses vozes múltiplas nem decorações raras. Se vier uma imagem, descreve em poucas palavras o que vês (cores, ambiente, emoção) e deixa isso decidir o tom, o andamento e o carácter da melodia.
+Responde só em JSON com os campos: titulo, explicacao (2 frases a dizer porque a música soa assim), letra (4 a 8 versos curtos, opcional, original), abc (o código ABC completo).`;
+      const partes: unknown[] = [];
+      if (img) partes.push({ inline_data: { mime_type: String(img.mime ?? "image/jpeg").slice(0, 30), data: img.data } });
+      partes.push({ text: pedido.trim() || "Compõe uma música inspirada nesta imagem." });
+      const { g, detalhe } = await gemini({
+        systemInstruction: { parts: [{ text: instr }] },
+        contents: [{ role: "user", parts: partes }],
+        generationConfig: { temperature: 0.8, maxOutputTokens: 4000, responseMimeType: "application/json", responseSchema: { type: "OBJECT", properties: { titulo: { type: "STRING" }, explicacao: { type: "STRING" }, letra: { type: "STRING" }, abc: { type: "STRING" } }, required: ["abc"] } },
+      });
+      if (!g || !g.ok) return resp({ erro: g && g.status === 429 ? "ocupado" : "ia", estado: g?.status, detalhe }, g && g.status === 429 ? 503 : 502);
+      try {
+        const gj = await g.json();
+        const txt = ((gj.candidates?.[0]?.content?.parts ?? []) as { text?: string; thought?: boolean }[]).filter((x) => !x.thought).map((x) => x.text ?? "").join("");
+        const o = JSON.parse(txt);
+        if (!o || typeof o.abc !== "string" || !/^K:/m.test(o.abc)) return resp({ erro: "abc" }, 502);
+        await adm.from("ia_uso").upsert({ user_id: u.user.id, dia, n: (uso?.n ?? 0) + 1 });
+        return resp({ titulo: o.titulo ?? "", explicacao: o.explicacao ?? "", letra: o.letra ?? "", abc: o.abc, restantes: limite - (uso?.n ?? 0) - 1 });
+      } catch (_e) { return resp({ erro: "ia" }, 502); }
+    }
+
     const msgs = (Array.isArray(body.mensagens) ? body.mensagens : []).slice(-12)
       .map((m: { papel: string; texto: string }) => ({ role: m.papel === "ia" ? "assistant" : "user", content: String(m.texto ?? "").slice(0, 1500) }))
       .filter((m: { content: string }) => m.content.trim());

@@ -4,19 +4,16 @@
   'use strict';
   var A = window.NDO, N = window.Nuvem, ST = window.Store, view = A.view, $ = A.$, esc = A.esc;
   var MSGS = [], DONO = null;
-  // A conversa só existe enquanto a sessão está iniciada, é só desta conta e apaga-se ao sair.
+  // A conversa fica guardada por conta (neste dispositivo) e só aparece quando a mesma conta inicia sessão. Sem sessão não se vê nada e nunca se misturam contas.
   function chave() { return N && N.dentro && N.dentro() && N.uid ? 'ndo_ia_' + N.uid() : null; }
-  function apagaTudo() {
-    MSGS = []; DONO = null;
-    try { ['sessionStorage', 'localStorage'].forEach(function (a) { var S = window[a], k = []; for (var i = 0; i < S.length; i++) { var n = S.key(i); if (n && /^ndo_ia/.test(n)) k.push(n); } k.forEach(function (n) { S.removeItem(n); }); }); } catch (e) {}
-  }
-  apagaTudo();   // o que existisse antes (conversas antigas sem sessão) é apagado
+  function esquece() { MSGS = []; DONO = null; }   // tira da memória, sem apagar o que ficou guardado da conta
+  try { sessionStorage.removeItem('ndo_ia'); localStorage.removeItem('ndo_ia'); } catch (e) {}   // conversas antigas sem dono
   function carrega() {
-    var k = chave(); if (!k) { if (MSGS.length || DONO) apagaTudo(); return; }
-    if (DONO !== k) { MSGS = []; try { MSGS = JSON.parse(sessionStorage.getItem(k) || '[]'); } catch (e) {} DONO = k; }
+    var k = chave(); if (!k) { if (MSGS.length || DONO) esquece(); return; }
+    if (DONO !== k) { MSGS = []; try { MSGS = JSON.parse(localStorage.getItem(k) || '[]'); } catch (e) {} DONO = k; }
   }
-  function guarda() { var k = chave(); if (!k) return; try { sessionStorage.setItem(k, JSON.stringify(MSGS.slice(-30))); } catch (e) {} }
-  if (N && N.aoMudar) N.aoMudar(function () { if (!chave()) apagaTudo(); else carrega(); });
+  function guarda() { var k = chave(); if (!k || DONO !== k) return; try { localStorage.setItem(k, JSON.stringify(MSGS.slice(-40))); } catch (e) {} }
+  if (N && N.aoMudar) N.aoMudar(function () { if (!chave()) esquece(); else carrega(); });
 
   var GUIA = [
     [/quanto tempo|em quanto tempo|demora a aprender|quantos (meses|anos)/, 'Depende do tempo que estudares e do instrumento, por isso não prometo prazos. Com 20 minutos por dia, a maioria dos alunos nota progresso nas primeiras semanas e toca peças simples ao fim de alguns meses. Estudar pouco todos os dias vale mais do que muito num só dia.', '#learn', 'Ver a próxima lição'],
