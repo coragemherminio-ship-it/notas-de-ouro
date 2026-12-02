@@ -2,12 +2,26 @@
 // Precisa da variável GEMINI_KEY (segredo do repositório). Uso: node scripts/traduzir.js
 const fs = require('fs');
 const KEY = process.env.GEMINI_KEY;
-if (!KEY) { console.log('Sem GEMINI_KEY: nada a fazer.'); process.exit(0); }
+// Sem chave própria, usa a função já existente na Supabase do Saxovyon (que já tem a chave do Gemini e guarda o que traduz).
+const FN = 'https://nddhbdbbtroiincgvcea.supabase.co/functions/v1/rapid-endpoint';
+const ANON = 'sb_publishable_V3dmEnP2Ns8suBSA357o-g_n4JxJlNs';
 const MODEL = process.env.GEMINI_MODEL || 'gemini-2.0-flash';
 const LINGUAS = { en: 'English', fr: 'French', es: 'Spanish (Spain)', it: 'Italian', ru: 'Russian', de: 'German', zh: 'Simplified Chinese' };
 const textos = JSON.parse(fs.readFileSync('data/pt-textos.json', 'utf8'));
 const espera = ms => new Promise(r => setTimeout(r, ms));
+async function loteFn(lang, arr) {
+  for (let t = 0; t < 6; t++) {
+    try {
+      const r = await fetch(FN, { method: 'POST', headers: { 'content-type': 'application/json', apikey: ANON, authorization: 'Bearer ' + ANON }, body: JSON.stringify({ modo: 'traduzir', lang, textos: arr }) });
+      if (!r.ok) { console.log('função: HTTP ' + r.status); await espera(10000 * (t + 1)); continue; }
+      const j = await r.json();
+      if (Array.isArray(j.t)) { if (j.ocupado) await espera(20000); return j.t; }
+    } catch (e) { console.log('função: ' + e.message); await espera(5000); }
+  }
+  return null;
+}
 async function lote(lang, arr) {
+  if (!KEY) return loteFn(lang, arr);
   const prompt = 'Translate each string of this JSON array from European Portuguese to ' + LINGUAS[lang] + '. It is text of a free music-learning website (lessons for violin, saxophone, piano, classical guitar). ' +
     'Rules: keep the same order and the same number of items; keep numbers, URLs, emojis, brand names (Saxovyon) and proper names; use the standard musical terminology of the target language (e.g. "semínima" = quarter note; note names Dó Ré Mi → do re mi in French/Spanish/Italian/Russian, C D E in English/German/Chinese); ' +
     'keep the friendly, clear tone; do not add explanations. Answer ONLY with a JSON array of strings.\n' + JSON.stringify(arr);
@@ -32,7 +46,8 @@ async function lote(lang, arr) {
     console.log(lang + ': faltam ' + falta.length);
     for (let i = 0; i < falta.length;) {
       let n = 0, tam = 0; while (i + n < falta.length && n < 40 && tam < 7000) { tam += falta[i + n].length; n++; }
-      const arr = falta.slice(i, i + n); const out = await lote(lang, arr);
+      const arr = falta.slice(i, i + n); let out = await lote(lang, arr);
+      if (!KEY && out && out.some(x => !x)) { await espera(15000); const re = arr.filter((t, k) => !out[k]); const o2 = await lote(lang, re); let q = 0; if (o2) out = out.map((x, k) => x || o2[q++] || null); }
       if (out) arr.forEach((t, k) => { if (typeof out[k] === 'string' && out[k].trim()) atual[t] = out[k].trim(); });
       i += n; await espera(1500);
       if ((i / n) % 10 === 0) fs.writeFileSync(f, JSON.stringify(atual));

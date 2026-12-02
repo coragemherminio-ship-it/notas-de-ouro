@@ -205,7 +205,7 @@
   // ---------- aprender ----------
   var CURSO_ABERTO = null;
   function lessonById(id) {
-    var ks = ['partituras', 'teoria', 'violino', 'saxofone', 'piano', 'viola'];
+    var ks = ['partituras', 'teoria', 'ensino', 'violino', 'saxofone', 'piano', 'viola'];
     for (var k = 0; k < ks.length; k++) { var a = CU[ks[k]] || []; for (var i = 0; i < a.length; i++) if (a[i].id === id) return { l: a[i], arr: a, i: i, curso: ks[k] }; }
     return null;
   }
@@ -249,6 +249,7 @@
       '<details class="curso" ' + (CURSO_ABERTO === 'par' ? 'open' : '') + ' data-c="par"><summary><b>Ler partituras: do zero ao professor</b><span>' + feitasDe(par) + ' de ' + par.length + '</span></summary><p class="muted small" style="margin:6px 0">Desde nunca ter tido música até ensinar: notas, claves, valores, compassos, tons e muito mais. Tudo com som, imagens e leitura em voz alta (botão Ouvir).</p>' + listaNiveis(par) + '</details>' +
       '<details class="curso" ' + (CURSO_ABERTO === 'tec' ? 'open' : '') + ' data-c="tec"><summary><b>Técnica do ' + nome.toLowerCase() + '</b><span>' + feitasDe(tec) + ' de ' + tec.length + '</span></summary>' + listaNiveis(tec) + '</details>' +
       '<details class="curso" ' + (CURSO_ABERTO === 'teo' ? 'open' : '') + ' data-c="teo"><summary><b>Teoria extra (para depois de "Ler partituras")</b><span>' + feitasDe(teo) + ' de ' + teo.length + '</span></summary>' + listaNiveis(teo) + '</details>' +
+      '<details class="curso" ' + (CURSO_ABERTO === 'ens' ? 'open' : '') + ' data-c="ens"><summary><b>Para professores: ensinar música</b><span>' + feitasDe(CU.ensino || []) + ' de ' + (CU.ensino || []).length + '</span></summary><p class="muted small" style="margin:6px 0">Pedagogia, planeamento de aulas, métodos de referência, avaliação e ética. Para quem ensina ou quer vir a ensinar.</p>' + listaNiveis(CU.ensino || []) + '</details>' +
       '<h2 class="sec-h">Ferramentas</h2>' +
       card('#mapas', 'Onde fica cada nota', S.inst === 'viola' ? 'O braço da viola: cada corda e cada traste, com som.' : S.inst === 'piano' ? 'O teclado inteiro, com nomes, pauta e som.' : S.inst === 'violino' ? 'As 4 cordas, os dedos e a pauta, com som.' : 'As chaves e os dedos de cada nota, com pauta e som.') +
       card('#dicionario', 'Dicionário de música', 'Clave, compasso, nota… cada palavra explicada de forma simples.') +
@@ -343,7 +344,7 @@
       else if (b.t === 'foto') h += '<figure class="fig foto"><img loading="lazy" referrerpolicy="no-referrer" alt="' + (b.leg || '').replace(/"/g, '') + '" src="' + (b.f.indexOf('img/') === 0 ? b.f : 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(b.f) + '?width=900') + '" onerror="var f=this.closest(\'figure\');if(f)f.remove()">' + (b.leg ? '<figcaption>' + b.leg + '</figcaption>' : '') + (b.cred ? '<div class="cred">' + b.cred + '</div>' : '') + '</figure>';
       else if (b.t === 'sim') h += '<div class="simg">' + b.x.map(simCelula).join('') + '</div>';
     });
-    var yq = encodeURIComponent((r.curso === 'partituras' ? 'ler partituras ' : r.curso === 'teoria' ? 'teoria musical ' : (r.curso === 'violino' ? 'violino ' : r.curso === 'piano' ? 'piano ' : r.curso === 'viola' ? 'viola clássica ' : 'saxofone ')) + l.titulo + ' aula iniciante');
+    var yq = encodeURIComponent((r.curso === 'ensino' ? 'ensinar música ' : r.curso === 'partituras' ? 'ler partituras ' : r.curso === 'teoria' ? 'teoria musical ' : (r.curso === 'violino' ? 'violino ' : r.curso === 'piano' ? 'piano ' : r.curso === 'viola' ? 'viola clássica ' : 'saxofone ')) + l.titulo + ' aula iniciante');
     h += window.NDO_VIDEO ? window.NDO_VIDEO.cartao(l.id, yq, r.curso) : '<div class="card"><h3>Ver em vídeo</h3><p class="muted small" style="margin:0 0 8px">Aulas de vídeo sobre este tema, no YouTube.</p><a class="btn ghost full" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=' + yq + '">Procurar vídeos desta lição</a></div>';
     var arr = r.arr, prox = arr[r.i + 1];
     h += '<button class="btn ' + (feita ? 'ok' : '') + ' full" id="fim">' + (feita ? 'Lição concluída (tocar para desfazer)' : 'Concluir lição') + '</button>' +
