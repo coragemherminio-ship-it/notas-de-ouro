@@ -287,5 +287,17 @@
   "pend": [
    "Testado em ecrãs de 1366x768 e 1920x1080; falta ver num computador real"
   ]
+ },
+ {
+  "d": "2026-12-03",
+  "t": "Capa à largura do ecrã no computador e arco no violino",
+  "v": "v185",
+  "ok": [
+   "Capa do Início a toda a largura no computador, inteira, sem cortes",
+   "Arco desenhado sobre o violino da capa"
+  ],
+  "pend": [
+   "O arco foi desenhado por nós sobre a imagem; para um arco fotográfico é preciso gerar uma imagem nova"
+  ]
  }
 ]

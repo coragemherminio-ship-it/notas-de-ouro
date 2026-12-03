@@ -818,7 +818,7 @@ body.ouvindo main{padding-bottom:210px}
 
 /* v184 · Início no computador: capa inteira (sem cortar a marca nem o violino) e texto por baixo da imagem */
 @media (min-width:700px){
-  .hero img:not(.cl){height:auto;aspect-ratio:16/9;max-height:calc(100svh - 300px);min-height:0;width:100%;object-fit:contain;object-position:50% 50%;margin:0 auto}
+  .hero img:not(.cl){height:auto;aspect-ratio:16/9;max-height:none;min-height:0;width:100%;object-fit:cover;object-position:50% 50%;margin:0 auto}
   .hero .shade{display:none}
   .hero .txt{margin-top:14px}
 }
