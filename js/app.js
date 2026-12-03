@@ -391,7 +391,7 @@
   var FM = 'pecas';
   function pgMusicas() {
     if (S.inst === 'bateria' && window.NDO_BAT && window.NDO_BAT.pagina) { view.innerHTML = '<div class="stack"><div><span class="kicker">Ritmos</span><h1>Para tocar</h1></div>' + segInst() + window.NDO_BAT.pagina() + '</div>'; ligaSeg(); return; }
-    var k = S.inst === 'saxofone' ? 's' : 'v';
+    var k = S.inst === 'saxofone' ? 's' : S.inst === 'guitarra' ? 'g' : 'v';
     var tudo = MUS.filter(function (m) { return m[k] && m.nv[k] && m.fonte; });
     var lst = tudo.filter(function (m) { return FM === 'todas' || (FM === 'ex' ? m.tipo === 'exercicio' : m.tipo !== 'exercicio'); });
     var np = tudo.filter(function (m) { return m.tipo !== 'exercicio'; }).length, ne = tudo.length - np;
@@ -430,18 +430,18 @@
   }
   function fonteHtml(m) {
     var f = m.fonte; if (!f) return '';
-    var ex = f.tipo === 'exercicio';
+    var ex = f.tipo === 'exercicio', og = f.tipo === 'original';
     return '<div class="fonte"><h3>Fonte e direitos</h3><dl><dt>Autor</dt><dd>' + esc(f.autor) + (f.anos ? ' (' + esc(f.anos) + ')' : '') + '</dd><dt>Estado</dt><dd>' + esc(f.estado) + '</dd>' +
       (f.nota ? '<dt>Origem</dt><dd>' + esc(f.nota) + '</dd>' : '') +
       (f.url ? '<dt>Edição de referência</dt><dd><a href="' + encodeURI(f.url) + '" target="_blank" rel="noopener noreferrer">Partituras no IMSLP</a></dd>' : '') + '</dl>' +
-      '<p class="small muted">' + (ex ? 'Exercício criado por nós. Podes usá-lo à vontade para estudar.' : 'Transcrição simplificada para estudo, feita por nós. Confirma sempre com a edição de referência.') +
+      '<p class="small muted">' + (ex ? 'Exercício criado por nós. Podes usá-lo à vontade para estudar.' : og ? 'Peça criada por nós. Podes usá-la à vontade para estudar.' : 'Transcrição simplificada para estudo, feita por nós. Confirma sempre com a edição de referência.') +
       ' Há algo errado ou que não devia estar aqui? <a href="mailto:contacto@saxovyon.com?subject=' + encodeURIComponent('Partitura: ' + m.titulo) + '">Escreve-nos</a>.</p></div>';
   }
   function TT(x) { return window.NDO_I18N ? window.NDO_I18N.t(x) : x; }
   function pgMusica(id) {
     var m = MUS.filter(function (x) { return x.id === id; })[0];
     if (!m) { location.hash = '#songs'; return; }
-    var k = S.inst === 'saxofone' ? 's' : 'v', fonte = m[k] || m.v, vz = m[k] ? voz() : 'violino', sei = ST.sei(id);
+    var k = S.inst === 'saxofone' ? 's' : S.inst === 'guitarra' ? 'g' : 'v', fonte = m[k] || m.v, vz = m[k] ? voz() : 'violino', sei = ST.sei(id);
     view.innerHTML = '<div class="stack"><a class="back" href="#songs">‹ Voltar às músicas</a><div><span class="kicker">' + INST[S.inst].nome + ' · ' + m.autor + '</span><h1 style="margin-top:6px">' + m.titulo + '</h1></div>' +
       '<figure class="fig"><div class="abc" id="pauta"></div></figure>' + (m.hist ? '<p class="par">' + m.hist + '</p>' : '') + '<div class="tip"><b>Dica:</b> ' + m.dica + '</div>' + fonteHtml(m) +
       '<button class="btn ' + (sei ? 'ok' : 'ghost') + ' full" id="sei">' + (sei ? 'Já sei tocar (tocar para desfazer)' : 'Marcar como "já sei tocar"') + '</button></div>';

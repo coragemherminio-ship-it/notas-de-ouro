@@ -25,7 +25,7 @@
       c: '"Am"c3 d e2 d2 | "Dm"c3 B A4 | "E7"B3 ^G E2 ^G2 | "Am"A8 |]' }
   ];
   var ESTILOS = [
-    ['Fado de Lisboa', 'O mais conhecido. Nasceu em Lisboa no início do século XIX, em bairros como a Alfama e a Mouraria, e é cantado por vozes de homem e de mulher com guitarra portuguesa e viola.'],
+    ['Fado de Lisboa', 'O mais conhecido. Nasceu em Lisboa na primeira metade do século XIX, em bairros populares como a Mouraria e a Alfama, e é cantado por vozes de homem e de mulher com guitarra portuguesa e viola.'],
     ['Fado de Coimbra', 'Ligado à tradição académica da cidade, é muitas vezes cantado ao serão e em serenatas, e tem um carácter mais contido, de poesia e de serenata.'],
     ['Fado corrido', 'Uma das formas tradicionais de acompanhamento: andamento regular e a mesma música para várias quadras do poema. É um bom ponto de partida para quem quer aprender a tocar.'],
     ['Fado menor', 'Uma das formas mais clássicas, em tom menor, com uma melodia mais lenta e dramática. É aqui que se sente melhor a «saudade».'],
@@ -40,7 +40,7 @@
   ];
 
   var HIST = [
-    ['Início do séc. XIX', 'O fado aparece em Lisboa, nos bairros populares da Alfama e da Mouraria, cantado em tabernas, ruas e casas de gente do povo.'],
+    ['Primeira metade do séc. XIX', 'O fado aparece em Lisboa, nos bairros populares como a Mouraria, a Alfama e a Madragoa, cantado em tabernas, ruas e casas de gente do povo.'],
     ['Maria Severa (1820–1846)', 'Maria Severa Onofriana é a primeira grande figura lendária do fado. Ficou na memória como símbolo das vozes de Lisboa.'],
     ['Séc. XX: casas de fado e rádio', 'O fado passa das ruas para as casas de fado, o teatro, o disco e a rádio, e chega a todo o país.'],
     ['Amália Rodrigues (1920–1999)', 'Com Amália, o fado ganha projeção internacional e novos poetas, e passa a ser cantado em muitos países.'],
@@ -49,10 +49,10 @@
   ];
   var VOZES = [
     ['Maria Severa', 'Séc. XIX', 'A figura fundadora, mais lenda do que registo.', 'Fado da Severa'],
-    ['Alfredo Marceneiro', '1891–1982', 'Fadista de Lisboa, muito querido pelo estilo próprio e pela forma de dizer o verso.', 'Alfredo Marceneiro'],
+    ['Alfredo Marceneiro', '1891–1982 (data oficial)', 'Fadista de Lisboa, muito querido pelo estilo próprio e pela forma de dizer o verso.', 'Alfredo Marceneiro'],
     ['Amália Rodrigues', '1920–1999', 'A voz mais conhecida do fado no mundo, com poemas de grandes poetas portugueses.', 'Amália Rodrigues'],
     ['Carlos do Carmo', '1939–2021', 'Cantor que levou o fado a novas canções e a novas gerações, com letras sobre Lisboa.', 'Carlos do Carmo Lisboa menina e moça'],
-    ['Fernando Maurício', 'séc. XX', 'Voz de fado tradicional, da Mouraria, de muita intensidade.', 'Fernando Maurício fado'],
+    ['Fernando Maurício', '1933–2003', 'Nascido na Mouraria, ficou conhecido como o «Rei do Fado» e «Rei da Mouraria», pela voz muito original.', 'Fernando Maurício fado'],
     ['Mariza', 'contemporânea', 'Voz de grande força, que levou o fado aos grandes palcos do mundo.', 'Mariza fado'],
     ['Camané', 'contemporâneo', 'Fadista de dicção clara e grande contenção, muito ligado ao fado tradicional.', 'Camané fado'],
     ['Ana Moura', 'contemporânea', 'Cantora que une o fado a outras músicas e a palcos de todo o mundo.', 'Ana Moura fado'],
@@ -61,19 +61,19 @@
     ['Gisela João', 'contemporânea', 'Voz crua e intensa, muito ligada à tradição.', 'Gisela João fado']
   ];
   var GUITS = [
-    ['Armandinho', '1891–1946', 'Guitarrista de Lisboa e um dos primeiros grandes solistas.'],
+    ['Armandinho', '1891–1946', 'Armando Freire, guitarrista de Lisboa e um dos primeiros grandes solistas. Criou uma escola e fados que se tornaram clássicos, como o Fado Armandinho.'],
     ['Artur Paredes', '1899–1980', 'Figura central da guitarra de Coimbra.'],
     ['Carlos Paredes', '1925–2004', 'Fez da guitarra portuguesa um instrumento de música instrumental. «Verdes Anos» e «Movimento Perpétuo» são das suas peças mais conhecidas.'],
-    ['Raul Nery', '1920–2012', 'Guitarrista de Lisboa, chefe de conjunto e acompanhante de grandes fadistas.'],
-    ['António Chainho', 'séc. XX–XXI', 'Levou a guitarra portuguesa a muitos países e a diálogos com outras músicas.'],
-    ['Custódio Castelo', 'séc. XX–XXI', 'Guitarrista de grande técnica, no fado e na música instrumental.'],
-    ['Pedro Caldeira Cabral', 'séc. XX–XXI', 'Guitarrista e investigador da história do instrumento.']
+    ['Raul Nery', '1921–2012', 'Guitarrista de Lisboa, chefe do Conjunto de Guitarras de Raul Nery e acompanhante de grandes fadistas.'],
+    ['António Chainho', '1938–2025', 'Chamado o «embaixador da guitarra portuguesa», levou o instrumento a muitos países e a diálogos com outras músicas.'],
+    ['Custódio Castelo', 'n. 1966', 'Guitarrista de grande técnica, no fado e na música instrumental.'],
+    ['Pedro Caldeira Cabral', 'n. 1950', 'Guitarrista e investigador da história do instrumento.']
   ];
   var POETAS = [
     ['Pedro Homem de Mello', 'Poeta cujos versos foram cantados no fado, como «Povo que lavas no rio».'],
-    ['David Mourão-Ferreira', 'Poeta e escritor, autor de letras para fado cantadas por Amália Rodrigues.'],
-    ['Alain Oulman', 'Compositor que escreveu melodias novas para poemas de grandes poetas, muitas cantadas por Amália Rodrigues.'],
-    ['Ary dos Santos', 'Poeta que escreveu letras muito conhecidas, entre elas para Carlos do Carmo.']
+    ['David Mourão-Ferreira (1927–1996)', 'Poeta e escritor, autor de letras para fado cantadas por Amália Rodrigues.'],
+    ['Alain Oulman (1928–1990)', 'Compositor que escreveu melodias novas para poemas de grandes poetas, muitas cantadas por Amália Rodrigues.'],
+    ['Ary dos Santos (1937–1984)', 'Poeta que escreveu mais de 600 letras para canções e colaborou com vários compositores, entre eles Alain Oulman.']
   ];
   var GLOSS = [
     ['Fadista', 'Quem canta o fado.'],

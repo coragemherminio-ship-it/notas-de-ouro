@@ -94,14 +94,14 @@
   ];
   var GP = [
     { n: "Armandinho", a: "1891–1946", p: "Portugal", pd: true, t: "Armando Freire, o «Armandinho», foi um dos primeiros grandes solistas da guitarra de Lisboa e levou-a a muitos palcos.", o: ["Fado Armandinho"] },
-    { n: "Artur Paredes", a: "1899–1980", p: "Portugal (Coimbra)", pd: false, t: "Guitarrista e compositor ligado a Coimbra, ajudou a fixar o carácter da guitarra de Coimbra, mais sóbria e serena.", o: ["Variações em Ré menor (guitarra de Coimbra)"] },
-    { n: "Carlos Paredes", a: "1925–2004", p: "Portugal (Coimbra)", pd: false, t: "Filho de Artur Paredes, fez da guitarra portuguesa um instrumento de música instrumental, para além do fado. É uma referência mundial.", o: ["Verdes Anos", "Movimento Perpétuo", "Canção para Titã"] },
-    { n: "Raul Nery", a: "1920–2012", p: "Portugal", pd: false, t: "Guitarrista e chefe de conjunto, foi acompanhante de grandes fadistas e levou a guitarra a salas de concerto.", o: ["Acompanhamentos em gravações de fado de Lisboa"] },
-    { n: "Pedro Caldeira Cabral", a: "séc. XX–XXI", p: "Portugal", pd: false, t: "Guitarrista e investigador, estudou a história do instrumento e divulgou a sua música em concertos e em livros.", o: ["Gravações de guitarra portuguesa a solo"] },
-    { n: "António Chainho", a: "séc. XX–XXI", p: "Portugal", pd: false, t: "Guitarrista que tocou em muitos países e levou a guitarra portuguesa a cruzar-se com outras músicas do mundo.", o: ["Gravações de guitarra a solo e em duo"] },
-    { n: "Custódio Castelo", a: "séc. XX–XXI", p: "Portugal", pd: false, t: "Guitarrista de grande técnica, conhecido tanto no fado como na música instrumental.", o: ["Sobre Lisboa (peça para guitarra)"] },
-    { n: "Ricardo Rocha", a: "séc. XX–XXI", p: "Portugal", pd: false, t: "Guitarrista e compositor que alarga o repertório do instrumento com música instrumental original.", o: ["Gravações de guitarra portuguesa a solo"] },
-    { n: "Marta Pereira da Costa", a: "séc. XXI", p: "Portugal", pd: false, t: "Guitarrista e compositora, das primeiras mulheres a destacar-se como solista de guitarra portuguesa.", o: ["Gravações a solo e com conjunto"] }
+    { n: "Artur Paredes", a: "1899–1980", p: "Portugal (Coimbra)", pd: false, t: "Guitarrista e compositor ligado a Coimbra, ajudou a fixar o carácter da guitarra de Coimbra, mais sóbria e serena.", o: ["Variações em Ré menor", "Variações em Lá menor", "Fantasia"] },
+    { n: "Carlos Paredes", a: "1925–2004", p: "Portugal (Coimbra)", pd: false, t: "Filho de Artur Paredes, fez da guitarra portuguesa um instrumento de música instrumental, para além do fado. É uma referência mundial.", o: ["Verdes Anos", "Movimento Perpétuo"] },
+    { n: "Raul Nery", a: "1921–2012", p: "Portugal", pd: false, t: "Guitarrista e chefe de conjunto, o Conjunto de Guitarras de Raul Nery, foi acompanhante de grandes fadistas e levou a guitarra a salas de concerto.", o: ["Acompanhamentos em gravações de fado de Lisboa"] },
+    { n: "Pedro Caldeira Cabral", a: "n. 1950", p: "Portugal", pd: false, t: "Guitarrista e investigador, estudou a história do instrumento e divulgou a sua música em concertos e em livros.", o: ["Variações (1993)", "Memórias da Guitarra Portuguesa (2003)"] },
+    { n: "António Chainho", a: "1938–2025", p: "Portugal", pd: false, t: "Guitarrista que tocou em muitos países e levou a guitarra portuguesa a cruzar-se com outras músicas do mundo.", o: ["Notas em Movimento", "O Abraço da Guitarra"] },
+    { n: "Custódio Castelo", a: "n. 1966", p: "Portugal", pd: false, t: "Guitarrista de grande técnica, conhecido tanto no fado como na música instrumental.", o: ["Tempus (álbum a solo)"] },
+    { n: "Ricardo Rocha", a: "n. 1974", p: "Portugal", pd: false, t: "Guitarrista e compositor que alarga o repertório do instrumento com música instrumental original.", o: ["Gravações de guitarra portuguesa a solo"] },
+    { n: "Marta Pereira da Costa", a: "n. 1982", p: "Portugal", pd: false, t: "Guitarrista e compositora, a primeira mulher a tocar guitarra portuguesa como profissional no fado.", o: ["Marta Pereira da Costa (álbum, 2016)", "Sem Palavras (álbum)"] }
   ];
   var B = [
     { n: "Gene Krupa", a: "1909–1973", p: "EUA", pd: false, t: "Fez da bateria um instrumento solista e tornou-se uma estrela nos anos 30, com a banda de Benny Goodman.", o: ["Sing, Sing, Sing (com Benny Goodman)"] },

@@ -30,6 +30,7 @@
       P('O fado faz-se muito em <b>Lá menor</b> (tom "triste"). Aprender esta escala dá-te as notas da maioria dos fados. A versão <b>harmónica</b> tem o Sol sustenido, que dá a cor típica do fado.'),
       A('Escala de Lá menor harmónica', 'Am', 'A,2 B,2 C2 D2 | E2 F2 ^G2 A2 |]', 'Sobe devagar, uma nota de cada vez. Repara no Sol sustenido.', '1/8', 66),
       S(['Toca a escala a subir e a descer, devagar.', 'Repete até ficar regular.', 'Toca-a também em ritmo diferente (duas notas, quatro notas).']),
+      K('#songs', 'Tocar exercícios e peças de guitarra portuguesa'),
       V(),
       D('Ouve a escala várias vezes antes de tocar: o ouvido guia os dedos.')]),
     Li('gui-2-8', 2, 'O papel da guitarra no fado', 8, 'Responder à voz', 'Perceber como a guitarra acompanha o fadista.', [
@@ -42,16 +43,19 @@
       A('Brilha, brilha (primeiras notas)', 'C', 'C C G G | A A G2 | F F E E | D D C2 |]', 'Melodia tradicional, muito simples. Toca devagar.', '1/4', 70),
       A('Ode à Alegria (início)', 'C', 'E E F G | G F E D | C C D E | E3 D D2 |]', 'Melodia de Beethoven (domínio público).', '1/4', 76),
       S(['Lê as notas e diz o nome em voz alta.', 'Descobre onde está cada nota no braço (usa o braço virtual).', 'Toca devagar, com o metrónomo.']),
+      K('#songs', 'Tocar exercícios e peças de guitarra portuguesa'),
       D('Quando erras, pára, vê a nota e recomeça só desse compasso.')]),
     Li('gui-3-6', 3, 'Ornamentos: apojatura e mordente', 11, 'Os enfeites do fado', 'Conhecer e tocar os ornamentos principais.', [
       P('Os <b>ornamentos</b> são pequenas notas que enfeitam a melodia. Na guitarra portuguesa dão ao fado aquele "brilho" que o caracteriza.'),
       L(['<b>Apojatura</b>: uma nota pequena que "cai" sobre a nota principal.', '<b>Mordente</b>: uma volta rápida entre a nota e a vizinha.', '<b>Trilo</b>: alternar depressa entre duas notas vizinhas.']),
       A('Nota simples e com apojatura', 'Am', 'A4 | {B}A4 | E4 | {F}E4 |]', 'As notas pequenas são os enfeites. Toca-as muito depressa, antes da nota principal.', '1/4', 60),
+      K('#songs', 'Tocar exercícios e peças de guitarra portuguesa'),
       D('Treina os ornamentos devagar primeiro. Só depois lhes dás velocidade.')]),
     Li('gui-3-7', 3, 'Arpejos na guitarra portuguesa', 10, 'Notas de um acorde, uma a uma', 'Tocar arpejos simples.', [
       P('Um <b>arpejo</b> toca as notas de um acorde uma de cada vez. Na guitarra portuguesa soam muito bem, porque as cordas duplas ressoam.'),
       A('Arpejo de Lá menor', 'Am', 'A,2 C2 E2 A2 | E2 C2 A,4 |]', 'Sobe e desce pelas notas Lá, Dó e Mi.', '1/8', 66),
       S(['Toca o arpejo devagar, uma nota de cada vez.', 'Deixa cada nota soar até tocares a seguinte.', 'Aumenta a velocidade só quando estiver regular.']),
+      K('#songs', 'Tocar exercícios e peças de guitarra portuguesa'),
       D('Mantém a mão direita relaxada: o som fica mais bonito.')]),
     Li('gui-3-8', 3, 'Fado corrido e fado menor', 10, 'Estrutura e acordes', 'Perceber a estrutura destes dois fados tradicionais.', [
       P('O <b>fado corrido</b> é um acompanhamento de andamento regular, com a mesma música para várias quadras. O <b>fado menor</b> é mais lento e dramático, em tom menor.'),
