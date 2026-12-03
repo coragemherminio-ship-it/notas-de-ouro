@@ -53,10 +53,11 @@
       P('No reggae mais tradicional o ritmo chama-se <b>one drop</b>: o bombo e a caixa tocam juntos no <b>3.º tempo</b> e o 1.º fica vazio. O charleston mantém as colcheias.'),
       R({ id: 'reggae' }),
       D('Aprender a deixar o 1.º tempo vazio é um bom treino de contagem.')]),
-    Li('bat-3-8', 3, 'Ritmos ternários: shuffle e blues', 10, 'Dividir o tempo em três', 'Perceber o balanço do shuffle.', [
-      P('No <b>shuffle</b> cada tempo divide-se em <b>três</b> partes e toca-se a primeira e a terceira, o que cria um balanço "saltitante". Conta-se "1 (e) a 2 (e) a 3 (e) a 4 (e) a", e toca-se em "1" e em "a". É a base do blues e de muitas baladas.'),
-      S(['Bate o pé em cada tempo e diz "1 e a 2 e a 3 e a 4 e a".', 'Toca no charleston só no "1" e no "a" de cada tempo.', 'Põe a caixa no 2 e no 4 e o bombo no 1 e no 3.']),
-      P('Esta aula não tem grelha de ritmos: o shuffle precisa de uma grelha em tercinas, que ainda não temos. Usa o metrónomo e procura exemplos em vídeo.'),
+    Li('bat-3-8', 3, 'Shuffle e blues: tocar o balanço', 10, 'Pôr a contagem em três na bateria', 'Tocar um shuffle simples.', [
+      P('Já sabes contar em três (aula anterior). No <b>shuffle</b> tocas só a <b>primeira</b> e a <b>terceira</b> parte de cada tempo, e isso cria o balanço "saltitante". Toca-se em "1" e em "a": "1 (e) a 2 (e) a 3 (e) a 4 (e) a".'),
+      S(['Bate o pé em cada tempo e diz "1 e a 2 e a 3 e a 4 e a".', 'Toca no charleston só no "1" e no "a" de cada tempo.', 'Põe a caixa no 2 e no 4 e o bombo no 1 e no 3.', 'Começa muito devagar e só depois sobes o andamento.']),
+      P('O shuffle é a base do <b>blues</b>, que costuma ter 12 compassos a repetir-se. Quando o shuffle estiver firme, treina-o durante vários compassos seguidos, sem acelerar.'),
+      P('Esta aula não tem grelha de ritmos: o shuffle precisa de uma grelha em tercinas, que ainda não temos. Usa o metrónomo e os vídeos de exemplo.'),
       D('Ouve blues clássico para sentir o balanço antes de tocares.')]),
     Li('bat-3-9', 3, 'O ride no refrão', 8, 'Abrir o som', 'Usar o ride para dar mais energia.', [
       P('Muitas músicas usam o charleston nas estrofes e o <b>ride</b> nos refrões, porque o som abre e enche. Tocas o mesmo desenho, mas noutra peça.'),

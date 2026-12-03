@@ -33,10 +33,10 @@
       K('#songs', 'Tocar exercícios e peças de guitarra portuguesa'),
       V(),
       D('Ouve a escala várias vezes antes de tocar: o ouvido guia os dedos.')]),
-    Li('gui-2-8', 2, 'O papel da guitarra no fado', 8, 'Responder à voz', 'Perceber como a guitarra acompanha o fadista.', [
-      P('No fado, a guitarra não toca por cima da voz: <b>responde-lhe</b>. Quando a voz canta um verso, a guitarra espera; nos silêncios, toca pequenas frases que completam o sentido.'),
-      L(['Escuta o fadista: o fado é, antes de tudo, a voz.', 'Toca nos espaços entre os versos.', 'Mantém-te discreto durante o canto.', 'A viola faz a base (acordes) e a guitarra faz a melodia e os enfeites.']),
-      K('#fado', 'Abrir a página do Fado'),
+    Li('gui-2-8', 2, 'Responder à voz: tocar entre os versos', 8, 'A técnica de acompanhar o fadista', 'Saber quando entrar e quando calar.', [
+      P('Já sabes os três papéis do fado. Agora o gesto: a guitarra não toca por cima da voz, <b>responde-lhe</b>. Quando o fadista canta um verso, esperas; nos silêncios, tocas pequenas frases que completam o sentido.'),
+      S(['Ouve um fado e bate palmas só no fim de cada verso, para marcar os silêncios.', 'Imagina uma frase de um ou dois compassos para esse espaço.', 'Toca-a em volume baixo e pára antes de a voz voltar.', 'Durante o canto, mantém-te discreto: só notas leves ou silêncio.']),
+      K('#songs', 'Treinar frases de fado'),
       Q('Quando toca a guitarra no fado?', ['Sobretudo entre os versos', 'Sempre por cima da voz', 'Só no fim'], 0, 'A guitarra responde à voz nos espaços entre os versos.'),
       D('Ouvir muitos fados é a melhor escola de guitarra.')]),
     Li('gui-2-9', 2, 'Primeiras melodias', 10, 'Notas ao ar e primeiros dedos', 'Tocar melodias simples.', [

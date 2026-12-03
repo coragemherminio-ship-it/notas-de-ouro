@@ -154,10 +154,12 @@ window.CURSO.bateria = window.CURSO.bateria || [];
 
   /* ---------- Nível 3 · Intermédio ---------- */
   C.push(
-    Li('bat-3-1', 3, 'Ritmos ternários: o shuffle', 10, 'Dividir o tempo em três', 'Perceber os ritmos em três.', [
-      P('Em vez de dividir o tempo em dois (colcheias), pode dividir-se em <b>três</b>. Contas "1 e a 2 e a 3 e a 4 e a". É a base do shuffle, do blues e de muitas baladas. Escreve-se muitas vezes em 12/8.'),
-      P('Nesta página não há grelha para ritmos de três; procura exemplos em vídeo e usa o metrónomo para treinar a contar "1 e a".'),
+    Li('bat-3-1', 3, 'Ritmos ternários: contar em três', 10, 'O conceito, antes de tocar', 'Perceber e contar o tempo dividido em três.', [
+      P('Até aqui dividimos cada tempo em <b>dois</b> (colcheias: "1 e 2 e 3 e 4 e"). Nos ritmos <b>ternários</b> dividimos cada tempo em <b>três</b>: "1 e a 2 e a 3 e a 4 e a". Sente-se um balanço mais redondo, típico do blues, do jazz e de muitas baladas.'),
+      P('Na pauta, escreve-se muitas vezes em <b>12/8</b>: quatro grupos de três colcheias. Ao contar, o corpo sente quatro tempos, e cada tempo tem três partes.'),
+      S(['Bate o pé em cada tempo, devagar.', 'Diz "1 e a 2 e a 3 e a 4 e a" em voz alta, a acompanhar o pé.', 'Depois diz só os números e imagina o "e a" entre eles.', 'Compara com a contagem em dois ("1 e 2 e") e sente a diferença.']),
       Q('Como se conta o tempo dividido em três?', ['1 e a 2 e a 3 e a 4 e a', '1 e 2 e 3 e 4 e', '1 2 3 4'], 0, 'Conta-se três por tempo: 1 e a.'),
+      P('Na aula seguinte, <b>Shuffle e blues</b>, passas da contagem à bateria.'),
       D('Aprende a sentir o balanço antes de tocares: bate o pé e diz "1 e a" em voz alta.')]),
     Li('bat-3-2', 3, 'Acompanhar uma canção', 12, 'Tocar com uma gravação', 'Tocar a acompanhar uma música.', [
       S(['Escolhe uma canção que conheças bem.', 'Descobre o andamento (podes usar o Metrónomo ou bater o pé).', 'Toca o rock básico por cima, em surdina.', 'Faz um preenchimento nos finais de frase.', 'Só depois tocas mais alto.']),

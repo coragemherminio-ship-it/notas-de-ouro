@@ -144,11 +144,12 @@ window.CURSO.guitarra = window.CURSO.guitarra || [];
       S(['Põe os quatro dedos nos trastes 1 a 4, numa ordem.', 'Toca cada nota, levantando só o dedo que acabou de tocar.', 'Mantém o polegar atrás do braço, sem apertar.', 'Repete noutras ordens.']),
       Q('Quantos trastes cobre cada posição normal?', ['Quatro', 'Um', 'Doze'], 0, 'Os quatro dedos cobrem quatro trastes.'),
       D('Se a mão cansar, pára e abana-a. Esforço não é sinal de progresso.')]),
-    Li('gui-2-6', 2, 'O que a guitarra faz no fado', 8, 'Ouvir e perceber o papel do instrumento', 'Perceber o papel da guitarra portuguesa no fado.', [
-      P('No fado, a guitarra portuguesa toca <b>respostas e floreados</b> entre as frases do cantor, enquanto a <b>viola</b> (clássica) faz o acompanhamento e o baixo. É uma conversa entre voz, guitarra e viola.'),
-      L(['Antes da voz: introdução.', 'Entre as frases: respostas curtas, floreados.', 'Depois da voz: fecho.']),
+    Li('gui-2-6', 2, 'Os três papéis no fado: voz, guitarra e viola', 8, 'Quem faz o quê', 'Perceber o que faz cada um no fado.', [
+      P('O fado é uma conversa entre três: a <b>voz</b> conta a história, a <b>guitarra portuguesa</b> responde com frases e floreados, e a <b>viola</b> (clássica) faz o acompanhamento e o baixo.'),
+      L(['Voz: leva a melodia e o poema.', 'Guitarra portuguesa: introdução, respostas curtas entre as frases e fecho.', 'Viola: acordes e baixo, a base que sustenta tudo.']),
       K('#fado', 'Abrir a página Fado'),
       Q('Quem faz o acompanhamento de base no fado?', ['A viola', 'A guitarra portuguesa', 'O bombo'], 0, 'A viola faz o acompanhamento e o baixo; a guitarra faz os floreados.'),
+      P('Na aula <b>Responder à voz</b>, aprendes como a guitarra se comporta quando o fadista canta.'),
       D('Ouve fado com atenção só à guitarra: repara onde ela entra e onde se cala.')])
   );
 

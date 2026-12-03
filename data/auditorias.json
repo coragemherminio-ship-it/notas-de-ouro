@@ -412,5 +412,18 @@
    "Guitarra portuguesa: falta vídeo de afinação específico da guitarra portuguesa",
    "Duas aulas de shuffle na bateria e duas do papel da guitarra no fado: decidir se se juntam"
   ]
+ },
+ {
+  "d": "2026-12-03",
+  "t": "Aulas parecidas separadas, cada uma no seu lugar",
+  "v": "v193",
+  "ok": [
+   "Bateria: 'Ritmos ternários: contar em três' (conceito) e 'Shuffle e blues: tocar o balanço' (prática) deixaram de repetir o mesmo conteúdo e seguem-se uma à outra",
+   "Guitarra portuguesa: 'Os três papéis no fado: voz, guitarra e viola' (quem faz o quê) e 'Responder à voz: tocar entre os versos' (a técnica) deixaram de se repetir"
+  ],
+  "pend": [
+   "Bateria: samba e shuffle com grelha em tercinas",
+   "Mais vídeos verificados para punk, hip-hop, jazz e independência na bateria, e afinação na guitarra portuguesa"
+  ]
  }
 ]
