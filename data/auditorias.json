@@ -496,5 +496,21 @@
    "Tradução completa dos 7 idiomas demora alguns dias a acumular por causa do limite gratuito do serviço",
    "Viola e violino virtuais ainda por conferir um a um com o mesmo teste"
   ]
+ },
+ {
+  "d": "2026-12-03",
+  "t": "Saxovyon passa a aparecer nas pesquisas: páginas para o Google",
+  "v": "v199",
+  "ok": [
+   "Título, descrição e dados da página principal com os 6 instrumentos e as palavras que as pessoas pesquisam (escola de música, aprender música, estúdio de música, aulas grátis, partituras, metrónomo/metronomo…)",
+   "1 113 páginas próprias e com texto: cada lição, cada música, cada obra, cada compositor, mestres e intérpretes, agenda, fado, coleções, planos de estudo, afinador, metrónomo, misturador, estúdio, fórum, professores e salas de vídeo",
+   "Páginas dos 6 instrumentos refeitas com a lista de lições e músicas de cada um",
+   "Mapa do site com todas as páginas e ligações visíveis na página principal para o Google as descobrir",
+   "Gerador automático (scripts/seo-gerar.py) para atualizar as páginas quando houver conteúdo novo"
+  ],
+  "pend": [
+   "Registar o site no Google Search Console e enviar o mapa do site (só o dono da conta Google pode fazer)",
+   "O Google demora semanas a meses a mostrar um site novo nos resultados"
+  ]
  }
 ]
