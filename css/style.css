@@ -578,9 +578,12 @@ body.ouvindo main{padding-bottom:210px}
 @media (min-width:900px){body[data-rota=certificado] #view>.stack{max-width:760px;margin-left:auto;margin-right:auto}}
 .g-nav .g-sec{margin-top:6px;border-top:1px solid rgba(201,162,75,.22);padding-top:18px}
 .g-nav>a:first-child{margin-top:4px}
-#topo .marca{display:flex;align-items:center;gap:4px;flex:1}
-#topo .marca .lg{width:28px;height:34px;flex:none;overflow:hidden;display:block;position:relative}
-#topo .marca .lg img{position:absolute;width:44px;height:44px;left:-8px;top:-4px;max-width:none;display:block;mix-blend-mode:screen}
+#topo .marca{display:flex;align-items:center;gap:8px;flex:1}
+#topo .marca .lg{width:42px;height:42px;flex:none;display:block}
+#topo .marca .lg img{width:42px;height:42px;display:block;border-radius:11px}
+#topo .marca .mt{display:flex;flex-direction:column;line-height:1;min-width:0}
+#topo .marca .mt b{display:block}
+#topo .marca .mt small{display:block;margin-top:5px;font:600 7.4px/1 Georgia,"Times New Roman",serif;letter-spacing:.3em;text-transform:uppercase;color:#E3BE58;white-space:nowrap}
 @media (min-width:900px){
 .capa img{left:auto;right:6vw;transform:none;width:auto;max-width:none;height:100%;object-fit:contain}
 .capa .shade{background:linear-gradient(to right,#0b0705 0,#0b0705 52%,rgba(11,7,5,0) 72%),linear-gradient(to left,#0b0705 0,rgba(11,7,5,0) 14%)}
@@ -827,3 +830,7 @@ body.ouvindo main{padding-bottom:210px}
 @media (min-width:900px){.vbt-box{max-width:min(780px,100%,calc(100svh - 170px))}}
 
 .explorar{max-width:760px;margin:24px auto 0;padding:0 18px;font-size:13px;line-height:2;color:#B9A97F;text-align:center}.explorar a{color:#E5C26A}
+/* v204: a imagem principal mostra o logótipo inteiro (sem corte nem sombra por cima) */
+.hero img{height:auto!important;max-height:44vh!important;min-height:0!important;aspect-ratio:auto!important;width:100%;object-fit:contain!important;background:#0b0705}
+.hero .shade{display:none}
+.hero .txt{margin-top:0!important;padding-top:6px}

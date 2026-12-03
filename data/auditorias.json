@@ -525,5 +525,16 @@
   "pend": [
    "A imagem de partilha e o ícone podem demorar a atualizar em WhatsApp/Facebook (guardam a antiga em cache); a app instalada atualiza ao abrir"
   ]
+ },
+ {
+  "d": "2026-12-03",
+  "t": "Cabeçalho com logótipo completo e pedais pretos em todas as fotografias da bateria",
+  "v": "v204",
+  "ok": [
+   "Cabeçalho: emblema inteiro, Saxovyon e Escola de Música pequeno por baixo",
+   "Página inicial: logótipo completo sem corte, no telemóvel e no computador",
+   "Pedais do bombo e do charleston a preto também na fotografia do cartão dos instrumentos; imagens da bateria com número de versão para o telemóvel não mostrar as antigas"
+  ],
+  "pend": []
  }
 ]
