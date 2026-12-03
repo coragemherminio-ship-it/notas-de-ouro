@@ -103,7 +103,7 @@
     "2027-01-27",
     "2027-01-28"
    ],
-   "StartDate": "2026-12-02",
+   "StartDate": "2026-12-03",
    "LastDate": "2027-01-28",
    "price_cat": "value",
    "price_val": "a:3:{i:0;a:2:{s:5:\"value\";s:4:\"4,35\";s:11:\"description\";s:26:\"Bilhete simples (1 visita)\";}i:1;a:2:{s:5:\"value\";s:4:\"7,24\";s:11:\"description\";s:41:\"Bilhete duplo (2 visitas ou duas pessoas)\";}i:2;a:2:{s:5:\"value\";s:5:\"29,20\";s:11:\"description\";s:23:\"Voucher 10 Itinerários\";}}",
@@ -212,7 +212,7 @@
     "2027-01-27",
     "2027-01-28"
    ],
-   "StartDate": "2026-12-02",
+   "StartDate": "2026-12-03",
    "LastDate": "2027-01-28",
    "price_cat": "free",
    "price_val": "",
@@ -1470,7 +1470,7 @@
     "2026-12-30",
     "2026-12-31"
    ],
-   "StartDate": "2026-12-02",
+   "StartDate": "2026-12-03",
    "LastDate": "2026-12-31",
    "price_cat": "unknown",
    "price_val": "",
