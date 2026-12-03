@@ -74,7 +74,7 @@
   function desenhaTopo() {
     var dentro = N && N.dentro && N.dentro(), p = dentro ? N.perfil : null;
     topo.innerHTML = '<button id="burger" class="ib" aria-label="Abrir menu" aria-expanded="false" aria-controls="gaveta">' + ic('<path d="M4 7h16M4 12h16M4 17h16"/>') + '<span class="bt-txt">Menu</span></button>' +
-      '<a class="marca" href="#home"><span class="lg"><img src="img/logo.jpg?v=2" alt="" width="40" height="40"></span><b>Saxovyon</b></a>' + (window.NDO_I18N ? window.NDO_I18N.botao() : '') +
+      '<a class="marca" href="#home"><span class="lg"><img src="img/logo.jpg?v=3" alt="" width="40" height="40"></span><b>Saxovyon</b></a>' + (window.NDO_I18N ? window.NDO_I18N.botao() : '') +
       '<a class="ib perfilb" href="' + (dentro ? '#profile' : '#entrar') + '" aria-label="' + (dentro ? 'O meu perfil' : 'Entrar') + '">' + (dentro ? avatarHtml(p || { nome: (N.sessao && N.sessao.user && N.sessao.user.email) || '?' }, 'sm') : '<span class="entrar-txt">Entrar</span>') + '</a>';
     document.getElementById('burger').onclick = abre;
   }

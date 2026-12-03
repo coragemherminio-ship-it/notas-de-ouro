@@ -512,5 +512,18 @@
    "Registar o site no Google Search Console e enviar o mapa do site (só o dono da conta Google pode fazer)",
    "O Google demora semanas a meses a mostrar um site novo nos resultados"
   ]
+ },
+ {
+  "d": "2026-12-03",
+  "t": "Novo logótipo Saxovyon e pedais pretos na bateria virtual",
+  "v": "v203",
+  "ok": [
+   "Logótipo novo (S dourado acetinado, direito, com espirais) no cabeçalho, no ícone da app instalada, no separador do browser e na imagem de partilha",
+   "Bateria virtual: pedais do bombo e do charleston pintados de preto na imagem",
+   "A fotografia antiga de partilha com os instrumentos ficou guardada em img/capa-instrumentos.jpg"
+  ],
+  "pend": [
+   "A imagem de partilha e o ícone podem demorar a atualizar em WhatsApp/Facebook (guardam a antiga em cache); a app instalada atualiza ao abrir"
+  ]
  }
 ]
