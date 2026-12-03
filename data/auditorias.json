@@ -1,6 +1,19 @@
 [
  {
   "d": "2026-12-03",
+  "t": "Nova imagem oficial da Saxovyon",
+  "v": "v181",
+  "ok": [
+   "Imagem do palco dourado (piano, viola, guitarra portuguesa, violino, bateria, saxofone) passa a ser a capa do site e a imagem de partilha",
+   "Mesma imagem, só comprimida (257 KB em vez de 497 KB) para abrir mais depressa",
+   "Texto alternativo atualizado e traduzido nos 7 idiomas"
+  ],
+  "pend": [
+   "Guitarra portuguesa e bateria ainda não estão na escola (cursos por criar)"
+  ]
+ },
+ {
+  "d": "2026-12-03",
   "t": "Professor IA: resposta demorava 75 s e falhava",
   "v": "v180",
   "ok": [
