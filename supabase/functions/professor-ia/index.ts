@@ -54,7 +54,7 @@ ${JSON.stringify(falta.map((x) => x.t))}`;
     const { g } = await gemini({
       contents: [{ role: "user", parts: [{ text: pedido }] }],
       generationConfig: { temperature: 0.2, maxOutputTokens: 8192, responseMimeType: "application/json", responseSchema: { type: "ARRAY", items: { type: "STRING" } } },
-    });
+    }, 50000);
     if (g && g.ok) {
       try {
         const gj = await g.json();
