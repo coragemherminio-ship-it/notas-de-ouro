@@ -55,11 +55,12 @@
     '#learn (lições do zero ao profissional), #plano (plano de estudo semanal), #songs (músicas para tocar), #obras (obras completas), #biblioteca (compositores), #mestres (grandes mestres), #colecoes (mais músicas), #fado (música portuguesa), ' +
     '#mapas (onde fica cada nota), #tuner (afinador), #metro (metrónomo), #mix (misturador), #train (treino de ouvido e leitura de notas), #estudio (compor), #dicionario (palavras de música), ' +
     '#forum (fórum), #salas (salas de vídeo em direto), #agenda (concertos e festivais), #professores (professores humanos), #assistente (este Professor), #profile (o teu perfil), #legal (informação legal). ' +
-    'Sempre que fizer sentido, termina a resposta com 1 ou 2 destas páginas, a que ajuda mesmo o aluno. Nunca digas ao aluno para escrever o código no chat nem para procurar no menu: ele toca no link que aparece. Não uses asteriscos nem acentos graves. Só usa estes códigos, nunca inventes outros.]\n\n';
+    'Só quando ajudar mesmo, termina com 1 página destas; em cumprimentos e conversa simples não sugiras nenhuma. Nunca digas ao aluno para escrever o código no chat nem para procurar no menu: ele toca no link que aparece. Não uses asteriscos nem acentos graves. Só usa estes códigos, nunca inventes outros.]\n\n';
+  var NOMES_PAG = { learn: 'Aprender', plano: 'Plano de estudo', songs: 'Músicas', obras: 'Obras completas', biblioteca: 'Biblioteca', mestres: 'Grandes mestres', colecoes: 'Coleções', fado: 'Fado', mapas: 'Mapas das notas', tuner: 'Afinador', metro: 'Metrónomo', mix: 'Misturador', train: 'Treino de ouvido', estudio: 'Estúdio', dicionario: 'Dicionário', forum: 'Fórum', salas: 'Salas', agenda: 'Agenda', professores: 'Professores', assistente: 'Professor IA', profile: 'Perfil', legal: 'Informação legal' };
   var NOMEI = { violino: 'violino', saxofone: 'saxofone', piano: 'piano', viola: 'viola clássica (guitarra clássica de 6 cordas de nylon e trastes, não a viola de arco)' };
   function ctxAluno(ins, niv) {
-    return '[Contexto: 4 instrumentos, cada um com curso do nível 0 ao 5: piano, viola clássica (guitarra clássica de nylon, não a viola de arco), violino e saxofone. ' +
-      'O aluno estuda ' + (NOMEI[ins] || ins) + (niv !== '' ? ', nível ' + niv : '') + ', mas responde sempre sobre o instrumento que ele nomeia na pergunta. Responde à pergunta do aluno, em português de Portugal, curto.]';
+    return '[Contexto: 4 instrumentos (piano, viola clássica = guitarra clássica de nylon, violino, saxofone), cursos do nível 0 ao 5. O aluno estuda ' + (NOMEI[ins] || ins) + (niv !== '' ? ', nível ' + niv : '') +
+      '; responde sobre o instrumento que ele nomear. Trata-o por tu, em português de Portugal. Num cumprimento, responde só com um cumprimento curto e pergunta como podes ajudar. Curto.]';
   }
   var nFall = 0;
   var ENSINA = {
@@ -115,7 +116,7 @@
 
   function bolha(m) {
     var l = m.link ? '<br><a class="btn g sm" href="' + esc(m.link) + '">' + esc(m.label || 'Abrir') + '</a>' : '';
-    return '<div class="ia-b ' + (m.papel === 'ia' ? 'ia' : 'eu') + '">' + esc(m.texto).replace(/`/g, '').replace(/\*\*/g, '').replace(/\n/g, '<br>').replace(/(^|[\s(`"'*])(#(?:learn|plano|songs|obras|biblioteca|mestres|colecoes|fado|mapas|tuner|metro|mix|train|estudio|dicionario|forum|salas|agenda|professores|assistente|profile|legal))/g, '$1<a href="$2">$2</a>') + l + '</div>';
+    return '<div class="ia-b ' + (m.papel === 'ia' ? 'ia' : 'eu') + '">' + esc(m.texto).replace(/`/g, '').replace(/\*\*/g, '').replace(/\n/g, '<br>').replace(/(^|[\s(`"'*])(#(?:learn|plano|songs|obras|biblioteca|mestres|colecoes|fado|mapas|tuner|metro|mix|train|estudio|dicionario|forum|salas|agenda|professores|assistente|profile|legal))/g, function (_, a, c) { return a + '<a href="' + c + '">' + (NOMES_PAG[c.slice(1)] || c) + '</a>'; }) + l + '</div>';
   }
   function desenha() { var c = $('#iac'); if (!c) return; c.innerHTML = MSGS.map(bolha).join(''); var b = c.querySelectorAll('.ia-b'), u = b[b.length - 1]; c.scrollTop = (u && u.classList.contains('ia')) ? Math.max(0, u.offsetTop - c.offsetTop - 8) : c.scrollHeight; }
 
