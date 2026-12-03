@@ -410,6 +410,8 @@
     if (FM === 'ex') {
       var grupos = [], gm = {};
       lst.forEach(function (m) { var gn = m.grupo || 'Sons longos'; if (!gm[gn]) { gm[gn] = []; grupos.push(gn); } gm[gn].push(m); });
+      var OG = ['Sons longos', 'Escalas', 'Escalas maiores', 'Escalas menores', 'Arpejos', 'Arpejos e acordes', 'Terças e padrões', 'Escalas rápidas', 'Coordenação', 'Ritmos', 'Ritmo e ornamentos', 'Frases de fado'];
+      grupos.sort(function (x, y) { var a1 = OG.indexOf(x), b1 = OG.indexOf(y); return (a1 < 0 ? 99 : a1) - (b1 < 0 ? 99 : b1); });
       grupos.forEach(function (gn) {
         var arr = gm[gn].slice().sort(function (a, b) { return a.nv[k] - b.nv[k]; });
         h += '<details class="curso"><summary><b>' + esc(gn) + '</b><span>' + arr.length + '</span></summary>' + arr.map(function (m) {

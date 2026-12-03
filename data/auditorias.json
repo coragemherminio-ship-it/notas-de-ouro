@@ -369,5 +369,21 @@
    "Organizar e ordenar as páginas por instrumento",
    "Samba e shuffle na bateria (grelha em tercinas)"
   ]
+ },
+ {
+  "d": "2026-12-03",
+  "t": "Aulas e músicas por ordem",
+  "v": "v190",
+  "ok": [
+   "Guitarra portuguesa e bateria: as aulas acrescentadas mais tarde passaram para o sítio certo do percurso, dentro de cada nível, em vez de ficarem no fim",
+   "Exercícios de todos os instrumentos agrupados por ordem de estudo: sons longos, escalas, arpejos, coordenação, ritmos",
+   "Piano, viola, violino e saxofone confirmados: aulas já em ordem dentro de cada nível"
+  ],
+  "pend": [
+   "Duas aulas de shuffle na bateria (3-1 e 3-8) com conteúdo parecido: decidir se se juntam",
+   "Duas aulas sobre o papel da guitarra no fado (2-6 e 2-8): decidir se se juntam",
+   "Mais vídeos verificados",
+   "Samba e shuffle na bateria (grelha em tercinas)"
+  ]
  }
 ]
