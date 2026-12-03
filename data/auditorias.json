@@ -439,5 +439,19 @@
    "Faltam partituras no site para compositores de viola clássica (Sor, Giuliani, Tárrega…), Vivaldi, Liszt, Satie e outros: decidir a fonte (peças originais Saxovyon, ou partituras livres convertidas)",
    "Guitarra portuguesa: sem peças de compositores em domínio público no site"
   ]
+ },
+ {
+  "d": "2026-12-03",
+  "t": "Partituras reais de guitarra clássica no site",
+  "v": "v195",
+  "ok": [
+   "41 peças de guitarra clássica com partitura e som, tocáveis no site: Sor (estudos Op. 35, lições Op. 60, minueto), Carcassi (Op. 60 e Escola de guitarra), Giuliani (Op. 50 e Op. 38), Aguado (Les Favorites Op. 11, Op. 4) e Tárrega (Adelita, Capricho Árabe)",
+   "Fonte e licença de cada peça indicadas na própria obra (Mutopia Project; domínio público ou CC BY / CC BY-SA)",
+   "Mestres e compositores de viola clássica passaram a abrir as suas peças no Saxovyon em vez de um site externo"
+  ],
+  "pend": [
+   "Faltam peças tocáveis de Vivaldi, Liszt, Satie, Scarlatti e outros: o piano precisa de duas pautas (mão direita e esquerda) para ficar bem apresentado",
+   "Guitarra portuguesa: sem peças em domínio público disponíveis"
+  ]
  }
 ]

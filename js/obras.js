@@ -27,7 +27,7 @@
         '<div class="chips" id="onv"></div><div class="chips" id="occ"></div>' +
         '<label class="chk"><input type="checkbox" id="omeu"' + (ST.meu ? ' checked' : '') + '> Só as que cabem no meu instrumento</label>' +
         '<div class="comps" id="olist"></div>' +
-        '<p class="small muted">Domínio público: compositores falecidos há mais de 70 anos. As transcrições para notação vêm dos corpora abertos music21 e OpenScore (CC0) e mostram a linha de um só instrumento; confirma sempre com a edição de referência (IMSLP).</p></div>';
+        '<p class="small muted">Domínio público: compositores falecidos há mais de 70 anos. As transcrições para notação vêm dos corpora abertos music21 e OpenScore (CC0) e mostram a linha de um só instrumento; confirma sempre com a edição de referência (IMSLP). As peças de guitarra clássica vêm do Mutopia Project (domínio público ou licenças livres CC BY / CC BY-SA, indicadas em cada obra) e mostram todas as vozes juntas.</p></div>';
       function chips() {
         $('#onv').innerHTML = '<button type="button" data-n="0" aria-pressed="' + (ST.nivel === 0) + '">Todos</button>' + [1, 2, 3, 4, 5].map(function (k) { return '<button type="button" data-n="' + k + '" aria-pressed="' + (ST.nivel === k) + '">Nível ' + k + '</button>'; }).join('');
         $('#occ').innerHTML = '<button type="button" data-c="" aria-pressed="' + (ST.c === '') + '">Todos</button>' + cl.map(function (c) { return '<button type="button" data-c="' + esc(c) + '" aria-pressed="' + (ST.c === c) + '" data-i18n-skip>' + esc(rot(c, cl)) + '</button>'; }).join('');
