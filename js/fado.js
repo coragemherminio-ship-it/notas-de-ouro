@@ -89,7 +89,6 @@
       return '<h3 style="margin:14px 0 6px">' + g[0] + '</h3><div class="stack" style="gap:8px">' + g[1].map(function (v) { return '<button type="button" class="btn ghost full" data-yt="' + v[0] + '" data-yt-t="' + esc(v[1]) + '">▶ ' + esc(v[1]) + '</button>'; }).join('') + '</div>';
     }).join('');
   }
-  function ouvir(q) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q); }
   function pgFado() {
     var voz0 = A.voz();
     view.innerHTML = '<div class="stack fadopg">' +
@@ -101,8 +100,8 @@
       '<div class="card"><h3>Guitarra portuguesa</h3><p>Tem 12 cordas de aço, em seis pares, e um som brilhante e cantante, com a forma de pera. É o instrumento que mais identifica o fado e toca as pequenas frases entre os versos.</p></div>' +
       '<div class="card"><h3>Viola de fado</h3><p>A viola (guitarra clássica) faz o acompanhamento: o baixo e os acordes que seguram a voz. O contrabaixo juntou-se mais tarde em muitos grupos.</p></div>' +
       '<h2>O fado ao longo do tempo</h2>' + HIST.map(function (h) { return '<div class="card"><h3>' + h[0] + '</h3><p>' + h[1] + '</p></div>'; }).join('') +
-      '<h2>Vozes que marcaram o fado</h2><p class="muted" style="margin:0">Datas e resumos feitos por nós. Para ouvir, usamos pesquisas nos serviços oficiais. Não reproduzimos letras.</p>' + VOZES.map(function (v) { return '<div class="card"><h3>' + v[0] + ' <span class="small muted">· ' + v[1] + '</span></h3><p>' + v[2] + '</p><a class="btn ghost sm" target="_blank" rel="noopener noreferrer" href="' + ouvir(v[3]) + '">Procurar gravações</a></div>'; }).join('') +
-      '<h2>Guitarristas e guitarra portuguesa</h2>' + GUITS.map(function (g) { return '<div class="card"><h3>' + g[0] + ' <span class="small muted">· ' + g[1] + '</span></h3><p>' + g[2] + '</p><a class="btn ghost sm" target="_blank" rel="noopener noreferrer" href="' + ouvir(g[0] + ' guitarra portuguesa') + '">Procurar gravações</a></div>'; }).join('') +
+      '<h2>Vozes que marcaram o fado</h2><p class="muted" style="margin:0">Datas e resumos feitos por nós. Os vídeos abrem aqui dentro, no Saxovyon. Não reproduzimos letras.</p>' + VOZES.map(function (v) { return '<div class="card"><h3>' + v[0] + ' <span class="small muted">· ' + v[1] + '</span></h3><p>' + v[2] + '</p>'+(window.NDO_VIDEO && window.NDO_VIDEO.pessoa ? window.NDO_VIDEO.pessoa(v[0]) : '')+'</div>'; }).join('') +
+      '<h2>Guitarristas e guitarra portuguesa</h2>' + GUITS.map(function (g) { return '<div class="card"><h3>' + g[0] + ' <span class="small muted">· ' + g[1] + '</span></h3><p>' + g[2] + '</p>'+(window.NDO_VIDEO && window.NDO_VIDEO.pessoa ? window.NDO_VIDEO.pessoa(g[0]) : '')+'</div>'; }).join('') +
       '<div class="row"><a class="btn" href="#instrumento/guitarra">Aprender guitarra portuguesa</a><a class="btn ghost" href="#artistas">Ver mestres e intérpretes</a></div>' +
       '<h2>Poetas e compositores</h2>' + POETAS.map(function (g) { return '<div class="card"><h3>' + g[0] + '</h3><p>' + g[1] + '</p></div>'; }).join('') +
       '<h2>Palavras do fado</h2><div class="card"><ul>' + GLOSS.map(function (g) { return '<li><b>' + g[0] + ':</b> ' + g[1] + '</li>'; }).join('') + '</ul></div>' +

@@ -51,9 +51,22 @@
     'sax-4-1': [['uga6-jqr71g', 'Exercícios para melhorar o som']],
     'sax-4-3': [['DcNs8YpWXJ4', 'Improvisar sobre o blues no sax'], ['riaEDOEPcLo', 'Exercícios de blues no sax']],
     'sax-5-2': [['TGNsqJvwD_c', 'Subtone no saxofone'], ['Z7q_yglUen4', 'Growl no saxofone']],
-    'sax-p-5': [['ZQwrTs1OKxI', 'Como respirar no saxofone'], ['GsIq2pVbYnY', 'Melhorar a respiração']]
+    'sax-p-5': [['ZQwrTs1OKxI', 'Como respirar no saxofone'], ['GsIq2pVbYnY', 'Melhorar a respiração']],
+    'gui-1-11': [['1MSRVaA9eT8', 'Guitarra de Carlos Paredes: Verdes Anos (Canção de Coimbra)']],
+    'gui-1-13': [['odywqKxhy5s', 'Como se faz uma guitarra de fado']],
+    'gui-2-8': [['x9aZxGJmamw', 'Guitarra portuguesa ao vivo no Museu do Fado']],
+    'gui-3-8': [['-9ANo80hubo', 'Fado corrido: aula de guitarra portuguesa']],
+    'gui-4-4': [['pFNz3W6-ZYA', 'Carlos Paredes: Canção Verdes Anos (áudio oficial)'], ['1MSRVaA9eT8', 'Verdes Anos na guitarra de Carlos Paredes']],
+    'gui-5-4': [['VGgIlLfVEmQ', 'Amália Rodrigues: Estranha forma de vida (vídeo oficial)'], ['-9ANo80hubo', 'Fado corrido: aula de guitarra portuguesa']],
+    'bat-1-1': [['p6VgfT46NV0', 'Nome e som de cada peça da bateria']],
+    'bat-1-3': [['ATGyS5sIG1Q', 'Como segurar as baquetas']],
+    'bat-1-5': [['H2-cfI_DuQs', 'Bateria com partitura: exercícios iniciais']],
+    'bat-1-9': [['Y5wipw6W_CE', 'O primeiro ritmo de bateria']],
+    'bat-2-10': [['H2-cfI_DuQs', 'Bateria com partitura: exercícios iniciais']]
   };
   var PADRAO = {
+    gui: [['LhpwyoNO9hM', 'Guitarra portuguesa: 1.ª lição'], ['sK2cPEt9PE8', 'Aula de guitarra portuguesa passo a passo']],
+    bat: [['ATGyS5sIG1Q', 'Como segurar as baquetas'], ['p6VgfT46NV0', 'Nome e som de cada peça da bateria'], ['Y5wipw6W_CE', 'O primeiro ritmo de bateria']],
     teo: [['OE3nirJQpIE', 'Teoria musical: pauta e clave de Sol'], ['Rhd_PGP9ijo', 'Figuras musicais']],
     par: [['OE3nirJQpIE', 'Pauta, claves e notas'], ['Rhd_PGP9ijo', 'Figuras musicais']],
     vio: [['uU-mmYqomFU', 'Como segurar o violino'], ['ebDzih1xOBk', 'Como segurar o arco']],
@@ -92,9 +105,14 @@
     if (L.length) {
       h += '<p class="muted small" style="margin:0 0 8px">Abre numa janela dentro do Saxovyon e continua a tocar enquanto navegas.</p><div class="stack">' +
         L.map(function (v) { return '<button type="button" class="btn ghost full" data-yt="' + v[0] + '" data-yt-t="' + esc(v[1]) + '">▶ ' + esc(v[1]) + '</button>'; }).join('') + '</div>';
-    } else h += '<p class="muted small" style="margin:0 0 8px">Aulas de vídeo sobre este tema, no YouTube. Abre noutro separador.</p>';
-    h += '<a class="btn ghost full" style="margin-top:8px" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=' + pesq + '">Procurar mais no YouTube</a></div>';
+    } else h += '<p class="muted small" style="margin:0">Ainda não há vídeo verificado para esta aula. Só juntamos vídeos que confirmámos um a um.</p>';
+    h += '</div>';
     return h;
   }
-  window.NDO_VIDEO = { abrir: abrir, fechar: fechar, cartao: cartao };
+  window.NDO_VID_PESSOA = {
+    'Carlos Paredes': [['pFNz3W6-ZYA', 'Carlos Paredes: Canção Verdes Anos (áudio oficial)']],
+    'Amália Rodrigues': [['VGgIlLfVEmQ', 'Amália Rodrigues: Estranha forma de vida (vídeo oficial)']]
+  };
+  function porPessoa(n) { var L = (window.NDO_VID_PESSOA || {})[n] || []; return L.map(function (x) { return '<button type="button" class="btn ghost sm" data-yt="' + x[0] + '" data-yt-t="' + esc(x[1]) + '">▶ ' + esc(x[1]) + '</button>'; }).join(''); }
+  window.NDO_VIDEO = { pessoa: porPessoa, abrir: abrir, fechar: fechar, cartao: cartao };
 })();

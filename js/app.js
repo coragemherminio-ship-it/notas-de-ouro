@@ -358,7 +358,7 @@
       else if (b.t === 'sim') h += '<div class="simg">' + b.x.map(simCelula).join('') + '</div>';
     });
     var yq = encodeURIComponent((r.curso === 'superior' ? 'música nível superior ' : r.curso === 'ensino' ? 'ensinar música ' : r.curso === 'partituras' ? 'ler partituras ' : r.curso === 'teoria' ? 'teoria musical ' : (r.curso === 'violino' ? 'violino ' : r.curso === 'piano' ? 'piano ' : r.curso === 'viola' ? 'viola clássica ' : r.curso === 'guitarra' ? 'guitarra portuguesa ' : r.curso === 'bateria' ? 'bateria ' : 'saxofone ')) + l.titulo + ' aula iniciante');
-    h += window.NDO_VIDEO ? window.NDO_VIDEO.cartao(l.id, yq, r.curso) : '<div class="card"><h3>Ver em vídeo</h3><p class="muted small" style="margin:0 0 8px">Aulas de vídeo sobre este tema, no YouTube.</p><a class="btn ghost full" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=' + yq + '">Procurar vídeos desta lição</a></div>';
+    h += window.NDO_VIDEO ? window.NDO_VIDEO.cartao(l.id, yq, r.curso) : '<div class="card"><h3>Ver em vídeo</h3><p class="muted small" style="margin:0">Ainda não há vídeo verificado para esta aula.</p></div>';
     var arr = r.arr, prox = arr[r.i + 1];
     h += '<button class="btn ' + (feita ? 'ok' : '') + ' full" id="fim">' + (feita ? 'Lição concluída (tocar para desfazer)' : 'Concluir lição') + '</button>' +
       (prox ? '<a class="btn ghost full" href="#lesson/' + prox.id + '">Próxima lição ›</a>' : '') + '</div>';
@@ -391,7 +391,7 @@
   var FM = 'pecas';
   function pgMusicas() {
     if (S.inst === 'bateria' && window.NDO_BAT && window.NDO_BAT.pagina) { view.innerHTML = '<div class="stack"><div><span class="kicker">Ritmos</span><h1>Para tocar</h1></div>' + segInst() + window.NDO_BAT.pagina() + '</div>'; ligaSeg(); return; }
-    var k = S.inst === 'saxofone' ? 's' : S.inst === 'guitarra' ? 'g' : 'v';
+    var k = S.inst === 'saxofone' ? 's' : S.inst === 'guitarra' ? 'g' : S.inst === 'piano' ? 'p' : S.inst === 'viola' ? 'w' : 'v';
     var tudo = MUS.filter(function (m) { return m[k] && m.nv[k] && m.fonte; });
     var lst = tudo.filter(function (m) { return FM === 'todas' || (FM === 'ex' ? m.tipo === 'exercicio' : m.tipo !== 'exercicio'); });
     var np = tudo.filter(function (m) { return m.tipo !== 'exercicio'; }).length, ne = tudo.length - np;
@@ -441,7 +441,7 @@
   function pgMusica(id) {
     var m = MUS.filter(function (x) { return x.id === id; })[0];
     if (!m) { location.hash = '#songs'; return; }
-    var k = S.inst === 'saxofone' ? 's' : S.inst === 'guitarra' ? 'g' : 'v', fonte = m[k] || m.v, vz = m[k] ? voz() : 'violino', sei = ST.sei(id);
+    var k = S.inst === 'saxofone' ? 's' : S.inst === 'guitarra' ? 'g' : S.inst === 'piano' ? 'p' : S.inst === 'viola' ? 'w' : 'v', fonte = m[k] || m.v, vz = m[k] ? voz() : 'violino', sei = ST.sei(id);
     view.innerHTML = '<div class="stack"><a class="back" href="#songs">‹ Voltar às músicas</a><div><span class="kicker">' + INST[S.inst].nome + ' · ' + m.autor + '</span><h1 style="margin-top:6px">' + m.titulo + '</h1></div>' +
       '<figure class="fig"><div class="abc" id="pauta"></div></figure>' + (m.hist ? '<p class="par">' + m.hist + '</p>' : '') + '<div class="tip"><b>Dica:</b> ' + m.dica + '</div>' + fonteHtml(m) +
       '<button class="btn ' + (sei ? 'ok' : 'ghost') + ' full" id="sei">' + (sei ? 'Já sei tocar (tocar para desfazer)' : 'Marcar como "já sei tocar"') + '</button></div>';

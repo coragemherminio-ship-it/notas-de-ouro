@@ -351,5 +351,23 @@
    "Rever as peças da guitarra portuguesa com um guitarrista",
    "Samba e shuffle na bateria (grelha em tercinas)"
   ]
+ },
+ {
+  "d": "2026-12-03",
+  "t": "Vídeos só dentro do site; partituras próprias de piano e viola",
+  "v": "v189",
+  "ok": [
+   "Retirados todos os botões que mandavam para a pesquisa do YouTube (aulas, mestres, compositores, fado); ficam só vídeos verificados, que abrem dentro do site",
+   "Vídeos verificados ligados a aulas de guitarra portuguesa e bateria, e a Carlos Paredes e Amália Rodrigues",
+   "Piano: 9 exercícios originais (escalas, arpejos, acordes, mãos alternadas) e 3 peças originais, com duas pautas (Sol e Fá)",
+   "Viola: 6 exercícios originais e 3 peças originais, com clave de Dó escrita no registo real da viola",
+   "Melodias tradicionais de domínio público também disponíveis em piano e viola"
+  ],
+  "pend": [
+   "Mais vídeos verificados para as aulas que ainda não têm",
+   "Rever as peças de piano, viola e guitarra com um professor de cada instrumento",
+   "Organizar e ordenar as páginas por instrumento",
+   "Samba e shuffle na bateria (grelha em tercinas)"
+  ]
  }
 ]

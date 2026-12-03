@@ -116,10 +116,10 @@
   function pgCompositor2(p) {
     var L = lista(), c = L.filter(function (x) { return slug(x.n) === p[1]; })[0];
     if (!c) { location.hash = '#biblioteca'; return; }
-    var np = nPecas(c), yt = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(c.n + ' ' + (c.o[0] || ''));
+    var np = nPecas(c);
     var h = '<div class="stack"><a class="small" href="#biblioteca">‹ Compositores</a><div class="chead">' + avatar(c, true) + '<div><h1 data-i18n-skip>' + esc(c.n) + '</h1><span class="muted" data-i18n-skip>' + esc(c.a) + ' · ' + esc(c.p) + '</span><br><span class="est pd">Domínio público</span></div></div>';
     if (np.length) h += '<h3>Para tocar</h3><div class="comps">' + np.map(function (m) { return '<a class="comp" href="' + hrefPeca(m) + '"><span class="cn"><b data-i18n-skip>' + esc(m.titulo) + '</b><span data-i18n-skip>' + esc(m.autor) + '</span></span>' + (m.lv ? '<span class="nv n' + m.lv + '">' + m.lv + '</span>' : '') + '<span class="chev">›</span></a>'; }).join('') + '</div>';
-    h += '<div class="row"><a class="btn" target="_blank" rel="noopener noreferrer" href="' + IM + encodeURI(c.s || c.n.replace(/ /g, '_')) + '">Partituras originais (IMSLP)</a><a class="btn ghost" target="_blank" rel="noopener noreferrer" href="' + yt + '">Procurar gravações</a></div>' +
+    h += '<div class="row"><a class="btn" target="_blank" rel="noopener noreferrer" href="' + IM + encodeURI(c.s || c.n.replace(/ /g, '_')) + '">Partituras originais (IMSLP)</a>'+(window.NDO_VIDEO && window.NDO_VIDEO.pessoa ? window.NDO_VIDEO.pessoa(c.n) : '')+'</div>' +
       (np.length ? '' : '<p class="muted">Ainda não temos peças tocáveis deste compositor aqui. Podes ver as edições originais no IMSLP.</p>') + '<p class="small muted">As partituras do IMSLP são digitalizações das edições originais. Verifica sempre a licença indicada em cada página. As gravações modernas têm direitos próprios.</p></div>';
     view.innerHTML = h;
     pedeFotos([c.w], poeFotos);
