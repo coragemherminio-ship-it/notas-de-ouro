@@ -38,9 +38,9 @@
   var INFERIOR = [['home', 'Início', '#home'], ['learn', 'Aprender', '#learn'], ['songs', 'Músicas', '#songs'], ['forum', 'Fórum', '#forum'], ['estudio', 'Estúdio', '#estudio']];
   var GAVETA = [
     ['', [['home', 'Início', '#home']]],
-    ['Instrumentos', [['i-piano', 'Piano', '#instrumento/piano'], ['i-viola', 'Viola clássica', '#instrumento/viola'], ['i-guitarra', 'Guitarra portuguesa', '#instrumento/guitarra'], ['i-bateria', 'Bateria', '#instrumento/bateria'], ['i-violino', 'Violino', '#instrumento/violino'], ['i-saxofone', 'Saxofone', '#instrumento/saxofone']]],
+    ['Instrumentos', [['i-bateria', 'Bateria', '#instrumento/bateria'], ['i-guitarra', 'Guitarra portuguesa', '#instrumento/guitarra'], ['i-piano', 'Piano', '#instrumento/piano'], ['i-saxofone', 'Saxofone', '#instrumento/saxofone'], ['i-viola', 'Viola clássica', '#instrumento/viola'], ['i-violino', 'Violino', '#instrumento/violino']]],
     ['Aprender', [['learn', 'Lições', '#learn'], ['plano', 'Plano de estudo', '#plano'], ['train', 'Treino', '#train'], ['mapas', 'Onde fica cada nota', '#mapas'], ['assistente', 'Professor IA', '#assistente']]],
-    ['Música', [['songs', 'Músicas', '#songs'], ['fado', 'Fado', '#fado'], ['obras', 'Obras completas', '#obras'], ['biblioteca', 'Compositores', '#biblioteca'], ['colecoes', 'Coleções', '#colecoes'], ['agenda', 'Agenda de concertos', '#agenda']]],
+    ['Música', [['songs', 'Músicas', '#songs'], ['fado', 'Fado', '#fado'], ['obras', 'Obras completas', '#obras'], ['biblioteca', 'Compositores', '#biblioteca'], ['mestres', 'Mestres e intérpretes', '#artistas'], ['colecoes', 'Coleções', '#colecoes'], ['agenda', 'Agenda de concertos', '#agenda']]],
     ['Ferramentas', [['tuner', 'Afinador', '#tuner'], ['metro', 'Metrónomo', '#metro'], ['mix', 'Misturador (ritmo e acordes)', '#mix'], ['estudio', 'Estúdio de composição', '#estudio']]],
     ['Comunidade', [['forum', 'Fórum', '#forum'], ['professores', 'Professores', '#professores'], ['salas', 'Salas de vídeo', '#salas']]]
   ];
@@ -69,7 +69,7 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && gav.classList.contains('on')) fecha(); });
 
   function hash0() { return (location.hash || '#home').replace('#', '').split('/')[0] || 'home'; }
-  function ativoChave(h) { return { plano: 'plano', fado: 'fado', agenda: 'agenda', certificado: 'perfil', train: 'train', home: 'home', learn: 'learn', lesson: 'learn', songs: 'songs', song: 'songs', mestres: 'mestres', obras: 'obras', obra: 'obras', mapas: 'mapas', assistente: 'assistente', salas: 'salas', sala: 'salas', 'nova-sala': 'salas', professores: 'professores', professor: 'professores', 'ser-professor': 'professores', mix: 'mix', colecoes: 'colecoes', tema: 'colecoes', biblioteca: 'biblioteca', compositor: 'biblioteca', forum: 'forum', topico: 'forum', 'novo-topico': 'forum', estudio: 'estudio', tuner: 'tuner', metro: 'metro', train: 'train' }[h] || ''; }
+  function ativoChave(h) { return { plano: 'plano', fado: 'fado', agenda: 'agenda', certificado: 'perfil', train: 'train', home: 'home', learn: 'learn', lesson: 'learn', songs: 'songs', song: 'songs', mestres: 'mestres', artistas: 'mestres', obras: 'obras', obra: 'obras', mapas: 'mapas', assistente: 'assistente', salas: 'salas', sala: 'salas', 'nova-sala': 'salas', professores: 'professores', professor: 'professores', 'ser-professor': 'professores', mix: 'mix', colecoes: 'colecoes', tema: 'colecoes', biblioteca: 'biblioteca', compositor: 'biblioteca', forum: 'forum', topico: 'forum', 'novo-topico': 'forum', estudio: 'estudio', tuner: 'tuner', metro: 'metro', train: 'train' }[h] || ''; }
 
   function desenhaTopo() {
     var dentro = N && N.dentro && N.dentro(), p = dentro ? N.perfil : null;

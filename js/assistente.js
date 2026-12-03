@@ -57,15 +57,17 @@
     '#forum (fórum), #salas (salas de vídeo em direto), #agenda (concertos e festivais), #professores (professores humanos), #assistente (este Professor), #profile (o teu perfil), #legal (informação legal). ' +
     'Só quando ajudar mesmo, termina com 1 página destas; em cumprimentos e conversa simples não sugiras nenhuma. Nunca digas ao aluno para escrever o código no chat nem para procurar no menu: ele toca no link que aparece. Não uses asteriscos nem acentos graves. Só usa estes códigos, nunca inventes outros.]\n\n';
   var NOMES_PAG = { learn: 'Aprender', plano: 'Plano de estudo', songs: 'Músicas', obras: 'Obras completas', biblioteca: 'Biblioteca', mestres: 'Grandes mestres', colecoes: 'Coleções', fado: 'Fado', mapas: 'Mapas das notas', tuner: 'Afinador', metro: 'Metrónomo', mix: 'Misturador', train: 'Treino de ouvido', estudio: 'Estúdio', dicionario: 'Dicionário', forum: 'Fórum', salas: 'Salas', agenda: 'Agenda', professores: 'Professores', assistente: 'Professor IA', profile: 'Perfil', legal: 'Informação legal' };
-  var NOMEI = { violino: 'violino', saxofone: 'saxofone', piano: 'piano', viola: 'viola clássica (guitarra clássica de 6 cordas de nylon e trastes, não a viola de arco)' };
+  var NOMEI = { violino: 'violino', saxofone: 'saxofone', piano: 'piano', viola: 'viola clássica (guitarra clássica de 6 cordas de nylon e trastes, não a viola de arco)', guitarra: 'guitarra portuguesa (12 cordas de aço em 6 pares, afinação de Lisboa ou de Coimbra)', bateria: 'bateria (bombo, caixa, toms, charleston e pratos)' };
   function ctxAluno(ins, niv) {
-    return '[Contexto: 4 instrumentos (piano, viola clássica = guitarra clássica de nylon, violino, saxofone), cursos do nível 0 ao 5. O aluno estuda ' + (NOMEI[ins] || ins) + (niv !== '' ? ', nível ' + niv : '') +
+    return '[Contexto: 6 instrumentos (bateria, guitarra portuguesa, piano, saxofone, viola clássica = guitarra clássica de nylon, violino), cursos do nível 0 ao 5. O aluno estuda ' + (NOMEI[ins] || ins) + (niv !== '' ? ', nível ' + niv : '') +
       '; responde sobre o instrumento que ele nomear. Trata-o por tu, em português de Portugal. Num cumprimento, responde só com um cumprimento curto e pergunta como podes ajudar. Curto.]';
   }
   var nFall = 0;
   var ENSINA = {
     piano: 'No Saxovyon o piano vai do nível 0 ao 5: conhecer o teclado e a postura, notas e posição de Dó, duas mãos, acordes, escalas maiores e menores, pedal, legato e staccato, inversões, progressões, leitura à primeira vista, polifonia e preparar uma atuação. Há teclado interativo, partituras com som e treino de ouvido.',
     viola: 'No Saxovyon a viola clássica (guitarra clássica) vai do nível 0 ao 5: partes da viola, afinação, notas nas cordas e trastes, acordes, arpejos com p-i-m-a, escalas, barra, ligados, baixo alternado, harmónicos, tremolo e preparar uma atuação. Há braço interativo, diagramas de acordes e afinador.',
+    guitarra: 'No Saxovyon a guitarra portuguesa vai do nível 0 ao 5: partes do instrumento, afinação de Lisboa e de Coimbra, ordens e notas, unhas e dedos, melodias, acordes, ornamentos e preparar uma atuação. Há braço interativo, diagramas e afinador.',
+    bateria: 'No Saxovyon a bateria vai do nível 0 ao 5: partes da bateria, postura, baquetas, ler a pauta, charleston, bombo e caixa, o rock básico, preenchimentos, rudimentos, independência e tocar em banda. Há bateria virtual e ritmos com grelha e som.',
     violino: 'No Saxovyon o violino vai do nível 0 ao 5: postura e arco, cordas soltas, notas e dedos, escalas, posições, vibrato, estudos clássicos e Bach. Há mapa de dedos, partituras com som e afinador.',
     saxofone: 'No Saxovyon o saxofone (alto e tenor) vai do nível 0 ao 5: montar e segurar, embocadura e respiração, notas e dedilhados, escalas, articulação, registo agudo, jazz e blues. Há mapa de chaves e dedos e partituras com som.'
   };
@@ -100,7 +102,7 @@
       [/primeira posi|1\.?ª posi|1a posi/, 'A 1.ª posição é a posição base da mão esquerda, perto da pestana: os dedos 1, 2, 3 e 4 tocam as notas mais próximas das cordas soltas. É onde começas e onde está quase tudo no início.', '#mapas', 'Ver o mapa de dedos']
     ]
   };
-  function instDe(q) { return /piano|teclado|teclas/.test(q) ? 'piano' : /viola|guitarra cl[aá]ssica|trastes?/.test(q) ? 'viola' : /violino|arco/.test(q) ? 'violino' : /saxofone|\bsax\b|palheta|bocal/.test(q) ? 'saxofone' : null; }
+  function instDe(q) { return /guitarra portuguesa|guitarra de coimbra|guitarra de lisboa|guitarra de fado/.test(q) ? 'guitarra' : /bateria|baquetas?|bombo|charleston/.test(q) ? 'bateria' : /piano|teclado|teclas/.test(q) ? 'piano' : /viola|guitarra cl[aá]ssica|trastes?/.test(q) ? 'viola' : /violino|arco/.test(q) ? 'violino' : /saxofone|\bsax\b|palheta|bocal/.test(q) ? 'saxofone' : null; }
   function local(p) {
     var q = p.toLowerCase(), ik = instDe(q), vz = window.NDO && window.NDO.voz ? window.NDO.voz() : 'violino', atual = (vz === 'alto' || vz === 'tenor') ? 'saxofone' : vz;
     var longo = /quanto tempo|demora|quantos (meses|anos)/.test(q);

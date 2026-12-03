@@ -97,6 +97,7 @@
       }).join('');
     }
     view.innerHTML = '<div class="stack"><div><span class="kicker">Biblioteca</span><h1>Compositores</h1></div>' +
+      '<a class="btn ghost full" href="#artistas">Mestres e intérpretes por instrumento (violino, saxofone, piano, viola, guitarra portuguesa e bateria)</a>' +
       '<input id="bq" type="search" class="busca" placeholder="Procurar compositor" aria-label="Procurar compositor" value="' + esc(Q) + '" autocomplete="off">' +
       '<div class="comps" id="comps">' + linhas() + '</div>' +
       '<p class="small muted">Só autores em domínio público (falecidos há mais de 70 anos). As partituras originais abrem no IMSLP, a biblioteca livre de partituras. Retratos: Wikimedia Commons / Wikipédia.</p></div>';
