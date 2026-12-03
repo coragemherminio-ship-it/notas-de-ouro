@@ -1,6 +1,18 @@
 [
  {
   "d": "2026-12-03",
+  "t": "Professor IA: resposta demorava 75 s e falhava",
+  "v": "v180",
+  "ok": [
+   "Site: espera no máximo 30 s e passa à resposta básica, com mensagem clara",
+   "Função (repo): tempo limite por tentativa, máx. 3 modelos, sem 'pensar' longo, resposta até 1200 tokens (precisa de ser colada na Supabase)"
+  ],
+  "pend": [
+   "Colar a função nova na Supabase (rapid-endpoint) e testar com perguntas reais"
+  ]
+ },
+ {
+  "d": "2026-12-03",
   "t": "Professor IA: cumprimentos curtos e links com nome",
   "v": "v179",
   "ok": [

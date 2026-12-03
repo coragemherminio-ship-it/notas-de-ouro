@@ -7,14 +7,23 @@ const GEMINI_KEY = Deno.env.get("GEMINI_API_KEY") ?? "";
 const GEMINI_MODELO = Deno.env.get("IA_MODELO_GEMINI") ?? "gemini-flash-latest";
 const MODELOS = [GEMINI_MODELO, "gemini-flash-latest", "gemini-2.5-flash", "gemini-2.0-flash", "gemini-flash-lite-latest"].filter((v, i, a) => v && a.indexOf(v) === i);
 
-async function gemini(corpo: unknown) {
+async function gemini(corpo: unknown, limiteMs = 25000) {
+  // Tenta no máximo 3 modelos; cada tentativa tem tempo limite, para a função nunca ficar presa.
   let g: Response | null = null, detalhe = "";
-  for (const mod of MODELOS) {
-    g = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${mod}:generateContent`, {
-      method: "POST",
-      headers: { "x-goog-api-key": GEMINI_KEY, "content-type": "application/json" },
-      body: JSON.stringify(corpo),
-    });
+  const inicio = Date.now();
+  for (const mod of MODELOS.slice(0, 3)) {
+    if (Date.now() - inicio > 55000) break;
+    const ctl = new AbortController();
+    const to = setTimeout(() => ctl.abort(), limiteMs);
+    try {
+      g = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${mod}:generateContent`, {
+        method: "POST",
+        headers: { "x-goog-api-key": GEMINI_KEY, "content-type": "application/json" },
+        body: JSON.stringify(corpo),
+        signal: ctl.signal,
+      });
+    } catch (_e) { g = null; detalhe = (mod + " sem resposta a tempo").slice(0, 220); clearTimeout(to); continue; }
+    clearTimeout(to);
     if (g.ok) break;
     detalhe = (mod + " " + g.status + " " + (await g.text()).replace(/\s+/g, " ")).slice(0, 220);
     if (![404, 400, 429, 500, 503].includes(g.status)) break;
@@ -124,7 +133,7 @@ Responde só em JSON com os campos: titulo, explicacao (2 frases a dizer porque 
         systemInstruction: { parts: [{ text: instr }] },
         contents: [{ role: "user", parts: partes }],
         generationConfig: { temperature: 0.8, maxOutputTokens: 4000, responseMimeType: "application/json", responseSchema: { type: "OBJECT", properties: { titulo: { type: "STRING" }, explicacao: { type: "STRING" }, letra: { type: "STRING" }, abc: { type: "STRING" } }, required: ["abc"] } },
-      });
+      }, 40000);
       if (!g || !g.ok) return resp({ erro: g && g.status === 429 ? "ocupado" : "ia", estado: g?.status, detalhe }, g && g.status === 429 ? 503 : 502);
       try {
         const gj = await g.json();
@@ -146,7 +155,7 @@ Responde só em JSON com os campos: titulo, explicacao (2 frases a dizer porque 
     const { g, detalhe } = await gemini({
       systemInstruction: { parts: [{ text: SISTEMA + "\n" + ctx }] },
       contents: msgs.map((m: { role: string; content: string }) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] })),
-      generationConfig: { maxOutputTokens: 2000, temperature: 0.7 },
+      generationConfig: { maxOutputTokens: 1200, temperature: 0.7, thinkingConfig: { thinkingBudget: 0 } },
     });
     if (!g || !g.ok) return resp({ erro: g && g.status === 429 ? "ocupado" : "ia", estado: g?.status, detalhe }, g && g.status === 429 ? 503 : 502);
     const gj = await g.json();
