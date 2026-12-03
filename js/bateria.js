@@ -3,14 +3,14 @@
   'use strict';
   // posições sobre a foto img/bateria-cima.jpg (1600 x 1600)
   var PECAS = [
-    { id: 'prato', nome: 'Prato de ataque (crash)', cx: 418, cy: 230, rx: 200, ry: 120, d: 'Som forte e a acabar depressa. Usa-se para marcar o início de uma parte.' },
-    { id: 'ride', nome: 'Prato de condução (ride)', cx: 1265, cy: 305, rx: 205, ry: 170, d: 'Som mais fino e contínuo, para manter o ritmo em vez do charleston.' },
-    { id: 'hh', nome: 'Charleston (hi-hat)', cx: 215, cy: 705, rx: 165, ry: 105, d: 'Dois pratos que se fecham com o pedal da esquerda. Toca-se com a baqueta.' },
-    { id: 'caixa', nome: 'Caixa', cx: 515, cy: 775, rx: 175, ry: 160, d: 'O tambor de som seco. Marca normalmente o 2.º e o 4.º tempo.' },
-    { id: 'tom1', nome: 'Tom agudo', cx: 703, cy: 490, rx: 125, ry: 120, d: 'Tambor pequeno e agudo, usado nos preenchimentos.' },
-    { id: 'tom2', nome: 'Tom médio', cx: 975, cy: 505, rx: 140, ry: 135, d: 'Um pouco mais grave que o tom agudo.' },
-    { id: 'bumbo', nome: 'Bombo', cx: 848, cy: 775, rx: 180, ry: 115, d: 'O tambor grande e grave, tocado com o pedal do pé direito. Marca o 1.º e o 3.º tempo.' },
-    { id: 'tomc', nome: 'Tom de chão', cx: 1222, cy: 865, rx: 175, ry: 200, d: 'O tambor mais grave de cima. Tem pernas e apoia-se no chão.' }
+    { id: 'prato', nome: 'Prato de ataque (crash)', pts: '412,358 384,356 357,350 331,343 307,332 285,320 265,305 248,288 235,270 225,251 219,231 217,211 219,191 224,171 234,152 246,134 263,118 282,104 304,92 328,82 353,74 380,70 408,68 436,69 464,73 490,79 515,88 539,100 559,114 578,129 593,147 604,165 612,185 616,205 617,225 613,245 606,264 594,283 580,300 562,315 542,328 519,340 494,348 467,354 440,357 412,358', d: 'Som forte e a acabar depressa. Usa-se para marcar o início de uma parte.' },
+    { id: 'ride', nome: 'Prato de condução (ride)', pts: '1276,492 1242,485 1210,476 1179,462 1151,446 1125,426 1103,404 1085,380 1071,354 1061,327 1056,300 1056,272 1061,245 1070,218 1084,194 1101,171 1123,150 1148,133 1177,118 1207,107 1240,100 1273,97 1307,97 1341,101 1374,109 1406,121 1435,135 1462,154 1486,174 1506,198 1523,223 1535,249 1542,276 1544,304 1542,332 1535,359 1524,384 1508,408 1488,430 1465,449 1438,465 1408,477 1377,487 1344,492 1310,494 1276,492', d: 'Som mais fino e contínuo, para manter o ritmo em vez do charleston.' },
+    { id: 'hh', nome: 'Charleston (hi-hat)', pts: '238,806 215,812 193,816 170,818 149,818 128,816 109,812 92,806 77,797 65,787 55,776 48,763 45,749 44,734 47,719 53,704 61,688 73,673 87,659 103,646 122,634 142,623 163,614 185,607 208,601 230,598 252,597 274,598 293,602 312,607 328,614 341,623 352,634 361,646 366,660 368,674 367,689 363,705 355,720 345,735 332,750 317,764 300,776 280,788 260,798 238,806', d: 'Dois pratos que se fecham com o pedal da esquerda. Toca-se com a baqueta.' },
+    { id: 'caixa', nome: 'Caixa', pts: '684,719 683,738 680,756 673,773 663,790 650,806 635,820 617,833 598,843 576,852 554,858 531,861 508,862 484,861 462,857 440,850 420,841 402,830 386,817 372,803 362,787 354,770 349,752 348,734 350,715 355,697 364,680 375,664 389,649 406,635 424,624 445,614 467,607 489,602 513,600 536,600 559,603 581,608 602,616 621,626 639,638 653,652 665,667 675,684 681,701 684,719', d: 'O tambor de som seco. Marca normalmente o 2.º e o 4.º tempo.' },
+    { id: 'tom1', nome: 'Tom agudo', pts: '811,490 810,505 806,520 801,534 793,547 783,559 772,570 759,580 745,587 729,593 713,596 697,598 681,597 664,595 649,590 634,584 620,575 608,565 598,553 589,541 582,527 578,512 575,498 575,482 578,468 582,453 589,439 598,427 608,415 620,405 634,396 649,390 664,385 681,383 697,382 713,384 729,387 745,393 759,400 772,410 783,421 793,433 801,446 806,460 810,475 811,490', d: 'Tambor pequeno e agudo, usado nos preenchimentos.' },
+    { id: 'tom2', nome: 'Tom médio', pts: '1105,487 1104,502 1100,517 1093,532 1084,545 1072,558 1059,569 1043,578 1026,586 1008,592 989,595 970,597 950,596 931,594 913,589 895,582 879,574 864,563 852,552 841,539 833,525 828,510 825,495 825,479 828,464 833,449 841,435 852,422 864,411 879,400 895,392 913,385 931,380 950,378 970,377 989,379 1008,382 1026,388 1043,396 1059,405 1072,416 1084,429 1093,442 1100,457 1104,472 1105,487', d: 'Um pouco mais grave que o tom agudo.' },
+    { id: 'bumbo', nome: 'Bombo', pts: '838,932 810,932 783,930 756,925 731,918 708,909 688,897 670,884 655,869 644,853 636,836 633,819 633,801 637,783 644,766 656,749 670,734 688,719 709,707 732,696 757,687 783,681 810,677 838,676 866,677 893,680 918,686 942,694 964,705 983,717 1000,731 1013,746 1022,763 1028,780 1030,798 1028,816 1022,834 1013,851 999,867 983,882 964,895 942,907 918,917 892,924 865,929 838,932', d: 'O tambor grande e grave, tocado com o pedal do pé direito. Marca o 1.º e o 3.º tempo.' },
+    { id: 'tomc', nome: 'Tom de chão', pts: '1398,790 1395,809 1388,828 1378,845 1366,861 1350,876 1332,889 1312,899 1290,907 1267,913 1243,916 1219,916 1194,914 1170,909 1147,901 1126,891 1106,879 1089,865 1074,849 1062,832 1054,814 1048,795 1046,775 1048,756 1052,737 1060,719 1071,703 1086,687 1102,674 1121,662 1143,653 1165,646 1189,641 1213,640 1238,641 1262,645 1285,651 1308,660 1328,671 1347,684 1363,699 1376,715 1386,733 1393,752 1397,771 1398,790', d: 'O tambor mais grave de cima. Tem pernas e apoia-se no chão.' }
   ];
   var NOME = {}; PECAS.forEach(function (p) { NOME[p.id] = p.nome; });
   NOME.hha = 'Charleston aberto'; NOME.pedal = 'Pedal do charleston';
@@ -158,8 +158,9 @@
 
   function svgKit() {
     var g = '<image href="img/bateria-cima.jpg" x="0" y="0" width="1600" height="1600"/>';
-    PECAS.forEach(function (p) {
-      g += '<g class="vpad" data-pad="' + p.id + '" tabindex="0" role="button" aria-label="' + esc(p.nome) + '"><ellipse cx="' + p.cx + '" cy="' + p.cy + '" rx="' + p.rx + '" ry="' + p.ry + '"/></g>';
+    // o bombo é desenhado primeiro para que a caixa, mais à frente, fique por cima na zona onde se tocam
+    PECAS.slice().sort(function (a, b) { return (a.id === 'bumbo' ? 0 : 1) - (b.id === 'bumbo' ? 0 : 1); }).forEach(function (p) {
+      g += '<g class="vpad" data-pad="' + p.id + '" tabindex="0" role="button" aria-label="' + esc(p.nome) + '"><polygon points="' + p.pts + '"/></g>';
     });
     return '<svg class="vbt" viewBox="0 0 1600 1600" role="group" aria-label="Bateria virtual: toca nas peças">' + g + '</svg>';
   }

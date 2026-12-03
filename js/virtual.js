@@ -67,7 +67,7 @@
     [1, 2, 3, 5, 7, 9, 12].forEach(function (k) { g += '<text x="' + (gpx(0, (GPF[k - 1] + GPF[k]) / 2) - 62).toFixed(0) + '" y="' + (((GPF[k - 1] + GPF[k]) / 2) + 5).toFixed(0) + '" class="vdd" text-anchor="end">traste ' + k + '</text>'; });
     for (n = 1; n <= 3; n++) { var yc = (GPF[n - 1] + GPF[n]) / 2; for (j = 0; j < 6; j++) g += '<g class="vv"><circle cx="' + gpx(j, yc).toFixed(1) + '" cy="' + yc.toFixed(1) + '" r="13"/><text x="' + gpx(j, yc).toFixed(1) + '" y="' + (yc + 4).toFixed(1) + '" text-anchor="middle">' + nm(GP[j][1] + n) + '</text></g>'; }
     g += '<circle id="vtap" r="18" class="vtap" cx="-50" cy="-50"/>';
-    for (j = 0; j < 6; j++) g += '<text x="' + (gpx(j, 540) - 9).toFixed(1) + '" y="534" class="vcn">' + GP[j][0] + '</text>';
+    for (j = 0; j < 6; j++) g += '<text x="' + (gpx(j, 500) - 9).toFixed(1) + '" y="492" class="vcn">' + GP[j][0] + '</text>';
     g += '<rect x="340" y="0" width="420" height="1434" fill="transparent"/>';
     var svg = '<svg class="vsv vgg" viewBox="340 0 420 1434" role="group" aria-label="Guitarra portuguesa: toca nas ordens">' + g + '</svg>';
     return cartao('Guitarra portuguesa virtual', 'O braço da guitarra portuguesa, visto de frente, com os trastes verdadeiros. Cada ordem é um par de cordas e toca-se como se fosse uma só. Toca no topo (junto aos nomes) para ouvir a ordem solta e, quanto mais abaixo tocares, mais trastes subes e mais aguda é a nota. A ordem da esquerda é a mais grave.',
@@ -77,9 +77,9 @@
   function guitarraToca(svg, e) {
     var r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal;
     var X = vb.x + (e.clientX - r.left) * vb.width / r.width, Y = vb.y + (e.clientY - r.top) * vb.height / r.height;
-    var j, best = 0, bd = 1e9; for (j = 0; j < 6; j++) { var d = Math.abs(gpx(j, Math.max(Y, 540)) - X); if (d < bd) { bd = d; best = j; } }
-    var n = 0; if (Y >= GPF[1]) { n = 12; for (var k = 2; k <= 12; k++) if (Y < GPF[k]) { n = k - 1; break; } }
-    var yy = n ? (GPF[n - 1] + GPF[n]) / 2 : 540, m = GP[best][1] + n, t = svg.querySelector('#vtap');
+    var j, best = 0, bd = 1e9; for (j = 0; j < 6; j++) { var d = Math.abs(gpx(j, Math.max(Y, 500)) - X); if (d < bd) { bd = d; best = j; } }
+    var n = 0; if (Y >= GPF[0]) { n = 12; for (var k = 1; k <= 12; k++) if (Y < GPF[k]) { n = k; break; } }
+    var yy = n ? (GPF[n - 1] + GPF[n]) / 2 : 488, m = GP[best][1] + n, t = svg.querySelector('#vtap');
     t.setAttribute('cx', gpx(best, yy).toFixed(1)); t.setAttribute('cy', yy.toFixed(1)); t.classList.add('on'); setTimeout(function () { t.classList.remove('on'); }, 600);
     var o = svg.closest('.vi').querySelector('.vv-nota'); if (o) o.innerHTML = '<b>' + nm(m) + '</b><span>' + (6 - best) + '.ª ordem (' + GP[best][0] + ')' + (n ? ', traste ' + n : ' solta') + (GP[best][2] ? '. Esta ordem tem uma corda mais grave e outra uma oitava acima: ouves as duas.' : '.') + '</span>';
     toca('guitarra', m, 2.8); if (GP[best][2]) toca('guitarra', GP[best][2] + n, 2.8);

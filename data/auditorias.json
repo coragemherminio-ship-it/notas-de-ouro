@@ -482,5 +482,19 @@
    "Revisão por um violinista, um saxofonista e um guitarrista portuguesa para confirmar dedilhados e dificuldade",
    "Compositores de violino e saxofone em domínio público continuam sem partituras livres disponíveis"
   ]
+ },
+ {
+  "d": "2026-12-03",
+  "t": "Bateria e guitarra portuguesa virtuais com toque certo; tradução automática retomada",
+  "v": "v198",
+  "ok": [
+   "Bateria: as zonas de toque seguem agora o contorno real da foto (pratos redondos; tambores só na pele, incluindo o tom de chão), testadas uma a uma",
+   "Guitarra portuguesa virtual: a nota tocada corresponde agora ao traste e à ordem onde se toca (78 de 78 posições testadas); nomes das ordens e dos trastes legíveis",
+   "Tradução do site: o processo automático deixa de desistir quando o limite diário do serviço de tradução é atingido; retoma de seis em seis horas e guarda o progresso"
+  ],
+  "pend": [
+   "Tradução completa dos 7 idiomas demora alguns dias a acumular por causa do limite gratuito do serviço",
+   "Viola e violino virtuais ainda por conferir um a um com o mesmo teste"
+  ]
  }
 ]

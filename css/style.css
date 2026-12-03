@@ -759,7 +759,7 @@ body.ouvindo main{padding-bottom:210px}
 .vsx .vk.on circle{fill:rgba(210,40,20,.78);stroke:#fff}
 .vsx .vsl{fill:#fff;font:600 10px Inter,system-ui,sans-serif;paint-order:stroke;stroke:#000;stroke-width:2.5}
 
-.vsv .vdd{fill:#2A1608;font:800 15px Inter,system-ui,sans-serif}
+.vsv .vdd{fill:#F6D79B;font:800 15px Inter,system-ui,sans-serif;paint-order:stroke;stroke:#000;stroke-width:3}
 
 /* v135 PC: o piano virtual não alarga a página; só as teclas deslizam */
 .vi{min-width:0;max-width:100%;box-sizing:border-box}
@@ -806,9 +806,9 @@ body.ouvindo main{padding-bottom:210px}
 .seg.five.s6{grid-template-columns:repeat(3,1fr)!important}
 .vbt-box{max-width:520px;margin:0 auto;border-radius:12px;overflow:hidden}
 .vbt{width:100%;height:auto;display:block;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.vpad ellipse{fill:rgba(243,210,127,0);stroke:rgba(243,210,127,.6);stroke-width:7;cursor:pointer;transition:fill .12s}
-.vpad.on ellipse,.vpad:active ellipse{fill:rgba(243,210,127,.5)}
-.vpad:focus{outline:none}.vpad:focus ellipse{stroke:#fff}
+.vpad ellipse,.vpad polygon{fill:rgba(243,210,127,0);stroke:rgba(243,210,127,.6);stroke-width:7;cursor:pointer;transition:fill .12s}
+.vpad.on ellipse,.vpad:active ellipse,.vpad.on polygon,.vpad:active polygon{fill:rgba(243,210,127,.5)}
+.vpad:focus{outline:none}.vpad:focus ellipse,.vpad:focus polygon{stroke:#fff}
 .vb-btns{display:flex;flex-wrap:wrap;gap:8px}
 .vb-btns .btn.on{background:#7A2A0C;color:#fff;border-color:#7A2A0C}
 .bgr{overflow-x:auto;margin:8px 0}.bgr table{border-collapse:collapse;font-size:11px;min-width:540px}

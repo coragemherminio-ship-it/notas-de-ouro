@@ -8,7 +8,7 @@ const ANON = 'sb_publishable_V3dmEnP2Ns8suBSA357o-g_n4JxJlNs';
 const MODEL = process.env.GEMINI_MODEL || 'gemini-2.0-flash';
 const LINGUAS = { en: 'English', fr: 'French', es: 'Spanish (Spain)', it: 'Italian', ru: 'Russian', de: 'German', zh: 'Simplified Chinese' };
 const textos = JSON.parse(fs.readFileSync('data/pt-textos.json', 'utf8'));
-let ocupados = 0; const INICIO = Date.now();
+let ocupados = 0, lotes = 0; const INICIO = Date.now();
 const { execSync } = require('child_process');
 function guardaGit(lang) { if (!process.env.CI) return; try { execSync('git config user.name "Traduções automáticas" && git config user.email actions@users.noreply.github.com && git add i18n data && (git diff --cached --quiet || git commit -q -m "Traduções: ' + lang + '") && git pull -q --rebase && git push -q', { stdio: 'inherit', shell: '/bin/bash' }); } catch (e) { console.log('git: ' + e.message); } }
 const espera = ms => new Promise(r => setTimeout(r, ms));
@@ -18,7 +18,7 @@ async function loteFn(lang, arr) {
       const r = await fetch(FN, { method: 'POST', headers: { 'content-type': 'application/json', apikey: ANON, authorization: 'Bearer ' + ANON }, body: JSON.stringify({ modo: 'traduzir', lang, textos: arr }) });
       if (!r.ok) { console.log('função: HTTP ' + r.status); await espera(10000 * (t + 1)); continue; }
       const j = await r.json();
-      if (Array.isArray(j.t)) { if (j.ocupado) { ocupados++; await espera(20000); } else ocupados = 0; return j.t; }
+      if (Array.isArray(j.t)) { if (j.ocupado) { ocupados++; console.log('limite do Gemini; espera ' + ocupados); await espera(70000); } else ocupados = 0; return j.t; }
     } catch (e) { console.log('função: ' + e.message); await espera(5000); }
   }
   return null;
@@ -48,15 +48,15 @@ async function lote(lang, arr) {
     const falta = textos.filter(t => !atual[t]);
     console.log(lang + ': faltam ' + falta.length);
     for (let i = 0; i < falta.length;) {
-      if (ocupados >= 5 || Date.now() - INICIO > 5 * 3600 * 1000) { console.log('a parar: limite do servidor ou tempo'); break; }
-      let n = 0, tam = 0; while (i + n < falta.length && n < 40 && tam < 7000) { tam += falta[i + n].length; n++; }
+      if (ocupados >= 14 || Date.now() - INICIO > 5 * 3600 * 1000) { console.log('a parar: limite do servidor ou tempo'); break; }
+      let n = 0, tam = 0; while (i + n < falta.length && n < 60 && tam < 9000) { tam += falta[i + n].length; n++; }
       const arr = falta.slice(i, i + n); let out = await lote(lang, arr);
       if (!KEY && out && out.some(x => !x)) { await espera(15000); const re = arr.filter((t, k) => !out[k]); const o2 = await lote(lang, re); let q = 0; if (o2) out = out.map((x, k) => x || o2[q++] || null); }
       if (out) arr.forEach((t, k) => { if (typeof out[k] === 'string' && out[k].trim()) atual[t] = out[k].trim(); });
-      i += n; await espera(1500);
-      if ((i / n) % 10 === 0) fs.writeFileSync(f, JSON.stringify(atual));
+      i += n; await espera(6500);
+      if ((++lotes) % 8 === 0) { fs.writeFileSync(f, JSON.stringify(atual)); guardaGit(lang); }
     }
     fs.writeFileSync(f, JSON.stringify(atual)); guardaGit(lang);
-    if (ocupados >= 5) break;
+    if (ocupados >= 14) break;
   }
 })();

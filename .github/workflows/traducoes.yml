@@ -2,7 +2,10 @@ name: Traduções do site
 on:
   workflow_dispatch:
   schedule:
-    - cron: '30 0 * * *'
+    - cron: '15 */6 * * *'
+concurrency:
+  group: traducoes
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
