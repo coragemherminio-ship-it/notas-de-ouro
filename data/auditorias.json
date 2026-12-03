@@ -385,5 +385,18 @@
    "Mais vídeos verificados",
    "Samba e shuffle na bateria (grelha em tercinas)"
   ]
+ },
+ {
+  "d": "2026-12-03",
+  "t": "Mestres por ordem cronológica",
+  "v": "v191",
+  "ok": [
+   "Mestres e intérpretes de todos os instrumentos ordenados por ano de nascimento (antes estavam misturados, por exemplo no violino e no piano)",
+   "A página dos mestres abre já no separador do instrumento que estás a aprender"
+  ],
+  "pend": [
+   "Mais vídeos verificados para as aulas que ainda não têm",
+   "Duas aulas de shuffle na bateria e duas do papel da guitarra no fado: decidir se se juntam"
+  ]
  }
 ]

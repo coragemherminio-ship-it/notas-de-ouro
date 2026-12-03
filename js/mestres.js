@@ -118,7 +118,13 @@
     { n: "Jeff Porcaro", a: "1954–1992", p: "EUA", pd: false, t: "Baterista de estúdio e dos Toto, tocou em centenas de gravações. Criou o famoso ritmo de «Rosanna».", o: ["Rosanna (Toto)"] },
     { n: "Dave Grohl", a: "n. 1969", p: "EUA", pd: false, t: "Baterista dos Nirvana e depois vocalista e guitarrista dos Foo Fighters, conhecido pela força e energia.", o: ["Smells Like Teen Spirit (Nirvana)"] }
   ];
-  var aba = 'v';
+  // por ordem cronológica de nascimento
+  [V, S, P, G, GP, B].forEach(function (L) {
+    var ano = function (m) { var x = String(m.a).match(/\d{4}/); return x ? +x[0] : 9999; };
+    L.map(function (m, i) { return [m, i]; }).sort(function (x, y) { return ano(x[0]) - ano(y[0]) || x[1] - y[1]; }).forEach(function (x, i) { L[i] = x[0]; });
+  });
+  var MAPA = { violino: 'v', saxofone: 's', piano: 'p', viola: 'g', guitarra: 'gp', bateria: 'b' };
+  var aba = MAPA[A.S().inst] || 'v', ult = A.S().inst;
 
   function card(m) {
     return '<details class="mestre"><summary><span class="mn"><b>' + esc(m.n) + '</b><span>' + esc(m.a) + ' · ' + esc(m.p) + '</span></span><span class="est ' + (m.pd ? 'pd' : 'pr') + '">' + (m.pd ? 'Domínio público' : 'Obra protegida') + '</span></summary>' +
@@ -128,6 +134,7 @@
       '' + (window.NDO_VIDEO && window.NDO_VIDEO.pessoa ? window.NDO_VIDEO.pessoa(m.n) : '') + '</div></div></details>';
   }
   function pgMestres() {
+    if (A.S().inst !== ult) { ult = A.S().inst; aba = MAPA[ult] || aba; }
     var lst = aba === 'v' ? V : aba === 's' ? S : aba === 'p' ? P : aba === 'gp' ? GP : aba === 'b' ? B : G;
     view.innerHTML = '<div class="stack"><div><span class="kicker">Aprender com os melhores</span><h1>Mestres e intérpretes</h1></div>' +
       '<div class="seg sm" role="group" aria-label="Instrumento"><button type="button" data-a="v" aria-pressed="' + (aba === 'v') + '">Violino</button><button type="button" data-a="s" aria-pressed="' + (aba === 's') + '">Saxofone</button><button type="button" data-a="p" aria-pressed="' + (aba === 'p') + '">Piano</button><button type="button" data-a="g" aria-pressed="' + (aba === 'g') + '">Viola</button><button type="button" data-a="gp" aria-pressed="' + (aba === 'gp') + '">Guitarra port.</button><button type="button" data-a="b" aria-pressed="' + (aba === 'b') + '">Bateria</button></div>' +
