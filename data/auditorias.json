@@ -425,5 +425,19 @@
    "Bateria: samba e shuffle com grelha em tercinas",
    "Mais vídeos verificados para punk, hip-hop, jazz e independência na bateria, e afinação na guitarra portuguesa"
   ]
+ },
+ {
+  "d": "2026-12-03",
+  "t": "Mestres e compositores só com o que se pode tocar no site",
+  "v": "v194",
+  "ok": [
+   "Mestres e intérpretes: cada mestre em domínio público tem agora o botão 'Tocar as peças no Saxovyon' quando há partituras no site; quando não há, diz claramente 'Ainda sem partituras no Saxovyon'",
+   "O link do IMSLP passou a chamar-se 'Edições originais (site externo)' e deixou de ser o botão principal",
+   "Compositores: só aparecem os que têm peças para tocar com partitura e som; corrigida a contagem que atribuía 249 peças a Adolphe Sax por engano"
+  ],
+  "pend": [
+   "Faltam partituras no site para compositores de viola clássica (Sor, Giuliani, Tárrega…), Vivaldi, Liszt, Satie e outros: decidir a fonte (peças originais Saxovyon, ou partituras livres convertidas)",
+   "Guitarra portuguesa: sem peças de compositores em domínio público no site"
+  ]
  }
 ]

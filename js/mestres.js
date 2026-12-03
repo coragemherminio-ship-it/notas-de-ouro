@@ -130,10 +130,16 @@
     return '<details class="mestre"><summary><span class="mn"><b>' + esc(m.n) + '</b><span>' + esc(m.a) + ' · ' + esc(m.p) + '</span></span><span class="est ' + (m.pd ? 'pd' : 'pr') + '">' + (m.pd ? 'Domínio público' : 'Obra protegida') + '</span></summary>' +
       '<div class="mc"><p>' + esc(m.t) + '</p><p class="small"><b>Para ouvir:</b></p><ul>' + m.o.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
       '<p class="small muted">' + (m.pd ? 'As obras deste autor estão em domínio público. As gravações modernas têm direitos próprios: ouve-as nos serviços oficiais.' : 'As obras e as gravações estão protegidas por direitos de autor. Ouve-as nos serviços oficiais e compra as partituras na editora.') + '</p>' +
-      '<div class="row">' + (m.pd && m.s ? '<a class="btn ghost sm" target="_blank" rel="noopener noreferrer" href="' + IM + encodeURI(m.s) + '">Partituras (IMSLP)</a>' : '') +
+      '<div class="row">' + (function () {
+        if (!m.pd) return '';
+        var B = window.NDO_BIB, n = B ? B.pecas(m).length : 0;
+        return (n ? '<a class="btn sm" href="#compositor/' + B.slug(m.n) + '">Tocar as peças no Saxovyon (' + n + ')</a>' : '<span class="small muted">Ainda sem partituras no Saxovyon.</span>') +
+          (m.s ? '<a class="btn ghost sm" target="_blank" rel="noopener noreferrer" href="' + IM + encodeURI(m.s) + '">Edições originais (site externo)</a>' : '');
+      })() +
       '' + (window.NDO_VIDEO && window.NDO_VIDEO.pessoa ? window.NDO_VIDEO.pessoa(m.n) : '') + '</div></div></details>';
   }
   function pgMestres() {
+    if (window.NDO_OBRAS_LOAD && !window.NDO_OBRAS) { window.NDO_OBRAS_LOAD().then(pgMestres, pgMestres); if (!window.NDO_OBRAS) { window.NDO_OBRAS = []; } return; }
     if (A.S().inst !== ult) { ult = A.S().inst; aba = MAPA[ult] || aba; }
     var lst = aba === 'v' ? V : aba === 's' ? S : aba === 'p' ? P : aba === 'gp' ? GP : aba === 'b' ? B : G;
     view.innerHTML = '<div class="stack"><div><span class="kicker">Aprender com os melhores</span><h1>Mestres e intérpretes</h1></div>' +
