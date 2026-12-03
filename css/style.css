@@ -834,3 +834,10 @@ body.ouvindo main{padding-bottom:210px}
 .hero img{height:auto!important;max-height:44vh!important;min-height:0!important;aspect-ratio:auto!important;width:100%;object-fit:contain!important;background:#0b0705}
 .hero .shade{display:none}
 .hero .txt{margin-top:0!important;padding-top:6px}
+/* v206: logótipo mais pequeno no cabeçalho e na página inicial */
+#topo .marca{font-size:17px!important;gap:6px}
+#topo .marca .lg,#topo .marca .lg img{width:32px!important;height:32px!important}
+#topo .marca .lg img{border-radius:9px}
+#topo .marca .mt small{font-size:5.6px;letter-spacing:.26em;margin-top:4px}
+.hero img{max-height:30vh!important;max-width:300px!important;margin:0 auto}
+@media (min-width:700px){.hero img{max-width:380px!important}}
