@@ -250,12 +250,18 @@
     h += '<h2 class="sec-h">Toca já, sem conta</h2>' +
       card('#lesson/' + (S.inst === 'saxofone' ? 'sax-1-1' : S.inst === 'piano' ? 'pia-1-1' : S.inst === 'viola' ? 'via-1-1' : S.inst === 'guitarra' ? 'gui-1-1' : S.inst === 'bateria' ? 'bat-1-1' : 'vio-1-1'), S.inst === 'saxofone' ? 'As partes do saxofone' : S.inst === 'piano' ? 'Conhecer o piano' : S.inst === 'viola' ? 'As partes da viola' : S.inst === 'guitarra' ? 'As partes da guitarra portuguesa' : S.inst === 'bateria' ? 'As partes da bateria' : 'As partes do violino', 'Fotos com o nome de cada parte. Começa aqui.') +
       (window.NDO_VIRTUAL ? window.NDO_VIRTUAL.card(S.inst) : '') +
-      '<h2 class="sec-h">Biblioteca de aulas</h2><p class="muted small" style="margin:0">Todas as aulas por tema, para consultares quando quiseres. O percurso acima já as põe por ordem.</p>' +
+      '<h2 class="sec-h">O curso de ' + nome.toLowerCase() + '</h2><p class="muted small" style="margin:0">Todas as aulas deste instrumento, por nível, do zero ao profissional. O percurso acima já as põe por ordem.</p>' +
+      '<details class="curso" ' + (CURSO_ABERTO === 'tec' || CURSO_ABERTO === null ? 'open' : '') + ' data-c="tec"><summary><b>Aulas de ' + nome.toLowerCase() + '</b><span>' + feitasDe(tec) + ' de ' + tec.length + '</span></summary>' + listaNiveis(tec) + '</details>' +
+      (S.inst === 'bateria' ? '' : '<h2 class="sec-h">Ler música e teoria</h2><p class="muted small" style="margin:0">Serve para todos os instrumentos de notas. Faz estas aulas ao lado das do curso.</p>' +
       '<details class="curso" ' + (CURSO_ABERTO === 'par' ? 'open' : '') + ' data-c="par"><summary><b>Ler partituras: do zero ao professor</b><span>' + feitasDe(par) + ' de ' + par.length + '</span></summary><p class="muted small" style="margin:6px 0">Desde nunca ter tido música até ensinar: notas, claves, valores, compassos, tons e muito mais. Tudo com som, imagens e leitura em voz alta (botão Ouvir).</p>' + listaNiveis(par) + '</details>' +
-      '<details class="curso" ' + (CURSO_ABERTO === 'tec' ? 'open' : '') + ' data-c="tec"><summary><b>Técnica do ' + nome.toLowerCase() + '</b><span>' + feitasDe(tec) + ' de ' + tec.length + '</span></summary>' + listaNiveis(tec) + '</details>' +
-      '<details class="curso" ' + (CURSO_ABERTO === 'teo' ? 'open' : '') + ' data-c="teo"><summary><b>Teoria extra (para depois de "Ler partituras")</b><span>' + feitasDe(teo) + ' de ' + teo.length + '</span></summary>' + listaNiveis(teo) + '</details>' +
+      '<details class="curso" ' + (CURSO_ABERTO === 'teo' ? 'open' : '') + ' data-c="teo"><summary><b>Teoria extra (para depois de "Ler partituras")</b><span>' + feitasDe(teo) + ' de ' + teo.length + '</span></summary>' + listaNiveis(teo) + '</details>') +
+      '<h2 class="sec-h">Para ir mais longe</h2>' +
       '<details class="curso" ' + (CURSO_ABERTO === 'ens' ? 'open' : '') + ' data-c="ens"><summary><b>Para professores: ensinar música</b><span>' + feitasDe(CU.ensino || []) + ' de ' + (CU.ensino || []).length + '</span></summary><p class="muted small" style="margin:6px 0">Pedagogia, planeamento de aulas, métodos de referência, avaliação e ética. Para quem ensina ou quer vir a ensinar.</p>' + listaNiveis(CU.ensino || []) + '</details>' +
-      '<details class="curso" ' + (CURSO_ABERTO === 'sup' ? 'open' : '') + ' data-c="sup"><summary><b>Nível superior: harmonia, análise e profissão</b><span>' + feitasDe(CU.superior || []) + ' de ' + (CU.superior || []).length + '</span></summary><p class="muted small" style="margin:6px 0">Harmonia funcional, contraponto, formas, análise, acústica, direção, provas de acesso e carreira. Para estudantes avançados e profissionais.</p>' + listaNiveis(CU.superior || []) + '</details>' +
+      (S.inst === 'bateria' ? '' : '<details class="curso" ' + (CURSO_ABERTO === 'sup' ? 'open' : '') + ' data-c="sup"><summary><b>Nível superior: harmonia, análise e profissão</b><span>' + feitasDe(CU.superior || []) + ' de ' + (CU.superior || []).length + '</span></summary><p class="muted small" style="margin:6px 0">Harmonia funcional, contraponto, formas, análise, acústica, direção, provas de acesso e carreira. Para estudantes avançados e profissionais.</p>' + listaNiveis(CU.superior || []) + '</details>') +
+      '<h2 class="sec-h">Tocar e ouvir</h2>' +
+      card('#songs', S.inst === 'bateria' ? 'Ritmos para tocar' : 'Músicas para tocar', S.inst === 'bateria' ? 'Ritmos com grelha e som, do rock básico aos preenchimentos.' : 'Partituras com som, por nível, para o ' + nome.toLowerCase() + '.') +
+      card('#artistas', 'Mestres e intérpretes', 'Quem foram os grandes nomes do ' + nome.toLowerCase() + ' e o que ouvir.') +
+      (S.inst === 'bateria' ? '' : card('#fado', 'Fado', S.inst === 'piano' ? 'Música portuguesa para tocar ao piano.' : 'Música portuguesa: estilos, instrumentos e exercícios.')) +
       '<h2 class="sec-h">Ferramentas</h2>' +
       card('#mapas', 'Onde fica cada nota', S.inst === 'guitarra' ? 'O braço da guitarra portuguesa: cada ordem e cada traste, com som.' : S.inst === 'bateria' ? 'A bateria virtual e a leitura de partitura de bateria, com som.' : S.inst === 'viola' ? 'O braço da viola: cada corda e cada traste, com som.' : S.inst === 'piano' ? 'O teclado inteiro, com nomes, pauta e som.' : S.inst === 'violino' ? 'As 4 cordas, os dedos e a pauta, com som.' : 'As chaves e os dedos de cada nota, com pauta e som.') +
       card('#dicionario', 'Dicionário de música', 'Clave, compasso, nota… cada palavra explicada de forma simples.') +
@@ -264,7 +270,7 @@
       card('#assistente', 'Pergunta ao Professor', 'Um assistente de IA que ensina e responde às tuas dúvidas.') +
       card('#professores', 'Professores', 'Encontra um professor, ou inscreve-te como professor.') +
       card('#salas', 'Salas de vídeo', 'Estuda e toca em direto com outras pessoas e com professores.') +
-      card('#songs', 'Músicas', 'Partituras para tocar.') + '</div>';
+      '</div>';
     view.innerHTML = h;
     ligaSeg();
     $$('details.curso').forEach(function (d) { d.addEventListener('toggle', function () { if (d.open) CURSO_ABERTO = d.dataset.c; }); });
@@ -384,6 +390,7 @@
   // ---------- músicas ----------
   var FM = 'pecas';
   function pgMusicas() {
+    if (S.inst === 'bateria' && window.NDO_BAT && window.NDO_BAT.pagina) { view.innerHTML = '<div class="stack"><div><span class="kicker">Ritmos</span><h1>Para tocar</h1></div>' + segInst() + window.NDO_BAT.pagina() + '</div>'; ligaSeg(); return; }
     var k = S.inst === 'saxofone' ? 's' : 'v';
     var tudo = MUS.filter(function (m) { return m[k] && m.nv[k] && m.fonte; });
     var lst = tudo.filter(function (m) { return FM === 'todas' || (FM === 'ex' ? m.tipo === 'exercicio' : m.tipo !== 'exercicio'); });
@@ -592,6 +599,8 @@
     if (nav === undefined && window.NDO_NAV && window.NDO_NAV[p[0]] !== undefined) nav = window.NDO_NAV[p[0]];
     if (nav === undefined) nav = p[0] === 'metro' ? '' : 'home';
     $$('#nav a').forEach(function (a) { if (a.dataset.n === nav) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    if (S.inst === 'bateria' && window.NDO_BAT && /^(obras|obra|biblioteca|compositor|colecoes|colecao)$/.test(p[0])) { view.innerHTML = '<div class="stack"><div><span class="kicker">Bateria</span><h1>Música para bateria</h1></div>' + window.NDO_BAT.aviso() + '</div>'; window.scrollTo(0, 0); return; }
+    if (S.inst === 'bateria' && window.NDO_BAT && p[0] === 'train') { view.innerHTML = '<div class="stack"><div><span class="kicker">Treino</span><h1>Ouvir ritmos</h1></div>' + segInst() + window.NDO_BAT.treino() + '</div>'; ligaSeg(); window.scrollTo(0, 0); return; }
     if (window.NDO_ROTAS && window.NDO_ROTAS[p[0]]) window.NDO_ROTAS[p[0]](p);
     else if (p[0] === 'tuner') pgAfinador();
     else if (p[0] === 'learn') pgAprender();

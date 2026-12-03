@@ -38,6 +38,63 @@
   function toca(peca, quando, vol) { try { window.Som.bateria(peca, quando, vol); } catch (e) {} }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
+
+  var H8b = [0, 2, 4, 6, 8, 10, 12, 14], H16 = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
+  [
+    { id: 'punk', nome: 'Punk (rápido)', bpm: 140, dica: 'Bombo em todos os tempos e caixa no 2 e no 4, tudo depressa. Pede um pulso firme e relaxado.', p: { hh: H8b, bumbo: [0, 4, 8, 12], caixa: [4, 12] } },
+    { id: 'hiphop', nome: 'Hip-hop (balanço)', bpm: 88, dica: 'Ritmo mais lento, com bombos fora do tempo que dão balanço.', p: { hh: H8b, bumbo: [0, 7, 10], caixa: [4, 12] } },
+    { id: 'meiotempo', nome: 'Meio tempo (half-time)', bpm: 80, dica: 'A caixa só toca no 3.º tempo, o que faz o ritmo parecer mais lento e pesado.', p: { hh: H8b, bumbo: [0, 10], caixa: [8] } },
+    { id: 'funk', nome: 'Funk (semicolcheias)', bpm: 96, dica: 'O charleston toca todas as semicolcheias e o bombo dança à volta da caixa. Mantém a mão do charleston sempre regular.', p: { hh: H16, bumbo: [0, 6, 10], caixa: [4, 12] } },
+    { id: 'reggae', nome: 'Reggae (one drop)', bpm: 76, dica: 'O bombo e a caixa tocam juntos só no 3.º tempo, e o 1.º fica vazio. É o «one drop».', p: { hh: H8b, bumbo: [8], caixa: [8] } },
+    { id: 'fill2', nome: 'Preenchimento com toms', bpm: 80, dica: 'Caixa nas duas últimas colcheias do compasso e depois desce pelos toms até ao tom de chão.', p: { caixa: [8, 10], tom1: [12], tom2: [13], tomc: [14, 15] } },
+    { id: 'rockride', nome: 'Rock com ride', bpm: 100, dica: 'Igual ao rock básico, mas o ride toca no lugar do charleston. Soa mais aberto, bom para refrões.', p: { ride: H8b, bumbo: [0, 8], caixa: [4, 12] } }
+  ].forEach(function (x) { if (!PADROES.some(function (q) { return q.id === x.id; })) PADROES.push(x); });
+  var NIVEL_PADRAO = { rock: 1, balada: 1, rock2: 1, semi: 2, disco: 2, ride: 2, punk: 2, hiphop: 2, rockride: 2, meiotempo: 3, funk: 3, reggae: 3, fill: 2, fill2: 3 };
+  var NIVEL_NOME = ['', 'Nível 1 · Primeiros ritmos', 'Nível 2 · Fundamentos', 'Nível 3 · Intermédio'];
+  function pagina() {
+    var h = '<p class="muted" style="margin:0">Ritmos para tocar em cima de uma bateria, de umas almofadas ou até a bater na mesa. Cada ritmo tem uma grelha (cada quadrado dourado é um toque), som e velocidade ajustável. Os sons são criados pelo próprio aparelho e são só uma aproximação.</p>' +
+      '<a class="lesson" href="#artistas"><span class="t"><b>Mestres e intérpretes</b><span>Gene Krupa, Buddy Rich, Max Roach, John Bonham e outros</span></span></a>';
+    [1, 2, 3].forEach(function (n) {
+      var L = PADROES.filter(function (x) { return NIVEL_PADRAO[x.id] === n; });
+      if (!L.length) return;
+      h += '<h3 class="nivelh">' + NIVEL_NOME[n] + '</h3>' + L.map(function (x) { return bloco({ id: x.id }); }).join('');
+    });
+    return h + '<div class="soon">Mais ritmos a caminho: shuffle, bossa nova, samba e compassos de 3/4 e 6/8.</div>';
+  }
+
+  // ---- treino de ouvido para ritmos ----
+  var TR = { ok: 0, n: 0, id: null, op: [], resp: false };
+  function treinoNovo() {
+    var ids = PADROES.filter(function (x) { return NIVEL_PADRAO[x.id] && x.p.caixa && x.p.bumbo; }).map(function (x) { return x.id; });
+    TR.id = ids[Math.floor(Math.random() * ids.length)];
+    var outros = ids.filter(function (x) { return x !== TR.id; }).sort(function () { return Math.random() - 0.5; }).slice(0, 3);
+    TR.op = outros.concat([TR.id]).sort(function () { return Math.random() - 0.5; }); TR.resp = false;
+  }
+  function nomeP(id) { return PADROES.filter(function (x) { return x.id === id; })[0].nome; }
+  function treino() {
+    if (!TR.id) treinoNovo();
+    return '<p class="muted" style="margin:0">Treino de ouvido para ritmos: ouve o ritmo e escolhe qual é. Podes ouvir quantas vezes quiseres.</p>' +
+      '<div class="card"><p class="small muted" style="margin:0 0 6px">Certas: <b>' + TR.ok + '</b> de ' + TR.n + '</p>' +
+      '<button type="button" class="btn full" data-btr="ouvir">▶ Ouvir o ritmo</button><div class="stack" style="margin-top:10px" id="btr-op">' +
+      TR.op.map(function (id) { return '<button type="button" class="btn ghost full" data-btro="' + id + '">' + esc(nomeP(id)) + '</button>'; }).join('') + '</div><p class="fb" id="btr-fb" aria-live="polite"></p><button type="button" class="btn ghost full" data-btr="novo" hidden id="btr-novo">Outro ritmo</button></div>' +
+      '<a class="lesson" href="#songs"><span class="t"><b>Ritmos para tocar</b><span>Vê a grelha de cada ritmo</span></span></a>';
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-btr]'), o = e.target.closest && e.target.closest('[data-btro]');
+    if (a) {
+      if (a.getAttribute('data-btr') === 'ouvir') { var P = PADROES.filter(function (x) { return x.id === TR.id; })[0]; tocaPadrao(TR.id, P.bpm); }
+      else { parar(); treinoNovo(); var v = document.querySelector('#view .stack'); if (v) { var tr = v.querySelector('.card'); var tmp = document.createElement('div'); tmp.innerHTML = treino(); var nc = tmp.querySelector('.card'); if (tr && nc) tr.replaceWith(nc); } }
+    }
+    if (o && !TR.resp) {
+      TR.resp = true; TR.n++; var ok = o.getAttribute('data-btro') === TR.id; if (ok) TR.ok++;
+      var fb = document.getElementById('btr-fb'); if (fb) fb.innerHTML = ok ? '<b>Certo!</b> É o ' + esc(nomeP(TR.id)) + '.' : 'Não era esse. Era o <b>' + esc(nomeP(TR.id)) + '</b>.';
+      var nv = document.getElementById('btr-novo'); if (nv) nv.hidden = false;
+    }
+  });
+  function aviso() {
+    return '<div class="card"><h3>Esta secção é para instrumentos de notas</h3><p>As partituras clássicas, os compositores e as coleções são feitos para instrumentos que tocam melodias. A bateria tem a sua própria música: ritmos, mestres e aulas.</p>' +
+      '<a class="btn full" href="#songs">Ritmos para tocar</a><a class="btn ghost full" href="#artistas">Mestres e intérpretes</a><a class="btn ghost full" href="#learn">Aulas de bateria</a></div>';
+  }
   function grelha(p, id) {
     var h = '<div class="bgr" data-pd="' + id + '"><table><thead><tr><th></th>' + CONT.map(function (c, i) { return '<th class="' + (i % 4 === 0 ? 'bt' : '') + '">' + c + '</th>'; }).join('') + '</tr></thead><tbody>';
     ORDEM.forEach(function (k) {
@@ -122,5 +179,5 @@
       '<label class="small" for="r' + id + '">Velocidade: <b>' + (b.bpm || P.bpm) + '</b> batimentos por minuto</label><input id="r' + id + '" data-bbpm type="range" min="40" max="160" value="' + (b.bpm || P.bpm) + '" style="width:100%" oninput="this.previousElementSibling.firstElementChild.textContent=this.value">' +
       '<button type="button" class="btn ghost sm" data-bplay="' + id + '" data-bn="' + esc(b.n || P.nome) + '">▶ ' + esc(b.n || P.nome) + '</button>' + (b.leg ? '<p class="small muted" style="margin:6px 0 0">' + esc(b.leg) + '</p>' : '') + '</div>';
   }
-  window.NDO_BAT = { bloco: bloco, PECAS: PECAS, PADROES: PADROES, NOME: NOME, grelha: grelha, toca: toca, tocaPadrao: tocaPadrao, parar: parar, ativo: ativo, cartao: cartaoKit };
+  window.NDO_BAT = { treino: treino, aviso: aviso, pagina: pagina, bloco: bloco, PECAS: PECAS, PADROES: PADROES, NOME: NOME, grelha: grelha, toca: toca, tocaPadrao: tocaPadrao, parar: parar, ativo: ativo, cartao: cartaoKit };
 })();
