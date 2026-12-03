@@ -51,7 +51,9 @@
       var o = L.filter(function (x) { return x.id === p[1]; })[0];
       if (!o) { location.hash = '#obras'; return; }
       var voz = A.voz();
-      var texto = window.Partitura.abc({ titulo: '', compositor: '', compasso: o.m, unidade: '1/32', tempo: o.q, tom: o.k, corpo: o.b }, voz);
+      var duas = !!o.b2 && voz === 'piano';
+      function corpoDe(a, b) { return duas ? '%%score {1 2}\nV:1 clef=treble\n' + a + '\nV:2 clef=bass\n' + b : a; }
+      var texto = window.Partitura.abc({ titulo: '', compositor: '', compasso: o.m, unidade: '1/32', tempo: o.q, tom: o.k, corpo: corpoDe(o.b, o.b2) }, voz);
       var osh = voz === 'alto' ? (o.oa || 0) : voz === 'tenor' ? (o.ot || 0) : 0;
       var fora = !(o.f & bit());
       var im = 'https://imslp.org/wiki/Category:' + encodeURI(o.c.split(' ').slice(-1)[0] + ',_' + o.c.split(' ').slice(0, -1).join('_'));
@@ -66,6 +68,7 @@
       var sx = (voz === 'alto' ? 9 : voz === 'tenor' ? 14 : 0) + osh;
       window.Partitura.montar($('#obox'), texto, voz, sx ? { render: { visualTranspose: sx }, midiTranspose: osh } : {});
       var barras = o.b.replace(/\n/g, ' ').split(/\s*\|\s*/).filter(function (x) { return x.trim() && x.trim() !== ']'; });
+      var barras2 = duas ? o.b2.replace(/\n/g, ' ').split(/\s*\|\s*/).filter(function (x) { return x.trim() && x.trim() !== ']'; }) : null;
       var passo = barras.length > 120 ? 8 : 4, ph = '';
       for (var i = 0; i < barras.length; i += passo) ph += '<details class="curso" data-i="' + i + '"><summary><b>Compassos ' + (i + 1) + ' a ' + Math.min(i + passo, barras.length) + '</b></summary><div class="card fig parte"></div></details>';
       $('#opartes').innerHTML = ph;
@@ -73,6 +76,7 @@
         d.addEventListener('toggle', function () {
           if (!d.open || d.dataset.ok) return; d.dataset.ok = 1;
           var i = +d.dataset.i, corpo = barras.slice(i, i + passo).join(' | ').replace(/-\s*$/, '') + ' |]';
+          if (barras2) corpo = corpoDe(corpo, barras2.slice(i, i + passo).join(' | ').replace(/-\s*$/, '') + ' |]');
           var t = window.Partitura.abc({ titulo: '', compositor: '', compasso: o.m, unidade: '1/32', tempo: Math.round(o.q * 0.7), tom: o.k, corpo: corpo }, voz);
           window.Partitura.montar($('.parte', d), t, voz, sx ? { render: { visualTranspose: sx }, midiTranspose: osh } : {});
         });
