@@ -274,5 +274,18 @@
    "Datas e resumos escritos de memória, a rever por quem conhece o fado",
    "Falta alargar as músicas e partituras da guitarra portuguesa e da bateria"
   ]
+ },
+ {
+  "d": "2026-12-03",
+  "t": "Capa e bateria virtual no computador; ordem do menu",
+  "v": "v184",
+  "ok": [
+   "Capa do Início inteira no computador (sem cortar a marca nem o violino)",
+   "Bateria virtual maior no computador",
+   "Menu: Piano, Violino, Bateria, Saxofone, Viola clássica, Guitarra portuguesa"
+  ],
+  "pend": [
+   "Testado em ecrãs de 1366x768 e 1920x1080; falta ver num computador real"
+  ]
  }
 ]

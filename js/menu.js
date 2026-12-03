@@ -38,7 +38,7 @@
   var INFERIOR = [['home', 'Início', '#home'], ['learn', 'Aprender', '#learn'], ['songs', 'Músicas', '#songs'], ['forum', 'Fórum', '#forum'], ['estudio', 'Estúdio', '#estudio']];
   var GAVETA = [
     ['', [['home', 'Início', '#home']]],
-    ['Instrumentos', [['i-bateria', 'Bateria', '#instrumento/bateria'], ['i-guitarra', 'Guitarra portuguesa', '#instrumento/guitarra'], ['i-piano', 'Piano', '#instrumento/piano'], ['i-saxofone', 'Saxofone', '#instrumento/saxofone'], ['i-viola', 'Viola clássica', '#instrumento/viola'], ['i-violino', 'Violino', '#instrumento/violino']]],
+    ['Instrumentos', [['i-piano', 'Piano', '#instrumento/piano'], ['i-violino', 'Violino', '#instrumento/violino'], ['i-bateria', 'Bateria', '#instrumento/bateria'], ['i-saxofone', 'Saxofone', '#instrumento/saxofone'], ['i-viola', 'Viola clássica', '#instrumento/viola'], ['i-guitarra', 'Guitarra portuguesa', '#instrumento/guitarra']]],
     ['Aprender', [['learn', 'Lições', '#learn'], ['plano', 'Plano de estudo', '#plano'], ['train', 'Treino', '#train'], ['mapas', 'Onde fica cada nota', '#mapas'], ['assistente', 'Professor IA', '#assistente']]],
     ['Música', [['songs', 'Músicas', '#songs'], ['fado', 'Fado', '#fado'], ['obras', 'Obras completas', '#obras'], ['biblioteca', 'Compositores', '#biblioteca'], ['mestres', 'Mestres e intérpretes', '#artistas'], ['colecoes', 'Coleções', '#colecoes'], ['agenda', 'Agenda de concertos', '#agenda']]],
     ['Ferramentas', [['tuner', 'Afinador', '#tuner'], ['metro', 'Metrónomo', '#metro'], ['mix', 'Misturador (ritmo e acordes)', '#mix'], ['estudio', 'Estúdio de composição', '#estudio']]],
