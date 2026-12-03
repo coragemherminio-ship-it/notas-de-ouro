@@ -66,7 +66,7 @@ def escreve(url, titulo, desc, h1, corpo, app, ld=None, prio='0.6', migalhas=Non
          '<meta property="og:type" content="website"><meta property="og:site_name" content="Saxovyon"><meta property="og:locale" content="pt_PT">'
          '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s%s">'
          '<meta property="og:image" content="%s/img/capa.jpg"><meta name="theme-color" content="#0D0905"><link rel="icon" href="/img/icon-192.png">%s%s%s</head>'
-         '<body><main>%s<h1>%s</h1>%s%s<hr><footer>%s<p class="nv"><a href="/">Saxovyon</a> · aprender música de graça, em português.</p></footer></main></body></html>') % (
+         '<body><main>%s<h1>%s</h1>%s%s<hr><footer>%s<p class="nv"><a href="/">Saxovyon</a> (antes Notas de Ouro, notasdeouro.com) · aprender música de graça, em português.</p></footer></main></body></html>') % (
         E(titulo), E(desc), SITE, url, E(titulo), E(desc), SITE, url, SITE, CSS, ldh, redir, bc, E(h1), corpo, cta, rod)
     open(pasta + '/index.html', 'w', encoding='utf-8').write(h)
     paginas.append((url, prio))
