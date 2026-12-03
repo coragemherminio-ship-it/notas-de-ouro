@@ -33,7 +33,7 @@
     var id = 'nuvem-' + N.uid(), ps = ST.perfis(), p = null;
     for (var i = 0; i < ps.length; i++) if (ps[i].id === id) p = ps[i];
     if (!p) {
-      p = { id: id, nome: (N.perfil && N.perfil.nome) || 'Eu', inst: (N.perfil && /^(saxofone|piano|viola)$/.test(N.perfil.instrumento)) ? N.perfil.instrumento : 'violino', sax: 'tenor', nivel: 1, feitas: {}, musicas: {}, pratica: {}, treino: {}, criado: ST.hoje() };
+      p = { id: id, nome: (N.perfil && N.perfil.nome) || 'Eu', inst: (N.perfil && /^(saxofone|piano|viola|guitarra|bateria)$/.test(N.perfil.instrumento)) ? N.perfil.instrumento : 'violino', sax: 'tenor', nivel: 1, feitas: {}, musicas: {}, pratica: {}, treino: {}, criado: ST.hoje() };
       ps.push(p);
     }
     if (N.perfil) p.nome = N.perfil.nome;

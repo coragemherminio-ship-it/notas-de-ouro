@@ -45,7 +45,7 @@
       '<div class="seg sm" role="group"><button data-m="entrar" aria-pressed="' + !cria + '">Entrar</button><button data-m="criar" aria-pressed="' + cria + '">Criar conta</button></div>' +
       '<p class="muted" style="margin:0">Com conta, o teu progresso fica guardado e podes usar o fórum e o estúdio. Cada pessoa tem o seu perfil, privado.</p>' +
       '<form id="f" class="stack" novalidate>' +
-      (cria ? '<label class="small" for="nm">Nome que aparece aos outros</label><input id="nm" class="inp" maxlength="40" autocomplete="nickname"><label class="small" for="in">O que tocas</label><select id="in" class="inp"><option value="violino">Violino</option><option value="saxofone">Saxofone</option><option value="piano">Piano</option><option value="viola">Viola</option><option value="outro">Outro</option></select>' : '') +
+      (cria ? '<label class="small" for="nm">Nome que aparece aos outros</label><input id="nm" class="inp" maxlength="40" autocomplete="nickname"><label class="small" for="in">O que tocas</label><select id="in" class="inp"><option value="violino">Violino</option><option value="saxofone">Saxofone</option><option value="piano">Piano</option><option value="viola">Viola</option><option value="guitarra">Guitarra portuguesa</option><option value="bateria">Bateria</option><option value="outro">Outro</option></select>' : '') +
       '<label class="small" for="em">Email</label><input id="em" type="email" class="inp" autocomplete="email" inputmode="email">' +
       '<label class="small" for="pw">Palavra-passe' + (cria ? ' (mínimo 8 caracteres)' : '') + '</label><div class="pwbox"><input id="pw" type="password" class="inp" autocomplete="' + (cria ? 'new-password' : 'current-password') + '"><button type="button" class="ver" id="ver" aria-pressed="false">Ver</button></div>' +
       (cria ? '<label class="chk"><input type="checkbox" id="ok"><span>Tenho 13 anos ou mais e aceito os <a href="#legal/termos">Termos de Utilização</a> (incluindo a <a href="#legal/isencao">Isenção de responsabilidade</a>) e a <a href="#legal/privacidade">Política de Privacidade</a>, e sei que sou o único responsável por tudo o que faço no site.</span></label>' : '') +
@@ -201,7 +201,7 @@
 
   // ---------- estúdio de composição ----------
   var MODELO = 'X:1\nT:A minha música\nC:O meu nome\nM:4/4\nL:1/4\nQ:1/4=90\nK:C\nC D E F | G A B c | c B A G | F E D C |]\n';
-  var PROG = { violino: 40, alto: 65, tenor: 66, piano: 0, viola: 24 };
+  var PROG = { violino: 40, alto: 65, tenor: 66, piano: 0, viola: 24, guitarra: 25, bateria: 0 };
   var EST = { id: null, voz: null };
   function injeta(t, v) { return /^%%MIDI program/m.test(t) ? t : t.replace(/^K:/m, '%%MIDI program ' + PROG[v] + '\nK:'); }
   async function pgEstudio() {

@@ -6,7 +6,9 @@
     violino: { nome: 'Violino', aluno: '' },
     saxofone: { nome: 'Saxofone', aluno: '' },
     piano: { nome: 'Piano', aluno: '' },
-    viola: { nome: 'Viola', aluno: '' }
+    viola: { nome: 'Viola', aluno: '' },
+    guitarra: { nome: 'Guitarra portuguesa', aluno: '' },
+    bateria: { nome: 'Bateria', aluno: '' }
   };
   var VCORDAS = [
     { nome: 'Sol', letra: 'G', f: 196.0, m: 55 }, { nome: 'Ré', letra: 'D', f: 293.66, m: 62 },
@@ -22,7 +24,7 @@
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function voz() { return S.inst === 'viola' ? 'viola' : S.inst === 'piano' ? 'piano' : S.inst === 'violino' ? 'violino' : (S.sax === 'tenor' ? 'tenor' : 'alto'); }
+  function voz() { return S.inst === 'guitarra' ? 'guitarra' : S.inst === 'bateria' ? 'piano' : S.inst === 'viola' ? 'viola' : S.inst === 'piano' ? 'piano' : S.inst === 'violino' ? 'violino' : (S.sax === 'tenor' ? 'tenor' : 'alto'); }
   function sync() { var p = ST.atual(); if (p) { S.inst = p.inst; S.sax = p.sax; } }
   function setInst(k) { S.inst = k; ss('inst', k); var p = ST.atual(); if (p) { p.inst = k; ST.guardar(); } }
   function setSax(k) { S.sax = k; ss('sax', k); var p = ST.atual(); if (p) { p.sax = k; ST.guardar(); } }
@@ -148,6 +150,7 @@
     if (S.inst === 'saxofone') return { m: 58, n: 'Si♭ de afinação' };
     if (S.inst === 'piano') return { m: 69, n: 'Lá 440' };
     if (S.inst === 'viola') return { m: 45, n: 'Lá (5.ª corda)' };
+    if (S.inst === 'guitarra') return { m: 69, n: 'Lá (2.ª ordem)' };
     var c = VCORDAS[T.lock >= 0 ? T.lock : 2]; return { m: c.m, n: c.nome };
   }
   function rotuloOuvir() { var b = $('#ouvir'); if (b) b.textContent = 'Ouvir a nota: ' + alvoTom().n; }
@@ -165,7 +168,7 @@
   // ---------- capa ----------
   function pgCapa() {
     document.body.classList.add('com-capa');
-    view.innerHTML = '<section class="capa"><img src="img/capa.jpg?v=7" alt="Piano, viola, guitarra portuguesa, violino, bateria e saxofone dourados num palco de mármore preto"><div class="shade"></div><div class="txt"><span class="kicker">Piano · Viola · Violino · Saxofone</span><h1>Saxovyon</h1><p>Aprende a tocar de graça, passo a passo, mesmo sem saber música.</p><button class="btn gold full" id="entrar">Entrar</button></div></section>';
+    view.innerHTML = '<section class="capa"><img src="img/capa.jpg?v=7" alt="Piano, viola, guitarra portuguesa, violino, bateria e saxofone dourados num palco de mármore preto"><div class="shade"></div><div class="txt"><span class="kicker">Piano · Viola · Guitarra portuguesa · Violino · Bateria · Saxofone</span><h1>Saxovyon</h1><p>Aprende a tocar de graça, passo a passo, mesmo sem saber música.</p><button class="btn gold full" id="entrar">Entrar</button></div></section>';
     $('#entrar').onclick = function () { try { sessionStorage.setItem('capa', '1'); } catch (e) {} location.hash = '#home'; };
   }
 
@@ -186,12 +189,14 @@
       '<a class="btn ghost full" href="#profile">O meu perfil</a></div>';
   }
   function pgInicio() {
-    view.innerHTML = '<section class="hero"><img src="img/capa.jpg?v=7" alt="Piano, viola, guitarra portuguesa, violino, bateria e saxofone dourados num palco de mármore preto"><div class="shade"></div><div class="txt"><span class="kicker">Aprende de graça</span><h1>Saxovyon</h1><p>Piano, viola, violino e saxofone, do zero, passo a passo, mesmo sem saber música.</p><button class="btn gold full" id="comecar">Começar</button></div></section>' +
+    view.innerHTML = '<section class="hero"><img src="img/capa.jpg?v=7" alt="Piano, viola, guitarra portuguesa, violino, bateria e saxofone dourados num palco de mármore preto"><div class="shade"></div><div class="txt"><span class="kicker">Aprende de graça</span><h1>Saxovyon</h1><p>Piano, viola, guitarra portuguesa, violino, bateria e saxofone, do zero, passo a passo, mesmo sem saber música.</p><button class="btn gold full" id="comecar">Começar</button></div></section>' +
       '<div class="stack" id="instrumentos" style="margin-top:26px">' + blocoPerfil() + '<h2>Escolhe o instrumento</h2>' +
       '<div class="card photo"><img src="img/violino.jpg" alt="Violino dourado"><div class="body"><span class="kicker">Cordas</span><h2>Violino</h2><div class="row"><a class="btn" href="#tuner" data-set="violino">Afinar</a><a class="btn ghost" href="#learn" data-set="violino">Aprender</a><a class="btn ghost" href="#songs" data-set="violino">Músicas</a></div></div></div>' +
       '<div class="card photo"><img class="sq" src="img/saxofone.jpg?v=5" alt="Saxofone dourado"><div class="body"><span class="kicker">Sopro</span><h2>Saxofone</h2><div class="row"><a class="btn" href="#tuner" data-set="saxofone">Afinar</a><a class="btn ghost" href="#learn" data-set="saxofone">Aprender</a><a class="btn ghost" href="#songs" data-set="saxofone">Músicas</a></div></div></div>' +
       '<div class="card photo"><img src="img/piano.jpg" alt="Piano de cauda dourado com o nome Saxovyon"><div class="body"><span class="kicker">Teclas</span><h2>Piano</h2><div class="row"><a class="btn" href="#tuner" data-set="piano">Afinar</a><a class="btn ghost" href="#learn" data-set="piano">Aprender</a><a class="btn ghost" href="#songs" data-set="piano">Músicas</a></div></div></div>' +
       '<div class="card photo"><img src="img/viola.jpg" alt="Viola clássica dourada com o nome Saxovyon"><div class="body"><span class="kicker">Cordas dedilhadas</span><h2>Viola clássica</h2><div class="row"><a class="btn" href="#tuner" data-set="viola">Afinar</a><a class="btn ghost" href="#learn" data-set="viola">Aprender</a><a class="btn ghost" href="#songs" data-set="viola">Músicas</a></div></div></div>' +
+      '<div class="card photo"><img src="img/guitarra-portuguesa.jpg" alt="Guitarra portuguesa dourada com o nome Saxovyon"><div class="body"><span class="kicker">Cordas e fado</span><h2>Guitarra portuguesa</h2><div class="row"><a class="btn" href="#tuner" data-set="guitarra">Afinar</a><a class="btn ghost" href="#learn" data-set="guitarra">Aprender</a><a class="btn ghost" href="#songs" data-set="guitarra">Músicas</a></div></div></div>' +
+      '<div class="card photo"><img src="img/bateria.jpg" alt="Bateria dourada e preta com o nome Saxovyon"><div class="body"><span class="kicker">Percussão</span><h2>Bateria</h2><div class="row"><a class="btn" href="#learn" data-set="bateria">Aprender</a><a class="btn ghost" href="#mapas" data-set="bateria">Tocar</a><a class="btn ghost" href="#songs" data-set="bateria">Músicas</a></div></div></div>' +
       '<div class="grid2"><a class="card" href="#train" style="text-decoration:none;color:inherit"><h3>Treino</h3><span class="muted">Ler notas e treinar o ouvido.</span></a><a class="card" href="#metro" style="text-decoration:none;color:inherit"><h3>Ritmo</h3><span class="muted">Metrónomo com som.</span></a></div><a class="card" href="#mix" style="text-decoration:none;color:inherit"><h3>Misturador</h3><span class="muted">Bateria, baixo e acordes para tocares por cima.</span></a>' +
       '<a class="card" href="#plano" style="text-decoration:none;color:inherit"><h3>Plano de estudo</h3><span class="muted">O que estudar cada dia da semana, com desafio semanal.</span></a>' +
       '<a class="card" href="#fado" style="text-decoration:none;color:inherit"><h3>Fado</h3><span class="muted">Música portuguesa: estilos, instrumentos e exercícios para violino e saxofone.</span></a>' +
@@ -205,7 +210,7 @@
   // ---------- aprender ----------
   var CURSO_ABERTO = null;
   function lessonById(id) {
-    var ks = ['partituras', 'teoria', 'ensino', 'superior', 'violino', 'saxofone', 'piano', 'viola'];
+    var ks = ['partituras', 'teoria', 'ensino', 'superior', 'violino', 'saxofone', 'piano', 'viola', 'guitarra', 'bateria'];
     for (var k = 0; k < ks.length; k++) { var a = CU[ks[k]] || []; for (var i = 0; i < a.length; i++) if (a[i].id === id) return { l: a[i], arr: a, i: i, curso: ks[k] }; }
     return null;
   }
@@ -243,7 +248,7 @@
         (nx ? '<a class="btn full" href="#lesson/' + nx.id + '">Continuar</a>' : '') + '<a class="btn ghost full" href="#percurso">Ver o percurso todo</a></div>';
     } else if (nx) h += '<a class="btn full" href="#lesson/' + nx.id + '">Próxima lição: ' + nx.titulo + '</a>';
     h += '<h2 class="sec-h">Toca já, sem conta</h2>' +
-      card('#lesson/' + (S.inst === 'saxofone' ? 'sax-1-1' : S.inst === 'piano' ? 'pia-1-1' : S.inst === 'viola' ? 'via-1-1' : 'vio-1-1'), S.inst === 'saxofone' ? 'As partes do saxofone' : S.inst === 'piano' ? 'Conhecer o piano' : S.inst === 'viola' ? 'As partes da viola' : 'As partes do violino', 'Fotos com o nome de cada parte. Começa aqui.') +
+      card('#lesson/' + (S.inst === 'saxofone' ? 'sax-1-1' : S.inst === 'piano' ? 'pia-1-1' : S.inst === 'viola' ? 'via-1-1' : S.inst === 'guitarra' ? 'gui-1-1' : S.inst === 'bateria' ? 'bat-1-1' : 'vio-1-1'), S.inst === 'saxofone' ? 'As partes do saxofone' : S.inst === 'piano' ? 'Conhecer o piano' : S.inst === 'viola' ? 'As partes da viola' : S.inst === 'guitarra' ? 'As partes da guitarra portuguesa' : S.inst === 'bateria' ? 'As partes da bateria' : 'As partes do violino', 'Fotos com o nome de cada parte. Começa aqui.') +
       (window.NDO_VIRTUAL ? window.NDO_VIRTUAL.card(S.inst) : '') +
       '<h2 class="sec-h">Biblioteca de aulas</h2><p class="muted small" style="margin:0">Todas as aulas por tema, para consultares quando quiseres. O percurso acima já as põe por ordem.</p>' +
       '<details class="curso" ' + (CURSO_ABERTO === 'par' ? 'open' : '') + ' data-c="par"><summary><b>Ler partituras: do zero ao professor</b><span>' + feitasDe(par) + ' de ' + par.length + '</span></summary><p class="muted small" style="margin:6px 0">Desde nunca ter tido música até ensinar: notas, claves, valores, compassos, tons e muito mais. Tudo com som, imagens e leitura em voz alta (botão Ouvir).</p>' + listaNiveis(par) + '</details>' +
@@ -252,7 +257,7 @@
       '<details class="curso" ' + (CURSO_ABERTO === 'ens' ? 'open' : '') + ' data-c="ens"><summary><b>Para professores: ensinar música</b><span>' + feitasDe(CU.ensino || []) + ' de ' + (CU.ensino || []).length + '</span></summary><p class="muted small" style="margin:6px 0">Pedagogia, planeamento de aulas, métodos de referência, avaliação e ética. Para quem ensina ou quer vir a ensinar.</p>' + listaNiveis(CU.ensino || []) + '</details>' +
       '<details class="curso" ' + (CURSO_ABERTO === 'sup' ? 'open' : '') + ' data-c="sup"><summary><b>Nível superior: harmonia, análise e profissão</b><span>' + feitasDe(CU.superior || []) + ' de ' + (CU.superior || []).length + '</span></summary><p class="muted small" style="margin:6px 0">Harmonia funcional, contraponto, formas, análise, acústica, direção, provas de acesso e carreira. Para estudantes avançados e profissionais.</p>' + listaNiveis(CU.superior || []) + '</details>' +
       '<h2 class="sec-h">Ferramentas</h2>' +
-      card('#mapas', 'Onde fica cada nota', S.inst === 'viola' ? 'O braço da viola: cada corda e cada traste, com som.' : S.inst === 'piano' ? 'O teclado inteiro, com nomes, pauta e som.' : S.inst === 'violino' ? 'As 4 cordas, os dedos e a pauta, com som.' : 'As chaves e os dedos de cada nota, com pauta e som.') +
+      card('#mapas', 'Onde fica cada nota', S.inst === 'guitarra' ? 'O braço da guitarra portuguesa: cada ordem e cada traste, com som.' : S.inst === 'bateria' ? 'A bateria virtual e a leitura de partitura de bateria, com som.' : S.inst === 'viola' ? 'O braço da viola: cada corda e cada traste, com som.' : S.inst === 'piano' ? 'O teclado inteiro, com nomes, pauta e som.' : S.inst === 'violino' ? 'As 4 cordas, os dedos e a pauta, com som.' : 'As chaves e os dedos de cada nota, com pauta e som.') +
       card('#dicionario', 'Dicionário de música', 'Clave, compasso, nota… cada palavra explicada de forma simples.') +
       '<div class="grid2">' + card('#train', 'Treino', 'Ler notas e treinar o ouvido.') + card('#metro', 'Ritmo', 'Metrónomo com som.') + '</div>' +
       '<h2 class="sec-h">Ajuda e comunidade</h2>' +
@@ -273,7 +278,7 @@
     E: { n: 'Mi', notas: [['ao ar', 'Mi', 76], ['dedo 1', 'Fá♯', 78], ['dedo 2', 'Sol♯', 80], ['dedo 3', 'Lá', 81], ['dedo 4', 'Si', 83]] }
   };
   var MIDI_ESCRITA = { 'Si': 71, 'Lá': 69, 'Sol': 67, 'Fá': 65, 'Mi': 64, 'Ré': 62, 'Dó agudo': 72, 'Dó grave': 60, 'Fá♯': 66, 'Si♭': 70 };
-  var TRANS_SOA = { violino: 0, alto: -9, tenor: -14, piano: 0, viola: -12 };
+  var TRANS_SOA = { violino: 0, alto: -9, tenor: -14, piano: 0, viola: -12, guitarra: 0, bateria: 0 };
   function circ(x, on) { return '<circle cx="' + x + '" cy="15" r="10" fill="' + (on ? '#A63F18' : '#fff') + '" stroke="#A63F18" stroke-width="2"/>'; }
   function blocoDedos(notas) {
     var xs = [14, 48, 76, 104, 144, 172, 200];
@@ -318,12 +323,12 @@
       });
       return;
     }
-    var l = r.l, feita = ST.feita(id), v = r.curso === 'violino' ? 'violino' : (r.curso === 'piano' || r.curso === 'viola') ? r.curso : voz(); window.__licaoAtual = l;
+    var l = r.l, feita = ST.feita(id), v = r.curso === 'violino' ? 'violino' : (r.curso === 'piano' || r.curso === 'viola' || r.curso === 'guitarra') ? r.curso : r.curso === 'bateria' ? 'piano' : voz(); window.__licaoAtual = l;
     var h = '<div class="stack"><a class="back" href="#learn">‹ Voltar às lições</a><div><span class="kicker">' + (l.nivel === 6 ? 'Prática' : 'Nível ' + l.nivel) + ' · ' + l.min + ' min</span><h1 style="margin-top:6px">' + l.titulo + '</h1></div>' +
       '<div class="tip"><b>Objetivo:</b> ' + l.obj + '</div><a class="btn ghost full" href="#dicionario">Não sabes uma palavra? Abre o dicionário</a>';
     l.corpo.forEach(function (b, k) {
-      if (b.so && b.so.indexOf(r.curso === 'violino' || r.curso === 'saxofone' || r.curso === 'piano' || r.curso === 'viola' ? r.curso : S.inst) < 0) return;
-      if (b.t === 'virtual') { h += window.NDO_VIRTUAL ? window.NDO_VIRTUAL.card(r.curso === 'violino' || r.curso === 'saxofone' || r.curso === 'piano' || r.curso === 'viola' ? r.curso : S.inst) : ''; return; }
+      if (b.so && b.so.indexOf(/^(violino|saxofone|piano|viola|guitarra|bateria)$/.test(r.curso) ? r.curso : S.inst) < 0) return;
+      if (b.t === 'virtual') { h += window.NDO_VIRTUAL ? window.NDO_VIRTUAL.card(/^(violino|saxofone|piano|viola|guitarra|bateria)$/.test(r.curso) ? r.curso : S.inst) : ''; return; }
       if (b.t === 'p') h += '<p class="par">' + b.x + '</p>';
       else if (b.t === 'l') h += '<ul class="lst">' + b.x.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
       else if (b.t === 'passos') h += b.x.map(function (p, i) { return '<div class="step"><span class="n">' + (i + 1) + '</span><span>' + p + '</span></div>'; }).join('');
@@ -331,7 +336,7 @@
       else if (b.t === 'abc') h += '<figure class="fig"><div class="abc" data-k="' + k + '"></div>' + (b.leg ? '<figcaption>' + b.leg + '</figcaption>' : '') + '</figure>';
       else if (b.t === 'quiz') h += blocoQuiz(b, k);
       else if (b.t === 'ritmo' || b.t === 'ouvido') h += window.NDO_TA ? window.NDO_TA[b.t](b) : '';
-      else if (b.t === 'ouve') h += window.NDO_MIC ? window.NDO_MIC.html(b, r.curso === 'violino' || r.curso === 'saxofone' || r.curso === 'piano' || r.curso === 'viola' ? r.curso : S.inst) : '';
+      else if (b.t === 'ouve') h += window.NDO_MIC ? window.NDO_MIC.html(b, /^(violino|saxofone|piano|viola|guitarra|bateria)$/.test(r.curso) ? r.curso : S.inst) : '';
       else if (b.t === 'link') h += '<a class="btn ghost full" href="' + b.a + '">' + b.x + '</a>';
       else if (b.t === 'fig' && /^(violino|arco|arcadas|pegada|contacto|braco|postura|sax|embocadura|montagem|respira|regua|animarco|animrespira)$/.test(b.n)) { /* desenhos de instrumentos retirados: só fotos reais */ }
       else if (b.t === 'fig') h += '<figure class="fig fig-svg">' + (window.NDO_FIG_X && window.NDO_FIG_X[b.n] ? window.NDO_FIG_X[b.n]() : (window.NDO_FIG ? window.NDO_FIG(b.n) : '')) + (b.leg ? '<figcaption>' + b.leg + '</figcaption>' : '') + '</figure>';
@@ -343,9 +348,10 @@
       else if (b.t === 'teclado') h += window.NDO_TECLADO ? window.NDO_TECLADO.html(b.o) : '';
       else if (b.t === 'html') h += b.x;
       else if (b.t === 'foto') h += '<figure class="fig foto"><img loading="lazy" referrerpolicy="no-referrer" alt="' + (b.leg || '').replace(/"/g, '') + '" src="' + (b.f.indexOf('img/') === 0 ? b.f : 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(b.f) + '?width=900') + '" onerror="var f=this.closest(\'figure\');if(f)f.remove()">' + (b.leg ? '<figcaption>' + b.leg + '</figcaption>' : '') + (b.cred ? '<div class="cred">' + b.cred + '</div>' : '') + '</figure>';
+      else if (b.t === 'rbat') h += window.NDO_BAT ? window.NDO_BAT.bloco(b) : '';
       else if (b.t === 'sim') h += '<div class="simg">' + b.x.map(simCelula).join('') + '</div>';
     });
-    var yq = encodeURIComponent((r.curso === 'superior' ? 'música nível superior ' : r.curso === 'ensino' ? 'ensinar música ' : r.curso === 'partituras' ? 'ler partituras ' : r.curso === 'teoria' ? 'teoria musical ' : (r.curso === 'violino' ? 'violino ' : r.curso === 'piano' ? 'piano ' : r.curso === 'viola' ? 'viola clássica ' : 'saxofone ')) + l.titulo + ' aula iniciante');
+    var yq = encodeURIComponent((r.curso === 'superior' ? 'música nível superior ' : r.curso === 'ensino' ? 'ensinar música ' : r.curso === 'partituras' ? 'ler partituras ' : r.curso === 'teoria' ? 'teoria musical ' : (r.curso === 'violino' ? 'violino ' : r.curso === 'piano' ? 'piano ' : r.curso === 'viola' ? 'viola clássica ' : r.curso === 'guitarra' ? 'guitarra portuguesa ' : r.curso === 'bateria' ? 'bateria ' : 'saxofone ')) + l.titulo + ' aula iniciante');
     h += window.NDO_VIDEO ? window.NDO_VIDEO.cartao(l.id, yq, r.curso) : '<div class="card"><h3>Ver em vídeo</h3><p class="muted small" style="margin:0 0 8px">Aulas de vídeo sobre este tema, no YouTube.</p><a class="btn ghost full" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=' + yq + '">Procurar vídeos desta lição</a></div>';
     var arr = r.arr, prox = arr[r.i + 1];
     h += '<button class="btn ' + (feita ? 'ok' : '') + ' full" id="fim">' + (feita ? 'Lição concluída (tocar para desfazer)' : 'Concluir lição') + '</button>' +
@@ -444,7 +450,7 @@
     var q = TR.q;
     var h = '<div class="stack"><div><span class="kicker">Treino</span><h1>' + (TR.modo === 'ler' ? 'Ler notas' : 'Treinar o ouvido') + '</h1></div>' +
       '<div class="seg sm" role="group"><button data-modo="ler" aria-pressed="' + (TR.modo === 'ler') + '">Ler notas</button><button data-modo="ouvido" aria-pressed="' + (TR.modo === 'ouvido') + '">Ouvido</button></div>' +
-      '<div class="seg five" role="group" aria-label="Instrumento do treino">' + [['violino', 'Violino'], ['alto', 'Sax alto'], ['tenor', 'Sax tenor'], ['piano', 'Piano'], ['viola', 'Viola']].map(function (x) { return '<button data-ti="' + x[0] + '" aria-pressed="' + (voz() === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>' +
+      '<div class="seg five s6" role="group" aria-label="Instrumento do treino">' + [['violino', 'Violino'], ['alto', 'Sax alto'], ['tenor', 'Sax tenor'], ['piano', 'Piano'], ['viola', 'Viola'], ['guitarra', 'Guitarra port.']].map(function (x) { return '<button data-ti="' + x[0] + '" aria-pressed="' + (voz() === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>' +
       '<p class="muted" style="margin:0">' + TR.ac + ' certas em ' + TR.tot + ' nesta sessão</p>';
     if (TR.modo === 'ler') {
       var vio = S.inst !== 'saxofone', ini = vio ? 1 : 0;
@@ -457,7 +463,7 @@
       $('#ouve').onclick = function () { var vz = voz(); SOM.parar(); SOM.tocar(vz, MIDI_L[q.i] + TRANS_SOA[vz], 2); };
       $$('.opts button').forEach(function (b) { b.onclick = function () { resp(b.dataset.o === q.certo, b.dataset.o, q.certo, 'ler'); }; });
     } else {
-      var base = { violino: 60, alto: 55, tenor: 48, piano: 60, viola: 55 }[voz()];
+      var base = { violino: 60, alto: 55, tenor: 48, piano: 60, viola: 55, guitarra: 57 }[voz()];
       if (!q || q.modo !== 'ouvido') q = TR.q = { modo: 'ouvido', root: base + rnd(8), it: INTERV[rnd(INTERV.length)], resp: null };
       h += '<p class="par">Ouve as duas notas. Qual é o salto (intervalo) de subida?</p><button class="btn full" id="ouve">Ouvir</button><div class="opts">' + INTERV.map(function (o) { return '<button data-o="' + o.n + '">' + o.n + '</button>'; }).join('') + '</div><p class="fb" id="fb" hidden></p><button class="btn ghost full" id="seg">Outro intervalo</button></div>';
       view.innerHTML = h; ligaTreino();
@@ -493,7 +499,7 @@
     var nuvem = !!(window.Nuvem && window.Nuvem.sb);
     if (!nuvem && (ps.length > 1 || (ps.length === 1 && !p))) h += '<div class="card"><h3>Perfis neste aparelho</h3>' + ps.map(function (x) { return '<button class="btn ' + (p && x.id === p.id ? '' : 'ghost') + ' full" data-perfil="' + x.id + '">' + esc(x.nome) + ' · ' + INST[x.inst].nome + '</button>'; }).join('') + '</div>';
     if (!nuvem) h += '<div class="card"><h3>' + (ps.length ? 'Novo perfil' : 'Criar perfil') + '</h3><label class="small" for="pn">O teu nome</label><input id="pn" class="inp" autocomplete="off" maxlength="40">' +
-      '<div class="seg" id="pi"><button data-pinst="violino" aria-pressed="true">Violino</button><button data-pinst="saxofone" aria-pressed="false">Saxofone</button><button data-pinst="piano" aria-pressed="false">Piano</button><button data-pinst="viola" aria-pressed="false">Viola</button></div>' +
+      '<div class="seg" id="pi"><button data-pinst="violino" aria-pressed="true">Violino</button><button data-pinst="saxofone" aria-pressed="false">Saxofone</button><button data-pinst="piano" aria-pressed="false">Piano</button><button data-pinst="viola" aria-pressed="false">Viola</button><button data-pinst="guitarra" aria-pressed="false">Guitarra port.</button><button data-pinst="bateria" aria-pressed="false">Bateria</button></div>' +
       '<div class="seg sm" id="ps" hidden><button data-psax="alto" aria-pressed="false">Alto</button><button data-psax="tenor" aria-pressed="true">Tenor</button></div>' +
       '<button class="btn full" id="cria">Criar perfil</button></div>';
     if (p && !nuvem) h += '<div class="card"><h3>Guardar e passar para outro aparelho</h3><span class="muted small">O progresso fica só neste telemóvel. Copia este texto para o guardares, e cola-o noutro aparelho.</span><textarea class="inp" id="exp" rows="3" readonly></textarea><button class="btn ghost full" id="copia">Copiar</button><textarea class="inp" id="imp" rows="3" placeholder="Cola aqui para importar"></textarea><button class="btn ghost full" id="importa">Importar</button><p class="fb" id="msg" hidden></p>' +
@@ -517,7 +523,7 @@
   // ---------- sobre ----------
   function pgSobre() {
     view.innerHTML = '<div class="stack"><a class="back" href="#home">‹ Início</a><div><span class="kicker">Sobre</span><h1>Saxovyon</h1></div>' +
-      '<p class="par">Um site gratuito para aprender piano, viola, violino e saxofone, do zero.</p>' +
+      '<p class="par">Um site gratuito para aprender piano, viola, guitarra portuguesa, violino, bateria e saxofone, do zero.</p>' +
       '<div class="card"><h3>Créditos</h3><p class="small" style="margin:0"><b>Sons:</b> amostras FluidR3_GM de Frank Wen, licença Creative Commons Atribuição 3.0 (CC BY 3.0), em formato mp3 do projeto midi-js-soundfonts.</p><p class="small" style="margin:0"><b>Partituras:</b> abcjs, licença MIT.</p><p class="small" style="margin:0"><b>Músicas:</b> melodias tradicionais e de domínio público.</p></div>' +
       '<p class="muted small">Um site não substitui um professor. Para chegar ao nível profissional, as aulas presenciais e muitas horas de prática são essenciais.</p></div>';
   }

@@ -5,8 +5,8 @@
   var N = window.NDO, CU = window.CURSO, ST = window.Store;
   if (!N || !CU || !ST) return;
   var $ = N.$, $$ = N.$$, esc = N.esc, view = N.view;
-  var PREF = { violino: 'vio', saxofone: 'sax', piano: 'pia', viola: 'via' };
-  var NOME = { violino: 'Violino', saxofone: 'Saxofone', piano: 'Piano', viola: 'Viola' };
+  var PREF = { violino: 'vio', saxofone: 'sax', piano: 'pia', viola: 'via', guitarra: 'gui', bateria: 'bat' };
+  var NOME = { violino: 'Violino', saxofone: 'Saxofone', piano: 'Piano', viola: 'Viola', guitarra: 'Guitarra portuguesa', bateria: 'Bateria' };
   var FASES = [
     { t: 'Primeiros passos', d: 'Conhecer o instrumento, a postura e as primeiras ideias de música. Sem pressa e sem saber nada antes.' },
     { t: 'Bases', d: 'Os primeiros sons, as notas e o ritmo. É aqui que nasce a técnica.' },
@@ -47,10 +47,10 @@
     var fases = [];
     for (var f = 0; f < 6; f++) {
       var ins = tec.filter(function (l) { return l.nivel === f && l.id.indexOf(pf + '-p-') !== 0 && l.id.indexOf(pf + '-6-') !== 0; });
-      if (f === 0 && (inst === 'piano' || inst === 'viola')) {
+      if (f === 0 && (inst === 'piano' || inst === 'viola' || inst === 'guitarra' || inst === 'bateria')) {
         [pf + '-1-1', pf + '-1-2'].forEach(function (id) { var x = porId(tec, id); if (x && ins.indexOf(x) < 0) ins.push(x); });
       }
-      if (f === 1 && (inst === 'piano' || inst === 'viola')) ins = ins.filter(function (l) { return l.id !== pf + '-1-1' && l.id !== pf + '-1-2'; });
+      if (f === 1 && (inst === 'piano' || inst === 'viola' || inst === 'guitarra' || inst === 'bateria')) ins = ins.filter(function (l) { return l.id !== pf + '-1-1' && l.id !== pf + '-1-2'; });
       var pr = tec.filter(function (l) { return l.nivel === 6 && fasePratica(l) === f; });
       var plano = pr.filter(function (l) { return /plano dos primeiros/i.test(l.titulo); });
       pr = pr.filter(function (l) { return plano.indexOf(l) < 0; });

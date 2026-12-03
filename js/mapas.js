@@ -4,7 +4,7 @@
   var A = window.NDO; if (!A) return;
   var view = A.view, $ = A.$, $$ = A.$$;
   var SOM = window.Som, PT = window.Partitura;
-  var TRANS_SOA = { violino: 0, alto: -9, tenor: -14, piano: 0, viola: -12 };
+  var TRANS_SOA = { violino: 0, alto: -9, tenor: -14, piano: 0, viola: -12, guitarra: 0, bateria: 0 };
   var NOMES = ['Dó', 'Dó♯', 'Ré', 'Mi♭', 'Mi', 'Fá', 'Fá♯', 'Sol', 'Sol♯', 'Lá', 'Si♭', 'Si'];
   var ABCN = ['C', '^C', 'D', '_E', 'E', 'F', '^F', 'G', '^G', 'A', '_B', 'B'];
   function nome(m) { return NOMES[m % 12]; }
@@ -279,14 +279,69 @@
       B.html({ de: 0, ate: 5, nomes: true, marca: [[1,0],[1,1],[1,3],[1,5],[2,0],[2,1],[2,3],[2,5],[3,0],[3,2],[3,4],[3,5],[4,0],[4,2],[4,3],[4,5],[5,0],[5,2],[5,3],[5,5],[6,0],[6,1],[6,3],[6,5]], leg: 'Do traste 0 (corda ao ar) ao 5.º traste. Com isto já tocas muita música.' }) + '</div>' +
       '<div class="card"><h3>Do 5.º ao 12.º traste</h3>' + B.html({ de: 5, ate: 12, nomes: true, marca: [[1,5],[1,7],[1,8],[1,10],[1,12],[2,5],[2,7],[2,8],[2,10],[2,12],[3,5],[3,7],[3,9],[3,10],[3,12],[4,5],[4,7],[4,9],[4,10],[4,12],[5,5],[5,7],[5,9],[5,10],[5,12],[6,5],[6,7],[6,8],[6,10],[6,12]], leg: 'No 12.º traste cada corda dá a mesma nota que ao ar, uma oitava acima.' }) + '</div>';
   }
+
+  /* ---------- guitarra portuguesa: 6 ordens (pares de cordas), trastes 0 a 12, Lisboa ---------- */
+  var GPO = [[71, 0, 'Si'], [69, 0, 'Lá'], [64, 0, 'Mi'], [59, 47, 'Si'], [57, 45, 'Lá'], [62, 50, 'Ré']]; // 1.ª a 6.ª: [nota principal, corda grave do par, nome]
+  function gpDiagrama(de, ate, marca) {
+    var W = 44, X0 = 40, Y0 = 18, DY = 26, nf = ate - de + 1, w = X0 + nf * W + 8, H = Y0 * 2 + DY * 5, g = '', i, j;
+    g += '<rect x="' + X0 + '" y="' + (Y0 - 5) + '" width="' + (nf * W) + '" height="' + (DY * 5 + 10) + '" rx="3" fill="#2b1608" stroke="#C9A24B"/>';
+    for (i = 0; i <= nf; i++) g += '<line x1="' + (X0 + i * W) + '" y1="' + (Y0 - 5) + '" x2="' + (X0 + i * W) + '" y2="' + (Y0 + DY * 5 + 5) + '" stroke="' + (i === 0 && de === 0 ? '#F6D79B' : '#8d6b34') + '" stroke-width="' + (i === 0 && de === 0 ? 4 : 1.5) + '"/>';
+    for (i = 0; i < nf; i++) if ([3, 5, 7, 9, 12].indexOf(de + i) >= 0) g += '<circle cx="' + (X0 + i * W + W / 2) + '" cy="' + (Y0 + DY * 2.5) + '" r="3" fill="#8d6b34"/>';
+    for (j = 0; j < 6; j++) {
+      var y = Y0 + j * DY;
+      g += '<line x1="' + X0 + '" y1="' + y + '" x2="' + (X0 + nf * W) + '" y2="' + y + '" stroke="#E8D8A8" stroke-width="' + (0.8 + j * 0.3) + '"/><text x="' + (X0 - 16) + '" y="' + (y + 4) + '" text-anchor="middle" fill="#6b4a1a" font-size="12" font-weight="700">' + (j + 1) + '.ª</text>';
+    }
+    for (i = 0; i < nf; i++) g += '<text x="' + (X0 + i * W + W / 2) + '" y="' + (H + 12) + '" text-anchor="middle" fill="#6b4a1a" font-size="11">' + (de + i) + '</text>';
+    for (j = 0; j < 6; j++) for (i = 0; i < nf; i++) {
+      var tr = de + i, o = GPO[j], m = o[0] + tr, cx = X0 + i * W + W / 2, cy = Y0 + j * DY;
+      g += '<g class="gpk" data-gn="' + m + '" data-gl="' + (o[1] ? o[1] + tr : 0) + '" tabindex="0" role="button" aria-label="' + (j + 1) + '.ª ordem, traste ' + tr + ': ' + nome(m) + '"><rect x="' + (X0 + i * W) + '" y="' + (cy - DY / 2) + '" width="' + W + '" height="' + DY + '" fill="transparent"/>' +
+        '<circle cx="' + cx + '" cy="' + cy + '" r="10" fill="' + ((marca || []).indexOf(j + '-' + tr) >= 0 || !marca ? '#C9A24B' : 'none') + '" stroke="#F6D79B" stroke-width="1" class="gpc"/><text x="' + cx + '" y="' + (cy + 3.5) + '" text-anchor="middle" fill="#1a1006" font-size="9" font-weight="700" data-i18n-skip>' + nome(m) + '</text></g>';
+    }
+    return '<svg class="gpd" viewBox="0 0 ' + w + ' ' + (H + 18) + '" width="100%" style="max-width:' + Math.max(320, w * 1.7) + 'px" role="group" aria-label="Braço da guitarra portuguesa">' + g + '</svg>';
+  }
+  function pgGuitarra(box) {
+    box.innerHTML = '<div class="card"><h3>O braço da guitarra portuguesa</h3><p class="muted small" style="margin:0 0 8px">Cada círculo é uma nota: carrega para ouvir. Cada ordem é um par de cordas que se toca como uma só. A 1.ª ordem (Si) é a mais aguda e a 6.ª (Ré) é a mais grave. O número por baixo é o traste (0 = ordem solta).</p>' + gpDiagrama(0, 5) + '<p class="small muted" style="margin:6px 0 0">Do traste 0 ao 5.º traste. Afinação de Lisboa: Ré, Lá, Si, Mi, Lá, Si (da 6.ª à 1.ª ordem).</p></div>' +
+      '<div class="card"><h3>Do 5.º ao 12.º traste</h3>' + gpDiagrama(5, 12) + '<p class="small muted" style="margin:6px 0 0">No 12.º traste cada ordem dá a mesma nota que solta, uma oitava acima.</p></div>' +
+      '<div class="card"><h3>Lisboa e Coimbra</h3><p class="small" style="margin:0">Há dois modelos de guitarra portuguesa: a de Lisboa, mais pequena e afinada um tom acima, e a de Coimbra, maior e afinada um tom abaixo. Os músicos usam os mesmos nomes de notas nos dois modelos, por isso a de Coimbra soa um tom abaixo do que está escrito. Este mapa mostra a afinação de Lisboa; no Afinador podes escolher também a de Coimbra.</p></div>';
+  }
+  // pauta de bateria: posição de cada peça (convenção habitual de percussão)
+  function pgBateria(box) {
+    var B = window.NDO_BAT; if (!B) { box.innerHTML = ''; return; }
+    // [peça, linha/espaço em meios-espaços acima da linha de baixo, x (cabeça em x) ou redonda]
+    var P = [['prato', 'Prato de ataque', 10, 'x'], ['hh', 'Charleston', 9, 'x'], ['ride', 'Ride', 8, 'x'], ['tom1', 'Tom agudo', 7, 'o'], ['caixa', 'Caixa', 5, 'o'], ['tom2', 'Tom médio', 6, 'o'], ['tomc', 'Tom de chão', 3, 'o'], ['bumbo', 'Bombo', 1, 'o'], ['pedal', 'Pedal do charleston', -1, 'x']];
+    var Y = function (k) { return 90 - k * 5; }, g = '', i;
+    for (i = 0; i < 5; i++) g += '<line x1="20" y1="' + (90 - i * 10) + '" x2="' + (60 + P.length * 70) + '" y2="' + (90 - i * 10) + '" stroke="#6b4a1a" stroke-width="1"/>';
+    g += '<line x1="20" y1="50" x2="20" y2="90" stroke="#6b4a1a" stroke-width="2"/><rect x="26" y="58" width="5" height="24" fill="#6b4a1a"/><rect x="35" y="58" width="5" height="24" fill="#6b4a1a"/>';
+    P.forEach(function (p, n) {
+      var x = 90 + n * 70, y = Y(p[2]);
+      if (p[2] === 10) g += '<line x1="' + (x - 11) + '" y1="40" x2="' + (x + 11) + '" y2="40" stroke="#6b4a1a"/>';
+      g += (p[3] === 'x' ? '<path d="M' + (x - 6) + ' ' + (y - 6) + 'L' + (x + 6) + ' ' + (y + 6) + 'M' + (x + 6) + ' ' + (y - 6) + 'L' + (x - 6) + ' ' + (y + 6) + '" stroke="#1a1006" stroke-width="2.2"/>' : '<ellipse cx="' + x + '" cy="' + y + '" rx="7" ry="5" fill="#1a1006" transform="rotate(-20 ' + x + ' ' + y + ')"/>') +
+        '<line x1="' + (p[3] === 'x' ? x + 6 : x + 6) + '" y1="' + y + '" x2="' + (x + 6) + '" y2="' + (y - 32) + '" stroke="#1a1006" stroke-width="1.4"/>' +
+        '<text x="' + x + '" y="124" text-anchor="middle" font-size="11" fill="#3b2a12" data-i18n-skip>' + p[1].replace(' do charleston', '') + '</text>';
+    });
+    box.innerHTML = B.cartao().replace('<section class="card vi">', '<section class="card vi" id="bkit">') +
+      '<div class="card"><h3>Como se lê a bateria</h3><p class="muted small" style="margin:0 0 8px">A partitura de bateria usa cinco linhas, mas cada linha e cada espaço é uma peça, não uma nota. Os pratos escrevem-se com um X e os tambores com uma bola. Quanto mais alta a peça no desenho, mais agudo é o som.</p>' +
+      '<div style="overflow-x:auto"><svg viewBox="0 0 ' + (80 + P.length * 70) + ' 134" width="' + (80 + P.length * 70) + '" style="min-width:560px;max-width:100%;height:auto" role="img" aria-label="Posição de cada peça da bateria na pauta">' + g + '</svg></div>' +
+      '<p class="small muted" style="margin:6px 0 0">Esta é a posição mais usada. Em alguns livros o charleston e os pratos aparecem noutras linhas, por isso confirma sempre a legenda da partitura que estás a ler.</p></div>' +
+      '<div class="card"><h3>As peças</h3><ul class="small" style="margin:0;padding-left:18px">' + B.PECAS.map(function (p) { return '<li><b>' + p.nome + '</b>: ' + p.d + '</li>'; }).join('') + '</ul></div>' +
+      '<div class="card"><h3>Ritmos explicados</h3><p class="muted small" style="margin:0 0 8px">Cada coluna é uma semicolcheia: contas "1 e & a 2 e & a…". Os quadrados dourados mostram quando toca cada peça. Podes mudar a velocidade.</p>' +
+      '<label class="small" for="bbpm">Velocidade: <b id="bbpmv">90</b> batimentos por minuto</label><input id="bbpm" data-bbpm type="range" min="50" max="160" value="90" style="width:100%">' +
+      B.PADROES.map(function (p) { return '<div style="margin:12px 0 4px"><b>' + p.nome + '</b> <button type="button" class="btn ghost sm" data-bplay="' + p.id + '" data-bn="' + p.nome + '">▶ ' + p.nome + '</button></div><p class="small muted" style="margin:0">' + p.dica + '</p>' + B.grelha(p, p.id); }).join('') + '</div>';
+    var rg = $('#bbpm'); if (rg) rg.oninput = function () { $('#bbpmv').textContent = rg.value; };
+  }
+  document.addEventListener('click', function (e) {
+    var k = e.target.closest && e.target.closest('.gpk');
+    if (k) { try { window.Som.tocar('guitarra', +k.getAttribute('data-gn'), 2.6); var l = +k.getAttribute('data-gl'); if (l) window.Som.tocar('guitarra', l, 2.6); } catch (x) {} }
+  });
+
   function pgMapas() {
-    var inst = A.voz() === 'violino' ? 'violino' : A.voz() === 'piano' ? 'piano' : A.voz() === 'viola' ? 'viola' : 'sax';
+    var si = A.S().inst, inst = si === 'bateria' ? 'bateria' : si === 'guitarra' ? 'guitarra' : A.voz() === 'violino' ? 'violino' : A.voz() === 'piano' ? 'piano' : A.voz() === 'viola' ? 'viola' : 'sax';
     view.innerHTML = '<div class="stack"><div><span class="kicker">Aprender</span><h1>Onde fica cada nota</h1></div>' +
-      '<div class="seg" role="group" aria-label="Instrumento"><button data-i="violino" aria-pressed="' + (inst === 'violino') + '">Violino<small>Cordas e dedos</small></button><button data-i="sax" aria-pressed="' + (inst === 'sax') + '">Saxofone<small>Chaves e dedos</small></button><button data-i="piano" aria-pressed="' + (inst === 'piano') + '">Piano<small>Teclas e notas</small></button><button data-i="viola" aria-pressed="' + (inst === 'viola') + '">Viola<small>Cordas e trastes</small></button></div>' +
+      '<div class="seg" role="group" aria-label="Instrumento"><button data-i="violino" aria-pressed="' + (inst === 'violino') + '">Violino<small>Cordas e dedos</small></button><button data-i="sax" aria-pressed="' + (inst === 'sax') + '">Saxofone<small>Chaves e dedos</small></button><button data-i="piano" aria-pressed="' + (inst === 'piano') + '">Piano<small>Teclas e notas</small></button><button data-i="viola" aria-pressed="' + (inst === 'viola') + '">Viola<small>Cordas e trastes</small></button><button data-i="guitarra" aria-pressed="' + (inst === 'guitarra') + '">Guitarra portuguesa<small>Ordens e trastes</small></button><button data-i="bateria" aria-pressed="' + (inst === 'bateria') + '">Bateria<small>Peças e ritmos</small></button></div>' +
       '<div id="mp" class="stack"></div></div>';
     function vai(i) {
       $$('.seg [data-i]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.i === i)); });
-      (i === 'violino' ? pgViolino : i === 'piano' ? pgPiano : i === 'viola' ? pgViola : pgSax)($('#mp'));
+      (i === 'violino' ? pgViolino : i === 'piano' ? pgPiano : i === 'viola' ? pgViola : i === 'guitarra' ? pgGuitarra : i === 'bateria' ? pgBateria : pgSax)($('#mp'));
     }
     $$('.seg [data-i]').forEach(function (b) { b.onclick = function () { vai(b.dataset.i); }; });
     vai(inst);

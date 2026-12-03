@@ -6,7 +6,7 @@
   var view = A.view, $ = A.$, esc = A.esc;
   var NIV = ['Iniciação', 'Primeiros passos', 'Fundamentos', 'Intermédio', 'Avançado', 'Profissional'];
   var MES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
-  function instDe(p) { return p && (p.inst === 'saxofone' || p.inst === 'piano' || p.inst === 'viola') ? p.inst : 'violino'; }
+  function instDe(p) { return p && (p.inst === 'saxofone' || p.inst === 'piano' || p.inst === 'viola' || p.inst === 'guitarra' || p.inst === 'bateria') ? p.inst : 'violino'; }
   function licoes(inst, n) {
     var out = [];
     [CU.partituras, CU.teoria, CU[inst]].forEach(function (a) { (a || []).forEach(function (l) { if (l.nivel === n) out.push(l); }); });
@@ -45,7 +45,7 @@
     if (!ks.length) h += '<p class="muted" style="margin:6px 0">Ainda não tens nenhum. Ganhas um certificado de cada vez que terminas todas as lições de um nível.</p>';
     else h += ks.map(function (k) {
       var n = +k.split('-')[1], i = k.split('-')[0];
-      return '<a class="lesson" href="#certificado/' + k + '"><span class="t"><b>Nível ' + n + ' · ' + NIV[n] + '</b><span>' + (i === 'saxofone' ? 'Saxofone' : i === 'piano' ? 'Piano' : i === 'viola' ? 'Viola' : 'Violino') + ' · ' + esc(data(p.certs[k])) + '</span></span><span class="ck">Ver</span></a>';
+      return '<a class="lesson" href="#certificado/' + k + '"><span class="t"><b>Nível ' + n + ' · ' + NIV[n] + '</b><span>' + (i === 'saxofone' ? 'Saxofone' : i === 'piano' ? 'Piano' : i === 'viola' ? 'Viola' : i === 'guitarra' ? 'Guitarra portuguesa' : i === 'bateria' ? 'Bateria' : 'Violino') + ' · ' + esc(data(p.certs[k])) + '</span></span><span class="ck">Ver</span></a>';
     }).join('');
     if (px) h += '<p class="muted" style="margin:10px 0 6px">Próximo certificado: <b>Nível ' + px.n + ' · ' + NIV[px.n] + '</b>. Faltam ' + px.falta + ' de ' + px.total + ' lições.</p><a class="btn full" href="#lesson/' + px.next.id + '">Continuar: ' + esc(px.next.titulo) + '</a>';
     return h + '</div>';
@@ -53,11 +53,11 @@
   function pgCert(pr) {
     var p = ST.atual(), k = pr[1], novo = pr[2] === 'novo';
     if (!p || !p.certs || !p.certs[k]) { location.hash = '#profile'; return; }
-    var n = +k.split('-')[1], inst = /^(saxofone|piano|viola)$/.test(k.split('-')[0]) ? k.split('-')[0] : 'violino';
+    var n = +k.split('-')[1], inst = /^(saxofone|piano|viola|guitarra|bateria)$/.test(k.split('-')[0]) ? k.split('-')[0] : 'violino';
     var px = proximo(p);
     view.innerHTML = '<div class="stack certpg">' + (novo ? '<div class="tip"><b>Parabéns!</b> Concluíste o Nível ' + n + '. Este certificado ficou guardado no teu perfil.</div>' : '') +
       '<div class="cert" id="cert"><div class="ci"><span class="cm">Saxovyon</span><h1>Certificado de conclusão</h1><p class="cs">Certifica-se que</p><p class="cn" data-i18n-skip>' + esc(p.nome) + '</p>' +
-      '<p class="cs">concluiu o</p><p class="cl">Nível ' + n + ' · ' + NIV[n] + '</p><p class="cs">do curso de ' + inst + ' do Saxovyon, em</p><p class="cd">' + esc(data(p.certs[k])) + '</p>' +
+      '<p class="cs">concluiu o</p><p class="cl">Nível ' + n + ' · ' + NIV[n] + '</p><p class="cs">do curso de ' + ({ guitarra: 'guitarra portuguesa' }[inst] || inst) + ' do Saxovyon, em</p><p class="cd">' + esc(data(p.certs[k])) + '</p>' +
       '<p class="cf">Certificado de conclusão do curso online do Saxovyon (saxovyon.com). Não é um diploma oficial nem uma certificação reconhecida pelo Estado.</p></div></div>' +
       '<div class="row noprint"><button class="btn" id="cprint" type="button">Imprimir ou guardar em PDF</button><a class="btn ghost" href="#profile">Voltar ao perfil</a></div>' +
       (px ? '<a class="btn full noprint" href="#lesson/' + px.next.id + '">Continuar a aprender</a>' : '<a class="btn full noprint" href="#learn">Ver as lições</a>') + '</div>';

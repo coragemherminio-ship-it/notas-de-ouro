@@ -2,9 +2,9 @@
 (function () {
   'use strict';
   var BASE = 'snd/FluidR3_GM/';
-  var PASTA = { violino: 'violin', alto: 'alto_sax', tenor: 'tenor_sax', piano: 'acoustic_grand_piano', viola: 'acoustic_guitar_nylon' };
+  var PASTA = { violino: 'violin', alto: 'alto_sax', tenor: 'tenor_sax', piano: 'acoustic_grand_piano', viola: 'acoustic_guitar_nylon', guitarra: 'acoustic_guitar_steel' };
   var NOMES = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
-  var FAIXA = { violino: [53, 103], alto: [45, 86], tenor: [40, 82], piano: [36, 96], viola: [40, 88] };
+  var FAIXA = { violino: [53, 103], alto: [45, 86], tenor: [40, 82], piano: [36, 96], viola: [40, 88], guitarra: [40, 88] };
   var ctx = null, cache = {}, atual = [];
 
   function ac() {
@@ -13,7 +13,7 @@
     return ctx;
   }
   function nomeNota(m) { return NOMES[m % 12] + (Math.floor(m / 12) - 1); }
-  function chave(voz) { return voz === 'viola' ? 'viola' : voz === 'piano' ? 'piano' : voz === 'violino' ? 'violino' : (voz === 'tenor' ? 'tenor' : 'alto'); }
+  function chave(voz) { return voz === 'guitarra' ? 'guitarra' : voz === 'viola' ? 'viola' : voz === 'piano' ? 'piano' : voz === 'violino' ? 'violino' : (voz === 'tenor' ? 'tenor' : 'alto'); }
 
   // carrega uma amostra (devolve Promise<AudioBuffer> ou null)
   function carregar(voz, midi) {
@@ -68,5 +68,49 @@
     });
   }
 
-  window.Som = { tocar: tocar, sequencia: sequencia, parar: parar, ctx: ac, nomeNota: nomeNota, carregar: carregar, base: BASE };
+
+  /* ---------- bateria: sons sintetizados no próprio aparelho (não há amostras de bateria) ---------- */
+  var ruido = null;
+  function bufRuido(c) {
+    if (ruido && ruido.sampleRate === c.sampleRate) return ruido;
+    var n = c.sampleRate * 2, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+    for (var i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+    return (ruido = b);
+  }
+  function env(g, t, pico, dur) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(Math.max(pico, 0.0002), t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); }
+  function ruidoFiltro(c, t, tipo, f, q, pico, dur, saida) {
+    var s = c.createBufferSource(), fl = c.createBiquadFilter(), g = c.createGain();
+    s.buffer = bufRuido(c); s.loop = true; fl.type = tipo; fl.frequency.value = f; fl.Q.value = q || 0.7;
+    env(g, t, pico, dur); s.connect(fl); fl.connect(g); g.connect(saida || c.destination); s.start(t); s.stop(t + dur + 0.05);
+  }
+  function tom(c, t, f, pico, dur, saida) {
+    var o = c.createOscillator(), g = c.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(f * 1.7, t); o.frequency.exponentialRampToValueAtTime(f, t + 0.09);
+    env(g, t, pico, dur); o.connect(g); g.connect(saida || c.destination); o.start(t); o.stop(t + dur + 0.05);
+  }
+  function metal(c, t, base, pico, dur, saida) {
+    var g = c.createGain(), hp = c.createBiquadFilter();
+    hp.type = 'highpass'; hp.frequency.value = 6500; env(g, t, pico, dur);
+    [1, 1.4471, 1.617, 1.9265, 2.5028, 2.6637].forEach(function (r) { var o = c.createOscillator(); o.type = 'square'; o.frequency.value = base * r; o.connect(hp); o.start(t); o.stop(t + dur + 0.05); });
+    hp.connect(g); g.connect(saida || c.destination);
+  }
+  // pecas: bumbo, caixa, aro, hh (fechado), hha (aberto), pedal (hi-hat com o pé), tom1, tom2, tomc (tom de chão), prato (crash), ride
+  function bateria(peca, quando, vol) {
+    var c = ac(), t = quando || c.currentTime, v = vol == null ? 1 : vol, m = c.createGain(); m.gain.value = 0.9 * v; m.connect(c.destination);
+    switch (peca) {
+      case 'bumbo': tom(c, t, 52, 1.0, 0.42, m); ruidoFiltro(c, t, 'lowpass', 900, 0.5, 0.25, 0.03, m); break;
+      case 'caixa': ruidoFiltro(c, t, 'bandpass', 2000, 0.6, 0.55, 0.2, m); ruidoFiltro(c, t, 'highpass', 5000, 0.5, 0.18, 0.12, m); tom(c, t, 185, 0.55, 0.12, m); break;
+      case 'aro': ruidoFiltro(c, t, 'bandpass', 3200, 1.2, 0.35, 0.05, m); tom(c, t, 420, 0.4, 0.05, m); break;
+      case 'hh': ruidoFiltro(c, t, 'highpass', 7500, 0.8, 0.4, 0.06, m); metal(c, t, 320, 0.05, 0.05, m); break;
+      case 'hha': ruidoFiltro(c, t, 'highpass', 7000, 0.8, 0.35, 0.4, m); metal(c, t, 320, 0.05, 0.4, m); break;
+      case 'pedal': ruidoFiltro(c, t, 'highpass', 6000, 0.8, 0.22, 0.05, m); tom(c, t, 120, 0.2, 0.05, m); break;
+      case 'tom1': tom(c, t, 190, 0.9, 0.4, m); ruidoFiltro(c, t, 'bandpass', 1500, 0.8, 0.12, 0.05, m); break;
+      case 'tom2': tom(c, t, 145, 0.9, 0.45, m); ruidoFiltro(c, t, 'bandpass', 1200, 0.8, 0.12, 0.05, m); break;
+      case 'tomc': tom(c, t, 100, 0.95, 0.6, m); ruidoFiltro(c, t, 'bandpass', 900, 0.8, 0.12, 0.06, m); break;
+      case 'prato': ruidoFiltro(c, t, 'highpass', 4500, 0.6, 0.45, 1.6, m); metal(c, t, 300, 0.07, 1.6, m); break;
+      case 'ride': ruidoFiltro(c, t, 'highpass', 8000, 0.8, 0.14, 0.9, m); metal(c, t, 380, 0.09, 1.0, m); tom(c, t, 2100, 0.07, 0.3, m); break;
+    }
+  }
+
+  window.Som = { bateria: bateria, tocar: tocar, sequencia: sequencia, parar: parar, ctx: ac, nomeNota: nomeNota, carregar: carregar, base: BASE };
 })();

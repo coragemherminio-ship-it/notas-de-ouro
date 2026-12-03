@@ -803,3 +803,15 @@ body.ouvindo main{padding-bottom:210px}
 .afin .tcard{padding:6px 10px 8px}
 .afin .cordas button{min-height:52px;border-radius:14px}
 .afin .cordas.c6 button{min-height:48px}
+.seg.five.s6{grid-template-columns:repeat(3,1fr)!important}
+.vbt-box{max-width:520px;margin:0 auto;border-radius:12px;overflow:hidden}
+.vbt{width:100%;height:auto;display:block;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.vpad ellipse{fill:rgba(243,210,127,0);stroke:rgba(243,210,127,.6);stroke-width:7;cursor:pointer;transition:fill .12s}
+.vpad.on ellipse,.vpad:active ellipse{fill:rgba(243,210,127,.5)}
+.vpad:focus{outline:none}.vpad:focus ellipse{stroke:#fff}
+.vb-btns{display:flex;flex-wrap:wrap;gap:8px}
+.vb-btns .btn.on{background:#7A2A0C;color:#fff;border-color:#7A2A0C}
+.bgr{overflow-x:auto;margin:8px 0}.bgr table{border-collapse:collapse;font-size:11px;min-width:540px}
+.bgr th,.bgr td{border:1px solid #E2D3B8;padding:2px;text-align:center;min-width:22px;height:22px}
+.bgr th[scope=row]{text-align:left;white-space:nowrap;padding:2px 6px;font-weight:600}
+.bgr td.on{background:#C9A24B}.bgr td.cur{outline:2px solid #7A2A0C;outline-offset:-2px}.bgr .bt{border-left:2px solid #B9975A}

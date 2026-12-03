@@ -56,6 +56,35 @@
     toca('viola', m, 2.8);
   }
 
+
+  /* ---------- guitarra portuguesa: foto real do braço, toca na ordem (par de cordas) e no traste ---------- */
+  // ordens da esquerda (6.ª, a mais grave) para a direita (1.ª). [nome, nota principal, nota da corda grave do par (ou 0)]
+  var GP = [['Ré', 62, 50], ['Lá', 57, 45], ['Si', 59, 47], ['Mi', 64, 0], ['Lá', 69, 0], ['Si', 71, 0]];
+  var GPF = [500, 576, 654, 725, 794, 858, 918, 975, 1029, 1079, 1127, 1174, 1217];
+  function gpx(j, y) { var L = 457 - (y - 500) * 0.0225, R = 640 + (y - 500) * 0.0256; return L + (R - L) * (0.09 + j * 0.164); }
+  function guitarra() {
+    var g = '<image href="img/guitarra-portuguesa-braco.jpg" x="0" y="0" width="1097" height="1434"/>', j, n;
+    [1, 2, 3, 5, 7, 9, 12].forEach(function (k) { g += '<text x="' + (gpx(0, (GPF[k - 1] + GPF[k]) / 2) - 62).toFixed(0) + '" y="' + (((GPF[k - 1] + GPF[k]) / 2) + 5).toFixed(0) + '" class="vdd" text-anchor="end">traste ' + k + '</text>'; });
+    for (n = 1; n <= 3; n++) { var yc = (GPF[n - 1] + GPF[n]) / 2; for (j = 0; j < 6; j++) g += '<g class="vv"><circle cx="' + gpx(j, yc).toFixed(1) + '" cy="' + yc.toFixed(1) + '" r="13"/><text x="' + gpx(j, yc).toFixed(1) + '" y="' + (yc + 4).toFixed(1) + '" text-anchor="middle">' + nm(GP[j][1] + n) + '</text></g>'; }
+    g += '<circle id="vtap" r="18" class="vtap" cx="-50" cy="-50"/>';
+    for (j = 0; j < 6; j++) g += '<text x="' + (gpx(j, 540) - 9).toFixed(1) + '" y="534" class="vcn">' + GP[j][0] + '</text>';
+    g += '<rect x="340" y="0" width="420" height="1434" fill="transparent"/>';
+    var svg = '<svg class="vsv vgg" viewBox="340 0 420 1434" role="group" aria-label="Guitarra portuguesa: toca nas ordens">' + g + '</svg>';
+    return cartao('Guitarra portuguesa virtual', 'O braço da guitarra portuguesa, visto de frente, com os trastes verdadeiros. Cada ordem é um par de cordas e toca-se como se fosse uma só. Toca no topo (junto aos nomes) para ouvir a ordem solta e, quanto mais abaixo tocares, mais trastes subes e mais aguda é a nota. A ordem da esquerda é a mais grave.',
+      '<button type="button" class="btn gold sm" data-vgp="1">▶ Tocar as 6 ordens soltas</button><div class="vsv-box">' + svg + '</div><div class="vsx-nota vv-nota" aria-live="polite"><b>—</b><span>Toca numa ordem.</span></div>',
+      'Afinação de Lisboa (Ré, Lá, Si, Mi, Lá, Si). Sons: guitarra de aço do FluidR3_GM (CC BY 3.0), que é só uma aproximação ao som da guitarra portuguesa.');
+  }
+  function guitarraToca(svg, e) {
+    var r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal;
+    var X = vb.x + (e.clientX - r.left) * vb.width / r.width, Y = vb.y + (e.clientY - r.top) * vb.height / r.height;
+    var j, best = 0, bd = 1e9; for (j = 0; j < 6; j++) { var d = Math.abs(gpx(j, Math.max(Y, 540)) - X); if (d < bd) { bd = d; best = j; } }
+    var n = 0; if (Y >= GPF[1]) { n = 12; for (var k = 2; k <= 12; k++) if (Y < GPF[k]) { n = k - 1; break; } }
+    var yy = n ? (GPF[n - 1] + GPF[n]) / 2 : 540, m = GP[best][1] + n, t = svg.querySelector('#vtap');
+    t.setAttribute('cx', gpx(best, yy).toFixed(1)); t.setAttribute('cy', yy.toFixed(1)); t.classList.add('on'); setTimeout(function () { t.classList.remove('on'); }, 600);
+    var o = svg.closest('.vi').querySelector('.vv-nota'); if (o) o.innerHTML = '<b>' + nm(m) + '</b><span>' + (6 - best) + '.ª ordem (' + GP[best][0] + ')' + (n ? ', traste ' + n : ' solta') + (GP[best][2] ? '. Esta ordem tem uma corda mais grave e outra uma oitava acima: ouves as duas.' : '.') + '</span>';
+    toca('guitarra', m, 2.8); if (GP[best][2]) toca('guitarra', GP[best][2] + n, 2.8);
+  }
+
   /* ---------- violino: foto real, toca na corda ---------- */
   var VS = [['Sol', 55, 484, -0.0278], ['Ré', 62, 512, -0.0086], ['Lá', 69, 540, 0.0111], ['Mi', 76, 566, 0.0296]];
   var VY0 = 490, VL = 1650, VMAX = 19, VDED = { 2: '1', 4: '2', 5: '3', 7: '4' };
@@ -109,7 +138,7 @@
       'Os círculos estão sobre a fotografia de forma aproximada: servem para treinar o dedilhado, não são um diagrama técnico. A nota mostrada é a que lês na pauta; o som que sai é mais grave (alto: sexta maior; tenor: nona maior), como nos saxofones a sério.');
   }
 
-  function card(inst) { return inst === 'piano' ? piano() : inst === 'viola' ? viola() : inst === 'violino' ? violino() : inst === 'saxofone' ? saxofone() : ''; }
+  function card(inst) { return inst === 'bateria' ? (window.NDO_BAT ? window.NDO_BAT.cartao() : '') : inst === 'guitarra' ? guitarra() : inst === 'piano' ? piano() : inst === 'viola' ? viola() : inst === 'violino' ? violino() : inst === 'saxofone' ? saxofone() : ''; }
 
   /* ---------- comportamento ---------- */
   function acende(el, ms) { el.classList.add('on'); setTimeout(function () { el.classList.remove('on'); }, ms || 380); }
@@ -158,6 +187,8 @@
   });
   document.addEventListener('click', function (e) {
     var t = e.target; if (!t.closest) return;
+    var vp = t.closest('.vgg');
+    if (vp) { guitarraToca(vp, e); return; }
     var vg = t.closest('.vgt');
     if (vg) { violaToca(vg, e); return; }
     var vh = t.closest('.vsv');
@@ -166,6 +197,8 @@
     if (kp) { acende(kp, 380); try { window.Som.tocar('piano', +kp.getAttribute('data-n'), 2.6); } catch (x) {} return; }
     var go = t.closest('[data-vgo]');
     if (go) { var c = go.closest('.vi'), w = c.querySelector('.vi-wrap'), key = w.querySelector('.k[data-n="' + go.getAttribute('data-vgo') + '"]'); if (key) { var kr = key.getBoundingClientRect(), wr = w.getBoundingClientRect(); w.scrollTo({ left: w.scrollLeft + (kr.left - wr.left) - wr.width / 2 + kr.width / 2, behavior: 'smooth' }); } return; }
+    var gps = t.closest('[data-vgp]');
+    if (gps) { GP.forEach(function (c, i) { setTimeout(function () { toca('guitarra', c[1], 2.6); if (c[2]) toca('guitarra', c[2], 2.6); }, i * 300); }); return; }
     var st = t.closest('[data-vstrum]');
     if (st) { [40, 45, 50, 55, 59, 64].forEach(function (m, i) { setTimeout(function () { toca('viola', m, 2.8); var d = st.closest('.vi').querySelector('.bcl [data-m="' + m + '"]'); }, i * 260); }); return; }
     var es = t.closest('[data-vesc]');
