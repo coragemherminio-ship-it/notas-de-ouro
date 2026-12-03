@@ -29,11 +29,16 @@
   var WIKI = { 'Niccolò Paganini': 'Niccolò_Paganini', 'Joseph Joachim': 'Joseph_Joachim', 'Henryk Wieniawski': 'Henryk_Wieniawski', 'Pablo de Sarasate': 'Pablo_de_Sarasate', 'Eugène Ysaÿe': 'Eugène_Ysaÿe', 'Alexander Glazunov': 'Alexander_Glazunov' };
   function lista() {
     var seen = {}, out = [];
-    (MES.violino || []).concat(MES.saxofone || []).concat(MES.piano || []).concat(MES.viola || []).concat(MES.guitarra || []).concat(EXTRA).forEach(function (m) {
+    var tag = [];
+    ['violino', 'saxofone', 'piano', 'viola', 'guitarra'].forEach(function (k) { (MES[k] || []).forEach(function (m) { tag.push([k, m]); }); });
+    EXTRA.forEach(function (m) { tag.push([null, m]); });
+    tag.forEach(function (tm) {
+      var m = tm[1], k = tm[0];
       if (!m.pd && !m.w && m.pd !== undefined) return;     // só domínio público
       if (m.pd === false) return;
-      if (seen[m.n]) return; seen[m.n] = 1;
-      out.push({ n: m.n, a: m.a, p: m.p, s: m.s, t: m.t, o: m.o || [], w: m.w || WIKI[m.n] || m.n.replace(/ /g, '_') });
+      if (seen[m.n]) { if (k && seen[m.n].i.indexOf(k) < 0) seen[m.n].i.push(k); return; }
+      var o = { n: m.n, a: m.a, p: m.p, s: m.s, t: m.t, o: m.o || [], w: m.w || WIKI[m.n] || m.n.replace(/ /g, '_'), i: k ? [k] : [] };
+      seen[m.n] = o; out.push(o);
     });
     out.sort(function (x, y) { var d = nPecas(y).length - nPecas(x).length; return d || apelido(x.n).localeCompare(apelido(y.n)); });
     return out;
@@ -83,13 +88,14 @@
   }
 
   // ---- páginas ----
-  var Q = '';
+  var Q = '', FI = true;
   function pgBiblioteca() { comObras(pgBiblioteca2); }
   function pgBiblioteca2() {
     var L = lista();
     function linhas() {
       var q = Q.trim().toLowerCase();
-      var f = L.filter(function (c) { return !q || c.n.toLowerCase().indexOf(q) >= 0 || c.p.toLowerCase().indexOf(q) >= 0; });
+      var ik = A.S().inst;
+      var f = L.filter(function (c) { return (!FI || c.i.indexOf(ik) >= 0) && (!q || c.n.toLowerCase().indexOf(q) >= 0 || c.p.toLowerCase().indexOf(q) >= 0); });
       if (!f.length) return '<p class="muted">' + tr('Nenhum compositor encontrado.') + '</p>';
       return f.map(function (c) {
         var np = nPecas(c).length;
@@ -98,9 +104,11 @@
     }
     view.innerHTML = '<div class="stack"><div><span class="kicker">Biblioteca</span><h1>Compositores</h1></div>' +
       '<a class="btn ghost full" href="#artistas">Mestres e intérpretes por instrumento (violino, saxofone, piano, viola, guitarra portuguesa e bateria)</a>' +
+      (A.S().inst !== 'bateria' ? '<div class="chips" role="group" aria-label="Filtro"><button type="button" data-fi="1" aria-pressed="' + FI + '">Para o meu instrumento</button><button type="button" data-fi="0" aria-pressed="' + !FI + '">Todos</button></div>' : '') +
       '<input id="bq" type="search" class="busca" placeholder="Procurar compositor" aria-label="Procurar compositor" value="' + esc(Q) + '" autocomplete="off">' +
       '<div class="comps" id="comps">' + linhas() + '</div>' +
       '<p class="small muted">Só autores em domínio público (falecidos há mais de 70 anos). As partituras originais abrem no IMSLP, a biblioteca livre de partituras. Retratos: Wikimedia Commons / Wikipédia.</p></div>';
+    $$('[data-fi]').forEach(function (b) { b.onclick = function () { FI = b.dataset.fi === '1'; pgBiblioteca2(); }; });
     $('#bq').oninput = function () { Q = this.value; $('#comps').innerHTML = linhas(); poeFotos(); };
     pedeFotos(L.map(function (c) { return c.w; }), poeFotos);
   }

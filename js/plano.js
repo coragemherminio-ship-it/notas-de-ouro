@@ -28,9 +28,10 @@
   function ler() { try { return JSON.parse(localStorage.getItem('ndo_plano') || '{}'); } catch (e) { return {}; } }
   function gravar(o) { try { localStorage.setItem('ndo_plano', JSON.stringify(o)); } catch (e) {} }
   function blocos(min, voz) {
-    var inst = voz === 'violino' ? 'violino' : voz === 'piano' ? 'piano' : voz === 'viola' ? 'viola' : 'saxofone';
+    var ib = A.S().inst === 'bateria'; if (ib) voz = 'bateria';
+    var inst = voz === 'violino' ? 'violino' : voz === 'piano' ? 'piano' : voz === 'viola' ? 'viola' : voz === 'guitarra' ? 'guitarra portuguesa' : voz === 'bateria' ? 'bateria' : 'saxofone';
     var a = Math.max(2, Math.round(min * 0.15)), b = Math.round(min * 0.4), c = Math.round(min * 0.25), d = min - a - b - c;
-    var afina = ['Afinar o ' + inst, '#tuner', a], licao = ['Lição do teu nível', '#learn', b], ritmo = ['Ritmo com o metrónomo', '#metro', c], ouvido = ['Treino de ouvido e leitura', '#train', d];
+    var afina = voz === 'bateria' ? ['Aquecer as mãos e os pés', '#learn', a] : [(inst === 'viola' || inst === 'guitarra portuguesa' ? 'Afinar a ' : 'Afinar o ') + inst, '#tuner', a], licao = ['Lição do teu nível', '#learn', b], ritmo = ['Ritmo com o metrónomo', '#metro', c], ouvido = ['Treino de ouvido e leitura', '#train', d];
     var musica = ['Tocar uma música', '#songs', b + c], mix = ['Tocar por cima do Misturador', '#mix', b + c], fado = ['Fado: exercício e ouvir', '#fado', b + c];
     return [
       [afina, licao, ritmo, ouvido],
@@ -39,7 +40,7 @@
       [afina, licao, musica],
       [afina, ritmo, ouvido, licao],
       [afina, musica, mix],
-      [fado]
+      [voz === 'bateria' ? ['Tocar ritmos e ouvir', '#songs', b + c] : fado]
     ].map(function (dia) { return dia.map(function (x) { return { t: x[0], h: x[1], m: x[2] }; }); });
   }
   function pgPlano() {

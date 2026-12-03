@@ -396,7 +396,10 @@
     var lst = tudo.filter(function (m) { return FM === 'todas' || (FM === 'ex' ? m.tipo === 'exercicio' : m.tipo !== 'exercicio'); });
     var np = tudo.filter(function (m) { return m.tipo !== 'exercicio'; }).length, ne = tudo.length - np;
     var h = '<div class="stack"><div><span class="kicker">Músicas</span><h1>Para tocar</h1></div>' + segInst() +
-      '<p class="muted" style="margin:0">Partituras com som real: podes abrandar, repetir e ouvir a contagem. Cada peça mostra o autor, a fonte e o estado de direitos. Só entra domínio público e exercícios nossos.</p>' +
+      '<p class="muted" style="margin:0">' + ({ piano: 'Melodias e exercícios para tocar ao piano, com o som do piano. Começa com a mão direita e depois junta a esquerda.', viola: 'Melodias e exercícios para a viola clássica, com o som da viola. A clave de Dó treina-se em Treino, «Ler notas».', guitarra: 'Melodias e exercícios para a guitarra portuguesa, com o som de guitarra de cordas de aço. São linhas melódicas simples, boas para treinar a leitura e o dedilhado.', saxofone: 'Melodias e exercícios para saxofone, escritos para o teu saxofone (alto ou tenor).' }[S.inst] || 'Partituras com som real: podes abrandar, repetir e ouvir a contagem.') + ' Cada peça mostra o autor, a fonte e o estado de direitos. Só entra domínio público e exercícios nossos.</p>' +
+      (S.inst === 'guitarra' ? '<a class="lesson" href="#fado"><span class="t"><b>Fado e guitarra portuguesa</b><span>História, vozes, guitarristas e glossário</span></span></a>' : '') +
+      (S.inst === 'piano' ? '<a class="lesson" href="#instrumento/piano"><span class="t"><b>Curso de piano</b><span>Do primeiro dia às peças a duas mãos</span></span></a>' : '') +
+      (S.inst === 'viola' ? '<a class="lesson" href="#instrumento/viola"><span class="t"><b>Curso de viola clássica</b><span>Clave de Dó, arco e repertório</span></span></a>' : '') +
       '<a class="lesson" href="#obras"><span class="t"><b>Obras completas</b><span>Beethoven, Mozart, Haydn, Bach, Joplin e mais, com partitura e som</span></span></a>' +
       '<a class="lesson" href="#biblioteca"><span class="t"><b>Compositores</b><span>Fotografia e todas as suas peças para tocar</span></span></a>' +
       '<a class="lesson" href="#colecoes"><span class="t"><b>Coleções</b><span>Quase 3000 partituras para tocar, com som, por nível</span></span></a>' +
@@ -447,7 +450,8 @@
   }
 
   // ---------- treino ----------
-  var TR = { modo: 'ler', ac: 0, tot: 0, q: null };
+  var TR = { modo: 'ler', ac: 0, tot: 0, q: null, clave: 'sol' };
+  var LETRAS_F = ['C,', 'D,', 'E,', 'F,', 'G,', 'A,', 'B,', 'C', 'D', 'E', 'F', 'G'], MIDI_F = [48, 50, 52, 53, 55, 57, 59, 60, 62, 64, 65, 67];
   var LETRAS = ['C', 'D', 'E', 'F', 'G', 'A', 'B', 'c', 'd', 'e', 'f', 'g'], MIDI_L = [60, 62, 64, 65, 67, 69, 71, 72, 74, 76, 77, 79];
   var NOMES7 = ['Dó', 'Ré', 'Mi', 'Fá', 'Sol', 'Lá', 'Si'];
   var INTERV = [{ n: '2.ª', s: 2 }, { n: '3.ª', s: 4 }, { n: '4.ª', s: 5 }, { n: '5.ª', s: 7 }, { n: 'Oitava', s: 12 }];
@@ -458,16 +462,19 @@
     var h = '<div class="stack"><div><span class="kicker">Treino</span><h1>' + (TR.modo === 'ler' ? 'Ler notas' : 'Treinar o ouvido') + '</h1></div>' +
       '<div class="seg sm" role="group"><button data-modo="ler" aria-pressed="' + (TR.modo === 'ler') + '">Ler notas</button><button data-modo="ouvido" aria-pressed="' + (TR.modo === 'ouvido') + '">Ouvido</button></div>' +
       '<div class="seg five s6" role="group" aria-label="Instrumento do treino">' + [['violino', 'Violino'], ['alto', 'Sax alto'], ['tenor', 'Sax tenor'], ['piano', 'Piano'], ['viola', 'Viola'], ['guitarra', 'Guitarra port.']].map(function (x) { return '<button data-ti="' + x[0] + '" aria-pressed="' + (voz() === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>' +
+      (TR.modo === 'ler' && voz() === 'piano' ? '<div class="seg sm" role="group" aria-label="Clave"><button data-clave="sol" aria-pressed="' + (TR.clave === 'sol') + '">Clave de Sol</button><button data-clave="fa" aria-pressed="' + (TR.clave === 'fa') + '">Clave de Fá</button></div>' : '') +
+      (TR.modo === 'ler' && voz() === 'viola' ? '<p class="muted small" style="margin:0">A viola lê-se em clave de Dó (3.ª linha): o Dó central fica na linha do meio.</p>' : '') +
       '<p class="muted" style="margin:0">' + TR.ac + ' certas em ' + TR.tot + ' nesta sessão</p>';
     if (TR.modo === 'ler') {
-      var vio = S.inst !== 'saxofone', ini = vio ? 1 : 0;
-      if (!q || q.modo !== 'ler') { var i = ini + rnd(LETRAS.length - ini), certo = NOMES7[[0, 1, 2, 3, 4, 5, 6][i % 7]]; q = TR.q = { modo: 'ler', i: i, certo: certo, resp: null }; }
+      var vio = S.inst !== 'saxofone', ini = vio ? 1 : 0, fa = voz() === 'piano' && TR.clave === 'fa', alto = voz() === 'viola';
+      if (q && q.modo === 'ler' && q.fa !== fa) q = TR.q = null;
+      if (!q || q.modo !== 'ler') { var i = ini + rnd(LETRAS.length - ini), certo = NOMES7[[0, 1, 2, 3, 4, 5, 6][i % 7]]; q = TR.q = { modo: 'ler', i: i, certo: certo, resp: null, fa: fa }; }
       var op = embaralha([q.certo].concat(embaralha(NOMES7.filter(function (x) { return x !== q.certo; })).slice(0, 3)));
       q.op = q.op || op;
       h += '<p class="par">Que nota é esta?</p><figure class="fig"><div class="abc" id="nota"></div></figure><div class="opts">' + q.op.map(function (o) { return '<button data-o="' + o + '">' + o + '</button>'; }).join('') + '</div><p class="fb" id="fb" hidden></p><div class="row"><button class="btn ghost" id="ouve">Ouvir</button><button class="btn" id="seg">Outra nota</button></div></div>';
       view.innerHTML = h; ligaTreino();
-      PT.desenhar($('#nota'), 'X:1\nM:4/4\nL:1/1\nK:C\n' + LETRAS[q.i] + ' |]', { staffwidth: 120, scale: 1.3 });
-      $('#ouve').onclick = function () { var vz = voz(); SOM.parar(); SOM.tocar(vz, MIDI_L[q.i] + TRANS_SOA[vz], 2); };
+      PT.desenhar($('#nota'), 'X:1\nM:4/4\nL:1/1\nK:C' + (fa ? ' clef=bass' : alto ? ' clef=alto' : '') + '\n' + (fa ? LETRAS_F : LETRAS)[q.i] + ' |]', { staffwidth: 120, scale: 1.3 });
+      $('#ouve').onclick = function () { var vz = voz(); SOM.parar(); SOM.tocar(vz, fa ? MIDI_F[q.i] : alto ? MIDI_L[q.i] : MIDI_L[q.i] + TRANS_SOA[vz], 2); };
       $$('.opts button').forEach(function (b) { b.onclick = function () { resp(b.dataset.o === q.certo, b.dataset.o, q.certo, 'ler'); }; });
     } else {
       var base = { violino: 60, alto: 55, tenor: 48, piano: 60, viola: 55, guitarra: 57 }[voz()];
@@ -486,6 +493,7 @@
     }
   }
   function ligaTreino() {
+    $$('[data-clave]').forEach(function (b) { b.onclick = function () { TR.clave = b.dataset.clave; TR.q = null; pgTreino(); }; });
     $$('[data-modo]').forEach(function (b) { b.onclick = function () { TR.modo = b.dataset.modo; TR.q = null; pgTreino(); }; });
     $$('[data-ti]').forEach(function (b) { b.onclick = function () { var k = b.dataset.ti; if (k === 'alto' || k === 'tenor') { setInst('saxofone'); setSax(k); } else setInst(k); T.lock = -1; TR.q = null; pgTreino(); }; });
     $('#seg').onclick = function () { TR.q = null; pgTreino(); };

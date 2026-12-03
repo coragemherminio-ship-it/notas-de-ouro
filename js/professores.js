@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var A = window.NDO, N = window.Nuvem, view = A.view, $ = A.$, $$ = A.$$, esc = A.esc;
-  var INS = { violino: 'Violino', saxofone: 'Saxofone', piano: 'Piano', viola: 'Viola', teoria: 'Teoria e solfejo' }, NIV = { iniciante: 'Iniciante', intermedio: 'Intermédio', avancado: 'Avançado' }, MOD = { online: 'Online', presencial: 'Presencial' };
+  var INS = { violino: 'Violino', saxofone: 'Saxofone', piano: 'Piano', viola: 'Viola', guitarra: 'Guitarra portuguesa', bateria: 'Bateria', teoria: 'Teoria e solfejo' }, NIV = { iniciante: 'Iniciante', intermedio: 'Intermédio', avancado: 'Avançado' }, MOD = { online: 'Online', presencial: 'Presencial' };
   function aviso(el, t, ok) { if (!el) return; el.hidden = false; el.className = ok ? 'fb' : 'note-err'; el.textContent = t; }
   function etiq(lista, mapa) { return (lista || []).map(function (k) { return '<span class="pil">' + esc(mapa[k] || k) + '</span>'; }).join(' '); }
   function precisa(msg) { return '<div class="tip">' + msg + ' <a href="#entrar">Entra ou cria conta</a>.</div>'; }
@@ -16,7 +16,7 @@
 
   async function pgLista() {
     await N.espera;
-    var topo = '<div class="stack"><a class="back" href="#learn">‹ Aprender</a><div><span class="kicker">Comunidade</span><h1>Professores</h1><p class="muted">Professores de piano, viola, violino e saxofone que querem ajudar quem está a aprender.</p></div>';
+    var topo = '<div class="stack"><a class="back" href="#learn">‹ Aprender</a><div><span class="kicker">Comunidade</span><h1>Professores</h1><p class="muted">Professores de piano, violino, bateria, saxofone, viola e guitarra portuguesa que querem ajudar quem está a aprender.</p></div>';
     if (!N.sb) { view.innerHTML = topo + '<div class="note-err">Serviço indisponível agora.</div></div>'; return; }
     if (!N.dentro()) { view.innerHTML = topo + precisa('Para ver os professores') + '<a class="btn full" href="#ser-professor">Quero ser professor</a></div>'; return; }
     view.innerHTML = topo + '<p class="muted">A carregar…</p></div>';

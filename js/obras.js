@@ -10,7 +10,7 @@
     return fetch('data/obras.json').then(function (r) { if (!r.ok) throw new Error('x'); return r.json(); }).then(function (j) { DADOS = j; window.NDO_OBRAS = j; return j; });
   }
   window.NDO_OBRAS_LOAD = carrega;
-  function bit() { var v = A.voz(); return v === 'piano' ? 8 : v === 'viola' ? 16 : v === 'violino' ? 1 : v === 'alto' ? 2 : 4; }
+  function bit() { var v = A.voz(); return v === 'piano' ? 8 : v === 'viola' ? 16 : (v === 'violino' || v === 'guitarra') ? 1 : v === 'alto' ? 2 : 4; }
   function apelido(n) { var p = n.split(' '); return p[p.length - 1]; }
   function rot(c, cl) { var a = apelido(c); return cl.filter(function (x) { return apelido(x) === a; }).length > 1 ? c : a; }
   function linha(o) {
