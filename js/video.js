@@ -52,7 +52,7 @@
     'sax-4-3': [['DcNs8YpWXJ4', 'Improvisar sobre o blues no sax'], ['riaEDOEPcLo', 'Exercícios de blues no sax']],
     'sax-5-2': [['TGNsqJvwD_c', 'Subtone no saxofone'], ['Z7q_yglUen4', 'Growl no saxofone']],
     'sax-p-5': [['ZQwrTs1OKxI', 'Como respirar no saxofone'], ['GsIq2pVbYnY', 'Melhorar a respiração']],
-    'gui-1-11': [['1MSRVaA9eT8', 'Guitarra de Carlos Paredes: Verdes Anos (Canção de Coimbra)']],
+    'gui-1-11': [['YNHirPHXKR8', 'Diferenças entre a guitarra de Coimbra e a de Lisboa (entrevista)'], ['HoC0mTEVEpc', 'Guitarras à Portuguesa: documentário de Ivan Dias'], ['1MSRVaA9eT8', 'Guitarra de Carlos Paredes: Verdes Anos (Canção de Coimbra)']],
     'gui-1-13': [['odywqKxhy5s', 'Como se faz uma guitarra de fado']],
     'gui-2-8': [['x9aZxGJmamw', 'Guitarra portuguesa ao vivo no Museu do Fado']],
     'gui-3-8': [['-9ANo80hubo', 'Fado corrido: aula de guitarra portuguesa']],

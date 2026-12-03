@@ -150,5 +150,24 @@
   add(['pia-4-7'], [['TJ-Jivka9A0', '17 peças clássicas de piano que deve conhecer (em inglês)'], ['-2kP0Ebn2nQ', 'A evolução da música clássica para piano, de 1600 aos dias de hoje (em inglês)']]);
   add(['vio-4-7'], [['Qdnbgs1YpgY', 'Os 15 maiores concertos para violino da história (em espanhol)'], ['pmlv57gzjks', 'Repertório: concertos românticos para violino (em inglês)']]);
   add(['sup-4-3'], [['NBXvdeN6Pb8', 'Provas de acesso a um conservatório superior (Espanha, em espanhol)'], ['PpTfK3tDeXU', 'Acesso ao conservatório: como preparar a prova (Espanha, em espanhol)']]);
+  /* Bateria (lote 3): confirmados um a um; aulas em português do Brasil */
+  add(['bat-1-2'], [['EalrYtKmbqE', 'Posicionamento das peças da bateria']]);
+  add(['bat-1-4'], [['z9i5RqBZ1qY', 'Como afinar a bateria, direto ao ponto'], ['3XTtn-txvZE', 'Como afinar a bateria: teoria e prática']]);
+  add(['bat-1-6'], [['aE_WOKuX9oE', 'Como tocar o chimbal com o pé']]);
+  add(['bat-1-10', 'bat-2-2'], [['fnVvFhjW6pU', 'Semicolcheias e figuras rítmicas'], ['x7NeEj2JDjA', 'Semicolcheias e as suas variações']]);
+  add(['bat-2-3', 'bat-3-10'], [['qfBQic9H118', 'Viradas na bateria: muito fácil'], ['iYd-gNdZC0o', 'Como fazer viradas na bateria']]);
+  add(['bat-2-4'], [['5jOmiLPb64E', 'Rudimentos básicos: toque simples, duplo e paradiddle']]);
+  add(['bat-4-2'], [['1K6eUbObfYo', 'Rudimentos básicos: toque simples, duplo, paradiddle, flam e drag']]);
+  add(['bat-2-5'], [['v53ZJNNW-ck', 'Rudimento 3: paradiddle']]);
+  add(['bat-3-1', 'bat-3-8'], [['6vAP1tbzZ_s', 'Ritmo shuffle blues'], ['yJ5oJZxiJHo', 'Como tocar shuffle blues na bateria']]);
+  add(['bat-3-5'], [['Gr5voV5d3FY', 'Groove de funk (curto)']]);
+  add(['bat-3-7'], [['OPt4tveiw5c', 'Reggae: one drop, parte 1'], ['mAgUUI2NptA', 'Reggae: aula 2, one drop']]);
+  /* Guitarra portuguesa (lote 3): confirmados um a um; em português de Portugal */
+  add(['gui-0-2', 'gui-1-1', 'gui-1-2'], [['NRlLxZNaUFs', 'Curso de iniciação à guitarra portuguesa (Escola de Fado de Coimbra)']]);
+  add(['gui-1-3', 'gui-1-5', 'gui-2-1', 'gui-3-3'], [['emTo6uGWfPU', 'Técnica de guitarra portuguesa (Escola de Fado de Coimbra)']]);
+  add(['gui-2-6', 'gui-5-1', 'gui-5-3'], [['xfLWhqoW774', 'Como acompanhar o fado de Coimbra (Escola de Fado de Coimbra)']]);
+  add(['gui-4-5'], [['cldabf8cOww', 'Primeiros passos na improvisação na guitarra portuguesa']]);
+  add(['gui-4-3'], [['TI9xsVL7zcc', 'Julia Florista: aula de guitarra portuguesa']]);
+  add(['gui-6-4'], [['9PgigWZ2JdY', 'Guitarra portuguesa: diferenças físicas em relação às guitarras clássicas, acústicas e de 12 cordas']]);
   window.NDO_VID_EXTRA = M;
 })();

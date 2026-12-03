@@ -398,5 +398,19 @@
    "Mais vídeos verificados para as aulas que ainda não têm",
    "Duas aulas de shuffle na bateria e duas do papel da guitarra no fado: decidir se se juntam"
   ]
+ },
+ {
+  "d": "2026-12-03",
+  "t": "Mais vídeos verificados: bateria e guitarra portuguesa",
+  "v": "v192",
+  "ok": [
+   "Bateria: vídeos confirmados para posição, afinação, charleston, semicolcheias, viradas, rudimentos, paradiddle, shuffle, funk e reggae (aulas em português do Brasil)",
+   "Guitarra portuguesa: vídeos em português de Portugal da Escola de Fado de Coimbra e de outros guitarristas, ligados às aulas de iniciação, técnica, acompanhamento, improvisação e escolha do instrumento"
+  ],
+  "pend": [
+   "Bateria: ainda sem vídeo específico em punk, hip-hop, jazz, independência e rotinas",
+   "Guitarra portuguesa: falta vídeo de afinação específico da guitarra portuguesa",
+   "Duas aulas de shuffle na bateria e duas do papel da guitarra no fado: decidir se se juntam"
+  ]
  }
 ]
