@@ -620,5 +620,16 @@
   "pend": [
    "Correr supabase/material.sql no Supabase do Saxovyon para ativar guardar no perfil"
   ]
+ },
+ {
+  "d": "2026-12-04",
+  "t": "Continuação, festa e diploma",
+  "v": "v213",
+  "ok": [
+   "Todas as lições têm botão 'Próxima lição' pelo percurso (corrigido o fim sem continuação, ex.: vio-p-10)",
+   "Festa com foguetes e confetes: fim de lição/semana, fase concluída, certificados e diploma final",
+   "Certificado novo com parabéns, incentivo e ligação ao nível seguinte; diploma final para imprimir"
+  ],
+  "pend": []
  }
 ]

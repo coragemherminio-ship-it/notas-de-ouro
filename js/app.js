@@ -359,9 +359,9 @@
     });
     var yq = encodeURIComponent((r.curso === 'superior' ? 'música nível superior ' : r.curso === 'ensino' ? 'ensinar música ' : r.curso === 'partituras' ? 'ler partituras ' : r.curso === 'teoria' ? 'teoria musical ' : (r.curso === 'violino' ? 'violino ' : r.curso === 'piano' ? 'piano ' : r.curso === 'viola' ? 'viola clássica ' : r.curso === 'guitarra' ? 'guitarra portuguesa ' : r.curso === 'bateria' ? 'bateria ' : 'saxofone ')) + l.titulo + ' aula iniciante');
     h += window.NDO_VIDEO ? window.NDO_VIDEO.cartao(l.id, yq, r.curso) : '<div class="card"><h3>Ver em vídeo</h3><p class="muted small" style="margin:0">Ainda não há vídeo verificado para esta aula.</p></div>';
-    var arr = r.arr, prox = arr[r.i + 1];
+    var arr = r.arr, sg = window.NDO_FESTA ? window.NDO_FESTA.seguinte(id, r) : { l: arr[r.i + 1] || null }, prox = sg.l, pEu = ST.atual();
     h += '<button class="btn ' + (feita ? 'ok' : '') + ' full" id="fim">' + (feita ? 'Lição concluída (tocar para desfazer)' : 'Concluir lição') + '</button>' +
-      (prox ? '<a class="btn ghost full" href="#lesson/' + prox.id + '">Próxima lição ›</a>' : '') + '</div>';
+      (prox ? '<a class="btn ' + (feita ? 'gold' : 'ghost') + ' full" href="#lesson/' + prox.id + '">Próxima lição: ' + prox.titulo + ' ›</a>' : (sg.fim ? ((pEu && pEu.diplomas && pEu.diplomas[sg.inst]) ? '<a class="btn gold full" href="#diploma/' + sg.inst + '">🎓 Ver o meu diploma</a>' : '<a class="btn ghost full" href="#percurso">Ver o percurso e o que falta</a>') : '<a class="btn ghost full" href="#learn">Voltar às lições</a>')) + '</div>';
     view.innerHTML = h;
     simRender(view);
     $$('.abc').forEach(function (box) {
@@ -383,7 +383,7 @@
     $$('[data-ouve]').forEach(function (c) { c.onclick = function () { var vz = voz(); SOM.parar(); SOM.tocar(vz, MIDI_ESCRITA[c.dataset.ouve] + TRANS_SOA[vz], 2.5); }; });
     $('#fim').onclick = function () {
       if (!ST.atual()) { location.hash = '#profile'; return; }
-      var novo = !ST.feita(id); ST.marcar(id, novo); ST.praticar(novo ? l.min : -l.min); var nvc = novo && window.NDO_CERT ? window.NDO_CERT.verifica() : []; if (nvc.length) { location.hash = '#certificado/' + nvc[0] + '/novo'; return; } pgLicao(id);
+      var novo = !ST.feita(id); ST.marcar(id, novo); ST.praticar(novo ? l.min : -l.min); var nvc = novo && window.NDO_CERT ? window.NDO_CERT.verifica() : []; var ev = novo && window.NDO_FESTA ? window.NDO_FESTA.evento(id, nvc) : null; if (ev) { location.hash = ev; return; } if (nvc.length) { location.hash = '#certificado/' + nvc[0] + '/novo'; return; } pgLicao(id); if (novo && window.NDO_FESTA) window.NDO_FESTA.toast(id);
     };
   }
 

@@ -895,3 +895,18 @@ body.mxd-min #view{padding-bottom:150px}
 .exvista .expag{display:block;width:100%;margin:0 0 8px;background:#fff;border-radius:6px;box-shadow:0 1px 6px rgba(0,0,0,.25)}
 .exit{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #3A2A12}.exit:first-child{border-top:0}
 .exit .exnm{flex:1;min-width:0;display:flex;flex-direction:column}.exit .exnm b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* v213: festa, foguetes, certificados e diploma */
+.festa-cv{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+.card.festa{text-align:center;align-items:center;background:radial-gradient(120% 100% at 50% 0,#3A2A0E,#17110A);border:2px solid #D9A93F}
+.card.festa h1{font-size:30px;line-height:1.15;margin:4px 0}
+.festa-p{font-size:18px;line-height:1.45;margin:6px 0;max-width:34em}
+.festa-e{font-size:34px;margin:4px 0;letter-spacing:6px}
+.card.festa .btn{margin-top:6px}
+#festa-toast{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 76px);z-index:55;max-width:560px;margin:0 auto;background:#1F160A;border:2px solid #D9A93F;border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;box-shadow:0 8px 28px rgba(0,0,0,.6)}
+#festa-toast b{font-family:Fraunces,Georgia,serif;font-size:22px;color:#F0CD7E}
+#festa-toast span{color:#E9D9B4;font-size:16px}
+#festa-toast .ft-x{position:absolute;top:6px;right:8px;width:32px;height:32px;border-radius:50%;border:1px solid #6B5530;background:transparent;color:#F0CD7E;font-size:14px}
+.cert.dip{border:6px double #D9A93F;background:linear-gradient(160deg,#241808,#0d0a06);box-shadow:0 0 0 2px #7a5d1c inset}
+.cert.dip h1{font-size:46px;letter-spacing:.18em;text-transform:uppercase}
+@media print{.festa-cv,#festa-toast,.card.festa{display:none!important}.cert.dip{border:8px double #8a6a22!important;background:#fff!important;color:#222!important}}

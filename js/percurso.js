@@ -161,7 +161,7 @@
     desenha();
   }
 
-  window.NDO_PERCURSO = { proxima: proxima, constroi: constroi, semanaDe: semanaDe };
+  window.NDO_PERCURSO = { proxima: proxima, constroi: constroi, semanaDe: semanaDe, FASES: FASES, NOME: NOME };
   var R = window.NDO_ROTAS = window.NDO_ROTAS || {}; R.percurso = pgPercurso; R.teste = pgTeste;
   var NV = window.NDO_NAV = window.NDO_NAV || {}; NV.percurso = 'learn'; NV.teste = 'learn';
   // o primeiro desenho acontece antes deste ficheiro carregar: refaz para as páginas que dependem do percurso
