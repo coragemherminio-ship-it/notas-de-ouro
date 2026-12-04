@@ -585,5 +585,17 @@
    "Frase retirada do rodapé da página principal e das páginas estáticas"
   ],
   "pend": []
+ },
+ {
+  "d": "2026-12-04",
+  "t": "Misturador em qualquer partitura",
+  "v": "v210",
+  "ok": [
+   "Painel do misturador completo, minimizável, por cima de qualquer página; não desliga ao mudar de página",
+   "Botão 'Tocar com acompanhamento' em todas as partituras (obras, coleções, fado), com compasso, andamento e tom da peça"
+  ],
+  "pend": [
+   "Partituras externas e área privada do perfil (próximas fases)"
+  ]
  }
 ]

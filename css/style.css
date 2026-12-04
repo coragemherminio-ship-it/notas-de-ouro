@@ -847,3 +847,21 @@ body.ouvindo main{padding-bottom:210px}
 .explorar .ch{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:16px}
 .explorar .ch a{padding:7px 13px;border:1px solid rgba(229,194,106,.28);border-radius:999px;font-size:12.5px;line-height:1.2;color:#D9C48E;text-decoration:none;background:rgba(0,0,0,.18)}
 .rodape .links a+a{border-left:0}.rodape .links{gap:2px 2px}
+
+/* v210: misturador por cima de qualquer página (painel minimizável) */
+#mxdock{position:fixed;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 70px);z-index:40;max-width:620px;margin:0 auto;display:flex;flex-direction:column;background:#17110A;border:1.5px solid #C9A24B;border-radius:18px;box-shadow:0 8px 30px rgba(0,0,0,.6);overflow:hidden}
+#mxdock[hidden]{display:none}
+#mxdock .mxbarra{display:flex;align-items:center;gap:8px;padding:8px 10px;background:linear-gradient(180deg,#2A1D0E,#1B130A);flex:0 0 auto}
+#mxdock .mxd-info{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15}
+#mxdock .mxd-info b{font-family:Fraunces,Georgia,serif;font-size:20px;color:#F0CD7E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mxdock .mxd-info small{font-size:12px;color:#B9A27A}
+#mxdock .mxd-b{width:46px;height:46px;border-radius:50%;border:0;background:linear-gradient(135deg,#8A6A22,#F0CD7E 50%,#C9A24B);color:#2A1D0E;font-size:19px;font-weight:700;cursor:pointer;flex:0 0 auto}
+#mxdock .mxd-b.on{background:#B23A1C;color:#fff}
+#mxdock .mxd-b.sec{width:40px;height:40px;background:transparent;border:1.5px solid #6B5530;color:#F0CD7E;font-size:16px}
+#mxdock .mxcorpo{overflow:auto;max-height:36vh;padding:8px;-webkit-overflow-scrolling:touch}
+#mxdock.min .mxcorpo{display:none}
+#mxdock .mxcorpo .stack>div:not(.card){display:none}
+#mxdock .mxcorpo .mxtopo .mxplay,#mxdock .mxcorpo .mxacorde{display:none}
+body.mxd-open #view{padding-bottom:46vh}
+body.mxd-min #view{padding-bottom:150px}
+.mxabrir{margin-top:6px}

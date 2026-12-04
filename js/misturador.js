@@ -263,11 +263,12 @@
     if (f.bpm) { var b = $('#mxb'); if (b) b.textContent = f.bpm; var r = $('#mxr'); if (r) r.value = f.bpm; return; }
     var C = COMPASSOS[cfg.comp];
     if (f.n % C.pulso === 0) { var k = f.n / C.pulso; $$('#mxdots i').forEach(function (d, i) { d.classList.toggle('on', i === k); }); }
+    var cd = $('#mxd-ac'); if (cd && f.ct > 0) cd.textContent = 'Contagem';
     var ci = $('#mxacorde'); if (!ci) return;
     if (f.ct > 0) { ci.textContent = 'Contagem'; return; }
     var ac = acordeEm(f.c, f.n);
     if (cfg.prog === 'nenhuma') { ci.textContent = '♩'; return; }
-    ci.textContent = nomeAc(ac);
+    ci.textContent = nomeAc(ac); if (cd) cd.textContent = nomeAc(ac);
     var nx = acordeEm(f.c + 1, 0), pn = $('#mxprox'); if (pn) pn.textContent = 'A seguir: ' + nomeAc(nx);
     var bl = f.c % barras.length; $$('#mxgrelha .cel').forEach(function (e, i) { e.classList.toggle('on', i === bl); });
     var no = $('#mxnotas'); if (no) { var key = ac.r + ac.q; if (no.dataset.k !== key) { no.dataset.k = key; no.innerHTML = notasAcorde(ac); } }
@@ -286,10 +287,12 @@
     audio(); parar(true); tocando = true; passo = 0; compasso = 0; arpI = 0; contagem = cfg.contagem ? 1 : 0; fila = []; montaBarras(); proxT = ctx.currentTime + 0.1;
     ciclo(); timer = setInterval(ciclo, 25); requestAnimationFrame(quadro);
     var b = $('#mxplay'); if (b) { b.textContent = '■ Parar'; b.classList.add('on'); }
+    miniSync();
   }
   function parar(sem) {
     tocando = false; clearInterval(timer); timer = null; fila = [];
     if (!sem) { var b = $('#mxplay'); if (b) { b.textContent = '▶ Começar'; b.classList.remove('on'); } $$('#mxdots i,#mxgrelha .cel').forEach(function (d) { d.classList.remove('on'); }); var ci = $('#mxacorde'); if (ci) ci.textContent = '—'; }
+    miniSync();
     if (ctx && saida) {
       var velho = saida; saida = ctx.createGain(); saida.gain.value = cfg.vol.mestre; saida.connect(velho._comp); saida._comp = velho._comp;
       ['met', 'bat', 'bai', 'ace', 'dro'].forEach(function (n) { try { busses[n].disconnect(); } catch (e) {} busses[n].connect(saida); });
@@ -318,11 +321,11 @@
 
   /* ---------- página ---------- */
   function sel(id, mapa, atual) { return '<select id="' + id + '" class="mxsel">' + Object.keys(mapa).map(function (k) { return '<option value="' + k + '"' + (k === atual ? ' selected' : '') + '>' + (typeof mapa[k] === 'string' ? mapa[k] : mapa[k].n) + '</option>'; }).join('') + '</select>'; }
-  function pgMix(p) {
+  function pgMix(p, alvo) {
     if (window.NDO_MIX_PRE) { var pre = window.NDO_MIX_PRE; window.NDO_MIX_PRE = null; for (var kk in pre) cfg[kk] = pre[kk]; grava(); }
     if (p && p[1] && +p[1] >= 40 && +p[1] <= 220) cfg.bpm = +p[1];
     if (p && p[2]) { var cc = p[2].replace('-', '/'); if (COMPASSOS[cc]) cfg.comp = cc; }
-    parar();
+    if (!alvo) { fechaDock(); modo = 'pag'; parar(); }
     var ests = Object.keys(ESTILOS).filter(function (k) { return k === 'pulso' || ESTILOS[k][cfg.comp]; });
     if (ests.indexOf(cfg.estilo) < 0) cfg.estilo = ests[0];
     montaBarras();
@@ -348,14 +351,14 @@
       }).join('') + '</div>' +
       '<div class="card"><h3>Gravar</h3><p class="muted small" style="margin:0 0 8px">Grava o teu instrumento (pelo microfone) por cima do acompanhamento e ouve-te depois. Usa auscultadores para não haver eco.</p><button class="btn ghost full" id="mxrec">● Gravar-me a tocar</button><div id="mxrecout" class="small" style="margin-top:8px"></div></div>' +
       '<div class="card"><h3>As minhas bandas</h3><div class="mxrow"><button class="chip" id="mxsave">Guardar esta mistura</button></div><div id="mxsaved"></div></div></div>';
-    view.innerHTML = h;
+    (alvo || view).innerHTML = h;
     desenhaGrelha(); var ac0 = barras[0][0]; $('#mxnotas').innerHTML = cfg.prog === 'nenhuma' ? '' : notasAcorde(ac0); $('#mxnotas').dataset.k = ac0.r + ac0.q;
     function setBpm(v) { cfg.bpm = Math.max(40, Math.min(220, Math.round(v))); $('#mxb').textContent = cfg.bpm; $('#mxr').value = cfg.bpm; grava(); }
     $('#mxplay').onclick = function () { if (tocando) parar(); else inicia(); };
     $('#mxm').onclick = function () { setBpm(cfg.bpm - 2); }; $('#mxmais').onclick = function () { setBpm(cfg.bpm + 2); }; $('#mxr').oninput = function () { setBpm(+this.value); };
     var taps = []; $('#mxtap').onclick = function () { var n = Date.now(); if (taps.length && n - taps[taps.length - 1] > 2000) taps = []; taps.push(n); if (taps.length > 1) setBpm(60000 / ((taps[taps.length - 1] - taps[0]) / (taps.length - 1))); };
     $('#mxcont').onchange = function () { cfg.contagem = this.checked; grava(); };
-    $$('#mxcomp .chip').forEach(function (b) { b.onclick = function () { cfg.comp = b.dataset.c; var ok = Object.keys(ESTILOS).filter(function (k) { return k === 'pulso' || ESTILOS[k][cfg.comp]; }); if (ok.indexOf(cfg.estilo) < 0) cfg.estilo = ok[0]; cfg.balanco = -1; grava(); pgMix(); }; });
+    $$('#mxcomp .chip').forEach(function (b) { b.onclick = function () { cfg.comp = b.dataset.c; var ok = Object.keys(ESTILOS).filter(function (k) { return k === 'pulso' || ESTILOS[k][cfg.comp]; }); if (ok.indexOf(cfg.estilo) < 0) cfg.estilo = ok[0]; cfg.balanco = -1; grava(); pgMix(null, alvo); }; });
     $$('#mxest .chip').forEach(function (b) { b.onclick = function () { cfg.estilo = b.dataset.e; cfg.balanco = -1; $('#mxbal').value = ESTILOS[cfg.estilo].sw; grava(); $$('#mxest .chip').forEach(function (x) { x.classList.toggle('on', x === b); }); }; });
     $('#mxbal').oninput = function () { cfg.balanco = +this.value; grava(); };
     $('#mxvir').onchange = function () { cfg.viradas = this.checked; grava(); }; $('#mxhum').onchange = function () { cfg.humano = this.checked; grava(); };
@@ -369,7 +372,7 @@
     $$('button[data-mu]').forEach(function (b) { b.onclick = function () { cfg.mudo[b.dataset.mu] = !cfg.mudo[b.dataset.mu]; b.classList.toggle('on', !!cfg.mudo[b.dataset.mu]); b.setAttribute('aria-pressed', String(!!cfg.mudo[b.dataset.mu])); aplicaVol(); grava(); }; });
     $('#mxrec').onclick = function () { gravar(this, $('#mxrecout')); };
     function lista() { var s = {}; try { s = JSON.parse(localStorage.getItem('ndo_mix_pre') || '{}'); } catch (e) {} var el = $('#mxsaved'); el.innerHTML = Object.keys(s).map(function (n) { return '<div class="mxrow" style="margin:6px 0"><button class="chip" data-l="' + n.replace(/"/g, '&quot;') + '">' + n + '</button><button class="chip" data-x="' + n.replace(/"/g, '&quot;') + '" aria-label="Apagar ' + n + '">Apagar</button></div>'; }).join('') || '<p class="muted small" style="margin:6px 0 0">Ainda não guardaste nenhuma.</p>';
-      $$('button[data-l]', el).forEach(function (b) { b.onclick = function () { var d = s[b.dataset.l]; for (var k in d) cfg[k] = d[k]; ['vol', 'mudo', 'treino'].forEach(function (o) { cfg[o] = Object.assign({}, PADRAO[o], d[o] || {}); }); grava(); pgMix(); }; });
+      $$('button[data-l]', el).forEach(function (b) { b.onclick = function () { var d = s[b.dataset.l]; for (var k in d) cfg[k] = d[k]; ['vol', 'mudo', 'treino'].forEach(function (o) { cfg[o] = Object.assign({}, PADRAO[o], d[o] || {}); }); grava(); pgMix(null, alvo); }; });
       $$('button[data-x]', el).forEach(function (b) { b.onclick = function () { delete s[b.dataset.x]; localStorage.setItem('ndo_mix_pre', JSON.stringify(s)); lista(); }; }); }
     $('#mxsave').onclick = function () { var n = prompt('Nome desta mistura:'); if (!n) return; var s = {}; try { s = JSON.parse(localStorage.getItem('ndo_mix_pre') || '{}'); } catch (e) {} s[n.slice(0, 30)] = JSON.parse(JSON.stringify(cfg)); localStorage.setItem('ndo_mix_pre', JSON.stringify(s)); lista(); };
     lista();
@@ -378,7 +381,76 @@
     var el = $('#mxgrelha'); if (!el) return;
     el.innerHTML = cfg.prog === 'nenhuma' ? '' : barras.map(function (b, i) { return '<div class="cel">' + b.map(nomeAc).join(' · ') + '</div>'; }).join('');
   }
-  window.addEventListener('hashchange', function () { if (!/^#mix/.test(location.hash)) { parar(true); if (rec) rec.stop(); } });
+  window.addEventListener('hashchange', function () { if (modo === 'pag' && !/^#mix/.test(location.hash)) { parar(true); if (rec) rec.stop(); modo = ''; } });
+
+  /* ---------- painel do misturador por cima de qualquer página (não para ao mudar de página) ---------- */
+  var modo = '', dock = null, dcorpo = null, dmin = false;
+  function miniSync() {
+    var b = document.getElementById('mxd-play'); if (!b) return;
+    b.textContent = tocando ? '■' : '▶'; b.setAttribute('aria-label', tocando ? 'Parar o acompanhamento' : 'Começar o acompanhamento'); b.classList.toggle('on', !!tocando);
+    var i = document.getElementById('mxd-bpm'); if (i) i.textContent = cfg.comp + ' · ' + cfg.bpm + ' bpm';
+    if (!tocando) { var a = document.getElementById('mxd-ac'); if (a) a.textContent = 'Acompanhamento'; }
+  }
+  function estadoDock() {
+    if (!dock) return;
+    document.body.classList.toggle('mxd-open', !dock.hidden && !dmin); document.body.classList.toggle('mxd-min', !dock.hidden && dmin);
+    dock.classList.toggle('min', dmin);
+    var m = document.getElementById('mxd-min'); if (m) { m.textContent = dmin ? '▴' : '▾'; m.setAttribute('aria-label', dmin ? 'Abrir o misturador' : 'Minimizar o misturador'); m.setAttribute('aria-expanded', String(!dmin)); }
+  }
+  function criaDock() {
+    if (dock) return dock;
+    dock = document.createElement('div'); dock.id = 'mxdock'; dock.hidden = true; dock.setAttribute('role', 'region'); dock.setAttribute('aria-label', 'Misturador');
+    dock.innerHTML = '<div class="mxbarra"><button id="mxd-play" class="mxd-b" aria-label="Começar o acompanhamento">▶</button><div class="mxd-info"><b id="mxd-ac">Acompanhamento</b><small id="mxd-bpm"></small></div>' +
+      '<button id="mxd-min" class="mxd-b sec" aria-label="Minimizar o misturador" aria-expanded="true">▾</button><button id="mxd-x" class="mxd-b sec" aria-label="Fechar o misturador">✕</button></div><div class="mxcorpo" id="mxd-corpo"></div>';
+    document.body.appendChild(dock); dcorpo = document.getElementById('mxd-corpo');
+    document.getElementById('mxd-play').onclick = function () { if (tocando) parar(); else inicia(); };
+    document.getElementById('mxd-min').onclick = function () { dmin = !dmin; estadoDock(); };
+    document.getElementById('mxd-x').onclick = function () { fechaDock(); };
+    return dock;
+  }
+  function fechaDock() {
+    if (!dock || dock.hidden) return;
+    if (modo === 'dock') { parar(); if (rec) rec.stop(); modo = ''; }
+    dcorpo.innerHTML = ''; dock.hidden = true; dmin = false; estadoDock();
+  }
+  function abreDock(o) {
+    o = o || {}; criaDock();
+    if (modo === 'pag') return false;
+    if (!dock.hidden && !o.novo) { dmin = false; estadoDock(); return true; }
+    if (o.tom != null && o.tom >= 0 && o.tom < 12) cfg.tom = o.tom;
+    if (o.prog && PROGS[o.prog]) cfg.prog = o.prog;
+    var args = ['mix', o.bpm && o.bpm >= 40 && o.bpm <= 220 ? Math.round(o.bpm) : null, o.comp ? String(o.comp).replace('/', '-') : null];
+    parar(); modo = 'dock'; dock.hidden = false; dmin = false;
+    pgMix(args, dcorpo); miniSync(); estadoDock();
+    try { var pa = document.querySelector('#view .pauta'); if (pa) { pa.style.scrollMarginTop = '78px'; pa.scrollIntoView({ block: 'start' }); } } catch (er) {}
+    return true;
+  }
+  window.NDO_MIXDOCK = { abre: abreDock, fecha: fechaDock };
+  /* qualquer ligação "#mix/…" dentro de uma partitura abre o painel em vez de mudar de página */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#mix/"]'); if (!a || e.defaultPrevented) return;
+    var m = /^#mix\/(\d+)\/([\d]+-[\d]+)$/.exec(a.getAttribute('href')); if (!m) return;
+    e.preventDefault(); abreDock({ bpm: +m[1], comp: m[2], novo: true });
+  }, true);
+  /* botão "Acompanhamento" em todas as partituras (obras, coleções, fado…) */
+  function juntaBotao(caixa, texto) {
+    try {
+      if (!caixa || caixa.querySelector('.mxabrir')) return;
+      var host = caixa.parentNode; if (host && host.querySelector && host.querySelector('a[href^="#mix/"]')) return;
+      var M = /^M:\s*(\d+\/\d+)/m.exec(texto || ''), Q = /^Q:\s*(?:\d+\/\d+\s*=\s*|[^\n=]*=\s*)?(\d+)/m.exec(texto || ''), K = /^K:\s*([A-G])([#b]?)\s*(m|min|minor)?/mi.exec(texto || '');
+      var comp = M && COMPASSOS[M[1]] ? M[1] : '4/4', bpm = Q ? Math.round(+Q[1] * 0.75) : 70;
+      var tom = K ? ({ C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[K[1].toUpperCase()] + (K[2] === '#' ? 1 : K[2] === 'b' ? -1 : 0) + 12) % 12 : 0;
+      var menor = K && K[3];
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'btn ghost full mxabrir'; b.textContent = '🎼 Tocar com acompanhamento';
+      b.onclick = function () { abreDock({ bpm: bpm, comp: comp, tom: tom, prog: menor ? 'menor' : null, novo: !(dock && !dock.hidden) }); };
+      caixa.appendChild(b);
+    } catch (er) {}
+  }
+  if (window.Partitura && window.Partitura.montar && !window.Partitura._mx) {
+    var mont0 = window.Partitura.montar;
+    window.Partitura.montar = function (caixa, texto) { var r = mont0.apply(this, arguments); juntaBotao(caixa, texto); return r; };
+    window.Partitura._mx = 1;
+  }
   window.NDO_ROTAS = window.NDO_ROTAS || {}; window.NDO_ROTAS.mix = pgMix;
   window.NDO_NAV = window.NDO_NAV || {}; window.NDO_NAV.mix = '';
   if (/^#mix(\/|$)/.test(location.hash)) A.route();
