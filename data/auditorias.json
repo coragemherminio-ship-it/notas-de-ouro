@@ -680,5 +680,14 @@
   "pend": [
    "Correr supabase/turmas.sql no Supabase para ativar as turmas"
   ]
+ },
+ {
+  "d": "2026-12-04",
+  "t": "Ligação do email de recuperação",
+  "v": "v218",
+  "ok": [
+   "A ligação do email para criar nova palavra-passe já não mostra erro 404: confirma o pedido e abre 'Nova palavra-passe', ou explica que a ligação expirou"
+  ],
+  "pend": []
  }
 ]

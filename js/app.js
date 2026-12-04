@@ -598,6 +598,18 @@
     if (document.readyState !== 'complete') { view.innerHTML = '<div class="stack" style="text-align:center;padding-top:60px"><p class="muted">A carregar…</p></div>'; window.addEventListener('load', function () { setTimeout(route, 50); }, { once: true }); return; }
     view.innerHTML = '<div class="stack" style="text-align:center;padding-top:30px"><span class="kicker">Erro 404</span><h1>Página não encontrada</h1><p class="muted">O endereço que abriste não existe ou já não está neste site.</p><a class="btn full" href="#home">Ir para o início</a><a class="btn ghost full" href="#learn">Ver as lições</a></div>';
   }
+  // ligação que vem do email (recuperar palavra-passe): o hash traz o token ou um erro
+  function pgLigacaoConta(h) {
+    var erro = /(^|&)error/.test(h), N = window.Nuvem;
+    function falha() { view.innerHTML = '<div class="stack" style="text-align:center;padding-top:30px"><span class="kicker">Conta</span><h1>Esta ligação já não serve</h1><p class="muted">Terminou o tempo ou já foi usada. Pede uma nova em "Entrar", opção "Esqueci a palavra-passe", e abre o email logo a seguir.</p><a class="btn full" href="#entrar">Pedir nova ligação</a></div>'; }
+    if (erro) { falha(); return; }
+    view.innerHTML = '<div class="stack" style="text-align:center;padding-top:60px"><p class="muted">A confirmar o teu pedido…</p></div>';
+    var t0 = Date.now(), iv = setInterval(function () {
+      if (location.hash.replace(/^#/, '') !== h) { clearInterval(iv); return; }
+      if (N && N.dentro && N.dentro()) { clearInterval(iv); location.hash = '#nova-senha'; return; }
+      if (Date.now() - t0 > 6000) { clearInterval(iv); falha(); }
+    }, 300);
+  }
   function route() {
     pararMic(); pararMetro();
     try { PT.parar(); SOM.parar(); } catch (e) {}
@@ -607,6 +619,7 @@
     document.body.classList.remove('com-capa');
     var h = (location.hash || '#home').replace(/^#/, ''), p = h.split('/');
     if (p[0] === 'mestres') { location.replace('#biblioteca'); return; }
+    if (/^(access_token=|error=|error_code=|error_description=)/.test(h)) { pgLigacaoConta(h); return; }
     document.body.setAttribute('data-rota', p[0]);
     var nav = { tuner: 'tuner', learn: 'learn', lesson: 'learn', train: 'learn', songs: 'songs', song: 'songs', profile: 'profile' }[p[0]];
     if (nav === undefined && window.NDO_NAV && window.NDO_NAV[p[0]] !== undefined) nav = window.NDO_NAV[p[0]];
