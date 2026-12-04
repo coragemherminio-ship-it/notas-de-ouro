@@ -16,7 +16,7 @@
     await N.espera; if (!N.dentro()) return precisa();
     if (!(await souProf())) { view.innerHTML = '<div class="stack"><a class="back" href="#professores">‹ Professores</a><div class="tip">O painel é só para professores aprovados. <a href="#ser-professor">Candidata-te aqui</a>.</div></div>'; return; }
     var u = N.uid();
-    var q = await Promise.all([N.sb.from('pedidos').select('*').eq('professor', u).order('criado', { ascending: false }), N.sb.from('planos').select('*').eq('professor', u).order('criado'), N.sb.from('horarios').select('*').eq('professor', u).gte('inicio', new Date(Date.now() - 3600000).toISOString()).order('inicio'), N.sb.from('turmas').select('id,nome').eq('professor', u), N.sb.from('avaliacoes').select('estrelas').eq('professor', u)]);
+    var q = await Promise.all([N.sb.from('pedidos_aulas').select('*').eq('professor', u).order('criado', { ascending: false }), N.sb.from('planos_aulas').select('*').eq('professor', u).order('criado'), N.sb.from('horarios_aulas').select('*').eq('professor', u).gte('inicio', new Date(Date.now() - 3600000).toISOString()).order('inicio'), N.sb.from('turmas').select('id,nome').eq('professor', u), N.sb.from('avaliacoes_prof').select('estrelas').eq('professor', u)]);
     if (q[0].error) { view.innerHTML = '<div class="stack"><div class="soon">' + esc(erro(q[0].error)) + '</div></div>'; return; }
     var ped = q[0].data || [], pla = q[1].data || [], hor = q[2].data || [], tur = q[3].data || [], av = q[4].data || [];
     var nm = await nomes(ped.map(function (x) { return x.aluno; }).concat(hor.map(function (x) { return x.reservado_por; })));
@@ -38,19 +38,19 @@
     Array.prototype.forEach.call(view.querySelectorAll('[data-p]'), function (box) { Array.prototype.forEach.call(box.querySelectorAll('[data-r]'), function (b) { b.onclick = async function () { var t = box.querySelector('[data-t]'); var r = await N.sb.rpc('responder_pedido', { p: box.dataset.p, aceitar: b.dataset.r === '1', t: t && t.value ? t.value : null }); if (r.error) alert(erro(r.error)); else rec(); }; }); });
     Array.prototype.forEach.call(view.querySelectorAll('[data-pl]'), function (box) {
       var x = pla.filter(function (y) { return y.id === box.dataset.pl; })[0];
-      box.querySelector('[data-pa]').onclick = function () { N.sb.from('planos').update({ ativo: !x.ativo }).eq('id', x.id).then(rec); };
-      box.querySelector('[data-pd]').onclick = function () { if (confirm('Apagar este plano?')) N.sb.from('planos').delete().eq('id', x.id).then(rec); };
+      box.querySelector('[data-pa]').onclick = function () { N.sb.from('planos_aulas').update({ ativo: !x.ativo }).eq('id', x.id).then(rec); };
+      box.querySelector('[data-pd]').onclick = function () { if (confirm('Apagar este plano?')) N.sb.from('planos_aulas').delete().eq('id', x.id).then(rec); };
     });
-    Array.prototype.forEach.call(view.querySelectorAll('[data-hd]'), function (b) { b.onclick = function () { N.sb.from('horarios').delete().eq('id', b.dataset.hd).then(rec); }; });
-    document.getElementById('pc').onclick = async function () { var t = document.getElementById('pt').value.trim(); if (t.length < 2) return; var r = await N.sb.from('planos').insert({ professor: u, titulo: t, descricao: document.getElementById('pd').value.trim() || null, aulas: +document.getElementById('pn').value || 1, duracao_min: +document.getElementById('pm').value || 45, preco_info: document.getElementById('pp').value.trim() || null }); if (r.error) alert(erro(r.error)); else rec(); };
-    document.getElementById('hc').onclick = async function () { var v = document.getElementById('hi').value; if (!v) return; var r = await N.sb.from('horarios').insert({ professor: u, inicio: new Date(v).toISOString(), duracao_min: +document.getElementById('hm').value || 45 }); if (r.error) alert(erro(r.error)); else rec(); };
+    Array.prototype.forEach.call(view.querySelectorAll('[data-hd]'), function (b) { b.onclick = function () { N.sb.from('horarios_aulas').delete().eq('id', b.dataset.hd).then(rec); }; });
+    document.getElementById('pc').onclick = async function () { var t = document.getElementById('pt').value.trim(); if (t.length < 2) return; var r = await N.sb.from('planos_aulas').insert({ professor: u, titulo: t, descricao: document.getElementById('pd').value.trim() || null, aulas: +document.getElementById('pn').value || 1, duracao_min: +document.getElementById('pm').value || 45, preco_info: document.getElementById('pp').value.trim() || null }); if (r.error) alert(erro(r.error)); else rec(); };
+    document.getElementById('hc').onclick = async function () { var v = document.getElementById('hi').value; if (!v) return; var r = await N.sb.from('horarios_aulas').insert({ professor: u, inicio: new Date(v).toISOString(), duracao_min: +document.getElementById('hm').value || 45 }); if (r.error) alert(erro(r.error)); else rec(); };
   }
 
   // ---------- Bloco no perfil público do professor (aluno) ----------
   async function blocoProfessor(el, prof) {
     if (!N.dentro()) return;
     var u = N.uid(), meu = prof === u;
-    var q = await Promise.all([N.sb.from('planos').select('*').eq('professor', prof).eq('ativo', true).order('criado'), N.sb.from('horarios').select('*').eq('professor', prof).gte('inicio', new Date().toISOString()).order('inicio').limit(20), N.sb.from('avaliacoes').select('*').eq('professor', prof).order('criado', { ascending: false }).limit(20), N.sb.from('pedidos').select('*').eq('professor', prof).eq('aluno', u)]);
+    var q = await Promise.all([N.sb.from('planos_aulas').select('*').eq('professor', prof).eq('ativo', true).order('criado'), N.sb.from('horarios_aulas').select('*').eq('professor', prof).gte('inicio', new Date().toISOString()).order('inicio').limit(20), N.sb.from('avaliacoes_prof').select('*').eq('professor', prof).order('criado', { ascending: false }).limit(20), N.sb.from('pedidos_aulas').select('*').eq('professor', prof).eq('aluno', u)]);
     if (q[0].error) return;
     var pla = q[0].data || [], hor = (q[1].data || []).filter(function (x) { return !x.reservado_por; }), minhasH = (q[1].data || []).filter(function (x) { return x.reservado_por === u; }), av = q[2].data || [], ped = q[3].data || [], aceite = ped.some(function (x) { return x.estado === 'aceite'; });
     var nm = await nomes(av.map(function (x) { return x.aluno; }));
@@ -62,15 +62,15 @@
     if (aceite && !av.some(function (x) { return x.aluno === u; })) h += '<div class="card"><b>Avalia este professor</b><select id="ae" class="mxsel"><option value="5">★★★★★ Excelente</option><option value="4">★★★★☆ Muito bom</option><option value="3">★★★☆☆ Bom</option><option value="2">★★☆☆☆ Fraco</option><option value="1">★☆☆☆☆ Mau</option></select><textarea id="ac" class="mxsel" rows="2" maxlength="600" placeholder="Comentário (opcional)"></textarea><button class="btn gold" id="aen" type="button">Enviar avaliação</button></div>';
     el.innerHTML = h + '<p id="esc-m" class="muted small" role="status"></p>';
     var m = el.querySelector('#esc-m');
-    Array.prototype.forEach.call(el.querySelectorAll('[data-pedir]'), function (b) { b.onclick = async function () { var msg = prompt('Mensagem para o professor (objetivo, instrumento, disponibilidade):', ''); if (msg === null) return; var r = await N.sb.from('pedidos').insert({ professor: prof, aluno: u, plano: b.dataset.pedir || null, mensagem: msg.trim().slice(0, 800) || null }); if (r.error) m.textContent = /duplicate|unique/i.test(r.error.message) ? 'Já fizeste este pedido.' : erro(r.error); else blocoProfessor(el, prof); }; });
+    Array.prototype.forEach.call(el.querySelectorAll('[data-pedir]'), function (b) { b.onclick = async function () { var msg = prompt('Mensagem para o professor (objetivo, instrumento, disponibilidade):', ''); if (msg === null) return; var r = await N.sb.from('pedidos_aulas').insert({ professor: prof, aluno: u, plano: b.dataset.pedir || null, mensagem: msg.trim().slice(0, 800) || null }); if (r.error) m.textContent = /duplicate|unique/i.test(r.error.message) ? 'Já fizeste este pedido.' : erro(r.error); else blocoProfessor(el, prof); }; });
     Array.prototype.forEach.call(el.querySelectorAll('[data-rs]'), function (b) { b.onclick = async function () { var r = await N.sb.rpc('reservar_horario', { h: b.dataset.rs }); if (r.error) m.textContent = erro(r.error); else blocoProfessor(el, prof); }; });
-    var ae = el.querySelector('#aen'); if (ae) ae.onclick = async function () { var r = await N.sb.from('avaliacoes').insert({ professor: prof, aluno: u, estrelas: +el.querySelector('#ae').value, comentario: el.querySelector('#ac').value.trim() || null }); if (r.error) m.textContent = erro(r.error); else blocoProfessor(el, prof); };
+    var ae = el.querySelector('#aen'); if (ae) ae.onclick = async function () { var r = await N.sb.from('avaliacoes_prof').insert({ professor: prof, aluno: u, estrelas: +el.querySelector('#ae').value, comentario: el.querySelector('#ac').value.trim() || null }); if (r.error) m.textContent = erro(r.error); else blocoProfessor(el, prof); };
   }
 
   // ---------- Área do aluno ----------
   async function pgAulas() {
     await N.espera; if (!N.dentro()) return precisa();
-    var u = N.uid(), q = await Promise.all([N.sb.from('pedidos').select('*').eq('aluno', u).order('criado', { ascending: false }), N.sb.from('horarios').select('*').eq('reservado_por', u).gte('inicio', new Date().toISOString()).order('inicio'), N.sb.from('turma_alunos').select('turma, turmas(id,nome)').eq('aluno', u)]);
+    var u = N.uid(), q = await Promise.all([N.sb.from('pedidos_aulas').select('*').eq('aluno', u).order('criado', { ascending: false }), N.sb.from('horarios_aulas').select('*').eq('reservado_por', u).gte('inicio', new Date().toISOString()).order('inicio'), N.sb.from('turma_alunos').select('turma, turmas(id,nome)').eq('aluno', u)]);
     if (q[0].error) { view.innerHTML = '<div class="stack"><div class="soon">' + esc(erro(q[0].error)) + '</div></div>'; return; }
     var ped = q[0].data || [], hor = q[1].data || [], tur = (q[2].data || []).filter(function (x) { return x.turmas; });
     var nm = await nomes(ped.map(function (x) { return x.professor; }).concat(hor.map(function (x) { return x.professor; })));
@@ -79,7 +79,7 @@
       '<div class="card"><h3>Os meus pedidos</h3>' + (ped.map(function (x) { return '<div class="gvit"><div class="gvh"><b data-i18n-skip>' + esc(nm[x.professor] || 'Professor') + '</b><span class="muted small">' + EST[x.estado] + ' · ' + dh(x.criado) + '</span></div><div class="row"><a class="chip" href="#professor/' + x.professor + '">Ver professor</a>' + (x.estado === 'pendente' ? '<button class="chip" data-c="' + x.id + '">Cancelar</button>' : '') + '</div></div>'; }).join('') || '<p class="muted">Ainda não pediste aulas a nenhum professor.</p>') + '</div>' +
       '<div class="card"><h3>As minhas aulas marcadas</h3>' + (hor.map(function (x) { return '<div class="row" style="justify-content:space-between"><span data-i18n-skip>' + dh(x.inicio) + ' · ' + esc(nm[x.professor] || 'Professor') + '</span><button class="chip" data-l="' + x.id + '">Cancelar</button></div>'; }).join('') || '<p class="muted">Sem aulas marcadas.</p>') + '</div>' +
       '<div class="card"><h3>As minhas turmas</h3>' + (tur.map(function (x) { return '<a class="btn ghost full" href="#turma/' + x.turma + '" data-i18n-skip>' + esc(x.turmas.nome) + '</a>'; }).join('') || '<p class="muted">Ainda não estás em nenhuma turma.</p>') + '<a class="btn ghost full" href="#turmas">Entrar numa turma com código</a></div></div>';
-    Array.prototype.forEach.call(view.querySelectorAll('[data-c]'), function (b) { b.onclick = function () { N.sb.from('pedidos').update({ estado: 'cancelado' }).eq('id', b.dataset.c).then(pgAulas); }; });
+    Array.prototype.forEach.call(view.querySelectorAll('[data-c]'), function (b) { b.onclick = function () { N.sb.from('pedidos_aulas').update({ estado: 'cancelado' }).eq('id', b.dataset.c).then(pgAulas); }; });
     Array.prototype.forEach.call(view.querySelectorAll('[data-l]'), function (b) { b.onclick = function () { N.sb.rpc('libertar_horario', { h: b.dataset.l }).then(pgAulas); }; });
   }
 

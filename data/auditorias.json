@@ -702,5 +702,16 @@
   "pend": [
    "Correr supabase/escola.sql no Supabase"
   ]
+ },
+ {
+  "d": "2026-12-04",
+  "t": "Escola: nomes das tabelas",
+  "v": "v220",
+  "ok": [
+   "Tabelas da escola com nomes próprios para não chocar com tabelas já existentes"
+  ],
+  "pend": [
+   "Correr supabase/escola.sql no Supabase"
+  ]
  }
 ]
