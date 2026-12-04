@@ -713,5 +713,15 @@
   "pend": [
    "Correr supabase/escola.sql no Supabase"
   ]
+ },
+ {
+  "d": "2026-12-04",
+  "t": "Recuperar palavra-passe (correção definitiva)",
+  "v": "v221",
+  "ok": [
+   "O link do email já não dá 404: o site lê o código de acesso mesmo com o endereço mal formado e abre 'Nova palavra-passe'",
+   "Novos pedidos de recuperação passam a usar um endereço limpo"
+  ],
+  "pend": []
  }
 ]

@@ -605,6 +605,12 @@
     var erro = /(^|&)error/.test(h), N = window.Nuvem;
     function falha() { view.innerHTML = '<div class="stack" style="text-align:center;padding-top:30px"><span class="kicker">Conta</span><h1>Esta ligação já não serve</h1><p class="muted">Terminou o tempo ou já foi usada. Pede uma nova em "Entrar", opção "Esqueci a palavra-passe", e abre o email logo a seguir.</p><a class="btn full" href="#entrar">Pedir nova ligação</a></div>'; }
     if (erro) { falha(); return; }
+    var at = (h.match(/access_token=([^&]+)/) || [])[1], rt = (h.match(/refresh_token=([^&]+)/) || [])[1];
+    if (at && rt && N && N.sb) {
+      view.innerHTML = '<div class="stack" style="text-align:center;padding-top:60px"><p class="muted">A confirmar o teu pedido…</p></div>';
+      N.sb.auth.setSession({ access_token: at, refresh_token: rt }).then(function (r) { if (r && r.error) falha(); else { try { history.replaceState(null, '', '#nova-senha'); } catch (e) { location.hash = '#nova-senha'; } route(); } }, falha);
+      return;
+    }
     view.innerHTML = '<div class="stack" style="text-align:center;padding-top:60px"><p class="muted">A confirmar o teu pedido…</p></div>';
     var t0 = Date.now(), iv = setInterval(function () {
       if (location.hash.replace(/^#/, '') !== h) { clearInterval(iv); return; }
@@ -621,7 +627,7 @@
     document.body.classList.remove('com-capa');
     var h = (location.hash || '#home').replace(/^#/, ''), p = h.split('/');
     if (p[0] === 'mestres') { location.replace('#biblioteca'); return; }
-    if (/^(access_token=|error=|error_code=|error_description=)/.test(h)) { pgLigacaoConta(h); return; }
+    if (/(^|[#&?])(access_token=|error=|error_code=|error_description=)/.test(h) || /^nova-senha[#&]/.test(h)) { pgLigacaoConta(h); return; }
     document.body.setAttribute('data-rota', p[0]);
     var nav = { tuner: 'tuner', learn: 'learn', lesson: 'learn', train: 'learn', songs: 'songs', song: 'songs', profile: 'profile' }[p[0]];
     if (nav === undefined && window.NDO_NAV && window.NDO_NAV[p[0]] !== undefined) nav = window.NDO_NAV[p[0]];

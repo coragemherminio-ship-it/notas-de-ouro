@@ -73,7 +73,7 @@
   };
   N.entrar = async function (email, senha) { var r = await sb.auth.signInWithPassword({ email: email, password: senha }); if (r.error) throw r.error; };
   N.sair = async function () { await sb.auth.signOut(); };
-  N.recuperar = async function (email) { var r = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + '/#nova-senha' }); if (r.error) throw r.error; };
+  N.recuperar = async function (email) { var r = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + '/' }); if (r.error) throw r.error; };
   N.novaSenha = async function (senha) { var r = await sb.auth.updateUser({ password: senha }); if (r.error) throw r.error; };
   N.atualizarPerfil = async function (campos) { var r = await sb.from('profiles').update(campos).eq('id', N.uid()); if (r.error) throw r.error; await carregarPerfil(); avisa(); };
   N.subirAvatar = async function (blob) {
