@@ -723,5 +723,14 @@
    "Novos pedidos de recuperação passam a usar um endereço limpo"
   ],
   "pend": []
+ },
+ {
+  "d": "2026-12-04",
+  "t": "Barra inferior com Perfil",
+  "v": "v222",
+  "ok": [
+   "Nova aba 'Perfil' à direita na barra inferior (Início, Aprender, Músicas, Fórum, Estúdio, Perfil), iluminada nas páginas do perfil"
+  ],
+  "pend": []
  }
 ]
