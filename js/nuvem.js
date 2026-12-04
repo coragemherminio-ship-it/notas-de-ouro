@@ -106,7 +106,7 @@
 
   N.iniciar = async function () {
     if (!sb) { N.pronto = true; N._res(); avisa(); return; }
-    try { var r = await sb.auth.getSession(); N.sessao = r.data.session; if (N.dentro()) await carregarPerfil(); } catch (e) {}
+    try { var r = await sb.auth.getSession(); N.sessao = r.data.session; if (N.dentro()) { var aal = await sb.auth.mfa.getAuthenticatorAssuranceLevel(); if (aal.data && aal.data.nextLevel === 'aal2' && aal.data.currentLevel !== 'aal2') { await sb.auth.signOut({ scope: 'local' }); N.sessao = null; } else await carregarPerfil(); } } catch (e) {}
     N.pronto = true; N._res();
     sb.auth.onAuthStateChange(function (ev, s) {
       setTimeout(async function () {

@@ -203,7 +203,7 @@
           '<p class="small muted" style="margin:0 0 8px">' + esc((p.instrumentos || []).join(', ')) + ' · ' + esc((p.niveis || []).join(', ')) + ' · ' + esc((p.modalidade || []).join(', ')) + (p.cidade ? ' · ' + esc(p.cidade) : '') + ' · ' + dat(p.criado) + '</p>' +
           '<p style="white-space:pre-wrap;margin:0 0 8px">' + esc(p.apresentacao) + '</p>' + (p.experiencia ? '<p class="small" style="white-space:pre-wrap;margin:0 0 8px"><b>Experiência:</b> ' + esc(p.experiencia) + '</p>' : '') +
           '<p class="small muted" style="margin:0 0 10px">Contacto: ' + esc(p.contacto) + (p.preco_info ? ' · ' + esc(p.preco_info) : '') + (p.motivo ? ' · Motivo: ' + esc(p.motivo) : '') + '</p>' +
-          '<div class="barra" style="margin:0">' + (p.estado !== 'aprovado' ? '<button class="btn sm" data-a="aprovado" data-u="' + esc(p.user_id) + '">Aprovar</button>' : '') + (p.estado !== 'recusado' ? '<button class="btn r sm" data-a="recusado" data-u="' + esc(p.user_id) + '">Recusar</button>' : '') + (p.estado === 'aprovado' ? '<button class="btn r sm" data-a="suspenso" data-u="' + esc(p.user_id) + '">Suspender</button>' : '') + '</div></div>';
+          '<div class="barra" style="margin:0">' + (p.estado !== 'aprovado' ? '<button class="btn sm" data-a="aprovado" data-u="' + esc(p.user_id) + '">Aprovar</button>' : '') + (p.estado !== 'recusado' ? '<button class="btn r sm" data-a="recusado" data-u="' + esc(p.user_id) + '">Recusar</button>' : '') + '<button class="btn r sm" data-rm="' + esc(p.user_id) + '">Remover</button>' + (p.estado === 'aprovado' ? '<button class="btn r sm" data-a="suspenso" data-u="' + esc(p.user_id) + '">Suspender</button>' : '') + '</div></div>';
       }).join('') || '<p class="muted">Nada por aqui.</p>';
       $$('[data-a]', c).forEach(function (b) {
         b.onclick = async function () {
@@ -216,6 +216,12 @@
       });
     }
     $('#fe').onchange = function () { fe = this.value; lista(); }; lista();
+    c.onclick = async function (ev) {
+      var b = ev.target.closest && ev.target.closest('[data-rm]'); if (!b) return;
+      if (!confirm('Remover este professor? Apaga a candidatura, planos, horários, pedidos, avaliações e diplomas dele. A conta de utilizador fica.')) return;
+      var q = await sb.rpc('remover_professor', { u: b.dataset.rm }); if (q.error) { toast(erro(q.error), 1); return; }
+      await log('professor_removido', b.dataset.rm, {}); toast('Professor removido.'); vai();
+    };
   }
 
 

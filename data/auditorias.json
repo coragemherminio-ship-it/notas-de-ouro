@@ -771,5 +771,20 @@
    "Correr supabase/verificacao.sql no Supabase",
    "Rever os textos legais com um advogado"
   ]
+ },
+ {
+  "d": "2026-12-04",
+  "t": "Pagamentos entre professor e aluno, 2 passos, remover professores",
+  "v": "v226",
+  "ok": [
+   "Professor indica como recebe (MB WAY, IBAN, PayPal, outros), visível só a alunos com pedido aceite",
+   "Verificação em dois passos opcional no perfil (app de autenticação) e pedida no login",
+   "Administração: botão Remover professor",
+   "Termos e Privacidade atualizados com pagamentos"
+  ],
+  "pend": [
+   "Correr supabase/pagamentos-admin.sql no Supabase",
+   "Confirmar que MFA TOTP está ligado no Supabase"
+  ]
  }
 ]

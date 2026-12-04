@@ -68,7 +68,7 @@
           if (!$('#ok').checked) { b.disabled = false; return aviso(msg, 'Tens de aceitar os Termos e a Política de Privacidade.'); }
           var r = await N.registar(em, pw, nm, $('#in').value);
           if (r.precisaConta !== false && r.precisaConfirmar) { aviso(msg, 'Conta criada. Enviámos uma mensagem para ' + em + '. Abre-a e toca na ligação para confirmar. Verifica também o spam.', true); b.disabled = false; return; }
-        } else await N.entrar(em, pw);
+        } else { await N.entrar(em, pw); if (window.NDO_2FA) await window.NDO_2FA.exigir(document.getElementById('view')); }
         location.hash = volta() || '#profile';
       } catch (e) { aviso(msg, N.msg(e)); b.disabled = false; }
     };
