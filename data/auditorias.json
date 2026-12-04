@@ -732,5 +732,19 @@
    "Nova aba 'Perfil' à direita na barra inferior (Início, Aprender, Músicas, Fórum, Estúdio, Perfil), iluminada nas páginas do perfil"
   ],
   "pend": []
+ },
+ {
+  "d": "2026-12-04",
+  "t": "Correio, redes e Afinador na barra",
+  "v": "v223",
+  "ok": [
+   "Barra inferior com Afinador no lugar do Fórum (o Fórum continua no menu)",
+   "Caixa de correio: mensagens com ficheiros, vídeos, partituras e material entre alunos e professores, com bloquear e apagar",
+   "Páginas e redes (YouTube, Instagram, etc.) com visibilidade pública à escolha do dono",
+   "Perfil público de pessoa com botão Enviar mensagem"
+  ],
+  "pend": [
+   "Correr supabase/correio.sql no Supabase"
+  ]
  }
 ]

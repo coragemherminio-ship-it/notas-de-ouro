@@ -511,6 +511,7 @@
         '<div class="card stat"><b>' + f + '</b><span>lições feitas</span></div><div class="card stat"><b>' + ms + '</b><span>músicas que sei</span></div></div>' +
         (window.NDO_CERT ? window.NDO_CERT.bloco(p) : '') +
         '<div id="esc-cartoes"></div>' +
+        '<div id="cor-cartoes"></div>' +
         (window.NDO_TURMAS ? window.NDO_TURMAS.cartao() : '') +
         (window.NDO_MATERIAL_PG ? window.NDO_MATERIAL_PG.cartao() : '') +
         (window.NDO_GRAV ? window.NDO_GRAV.cartao() : '') +
@@ -526,6 +527,7 @@
     if (p && !nuvem) h += '<div class="card"><h3>Guardar e passar para outro aparelho</h3><span class="muted small">O progresso fica só neste telemóvel. Copia este texto para o guardares, e cola-o noutro aparelho.</span><textarea class="inp" id="exp" rows="3" readonly></textarea><button class="btn ghost full" id="copia">Copiar</button><textarea class="inp" id="imp" rows="3" placeholder="Cola aqui para importar"></textarea><button class="btn ghost full" id="importa">Importar</button><p class="fb" id="msg" hidden></p>' +
       '<button class="btn ghost full" id="apaga" style="color:#7A2A0C;border-color:#7A2A0C">Apagar este perfil</button></div>';
     h += '</div>'; view.innerHTML = h;
+    if (window.NDO_CORREIO && document.getElementById('cor-cartoes')) window.NDO_CORREIO.cartoes(document.getElementById('cor-cartoes'));
     if (window.NDO_ESCOLA && document.getElementById('esc-cartoes')) window.NDO_ESCOLA.cartoes(document.getElementById('esc-cartoes'));
     if (window.NDO_CONTA) window.NDO_CONTA(view.firstChild);
     var inst = 'violino', sax = 'tenor';
