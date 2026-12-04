@@ -607,5 +607,18 @@
    "Página de pesquisa direta: lições, músicas, obras, compositores, mestres, dicionário e páginas"
   ],
   "pend": []
+ },
+ {
+  "d": "2026-12-04",
+  "t": "Partitura minha (externa)",
+  "v": "v212",
+  "ok": [
+   "Página #externa: abre PDF, fotografia ou ABC, por defeito sem guardar em lado nenhum",
+   "Opções de guardar: só neste aparelho ou no perfil (privado, precisa do SQL supabase/material.sql)",
+   "Misturador abre por baixo da partitura externa"
+  ],
+  "pend": [
+   "Correr supabase/material.sql no Supabase do Saxovyon para ativar guardar no perfil"
+  ]
  }
 ]

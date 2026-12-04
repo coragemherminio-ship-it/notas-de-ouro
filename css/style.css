@@ -878,3 +878,20 @@ body.mxd-min #view{padding-bottom:150px}
 .pq-f .btn{min-width:56px;border-radius:27px}
 .pq-h{font-family:Fraunces,Georgia,serif;font-size:20px;color:#F0CD7E;margin:18px 0 8px}
 .pq-l{display:grid;gap:8px}
+
+/* v212: partitura minha (externa) */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.exop{border:0;padding:0;margin:8px 0;display:grid;gap:8px}
+.exr{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid #4A3920;border-radius:14px;background:#120C06;cursor:pointer}
+.exr input{margin-top:4px;width:20px;height:20px;accent-color:#D9A93F;flex:0 0 auto}
+.exr span{display:flex;flex-direction:column;gap:2px}.exr small{color:#B9A27A;font-size:13px}
+.exr:has(input:checked){border-color:#D9A93F;background:#1F160A}
+.exr:has(input:disabled){opacity:.55}
+.exvista{background:#FBF3DF;color:#2A1D0E;padding:10px}
+.exvista .exbar{display:flex;flex-direction:column;gap:2px;margin-bottom:8px;color:#2A1D0E}
+.exvista .exbar .muted{color:#6B5530}
+.exvista .eximg{overflow:auto;max-height:80vh;border-radius:10px;background:#fff}
+.exvista .eximg img{width:100%;display:block;cursor:zoom-in}.exvista .eximg img.grande{width:220%;cursor:zoom-out}
+.exvista .expag{display:block;width:100%;margin:0 0 8px;background:#fff;border-radius:6px;box-shadow:0 1px 6px rgba(0,0,0,.25)}
+.exit{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #3A2A12}.exit:first-child{border-top:0}
+.exit .exnm{flex:1;min-width:0;display:flex;flex-direction:column}.exit .exnm b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

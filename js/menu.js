@@ -15,6 +15,7 @@
     perfil: ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'),
     mod: ic('<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>'),
     legal: ic('<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7M9 17h7"/>'),
+    externa: ic('<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/>'),
     mix: ic('<path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M1 14h6"/><path d="M9 8h6"/><path d="M17 16h6"/>'),
     assistente: ic('<path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.5A8 8 0 1 1 21 12z"/><path d="M9 10h6M9 14h4"/>'),
     salas: ic('<rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l6-3.5v10l-6-3.5z"/>'),
@@ -41,7 +42,7 @@
     ['Instrumentos', [['i-piano', 'Piano', '#instrumento/piano'], ['i-violino', 'Violino', '#instrumento/violino'], ['i-bateria', 'Bateria', '#instrumento/bateria'], ['i-saxofone', 'Saxofone', '#instrumento/saxofone'], ['i-viola', 'Viola clássica', '#instrumento/viola'], ['i-guitarra', 'Guitarra portuguesa', '#instrumento/guitarra']]],
     ['Aprender', [['learn', 'Lições', '#learn'], ['plano', 'Plano de estudo', '#plano'], ['train', 'Treino', '#train'], ['mapas', 'Onde fica cada nota', '#mapas'], ['assistente', 'Professor IA', '#assistente']]],
     ['Música', [['songs', 'Músicas', '#songs'], ['fado', 'Fado', '#fado'], ['obras', 'Obras completas', '#obras'], ['biblioteca', 'Compositores', '#biblioteca'], ['mestres', 'Mestres e intérpretes', '#artistas'], ['colecoes', 'Coleções', '#colecoes'], ['agenda', 'Agenda de concertos', '#agenda']]],
-    ['Ferramentas', [['tuner', 'Afinador', '#tuner'], ['metro', 'Metrónomo', '#metro'], ['mix', 'Misturador (ritmo e acordes)', '#mix'], ['estudio', 'Estúdio de composição', '#estudio']]],
+    ['Ferramentas', [['tuner', 'Afinador', '#tuner'], ['metro', 'Metrónomo', '#metro'], ['mix', 'Misturador (ritmo e acordes)', '#mix'], ['externa', 'Partitura minha (PDF ou foto)', '#externa'], ['estudio', 'Estúdio de composição', '#estudio']]],
     ['Comunidade', [['forum', 'Fórum', '#forum'], ['professores', 'Professores', '#professores'], ['salas', 'Salas de vídeo', '#salas']]]
   ];
   var LEGAL = [['Termos de Utilização', 'termos'], ['Política de Privacidade', 'privacidade'], ['Cookies', 'cookies'], ['Direitos de autor', 'direitos'], ['Regras da comunidade', 'comunidade'], ['Fontes e créditos', 'fontes'], ['Aviso legal', 'aviso'], ['Acessibilidade', 'acessibilidade']];

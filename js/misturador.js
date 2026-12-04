@@ -350,6 +350,7 @@
         return '<div class="mxm"><label for="v_' + r[0] + '">' + r[1] + '</label><input id="v_' + r[0] + '" data-v="' + r[0] + '" type="range" min="0" max="1" step="0.05" value="' + cfg.vol[r[0]] + '">' + (r[0] === 'mestre' ? '<span></span>' : '<button class="chip' + (cfg.mudo[r[0]] ? ' on' : '') + '" data-mu="' + r[0] + '" aria-pressed="' + !!cfg.mudo[r[0]] + '">Mudo</button>') + '</div>';
       }).join('') + '</div>' +
       '<div class="card"><h3>Gravar</h3><p class="muted small" style="margin:0 0 8px">Grava o teu instrumento (pelo microfone) por cima do acompanhamento e ouve-te depois. Usa auscultadores para não haver eco.</p><button class="btn ghost full" id="mxrec">● Gravar-me a tocar</button><div id="mxrecout" class="small" style="margin-top:8px"></div></div>' +
+      '<a class="card" href="#externa" style="text-decoration:none;color:inherit"><h3>Tenho uma partitura minha</h3><span class="muted small">Abre um PDF, uma fotografia ou um ficheiro ABC e toca por cima do misturador. Só tu a vês.</span></a>' +
       '<div class="card"><h3>As minhas bandas</h3><div class="mxrow"><button class="chip" id="mxsave">Guardar esta mistura</button></div><div id="mxsaved"></div></div></div>';
     (alvo || view).innerHTML = h;
     desenhaGrelha(); var ac0 = barras[0][0]; $('#mxnotas').innerHTML = cfg.prog === 'nenhuma' ? '' : notasAcorde(ac0); $('#mxnotas').dataset.k = ac0.r + ac0.q;
