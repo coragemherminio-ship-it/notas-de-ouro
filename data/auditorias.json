@@ -862,5 +862,18 @@
    "Saxofones e guitarra portuguesa têm menos obras porque só temos som para parte da extensão deles",
    "Teste feito com som simulado; falta ouvir num telemóvel real"
   ]
+ },
+ {
+  "d": "2026-12-04",
+  "t": "Obras completas: cada instrumento mostra as suas obras",
+  "v": "v233",
+  "ok": [
+   "Ao escolher um instrumento, a lista mostra só as obras próprias dele (violino 166, piano 101, guitarra portuguesa 98, saxofones 88, viola clássica 39, bateria 117)",
+   "Opção «Mostrar também obras adaptadas de outros instrumentos» para ver o resto",
+   "Contador de obras por instrumento"
+  ],
+  "pend": [
+   "Piano, viola clássica e saxofones ainda têm poucas obras originais próprias"
+  ]
  }
 ]

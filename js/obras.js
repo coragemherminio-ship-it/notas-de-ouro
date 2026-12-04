@@ -3,7 +3,7 @@
   'use strict';
   var A = window.NDO; if (!A) return;
   var view = A.view, $ = A.$, $$ = A.$$, esc = A.esc;
-  var DADOS = null, ST = { nivel: 0, q: '', meu: true, c: '', inst: null };
+  var DADOS = null, ST = { nivel: 0, q: '', meu: false, c: '', inst: null };
   var NIVEL = ['', 'Muito fácil', 'Fácil', 'Médio', 'Difícil', 'Muito difícil'];
   function carrega() {
     if (DADOS) return Promise.resolve(DADOS);
@@ -24,6 +24,15 @@
     var j = JAN[v], t = [0, -12, 12, -24, 24];
     for (var i = 0; i < t.length; i++) if (o.lo + t[i] >= j[0] && o.hi + t[i] <= j[1]) return { s: t[i], ok: true };
     return { s: 0, ok: false };
+  }
+  // Obra "própria" do instrumento: a linha original é desse instrumento (ou, na bateria, peças de andamento vivo).
+  function nativo(o, v) {
+    var p = o.p || '';
+    if (v === 'violino') return /^Violino/.test(p);
+    if (v === 'viola' || v === 'guitarra') return /^Guitarra/.test(p) || (v === 'guitarra' && /^Voz|^Melodia/.test(p));
+    if (v === 'piano') return /^Piano|^Voz|^Melodia/.test(p);
+    if (v === 'alto' || v === 'tenor') return /^Voz|^Melodia/.test(p);
+    return o.q >= 100;
   }
   // Para a bateria: só o ritmo (todas as notas ficam na mesma linha da pauta).
   function ritmo(t) {
@@ -47,7 +56,7 @@
         '<p class="muted" style="margin:0">Peças inteiras de grandes compositores, com partitura e som. Escolhe o instrumento e ouve a obra nele: piano, violino, bateria (o ritmo), saxofone, viola clássica ou guitarra portuguesa. Podes abrandar e repetir.</p>' +
         '<input id="oq" type="search" class="busca" placeholder="Procurar obra ou compositor" aria-label="Procurar" value="' + esc(ST.q) + '" autocomplete="off">' +
         '<span class="kicker">Ouvir no instrumento</span><div class="chips" id="oin"></div><div class="chips" id="onv"></div><div class="chips" id="occ"></div>' +
-        '<label class="chk"><input type="checkbox" id="omeu"' + (ST.meu ? ' checked' : '') + '> Só as que cabem no instrumento escolhido (sem as que ficam fora da extensão dele)</label>' +
+        '<label class="chk"><input type="checkbox" id="omeu"' + (ST.meu ? ' checked' : '') + '> Mostrar também obras adaptadas de outros instrumentos</label>' +
         '<div class="comps" id="olist"></div>' +
         '<p class="small muted">Domínio público: compositores falecidos há mais de 70 anos. As transcrições para notação vêm dos corpora abertos music21 e OpenScore (CC0) e mostram a linha de um só instrumento; confirma sempre com a edição de referência (IMSLP). As peças de guitarra clássica vêm do Mutopia Project (domínio público ou licenças livres CC BY / CC BY-SA, indicadas em cada obra) e mostram todas as vozes juntas.</p></div>';
       if (!ST.inst) ST.inst = instInicial();
@@ -60,9 +69,10 @@
       }
       function lista() {
         var q = ST.q.trim().toLowerCase();
-        var f = L.filter(function (o) { return (!ST.meu || ajusta(o, ST.inst).ok) && (!ST.nivel || o.lv === ST.nivel) && (!ST.c || o.c === ST.c) && (!q || (o.t + ' ' + o.c).toLowerCase().indexOf(q) >= 0); });
+        var f = L.filter(function (o) { return ajusta(o, ST.inst).ok && (ST.meu || nativo(o, ST.inst)) && (!ST.nivel || o.lv === ST.nivel) && (!ST.c || o.c === ST.c) && (!q || (o.t + ' ' + o.c).toLowerCase().indexOf(q) >= 0); });
         f.sort(function (a, b) { return a.lv - b.lv || a.c.localeCompare(b.c) || a.id.localeCompare(b.id, undefined, { numeric: true }); });
-        $('#olist').innerHTML = f.length ? f.map(linha).join('') : '<p class="muted">Nenhuma obra neste filtro. Desliga a opção «Só as que cabem no instrumento escolhido» para ver todas.</p>';
+        var cont = f.length ? '<p class="small muted" style="margin:0 0 6px">' + f.length + (f.length === 1 ? ' obra' : ' obras') + (ST.meu ? '' : ' deste instrumento') + '</p>' : '';
+        $('#olist').innerHTML = f.length ? cont + f.map(linha).join('') : '<p class="muted">Nenhuma obra neste filtro. Liga «Mostrar também obras adaptadas de outros instrumentos» para ver mais.</p>';
       }
       chips(); lista();
       $('#oq').oninput = function () { ST.q = this.value; lista(); };
