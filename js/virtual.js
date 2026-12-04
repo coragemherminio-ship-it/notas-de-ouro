@@ -6,6 +6,7 @@
   function nb(m) { return NB[((m % 12) + 12) % 12]; }
   function nm(m) { return NOMES[((m % 12) + 12) % 12]; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function marca(svg) { var base = svg.querySelector('#vtap'), t = base.cloneNode(false); t.removeAttribute('id'); base.parentNode.appendChild(t); return t; }
   function toca(voz, m, s) { try { window.Som.tocar(voz, m, s || 2.4); } catch (e) {} }
   function saxVoz() { try { return JSON.parse(localStorage.getItem('sax')) === 'tenor' ? 'tenor' : 'alto'; } catch (e) { return 'alto'; } }
   var TR = { alto: -9, tenor: -14 };
@@ -50,8 +51,8 @@
     var j, best = 0, bd = 1e9; for (j = 0; j < 6; j++) { var d = Math.abs(gx(j, Y) - X); if (d < bd) { bd = d; best = j; } }
     var n = 0; if (Y >= GF[0] - 125 + 10) { n = 12; for (var k = 1; k <= 12; k++) if (Y < GF[k]) { n = k; break; } } 
     if (Y < 115) n = 0;
-    var yy = n ? (GF[n - 1] + GF[n]) / 2 : 70, m = GS[best][1] + n, t = svg.querySelector('#vtap');
-    t.setAttribute('cx', gx(best, yy).toFixed(1)); t.setAttribute('cy', yy.toFixed(1)); t.classList.add('on'); setTimeout(function () { t.classList.remove('on'); }, 600);
+    var yy = n ? (GF[n - 1] + GF[n]) / 2 : 70, m = GS[best][1] + n, t = marca(svg);
+    t.setAttribute('cx', gx(best, yy).toFixed(1)); t.setAttribute('cy', yy.toFixed(1)); t.classList.add('on'); setTimeout(function () { t.remove(); }, 600);
     var o = svg.closest('.vi').querySelector('.vv-nota'); if (o) o.innerHTML = '<b>' + nm(m) + '</b><span>Corda ' + (6 - best) + ' (' + GS[best][0] + ')' + (n ? ', traste ' + n : ' solta') + '.</span>';
     toca('viola', m, 2.8);
   }
@@ -79,8 +80,8 @@
     var X = vb.x + (e.clientX - r.left) * vb.width / r.width, Y = vb.y + (e.clientY - r.top) * vb.height / r.height;
     var j, best = 0, bd = 1e9; for (j = 0; j < 6; j++) { var d = Math.abs(gpx(j, Math.max(Y, 500)) - X); if (d < bd) { bd = d; best = j; } }
     var n = 0; if (Y >= GPF[0]) { n = 12; for (var k = 1; k <= 12; k++) if (Y < GPF[k]) { n = k; break; } }
-    var yy = n ? (GPF[n - 1] + GPF[n]) / 2 : 488, m = GP[best][1] + n, t = svg.querySelector('#vtap');
-    t.setAttribute('cx', gpx(best, yy).toFixed(1)); t.setAttribute('cy', yy.toFixed(1)); t.classList.add('on'); setTimeout(function () { t.classList.remove('on'); }, 600);
+    var yy = n ? (GPF[n - 1] + GPF[n]) / 2 : 488, m = GP[best][1] + n, t = marca(svg);
+    t.setAttribute('cx', gpx(best, yy).toFixed(1)); t.setAttribute('cy', yy.toFixed(1)); t.classList.add('on'); setTimeout(function () { t.remove(); }, 600);
     var o = svg.closest('.vi').querySelector('.vv-nota'); if (o) o.innerHTML = '<b>' + nm(m) + '</b><span>' + (6 - best) + '.ª ordem (' + GP[best][0] + ')' + (n ? ', traste ' + n : ' solta') + (GP[best][2] ? '. Esta ordem tem uma corda mais grave e outra uma oitava acima: ouves as duas.' : '.') + '</span>';
     toca('guitarra', m, 2.8); if (GP[best][2]) toca('guitarra', GP[best][2] + n, 2.8);
   }
@@ -112,8 +113,8 @@
     for (j = 0; j < 4; j++) { var d = Math.abs(vx(j, Y) - X); if (d < bd) { bd = d; best = j; } }
     var n = 0, nd = 1e9, k; for (k = 0; k <= VMAX; k++) { var dd = Math.abs(vy(k) - Y); if (dd < nd) { nd = dd; n = k; } }
     if (Y < VY0 + 25) n = 0;
-    var m = VS[best][1] + n, t = svg.querySelector('#vtap');
-    t.setAttribute('cx', vx(best, vy(n)).toFixed(1)); t.setAttribute('cy', vy(n).toFixed(1)); t.classList.add('on'); setTimeout(function () { t.classList.remove('on'); }, 600);
+    var m = VS[best][1] + n, t = marca(svg);
+    t.setAttribute('cx', vx(best, vy(n)).toFixed(1)); t.setAttribute('cy', vy(n).toFixed(1)); t.classList.add('on'); setTimeout(function () { t.remove(); }, 600);
     var o = svg.closest('.vi').querySelector('.vv-nota'); if (o) o.innerHTML = '<b>' + nm(m) + '</b><span>Corda ' + VS[best][0] + (n ? ', ' + n + ' meio-tom' + (n > 1 ? 's' : '') + ' acima da corda solta' : ' solta') + '.</span>';
     toca('violino', m, 2.6);
   }
@@ -173,10 +174,18 @@
   var tmEsc = null;
   document.addEventListener('pointerdown', function (e) {
     var t = e.target; if (!t.closest) return;
+    var vp = t.closest('.vgg');
+    if (vp) { guitarraToca(vp, e); return; }
+    var vg = t.closest('.vgt');
+    if (vg) { violaToca(vg, e); return; }
+    var vh = t.closest('.vsv');
+    if (vh) { violinoToca(vh, e); return; }
+    var kp = t.closest('.vi-wrap .tcl .k');
+    if (kp) { acende(kp, 380); try { window.Som.tocar('piano', +kp.getAttribute('data-n'), 2.6); } catch (x) {} return; }
     var k = t.closest('.vsx .vk');
     if (k) {
       e.preventDefault(); var c = saxCard(k); k.classList.toggle('on'); k.setAttribute('aria-pressed', String(k.classList.contains('on')));
-      saxMostra(c, null, true); return;
+      saxMostra(c, null, false); clearTimeout(c._tm); c._tm = setTimeout(function () { try { window.Som.parar(); } catch (x) {} saxMostra(c, null, true); }, 70); return;
     }
     var b = t.closest('[data-vblow]');
     if (b) { var c2 = saxCard(b), m = +c2.getAttribute('data-vm'); if (m) toca(c2.getAttribute('data-voz') || saxVoz(), m + TR[c2.getAttribute('data-voz') || saxVoz()], 3); }
@@ -187,14 +196,6 @@
   });
   document.addEventListener('click', function (e) {
     var t = e.target; if (!t.closest) return;
-    var vp = t.closest('.vgg');
-    if (vp) { guitarraToca(vp, e); return; }
-    var vg = t.closest('.vgt');
-    if (vg) { violaToca(vg, e); return; }
-    var vh = t.closest('.vsv');
-    if (vh) { violinoToca(vh, e); return; }
-    var kp = t.closest('.vi-wrap .tcl .k');
-    if (kp) { acende(kp, 380); try { window.Som.tocar('piano', +kp.getAttribute('data-n'), 2.6); } catch (x) {} return; }
     var go = t.closest('[data-vgo]');
     if (go) { var c = go.closest('.vi'), w = c.querySelector('.vi-wrap'), key = w.querySelector('.k[data-n="' + go.getAttribute('data-vgo') + '"]'); if (key) { var kr = key.getBoundingClientRect(), wr = w.getBoundingClientRect(); w.scrollTo({ left: w.scrollLeft + (kr.left - wr.left) - wr.width / 2 + kr.width / 2, behavior: 'smooth' }); } return; }
     var gps = t.closest('[data-vgp]');

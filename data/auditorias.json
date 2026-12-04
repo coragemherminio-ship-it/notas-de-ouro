@@ -825,5 +825,16 @@
    "O meu material e As minhas gravações pedem login antes de abrir"
   ],
   "pend": []
+ },
+ {
+  "d": "2026-12-04",
+  "t": "Instrumentos virtuais com vários toques ao mesmo tempo",
+  "v": "v230",
+  "ok": [
+   "Piano, viola, guitarra, guitarra portuguesa, violino e bateria aceitam vários dedos em simultâneo",
+   "Saxofone: várias chaves ao mesmo tempo dão uma só nota com a posição completa",
+   "Várias notas juntas sem distorção"
+  ],
+  "pend": []
  }
 ]

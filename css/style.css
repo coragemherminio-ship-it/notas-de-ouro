@@ -918,3 +918,5 @@ body.mxd-min #view{padding-bottom:150px}
 .gvp:empty{display:none}
 .p2p-extra:empty{display:none}.p2p-extra{margin-top:10px}.p2p-barra{flex-wrap:wrap}
 .p2p-part .pv{max-height:60vh;overflow:auto}
+
+.vgg,.vgt,.vsv,.vbt,.vsx,.vbt [data-pad],.vsx .vk{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}

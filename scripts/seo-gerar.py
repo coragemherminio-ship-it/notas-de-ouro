@@ -65,7 +65,7 @@ def escreve(url, titulo, desc, h1, corpo, app, ld=None, prio='0.6', migalhas=Non
          '<title>%s</title><meta name="description" content="%s"><link rel="canonical" href="%s%s"><meta name="robots" content="index,follow,max-image-preview:large">'
          '<meta property="og:type" content="website"><meta property="og:site_name" content="Saxovyon"><meta property="og:locale" content="pt_PT">'
          '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s%s">'
-         '<meta property="og:image" content="%s/img/capa.jpg?v=8"><meta name="theme-color" content="#0D0905"><link rel="icon" href="/img/icon-192.png?v=229">%s%s%s</head>'
+         '<meta property="og:image" content="%s/img/capa.jpg?v=8"><meta name="theme-color" content="#0D0905"><link rel="icon" href="/img/icon-192.png?v=230">%s%s%s</head>'
          '<body><main>%s<h1>%s</h1>%s%s<hr><footer>%s<p class="nv"><a href="/">Saxovyon</a> · aprender música de graça, em português.</p></footer></main></body></html>') % (
         E(titulo), E(desc), SITE, url, E(titulo), E(desc), SITE, url, SITE, CSS, ldh, redir, bc, E(h1), corpo, cta, rod)
     open(pasta + '/index.html', 'w', encoding='utf-8').write(h)

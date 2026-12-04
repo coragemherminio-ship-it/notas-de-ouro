@@ -5,13 +5,14 @@
   var PASTA = { violino: 'violin', alto: 'alto_sax', tenor: 'tenor_sax', piano: 'acoustic_grand_piano', viola: 'acoustic_guitar_nylon', guitarra: 'acoustic_guitar_steel' };
   var NOMES = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
   var FAIXA = { violino: [53, 103], alto: [45, 86], tenor: [40, 82], piano: [36, 96], viola: [40, 88], guitarra: [40, 88] };
-  var ctx = null, cache = {}, atual = [];
+  var ctx = null, master = null, cache = {}, atual = [];
 
   function ac() {
-    if (!ctx) { var AC = window.AudioContext || window.webkitAudioContext; ctx = new AC(); }
+    if (!ctx) { var AC = window.AudioContext || window.webkitAudioContext; ctx = new AC(); try { master = ctx.createDynamicsCompressor(); master.threshold.value = -14; master.knee.value = 20; master.ratio.value = 6; master.attack.value = 0.003; master.release.value = 0.2; master.connect(ctx.destination); } catch (e) { master = null; } }
     if (ctx.state === 'suspended' && ctx.resume) ctx.resume();
     return ctx;
   }
+  function saida() { ac(); return master || ctx.destination; }
   function nomeNota(m) { return NOMES[m % 12] + (Math.floor(m / 12) - 1); }
   function chave(voz) { return voz === 'guitarra' ? 'guitarra' : voz === 'viola' ? 'viola' : voz === 'piano' ? 'piano' : voz === 'violino' ? 'violino' : (voz === 'tenor' ? 'tenor' : 'alto'); }
 
@@ -41,7 +42,7 @@
     o.type = 'triangle'; o.frequency.value = freq;
     g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.3, t + 0.05);
     g.gain.setValueAtTime(0.3, t + seg - 0.4); g.gain.exponentialRampToValueAtTime(0.0001, t + seg);
-    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + seg); atual.push(o);
+    o.connect(g); g.connect(saida()); o.start(t); o.stop(t + seg); atual.push(o);
   }
 
   // toca uma nota real (midi = altura que SOA). Devolve Promise.
@@ -55,7 +56,7 @@
       s.buffer = buf; s.playbackRate.value = Math.pow(2, (midi - m) / 12);
       g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.9, t + 0.03);
       g.gain.setValueAtTime(0.9, t + Math.max(0.1, seg - 0.35)); g.gain.exponentialRampToValueAtTime(0.0001, t + seg);
-      s.connect(g); g.connect(c.destination); s.start(t); s.stop(t + seg + 0.05); atual.push(s);
+      s.connect(g); g.connect(saida()); s.start(t); s.stop(t + seg + 0.05); atual.push(s);
     });
   }
 
@@ -96,7 +97,7 @@
   }
   // pecas: bumbo, caixa, aro, hh (fechado), hha (aberto), pedal (hi-hat com o pé), tom1, tom2, tomc (tom de chão), prato (crash), ride
   function bateria(peca, quando, vol) {
-    var c = ac(), t = quando || c.currentTime, v = vol == null ? 1 : vol, m = c.createGain(); m.gain.value = 0.9 * v; m.connect(c.destination);
+    var c = ac(), t = quando || c.currentTime, v = vol == null ? 1 : vol, m = c.createGain(); m.gain.value = 0.9 * v; m.connect(saida());
     switch (peca) {
       case 'bumbo': tom(c, t, 52, 1.0, 0.42, m); ruidoFiltro(c, t, 'lowpass', 900, 0.5, 0.25, 0.03, m); break;
       case 'caixa': ruidoFiltro(c, t, 'bandpass', 2000, 0.6, 0.55, 0.2, m); ruidoFiltro(c, t, 'highpass', 5000, 0.5, 0.18, 0.12, m); tom(c, t, 185, 0.55, 0.12, m); break;
@@ -112,5 +113,5 @@
     }
   }
 
-  window.Som = { bateria: bateria, tocar: tocar, sequencia: sequencia, parar: parar, ctx: ac, nomeNota: nomeNota, carregar: carregar, base: BASE };
+  window.Som = { saida: saida, bateria: bateria, tocar: tocar, sequencia: sequencia, parar: parar, ctx: ac, nomeNota: nomeNota, carregar: carregar, base: BASE };
 })();

@@ -145,6 +145,9 @@
       b.classList.add('on'); b.textContent = '■ Parar';
       return;
     }
+  });
+  document.addEventListener('pointerdown', function (e) {
+    var t = e.target; if (!t.closest) return;
     var pd = t.closest('.vbt [data-pad]');
     if (pd) {
       var pc = pd.getAttribute('data-pad'), card = pd.closest('.vi'), o = card && card.querySelector('.vv-nota'), P2 = PECAS.filter(function (x) { return x.id === pc; })[0];
