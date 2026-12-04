@@ -835,3 +835,15 @@ body.ouvindo main{padding-bottom:210px}
 #topo .marca .lg,#topo .marca .lg img{width:32px!important;height:32px!important}
 #topo .marca .lg img{border-radius:9px}
 #topo .marca .mt small{font-size:5.6px;letter-spacing:.26em;margin-top:4px}
+
+/* v208: rodapé discreto e elegante (as ligações continuam na página para o Google, mas recolhidas) */
+.explorar{max-width:640px;margin:26px auto 0;padding:0 18px;text-align:center;color:#9c8a5e}
+.explorar .eq{margin:0 0 12px;font-size:12px;letter-spacing:.04em;color:#9c8a5e}.explorar .eq a{color:#C9A85C;text-decoration:none;border-bottom:1px solid rgba(201,168,92,.4)}
+.explorar summary{list-style:none;display:inline-block;cursor:pointer;padding:9px 22px;border:1px solid rgba(229,194,106,.55);border-radius:999px;font:600 11.5px/1 Inter,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#E5C26A;background:linear-gradient(180deg,rgba(229,194,106,.10),rgba(229,194,106,.02))}
+.explorar summary::-webkit-details-marker{display:none}
+.explorar summary::after{content:" ▾";font-size:10px}.explorar details[open] summary::after{content:" ▴"}
+.explorar .exl{margin-top:16px;padding:16px 14px 6px;border:1px solid rgba(229,194,106,.22);border-radius:18px;background:rgba(255,255,255,.02);text-align:center}
+.explorar h3{margin:4px 0 10px;font:600 10.5px/1 Inter,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#C9A85C;-webkit-text-fill-color:#C9A85C;background:none}
+.explorar .ch{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:16px}
+.explorar .ch a{padding:7px 13px;border:1px solid rgba(229,194,106,.28);border-radius:999px;font-size:12.5px;line-height:1.2;color:#D9C48E;text-decoration:none;background:rgba(0,0,0,.18)}
+.rodape .links a+a{border-left:0}.rodape .links{gap:2px 2px}

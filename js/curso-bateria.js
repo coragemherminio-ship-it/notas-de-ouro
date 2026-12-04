@@ -38,7 +38,7 @@ window.CURSO.bateria = window.CURSO.bateria || [];
   C.push(
     Li('bat-1-1', 1, 'As partes da bateria', 9, 'Cada peça, com o seu nome', 'Dar nome às peças da bateria e saber para que serve cada uma.', [
       P('Uma bateria básica tem <b>bombo, caixa, dois tons, tom de chão, charleston e pratos</b>. Vamos conhecer cada peça, vista de cima, como a vê quem toca.'),
-      { t: 'partes', f: 'img/bateria-cima.jpg?v=207', alt: 'Bateria dourada e preta vista de cima', leg: 'Bateria (imagem gerada com inteligência artificial). Toca num número ou numa parte da lista.', pts: [
+      { t: 'partes', f: 'img/bateria-cima.jpg?v=208', alt: 'Bateria dourada e preta vista de cima', leg: 'Bateria (imagem gerada com inteligência artificial). Toca num número ou numa parte da lista.', pts: [
         [26.1, 14.4, 'Prato de ataque (crash)', 'Som forte, que acaba depressa. Marca o início de uma parte.'],
         [79.1, 19.1, 'Prato de condução (ride)', 'Som mais fino e contínuo, para manter o ritmo.'],
         [13.4, 44.1, 'Charleston (hi-hat)', 'Dois pratos que se fecham com o pedal da esquerda. Toca-se com a baqueta.'],

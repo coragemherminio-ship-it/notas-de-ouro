@@ -157,7 +157,7 @@
   document.addEventListener('visibilitychange', function () { if (document.hidden) parar(); });
 
   function svgKit() {
-    var g = '<image href="img/bateria-cima.jpg?v=207" x="0" y="0" width="1600" height="1600"/>';
+    var g = '<image href="img/bateria-cima.jpg?v=208" x="0" y="0" width="1600" height="1600"/>';
     // o bombo é desenhado primeiro para que a caixa, mais à frente, fique por cima na zona onde se tocam
     PECAS.slice().sort(function (a, b) { return (a.id === 'bumbo' ? 0 : 1) - (b.id === 'bumbo' ? 0 : 1); }).forEach(function (p) {
       g += '<g class="vpad" data-pad="' + p.id + '" tabindex="0" role="button" aria-label="' + esc(p.nome) + '"><polygon points="' + p.pts + '"/></g>';

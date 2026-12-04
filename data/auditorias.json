@@ -566,5 +566,15 @@
    "O logótipo novo fica no cabeçalho, nos ícones e na imagem de partilha"
   ],
   "pend": []
+ },
+ {
+  "d": "2026-12-04",
+  "t": "Bateria corrigida e rodapé discreto",
+  "v": "v208",
+  "ok": [
+   "Bateria: pedais pretos com o relevo da fotografia, sem marca de água, bombo intacto, nas duas fotografias",
+   "Rodapé: ligações para todas as páginas recolhidas atrás de um botão dourado 'Explorar o Saxovyon' (continuam na página para o Google)"
+  ],
+  "pend": []
  }
 ]
