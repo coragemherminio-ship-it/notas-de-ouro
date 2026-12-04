@@ -667,5 +667,18 @@
   "pend": [
    "Funções de professor: lista de alunos e tarefas com entrega de gravações"
   ]
+ },
+ {
+  "d": "2026-12-04",
+  "t": "Turmas e tarefas",
+  "v": "v217",
+  "ok": [
+   "Professores aprovados criam turmas com código de 6 letras; alunos entram com o código",
+   "Tarefas com prazo; o aluno entrega uma gravação (ficheiro, gravar agora ou das suas gravações) e o professor ouve e comenta",
+   "Tudo privado por regras no servidor"
+  ],
+  "pend": [
+   "Correr supabase/turmas.sql no Supabase para ativar as turmas"
+  ]
  }
 ]
