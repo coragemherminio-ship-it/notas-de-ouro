@@ -50,7 +50,8 @@
       '<p class="par">' + esc(d.apresentacao).replace(/\n/g, '<br>') + '</p>' +
       (d.experiencia ? '<h3 class="nivelh">Experiência</h3><p class="par">' + esc(d.experiencia).replace(/\n/g, '<br>') + '</p>' : '') +
       '<p class="small muted">Idiomas: ' + esc(d.idiomas) + (d.preco_info ? ' · ' + esc(d.preco_info) : '') + '</p>' +
-      (d.estado === 'aprovado' || meu ? '<h3 class="nivelh">Contacto</h3>' + contactoLink(d.contacto) : '') + AVISO + '</div>';
+      (d.estado === 'aprovado' || meu ? '<h3 class="nivelh">Contacto</h3>' + contactoLink(d.contacto) : '') + (meu ? '<a class="btn gold full" href="#painel-professor">Abrir o meu painel de professor</a>' : '') + '<div id="esc-prof"></div>' + AVISO + '</div>';
+    if (d.estado === 'aprovado' && window.NDO_ESCOLA) window.NDO_ESCOLA.blocoProfessor(document.getElementById('esc-prof'), d.user_id);
   }
 
   async function pgCandidatura() {

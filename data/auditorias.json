@@ -689,5 +689,18 @@
    "A ligação do email para criar nova palavra-passe já não mostra erro 404: confirma o pedido e abre 'Nova palavra-passe', ou explica que a ligação expirou"
   ],
   "pend": []
+ },
+ {
+  "d": "2026-12-04",
+  "t": "Escola: painel do professor, planos, pedidos, horários, avaliações",
+  "v": "v219",
+  "ok": [
+   "Painel do professor (pedidos, planos, horários, turmas, material)",
+   "Perfil público do professor com planos, pedir aulas, reservar horário e avaliações",
+   "Área do aluno 'As minhas aulas'"
+  ],
+  "pend": [
+   "Correr supabase/escola.sql no Supabase"
+  ]
  }
 ]
