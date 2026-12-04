@@ -60,12 +60,17 @@
     });
   }
 
-  function pg() {
+  function pgInterna() {
     view.innerHTML = '<div class="stack"><div><span class="kicker">Perfil</span><h1>As minhas gravações</h1><p class="muted" style="margin:6px 0 0">Tudo o que gravas fica <b>privado</b>: só tu ouves. Podes enviar uma gravação ao teu professor com uma ligação que dura 48 horas.</p></div>' +
       '<a class="btn gold full" href="#mix">● Gravar com o misturador</a><div class="card"><h3>As minhas gravações</h3><div id="gv-lista"></div></div></div>';
     lista(document.getElementById('gv-lista'));
   }
   window.NDO_GRAV = { guardarUI: guardarUI, lista: lista, cartao: function () { return '<a class="card" href="#gravacoes" style="text-decoration:none;color:inherit"><h3>As minhas gravações</h3><span class="muted">Ouve-te, corrige-te e envia ao professor. Privado.</span></a>'; } };
+  async function pg() {
+    var Nv = window.Nuvem; if (Nv && Nv.espera) await Nv.espera;
+    if (!(Nv && Nv.dentro && Nv.dentro())) { view.innerHTML = '<div class="stack"><a class="back" href="#profile">‹ Perfil</a><h1>As minhas gravações</h1><div class="tip">Esta área é pessoal. Para a usares <a href="#entrar">entra ou cria conta</a> (é grátis).</div></div>'; return; }
+    return pgInterna();
+  }
   window.NDO_ROTAS = window.NDO_ROTAS || {}; window.NDO_ROTAS.gravacoes = pg;
   window.NDO_NAV = window.NDO_NAV || {}; window.NDO_NAV.gravacoes = '';
   if (/^#gravacoes(\/|$)/.test(location.hash)) A.route();

@@ -7,7 +7,7 @@
   function tipoDe(f) { var t = f.type || '', n = (f.name || '').toLowerCase(); if (/pdf$/.test(t) || /\.pdf$/.test(n) || /^image\//.test(t) || /\.(abc)$/.test(n)) return 'partitura'; if (/^audio\//.test(t)) return 'audio'; if (/^video\//.test(t)) return 'video'; return 'documento'; }
   var ROT = { partitura: 'Partitura', documento: 'Documento', audio: 'Áudio', video: 'Vídeo', outro: 'Outro' };
 
-  function pg() {
+  function pgInterna() {
     var dentro = M.dentro();
     view.innerHTML = '<div class="stack"><div><span class="kicker">Perfil</span><h1>O meu material</h1><p class="muted" style="margin:6px 0 0">O teu arquivo <b>privado</b>: partituras, documentos, áudio e vídeo das aulas. Só tu vês. Envias a quem quiseres com uma ligação que expira.</p></div>' +
       '<div class="card"><h3>Adicionar</h3><input id="mt-f" type="file" class="sr-only" multiple aria-label="Escolher ficheiros"><label for="mt-f" class="btn full" role="button" tabindex="0">Escolher ficheiros</label>' +
@@ -69,6 +69,11 @@
     });
   }
   window.NDO_MATERIAL_PG = { cartao: function () { return '<a class="card" href="#material" style="text-decoration:none;color:inherit"><h3>O meu material</h3><span class="muted">Partituras, documentos e material de aula, em privado e por pastas. Envia a quem quiseres.</span></a>'; } };
+  async function pg() {
+    var Nv = window.Nuvem; if (Nv && Nv.espera) await Nv.espera;
+    if (!(Nv && Nv.dentro && Nv.dentro())) { view.innerHTML = '<div class="stack"><a class="back" href="#profile">‹ Perfil</a><h1>O meu material</h1><div class="tip">Esta área é pessoal. Para a usares <a href="#entrar">entra ou cria conta</a> (é grátis).</div></div>'; return; }
+    return pgInterna();
+  }
   window.NDO_ROTAS = window.NDO_ROTAS || {}; window.NDO_ROTAS.material = pg;
   window.NDO_NAV = window.NDO_NAV || {}; window.NDO_NAV.material = '';
   if (/^#material(\/|$)/.test(location.hash)) A.route();

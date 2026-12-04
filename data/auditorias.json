@@ -816,5 +816,14 @@
    "Correr supabase/correcoes.sql no Supabase",
    "Decidir traduções em massa"
   ]
+ },
+ {
+  "d": "2026-12-04",
+  "t": "Áreas pessoais só com sessão iniciada",
+  "v": "v229",
+  "ok": [
+   "O meu material e As minhas gravações pedem login antes de abrir"
+  ],
+  "pend": []
  }
 ]
