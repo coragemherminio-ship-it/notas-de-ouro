@@ -755,5 +755,21 @@
    "Estúdio e Afinador trocaram de lugar na barra inferior"
   ],
   "pend": []
+ },
+ {
+  "d": "2026-12-04",
+  "t": "Professores de nível avançado com diploma e textos legais",
+  "v": "v225",
+  "ok": [
+   "Nível avançado só com documento de habilitação verificado pela administração (selo «Avançado verificado»)",
+   "Documento privado, visto só pelo administrador e apagado 30 dias depois da decisão",
+   "Nova página «Termos de professores e alunos» com a responsabilidade a cargo de professores e alunos",
+   "Privacidade e Terceiros atualizados",
+   "Página Diplomas na administração"
+  ],
+  "pend": [
+   "Correr supabase/verificacao.sql no Supabase",
+   "Rever os textos legais com um advogado"
+  ]
  }
 ]

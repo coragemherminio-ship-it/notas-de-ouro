@@ -47,10 +47,11 @@
     view.innerHTML = '<div class="stack">' + back + '<div class="avedit">' + window.NDO_AVATAR(pr, 'xl') + '<div class="quem"><h1 style="margin:0;font-size:24px;overflow-wrap:anywhere">' + esc(pr.nome || 'Professor') + '</h1><span class="small muted">' + esc(d.cidade || '') + '</span></div></div>' +
       (d.estado !== 'aprovado' ? '<div class="tip">Estado: <b>' + esc(d.estado) + '</b>' + (d.motivo ? ' · ' + esc(d.motivo) : '') + (meu ? ' <a href="#ser-professor">Editar</a>' : '') + '</div>' : '') +
       '<p>' + etiq(d.instrumentos, INS) + ' ' + etiq(d.niveis, NIV) + ' ' + etiq(d.modalidade, MOD) + '</p>' +
-      '<p class="par">' + esc(d.apresentacao).replace(/\n/g, '<br>') + '</p>' +
+      '<div id="ver-sel"></div>' + '<p class="par">' + esc(d.apresentacao).replace(/\n/g, '<br>') + '</p>' +
       (d.experiencia ? '<h3 class="nivelh">Experiência</h3><p class="par">' + esc(d.experiencia).replace(/\n/g, '<br>') + '</p>' : '') +
       '<p class="small muted">Idiomas: ' + esc(d.idiomas) + (d.preco_info ? ' · ' + esc(d.preco_info) : '') + '</p>' +
       (d.estado === 'aprovado' || meu ? '<h3 class="nivelh">Contacto</h3>' + contactoLink(d.contacto) : '') + (meu ? '<a class="btn gold full" href="#painel-professor">Abrir o meu painel de professor</a>' : '') + (meu ? '' : '<a class="btn ghost full" href="#correio/nova/' + d.user_id + '">Enviar mensagem</a>') + '<a class="btn ghost full" href="#pessoa/' + d.user_id + '">Páginas e redes deste professor</a><div id="esc-prof"></div>' + AVISO + '</div>';
+    if (window.NDO_VERIF) window.NDO_VERIF.selos(document.getElementById('ver-sel'), d.user_id);
     if (d.estado === 'aprovado' && window.NDO_ESCOLA) window.NDO_ESCOLA.blocoProfessor(document.getElementById('esc-prof'), d.user_id);
   }
 
@@ -71,8 +72,9 @@
       '<label class="small" for="id">Idiomas</label><input id="id" class="inp" maxlength="100" value="' + esc(d.idiomas || 'Português') + '">' +
       '<label class="small" for="pr">Preço (texto livre, opcional)</label><input id="pr" class="inp" maxlength="120" placeholder="Ex.: 25 €/hora · 1.ª aula grátis" value="' + esc(d.preco_info || '') + '">' +
       '<label class="small" for="ct">Contacto (email, telefone ou ligação https://…)</label><input id="ct" class="inp" maxlength="200" value="' + esc(d.contacto || '') + '"><p class="small muted">O contacto só é visto por membros com sessão iniciada, depois de aprovado.</p>' +
-      '<label class="chk"><input type="checkbox" id="ok"><span>Confirmo que os dados são verdadeiros, que sou maior de idade e que aceito as regras da comunidade. Entendo que a Saxovyon não intermedeia nem garante as aulas.</span></label>' +
+      '<label class="chk"><input type="checkbox" id="ok"><span>Confirmo que os dados são verdadeiros, que sou maior de idade e que aceito as regras da comunidade e os <a href="#legal/professores">Termos de professores e alunos</a>. Entendo que a Saxovyon não intermedeia nem garante as aulas e que não responde por professores nem por alunos.</span></label>' +
       '<button class="btn full" id="go" type="submit">' + (r.data ? 'Guardar' : 'Enviar candidatura') + '</button><p id="msg" class="fb" hidden></p>' + (r.data ? '<button class="btn g full" id="rm" type="button">Retirar o meu perfil</button>' : '') + '</form></div>';
+    if (window.NDO_VERIF) { var vb = document.createElement('div'); vb.id = 'ver-av'; var st = view.querySelector('.stack'); if (st) { st.appendChild(vb); window.NDO_VERIF.bloco(vb); } }
     function vals(n) { return $$('input[name=' + n + ']:checked').map(function (x) { return x.value; }); }
     $('#f').onsubmit = async function (ev) {
       ev.preventDefault(); var msg = $('#msg'), o = { user_id: N.uid(), instrumentos: vals('instrumentos'), niveis: vals('niveis'), modalidade: vals('modalidade'), apresentacao: $('#ap').value.trim(), experiencia: $('#ex').value.trim() || null, cidade: $('#ci').value.trim() || null, idiomas: $('#id').value.trim() || 'Português', preco_info: $('#pr').value.trim() || null, contacto: $('#ct').value.trim() };

@@ -60,7 +60,7 @@
   }
 
   /* ---------- casca ---------- */
-  var PAGS = [['painel', 'Painel', pgPainel], ['utilizadores', 'Utilizadores', pgUtilizadores], ['moderacao', 'Moderação', pgModeracao], ['professores', 'Professores', pgProf], ['salas', 'Salas de vídeo', pgSalas], ['planos', 'Planos', pgPlanos], ['subscricoes', 'Subscrições', pgSubs], ['pagamentos', 'Pagamentos', pgPag], ['anuncios', 'Anúncios', pgAnuncios], ['definicoes', 'Definições', pgDef], ['auditoria', 'Auditoria', pgAud], ['seguranca', 'Segurança', pgSeg], ['sistema', 'Sistema', pgSis]];
+  var PAGS = [['painel', 'Painel', pgPainel], ['utilizadores', 'Utilizadores', pgUtilizadores], ['moderacao', 'Moderação', pgModeracao], ['professores', 'Professores', pgProf], ['diplomas', 'Diplomas', pgDiplomas], ['salas', 'Salas de vídeo', pgSalas], ['planos', 'Planos', pgPlanos], ['subscricoes', 'Subscrições', pgSubs], ['pagamentos', 'Pagamentos', pgPag], ['anuncios', 'Anúncios', pgAnuncios], ['definicoes', 'Definições', pgDef], ['auditoria', 'Auditoria', pgAud], ['seguranca', 'Segurança', pgSeg], ['sistema', 'Sistema', pgSis]];
   var MOD_OK = ['moderacao', 'professores', 'salas', 'seguranca'];
   function paginas() { return E.perfil.papel === 'admin' ? PAGS : PAGS.filter(function (p) { return MOD_OK.indexOf(p[0]) >= 0; }); }
   function casca() {
@@ -157,6 +157,37 @@
     });
   }
 
+
+  /* ---------- diplomas (verificação de professores de nível avançado) ---------- */
+  var VINS = { violino: 'Violino', saxofone: 'Saxofone', piano: 'Piano', viola: 'Viola', guitarra: 'Guitarra portuguesa', bateria: 'Bateria', teoria: 'Teoria e solfejo' };
+  var VDOC = { diploma: 'Diploma', certificado: 'Certificado de escola', exame: 'Exame nível 8 ou superior', declaracao: 'Declaração de entidade', contrato: 'Contrato como músico' };
+  function vdt(x) { try { return new Date(x).toLocaleDateString('pt-PT', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return ''; } }
+  async function pgDiplomas(c) {
+    c.innerHTML = '<p class="muted">A carregar…</p>';
+    var r = await sb.from('prof_verificacoes').select('*').order('criado', { ascending: false }).limit(100);
+    if (r.error) { c.innerHTML = SQLAV.replace('admin2.sql', 'verificacao.sql'); return; }
+    var l = r.data || [], agora = Date.now(), venc = l.filter(function (x) { return x.ficheiro && x.apagar_em && new Date(x.apagar_em).getTime() < agora; });
+    for (var i = 0; i < venc.length; i++) { try { await sb.storage.from('diplomas').remove([venc[i].ficheiro]); await sb.from('prof_verificacoes').update({ ficheiro: null }).eq('id', venc[i].id); venc[i].ficheiro = null; } catch (e) {} }
+    var ids = l.map(function (x) { return x.professor; }).filter(function (x, i, a) { return a.indexOf(x) === i; }), nm = {};
+    if (ids.length) { var p = await sb.from('profiles').select('id,nome').in('id', ids); (p.data || []).forEach(function (x) { nm[x.id] = x.nome || 'Professor'; }); }
+    var pend = l.filter(function (x) { return x.estado === 'pendente'; }), ver = l.filter(function (x) { return x.estado === 'verificado'; });
+    function item(x, acoes) { return '<div class="cartao" data-v="' + esc(x.id) + '"><b>' + esc(nm[x.professor] || 'Professor') + ' · ' + esc(VINS[x.instrumento] || x.instrumento) + '</b><p class="muted small" style="margin:4px 0">' + esc(VDOC[x.tipo_documento] || x.tipo_documento) + ' · pedido a ' + vdt(x.criado) + (x.apagar_em ? ' · o documento é apagado a ' + vdt(x.apagar_em) : '') + '</p><div class="vp"></div><div class="barra">' + (x.ficheiro ? '<button class="btn g sm" data-ver="1">Ver documento</button>' : '<span class="muted small">Documento já apagado</span>') + acoes + '</div></div>'; }
+    c.innerHTML = '<h3>Para verificar (' + pend.length + ')</h3>' + (pend.map(function (x) { return item(x, '<button class="btn sm" data-ap="1">Verificar</button><button class="btn g sm" data-rc="1">Recusar</button>'); }).join('') || '<p class="muted">Nada à espera.</p>') +
+      '<h3>Selos ativos (' + ver.length + ')</h3>' + (ver.map(function (x) { return item(x, '<button class="btn g sm" data-rv="1">Retirar selo</button>'); }).join('') || '<p class="muted">Ainda sem selos.</p>') +
+      '<p class="muted small">Os documentos são apagados automaticamente 30 dias depois da decisão, quando abres esta página. O professor só pode indicar o nível avançado se tiver o selo.</p>';
+    Array.prototype.forEach.call(c.querySelectorAll('[data-v]'), function (b) {
+      var x = l.filter(function (y) { return y.id === b.dataset.v; })[0], pl = b.querySelector('.vp');
+      var bv = b.querySelector('[data-ver]'); if (bv) bv.onclick = async function () {
+        if (pl.firstChild) { pl.innerHTML = ''; return; } pl.textContent = 'A abrir…';
+        var q = await sb.storage.from('diplomas').download(x.ficheiro); if (q.error) { pl.textContent = 'Não consegui abrir.'; return; }
+        var u = URL.createObjectURL(q.data), t = q.data.type || '';
+        pl.innerHTML = /^image\//.test(t) ? '<img src="' + u + '" alt="Documento" style="max-width:100%;border-radius:8px">' : '<iframe src="' + u + '" title="Documento" style="width:100%;height:60vh;border:0;border-radius:8px;background:#fff"></iframe><p class="small"><a target="_blank" rel="noopener" href="' + u + '">Abrir noutro separador</a></p>';
+      };
+      var ba = b.querySelector('[data-ap]'); if (ba) ba.onclick = async function () { if (!confirm('Confirmas que o documento prova a habilitação de nível avançado?')) return; var q = await sb.rpc('decidir_verificacao', { v: x.id, aprovar: true, mot: null }); if (q.error) toast(q.error.message, true); else { toast('Selo atribuído.'); pgDiplomas(c); } };
+      var br = b.querySelector('[data-rc]'); if (br) br.onclick = async function () { var m = prompt('Motivo da recusa (o professor vai ver):', ''); if (m === null) return; var q = await sb.rpc('decidir_verificacao', { v: x.id, aprovar: false, mot: m.trim().slice(0, 500) || null }); if (q.error) toast(q.error.message, true); else { toast('Recusado.'); pgDiplomas(c); } };
+      var bk = b.querySelector('[data-rv]'); if (bk) bk.onclick = async function () { var m = prompt('Motivo para retirar o selo:', ''); if (m === null) return; var q = await sb.rpc('revogar_selo', { prof: x.professor, instr: x.instrumento, mot: m.trim().slice(0, 500) || null }); if (q.error) toast(q.error.message, true); else { toast('Selo retirado.'); pgDiplomas(c); } };
+    });
+  }
 
   /* ---------- professores ---------- */
   async function pgProf(c) {

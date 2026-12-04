@@ -46,7 +46,7 @@
     ['Ferramentas', [['tuner', 'Afinador', '#tuner'], ['metro', 'Metrónomo', '#metro'], ['mix', 'Misturador (ritmo e acordes)', '#mix'], ['externa', 'Partitura minha (PDF ou foto)', '#externa'], ['grav', 'As minhas gravações', '#gravacoes'], ['externa', 'O meu material (privado)', '#material'], ['salas', 'As minhas turmas', '#turmas'], ['salas', 'As minhas aulas', '#aulas'], ['externa', 'Correio', '#correio'], ['perfil', 'As minhas páginas e redes', '#redes'], ['salas', 'Painel do professor', '#painel-professor'], ['estudio', 'Estúdio de composição', '#estudio']]],
     ['Comunidade', [['forum', 'Fórum', '#forum'], ['professores', 'Professores', '#professores'], ['salas', 'Salas de vídeo', '#salas']]]
   ];
-  var LEGAL = [['Termos de Utilização', 'termos'], ['Política de Privacidade', 'privacidade'], ['Cookies', 'cookies'], ['Direitos de autor', 'direitos'], ['Regras da comunidade', 'comunidade'], ['Fontes e créditos', 'fontes'], ['Aviso legal', 'aviso'], ['Acessibilidade', 'acessibilidade']];
+  var LEGAL = [['Termos de Utilização', 'termos'], ['Termos de professores e alunos', 'professores'], ['Política de Privacidade', 'privacidade'], ['Cookies', 'cookies'], ['Direitos de autor', 'direitos'], ['Regras da comunidade', 'comunidade'], ['Fontes e créditos', 'fontes'], ['Aviso legal', 'aviso'], ['Acessibilidade', 'acessibilidade']];
 
   function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function inicial(n) { return esc((n || '?').trim().charAt(0).toUpperCase() || '?'); }
