@@ -848,5 +848,19 @@
    "Setas para andar no teclado do piano"
   ],
   "pend": []
+ },
+ {
+  "d": "2026-12-04",
+  "t": "Obras completas para todos os instrumentos",
+  "v": "v232",
+  "ok": [
+   "Cada obra pode ser ouvida em piano, violino, bateria, saxofone alto, saxofone tenor, viola clássica ou guitarra portuguesa, com seletor na lista e na página da obra",
+   "A peça muda de oitava sozinha para caber no instrumento escolhido e a lista só mostra as que cabem",
+   "Na bateria ouve-se o ritmo da peça (caixa em cada nota, bombo no início de cada compasso)"
+  ],
+  "pend": [
+   "Saxofones e guitarra portuguesa têm menos obras porque só temos som para parte da extensão deles",
+   "Teste feito com som simulado; falta ouvir num telemóvel real"
+  ]
  }
 ]

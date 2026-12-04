@@ -1,8 +1,8 @@
 /* Partituras (abcjs) com leitor: acompanha a nota que toca, tempo ajustável, repetição e contagem inicial. */
 (function () {
   'use strict';
-  var PROG = { violino: 40, alto: 65, tenor: 66, piano: 0, viola: 24 };   // programas General MIDI
-  var TRANS = { violino: 0, alto: -9, tenor: -14, piano: 0, viola: 0 };   // do escrito para o que soa
+  var PROG = { violino: 40, alto: 65, tenor: 66, piano: 0, viola: 24, guitarra: 25, bateria: 0 };   // programas General MIDI
+  var TRANS = { violino: 0, alto: -9, tenor: -14, piano: 0, viola: 0, guitarra: 0, bateria: 0 };   // do escrito para o que soa
   var cur = null;                                       // reprodutor ativo
 
   // Monta o texto ABC completo. s = { id, titulo, compositor, compasso, unidade, tempo, tom, corpo, clave }
@@ -83,6 +83,7 @@
     var estado = el('p', 'muted small', '');
     ctl.appendChild(bPlay); ctl.appendChild(lab); ctl.appendChild(linha); ctl.appendChild(linha2); ctl.appendChild(estado);
     bPlay.className = 'btn full';
+    if (opcoes.semSom) { bPlay.disabled = true; bPlay.textContent = 'Sem som neste instrumento'; }
 
     function limpa() { Array.prototype.forEach.call(pauta.querySelectorAll('.hl'), function (n) { n.classList.remove('hl'); }); }
     function ui(on) { tocando = on; bPlay.textContent = on ? 'Parar' : 'Ouvir'; bPlay.className = 'btn ' + (on ? 'ghost ' : '') + 'full'; }
@@ -123,14 +124,18 @@
       var comp = !!(meta.num && meta.den === 8 && meta.num % 3 === 0 && meta.num > 3), fator = comp ? 1.5 : 1;
       var params = { soundFontUrl: window.Som.base, soundFontVolumeMultiplier: 2.5, chordsOff: true, qpm: tempo * fator, midiTranspose: opcoes.midiTranspose !== undefined ? opcoes.midiTranspose : TRANS[voz] };
       var batidas = meta.num && meta.den && (meta.num % 3 === 0 && meta.den === 8 && meta.num > 3) ? meta.num / 3 : (meta.num || 4);
-      synth.init({ audioContext: c, visualObj: vo, options: params }).then(function () { return synth.prime(); }).then(function () {
+      params.midiTranspose = (params.midiTranspose || 0) + (opcoes.oitava || 0);
+      var pronto = opcoes.bateria ? Promise.resolve() : synth.init({ audioContext: c, visualObj: vo, options: params }).then(function () { return synth.prime(); });
+      pronto.then(function () {
         estado.textContent = '';
         var tc = new window.ABCJS.TimingCallbacks(vo, {
           qpm: tempo * fator,
           eventCallback: function (ev) {
             limpa();
             if (!ev) { if (cur && cur.synth === synth) { clearTimeout(cur.timer); cur.timer = setTimeout(fimToque, 900); } return null; }
-            (ev.elements || []).forEach(function (grupo) { (grupo || []).forEach(function (n) { n.classList.add('hl'); }); });
+            var pausa = false;
+            (ev.elements || []).forEach(function (grupo) { (grupo || []).forEach(function (n) { n.classList.add('hl'); if (n.classList.contains('abcjs-rest')) pausa = true; }); });
+            if (opcoes.bateria && !pausa) { window.Som.bateria('caixa', undefined, 0.9); if (ev.measureStart) window.Som.bateria('bumbo', undefined, 0.8); }
             segue(ev);
           }
         });
@@ -138,8 +143,9 @@
         ui(true);
         var iniciar = function () {
           if (!cur) return;
-          synth.start(); tc.start();
-          var dur = synth.getDuration ? synth.getDuration() : 0, tot = vo.getTotalTime ? vo.getTotalTime() * (tempo0 / (tempo * fator)) : 0;
+          if (!opcoes.bateria) synth.start();
+          tc.start();
+          var dur = synth.getDuration && !opcoes.bateria ? synth.getDuration() : 0, tot = vo.getTotalTime ? vo.getTotalTime() * (tempo0 / (tempo * fator)) : 0;
           cur.timer = setTimeout(fimToque, (Math.max(dur || 0, tot || 0, 4)) * 1000 + 2500);
         };
         if (contagem) cur.timer = contar(batidas, tempo, iniciar); else iniciar();
