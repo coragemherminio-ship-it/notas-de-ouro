@@ -510,6 +510,7 @@
         '<div class="card stat"><b>' + ST.sequencia() + '</b><span>dias seguidos</span></div><div class="card stat"><b>' + ST.minutosTotal() + '</b><span>min no total</span></div>' +
         '<div class="card stat"><b>' + f + '</b><span>lições feitas</span></div><div class="card stat"><b>' + ms + '</b><span>músicas que sei</span></div></div>' +
         (window.NDO_CERT ? window.NDO_CERT.bloco(p) : '') +
+        (window.NDO_GRAV ? window.NDO_GRAV.cartao() : '') +
         '<div class="card"><h3>Treino</h3><span class="muted">Ler notas: ' + tl.ok + ' de ' + tl.total + ' · Ouvido: ' + to.ok + ' de ' + to.total + '</span></div>' +
         '<div class="card"><h3>Estudei hoje</h3><span class="muted">Acrescenta o tempo que praticaste com o instrumento.</span><div class="row"><button class="btn ghost" data-min="5">+5 min</button><button class="btn ghost" data-min="10">+10</button><button class="btn ghost" data-min="15">+15</button><button class="btn ghost" data-min="-5">−5</button></div></div>';
     }

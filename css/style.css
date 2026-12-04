@@ -910,3 +910,9 @@ body.mxd-min #view{padding-bottom:150px}
 .cert.dip{border:6px double #D9A93F;background:linear-gradient(160deg,#241808,#0d0a06);box-shadow:0 0 0 2px #7a5d1c inset}
 .cert.dip h1{font-size:46px;letter-spacing:.18em;text-transform:uppercase}
 @media print{.festa-cv,#festa-toast,.card.festa{display:none!important}.cert.dip{border:8px double #8a6a22!important;background:#fff!important;color:#222!important}}
+
+/* v214: gravações */
+.gvui{display:grid;gap:8px}
+.gvit{padding:12px 0;border-top:1px solid #3A2A12;display:grid;gap:8px}.gvit:first-child{border-top:0}
+.gvh{display:flex;flex-direction:column;gap:2px}.gvh b{font-size:18px}
+.gvp:empty{display:none}

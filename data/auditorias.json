@@ -631,5 +631,17 @@
    "Certificado novo com parabéns, incentivo e ligação ao nível seguinte; diploma final para imprimir"
   ],
   "pend": []
+ },
+ {
+  "d": "2026-12-04",
+  "t": "Gravações privadas",
+  "v": "v214",
+  "ok": [
+   "Gravar no misturador (também por cima de uma partitura) e escolher onde guardar: perfil ou só neste aparelho",
+   "Página 'As minhas gravações': ouvir, mudar nome, enviar por ligação de 48 horas, descarregar, apagar"
+  ],
+  "pend": [
+   "Perfil completo e sala de vídeo com misturador e partitura"
+  ]
  }
 ]

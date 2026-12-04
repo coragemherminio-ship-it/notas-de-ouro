@@ -302,6 +302,7 @@
 
   /* ---------- gravação (microfone + acompanhamento) ---------- */
   var rec = null, recChunks = [], micStream = null;
+  var recT0 = 0;
   function gravar(btn, saidaEl) {
     if (rec) { rec.stop(); return; }
     if (!navigator.mediaDevices || !window.MediaRecorder) { saidaEl.textContent = 'O teu navegador não permite gravar aqui.'; return; }
@@ -311,10 +312,11 @@
       recChunks = []; rec = new MediaRecorder(gravDest.stream); rec.ondataavailable = function (e) { if (e.data.size) recChunks.push(e.data); };
       rec.onstop = function () {
         var blob = new Blob(recChunks, { type: rec.mimeType || 'audio/webm' }), url = URL.createObjectURL(blob), ext = /ogg/.test(blob.type) ? 'ogg' : /mp4/.test(blob.type) ? 'm4a' : 'webm';
-        saidaEl.innerHTML = '<audio controls src="' + url + '" style="width:100%"></audio><a class="btn ghost full" style="margin-top:8px" download="gravacao-saxovyon.' + ext + '" href="' + url + '">Guardar a gravação</a>';
+        if (window.NDO_GRAV) window.NDO_GRAV.guardarUI(saidaEl, blob, ext, (Date.now() - recT0) / 1000, location.hash);
+        else saidaEl.innerHTML = '<audio controls src="' + url + '" style="width:100%"></audio><a class="btn ghost full" style="margin-top:8px" download="gravacao-saxovyon.' + ext + '" href="' + url + '">Guardar a gravação</a>';
         st.getTracks().forEach(function (t) { t.stop(); }); rec = null; gravDest = null; btn.textContent = '● Gravar-me a tocar'; btn.classList.remove('on');
       };
-      rec.start(); btn.textContent = '■ Parar a gravação'; btn.classList.add('on'); saidaEl.textContent = 'A gravar o microfone e o acompanhamento… usa auscultadores para não haver eco.';
+      recT0 = Date.now(); rec.start(); btn.textContent = '■ Parar a gravação'; btn.classList.add('on'); saidaEl.textContent = 'A gravar o microfone e o acompanhamento… usa auscultadores para não haver eco.';
       if (!tocando) inicia();
     }).catch(function () { saidaEl.textContent = 'Não consegui aceder ao microfone. Permite o acesso nas definições do navegador.'; });
   }
@@ -351,6 +353,7 @@
       }).join('') + '</div>' +
       '<div class="card"><h3>Gravar</h3><p class="muted small" style="margin:0 0 8px">Grava o teu instrumento (pelo microfone) por cima do acompanhamento e ouve-te depois. Usa auscultadores para não haver eco.</p><button class="btn ghost full" id="mxrec">● Gravar-me a tocar</button><div id="mxrecout" class="small" style="margin-top:8px"></div></div>' +
       '<a class="card" href="#externa" style="text-decoration:none;color:inherit"><h3>Tenho uma partitura minha</h3><span class="muted small">Abre um PDF, uma fotografia ou um ficheiro ABC e toca por cima do misturador. Só tu a vês.</span></a>' +
+      '<a class="card" href="#gravacoes" style="text-decoration:none;color:inherit"><h3>As minhas gravações</h3><span class="muted small">Ouve o que gravaste, corrige-te e envia ao professor. Privado.</span></a>' +
       '<div class="card"><h3>As minhas bandas</h3><div class="mxrow"><button class="chip" id="mxsave">Guardar esta mistura</button></div><div id="mxsaved"></div></div></div>';
     (alvo || view).innerHTML = h;
     desenhaGrelha(); var ac0 = barras[0][0]; $('#mxnotas').innerHTML = cfg.prog === 'nenhuma' ? '' : notasAcorde(ac0); $('#mxnotas').dataset.k = ac0.r + ac0.q;

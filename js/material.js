@@ -21,7 +21,7 @@
     dentro: function () { return !!(nv() && nv().dentro && nv().dentro()); },
     /* ----- neste aparelho ----- */
     guardaLocal: function (file, meta) {
-      var it = { id: uid(), tipo: (meta && meta.tipo) || 'partitura', titulo: (meta && meta.titulo) || file.name, nome: file.name, mime: file.type, tamanho: file.size, criado: Date.now(), onde: 'aparelho', blob: file };
+      var it = { id: uid(), tipo: (meta && meta.tipo) || 'partitura', titulo: (meta && meta.titulo) || file.name, nome: file.name, mime: file.type, tamanho: file.size, duracao: (meta && meta.duracao) || 0, criado: Date.now(), onde: 'aparelho', blob: file };
       return tx('readwrite', function (s) { return s.put(it); }).then(function () { return it; });
     },
     listaLocal: function (tipo) {
