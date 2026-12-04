@@ -556,5 +556,15 @@
    "Logótipo da página inicial mais pequeno"
   ],
   "pend": []
+ },
+ {
+  "d": "2026-12-03",
+  "t": "Fotografia de capa reposta a ecrã inteiro",
+  "v": "v207",
+  "ok": [
+   "Fotografia de capa dos instrumentos reposta como estava, a ocupar o ecrã inteiro no telemóvel e no computador",
+   "O logótipo novo fica no cabeçalho, nos ícones e na imagem de partilha"
+  ],
+  "pend": []
  }
 ]
