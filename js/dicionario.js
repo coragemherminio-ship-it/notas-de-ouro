@@ -106,6 +106,7 @@
     }
     q.oninput = lista; lista();
   }
+  window.NDO_DIC_T = T;
   window.NDO_ROTAS.dicionario = pg;
   window.NDO_NAV = window.NDO_NAV || {}; window.NDO_NAV.dicionario = 'learn';
 })();

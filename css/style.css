@@ -865,3 +865,16 @@ body.ouvindo main{padding-bottom:210px}
 body.mxd-open #view{padding-bottom:46vh}
 body.mxd-min #view{padding-bottom:150px}
 .mxabrir{margin-top:6px}
+
+/* v211: pesquisa */
+.g-busca{display:flex;gap:8px;margin:12px 4px 10px;box-sizing:border-box}
+.g-busca input{flex:1;min-width:0;height:48px;border-radius:24px;border:1.5px solid #6B5530;background:#120C06;color:#F4E6C4;padding:0 16px;font-size:17px}
+.g-busca input:focus{outline:2px solid #F0CD7E;outline-offset:1px}
+.g-busca button{width:48px;height:48px;border-radius:50%;border:0;background:linear-gradient(135deg,#8A6A22,#F0CD7E 50%,#C9A24B);color:#2A1D0E;display:grid;place-items:center;flex:0 0 auto}
+.g-busca button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.pq-f{display:flex;gap:8px}
+.pq-f input{flex:1;min-width:0;height:54px;border-radius:27px;border:1.5px solid #6B5530;background:#120C06;color:#F4E6C4;padding:0 18px;font-size:18px}
+.pq-f input:focus{outline:2px solid #F0CD7E;outline-offset:1px}
+.pq-f .btn{min-width:56px;border-radius:27px}
+.pq-h{font-family:Fraunces,Georgia,serif;font-size:20px;color:#F0CD7E;margin:18px 0 8px}
+.pq-l{display:grid;gap:8px}

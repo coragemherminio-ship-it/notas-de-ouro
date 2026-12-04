@@ -597,5 +597,15 @@
   "pend": [
    "Partituras externas e área privada do perfil (próximas fases)"
   ]
+ },
+ {
+  "d": "2026-12-04",
+  "t": "Pesquisa no menu lateral",
+  "v": "v211",
+  "ok": [
+   "Campo de pesquisa 🔎 em primeiro lugar no menu lateral",
+   "Página de pesquisa direta: lições, músicas, obras, compositores, mestres, dicionário e páginas"
+  ],
+  "pend": []
  }
 ]

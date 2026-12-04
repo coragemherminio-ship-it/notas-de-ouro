@@ -85,6 +85,7 @@
     var dentro = N && N.dentro && N.dentro(), p = dentro ? N.perfil : null, a = ativoChave(hash0()), h = '';
     h += '<div class="g-topo"><div class="g-id">' + (dentro ? avatarHtml(p || { nome: '?' }, 'lg') + '<div><b>' + esc((p && p.nome) || 'A minha conta') + '</b><span>' + esc(N.sessao.user.email) + '</span></div>' : '<span class="av lg">' + I.perfil + '</span><div><b>Saxovyon</b><span>Piano, viola, violino e saxofone, de graça</span></div>') + '</div><button class="ib" id="gfecha" aria-label="Fechar menu">' + ic('<path d="M6 6l12 12M18 6L6 18"/>') + '</button></div>';
     h += '<nav class="g-nav" aria-label="Secções do site">';
+    h += '<form class="g-busca" role="search"><input id="gbusca" type="search" placeholder="Pesquisar no site" aria-label="Pesquisar no site" autocomplete="off" autocapitalize="off" enterkeyhint="search"><button type="submit" aria-label="Pesquisar">' + ic('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>') + '</button></form>';
     GAVETA.forEach(function (g) { if (g[0]) h += '<div class="g-sec">' + g[0] + '</div>'; g[1].forEach(function (x) { h += item(x[0], x[1], x[2], /^i-/.test(x[0]) ? 'i-' + curInst() : a); }); });
     var jaInst = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
     if (!jaInst) h += '<div class="g-sec">Aplicação</div><a href="#" data-inst="1" data-k="instalar">' + ic('<path d="M12 3v12M7 11l5 5 5-5M5 21h14"/>') + '<span>Instalar aplicação</span></a>';
@@ -94,6 +95,7 @@
     LEGAL.forEach(function (l) { h += '<a href="#legal/' + l[1] + '" data-k="legal-' + l[1] + '">' + I.legal + '<span>' + l[0] + '</span></a>'; });
     h += item('sobre', 'Sobre', '#about', '') + '</details></nav>' + (window.NDO_I18N ? window.NDO_I18N.fila() : '') + '<div class="g-fim">© Saxovyon</div>';
     gav.innerHTML = h;
+    var fb = gav.querySelector('.g-busca'); if (fb) fb.onsubmit = function (e) { e.preventDefault(); var q = (document.getElementById('gbusca').value || '').trim(); fecha(); location.hash = '#pesquisa' + (q ? '/' + encodeURIComponent(q) : ''); };
     document.getElementById('gfecha').onclick = fecha;
     gav.querySelectorAll('a').forEach(function (x) { x.addEventListener('click', function () { setTimeout(fecha, 0); }); });
     var bi = gav.querySelector('a[data-inst]'); if (bi) bi.addEventListener('click', function (e) { e.preventDefault(); if (window.NDO_INSTALAR) setTimeout(window.NDO_INSTALAR.abre, 50); });
