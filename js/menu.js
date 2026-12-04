@@ -37,7 +37,7 @@
     'i-bateria': ic('<ellipse cx="12" cy="15" rx="7" ry="3"/><path d="M5 15v3c0 1.700 3.100 3 7 3s7-1.300 7-3v-3"/><path d="M4 4l6 5M20 4l-6 5"/>'),
     sobre: ic('<circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.5v.5"/>')
   };
-  var INFERIOR = [['home', 'Início', '#home'], ['learn', 'Aprender', '#learn'], ['songs', 'Músicas', '#songs'], ['tuner', 'Afinador', '#tuner'], ['estudio', 'Estúdio', '#estudio'], ['profile', 'Perfil', '#profile']];
+  var INFERIOR = [['home', 'Início', '#home'], ['learn', 'Aprender', '#learn'], ['songs', 'Músicas', '#songs'], ['estudio', 'Estúdio', '#estudio'], ['tuner', 'Afinador', '#tuner'], ['profile', 'Perfil', '#profile']];
   var GAVETA = [
     ['', [['home', 'Início', '#home']]],
     ['Instrumentos', [['i-piano', 'Piano', '#instrumento/piano'], ['i-violino', 'Violino', '#instrumento/violino'], ['i-bateria', 'Bateria', '#instrumento/bateria'], ['i-saxofone', 'Saxofone', '#instrumento/saxofone'], ['i-viola', 'Viola clássica', '#instrumento/viola'], ['i-guitarra', 'Guitarra portuguesa', '#instrumento/guitarra']]],
