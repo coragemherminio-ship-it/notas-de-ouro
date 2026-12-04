@@ -796,5 +796,25 @@
    "Passam a estar só no Perfil, acessíveis depois de entrar"
   ],
   "pend": []
+ },
+ {
+  "d": "2026-12-04",
+  "t": "Auditoria completa e correções",
+  "v": "v228",
+  "ok": [
+   "Apagar conta remove também os ficheiros guardados",
+   "Exportação de dados inclui correio, aulas, pagamentos, turmas e material",
+   "Política de Privacidade completa com correio, gravações, turmas, pedidos e redes",
+   "Data das páginas legais atualizada",
+   "Tabela de cookies já cabe no telemóvel",
+   "Rodapé sem número de versão antigo",
+   "Todos os ecrãs têm título principal para leitores de ecrã",
+   "Descrições únicas e completas nas lições (Google)",
+   "Pedido de aulas repetido ao mesmo professor bloqueado"
+  ],
+  "pend": [
+   "Correr supabase/correcoes.sql no Supabase",
+   "Decidir traduções em massa"
+  ]
  }
 ]

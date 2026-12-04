@@ -66,6 +66,11 @@ window.LEGAL = (function () {
       '<tr><td>Progresso (lições, músicas, minutos de estudo)</td><td>Guardar o teu progresso na nuvem e entre aparelhos</td><td>Execução do serviço (b)</td></tr>' +
       '<tr><td>Tópicos, respostas, composições, imagens que publicas</td><td>Fórum e estúdio</td><td>Execução do serviço (b)</td></tr>' +
       '<tr><td>Denúncias que fazes</td><td>Moderação e cumprimento da lei</td><td>Interesse legítimo (f) e obrigação legal (c)</td></tr>' +
+      '<tr><td>Mensagens e ficheiros que envias ou recebes no correio (partituras, vídeos, material)</td><td>Entregar a mensagem ao destinatário. Só tu e o destinatário os veem, e podes apagá-los. Não lemos mensagens privadas</td><td>Execução do serviço (b)</td></tr>' +
+      '<tr><td>As tuas gravações, o teu material e as tuas partituras</td><td>Guardar para ti, em espaço privado. Só os partilhas se os enviares a alguém</td><td>Execução do serviço (b)</td></tr>' +
+      '<tr><td>Turmas, tarefas e entregas (incluindo gravações de alunos)</td><td>Ligar professor e alunos da mesma turma. Só o professor e o aluno os veem</td><td>Execução do serviço (b)</td></tr>' +
+      '<tr><td>Pedidos de aulas, horários reservados e avaliações a professores</td><td>Tratar o pedido entre aluno e professor. As avaliações ficam visíveis no perfil do professor</td><td>Execução do serviço (b)</td></tr>' +
+      '<tr><td>Páginas e redes sociais que indicas no perfil (YouTube, Instagram, etc.)</td><td>Mostrar no teu perfil. Só ficam públicas se tu escolheres</td><td>Consentimento (a)</td></tr>' +
       '<tr><td>Formas de pagamento que um professor escolhe indicar (MB WAY, IBAN, PayPal)</td><td>Mostrar a alunos com pedido aceite, para combinarem o pagamento entre eles. O Saxovyon não processa pagamentos</td><td>Consentimento (a)</td></tr>' +
       '<tr><td>Verificação em dois passos (opcional)</td><td>Proteger a conta. É gerida pelo serviço de autenticação</td><td>Segurança da conta (f)</td></tr>' +
       '<tr><td>Documento de habilitação (só professores que pedem o selo «Avançado verificado»)</td><td>Verificar a habilitação, visto apenas pelo administrador; apagado até 30 dias depois da decisão. Guardamos só o registo da verificação</td><td>Consentimento (a)</td></tr>' +

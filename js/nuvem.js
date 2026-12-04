@@ -93,7 +93,13 @@
     if (antigo) sb.storage.from('avatares').remove([antigo]);
     await carregarPerfil(); avisa();
   };
-  N.apagarConta = async function () { var r = await sb.rpc('apagar_conta'); if (r.error) throw r.error; await sb.auth.signOut(); };
+  async function limpaPasta(b, pre, nivel) {
+    var l = await sb.storage.from(b).list(pre, { limit: 1000 }); if (l.error || !l.data) return;
+    var ficheiros = [];
+    for (var i = 0; i < l.data.length; i++) { var x = l.data[i]; if (x.id) ficheiros.push(pre + '/' + x.name); else if (nivel < 3) await limpaPasta(b, pre + '/' + x.name, nivel + 1); }
+    if (ficheiros.length) await sb.storage.from(b).remove(ficheiros);
+  }
+  N.apagarConta = async function () { var u = N.uid(); for (var bk of ['avatares', 'imagens', 'correio', 'entregas', 'material', 'diplomas']) { try { await limpaPasta(bk, u, 0); } catch (e) {} } var r = await sb.rpc('apagar_conta'); if (r.error) throw r.error; await sb.auth.signOut(); };
   N.meusDados = async function () {
     var u = N.uid(), o = { exportado_em: new Date().toISOString(), email: N.sessao.user.email };
     var q = await Promise.all([
@@ -101,6 +107,10 @@
       sb.from('topicos').select('*').eq('autor', u), sb.from('respostas').select('*').eq('autor', u),
       sb.from('composicoes').select('*').eq('autor', u), sb.from('denuncias').select('tipo,item,motivo,criado').eq('autor', u)]);
     ['perfil', 'progresso', 'topicos', 'respostas', 'composicoes', 'denuncias'].forEach(function (k, i) { o[k] = q[i].data || []; });
+    var ou = function (a, b) { return a + '.eq.' + u + ',' + b + '.eq.' + u; };
+    var ex = [['mensagens', sb.from('mensagens').select('*').or(ou('de', 'para'))], ['paginas_e_redes', sb.from('perfil_links').select('*').eq('dono', u)], ['planos_de_aulas', sb.from('planos_aulas').select('*').eq('professor', u)], ['pedidos_de_aulas', sb.from('pedidos_aulas').select('*').or(ou('aluno', 'professor'))], ['horarios_de_aulas', sb.from('horarios_aulas').select('*').eq('professor', u)], ['avaliacoes_de_professores', sb.from('avaliacoes_prof').select('*').or(ou('aluno', 'professor'))], ['formas_de_pagamento', sb.from('prof_pagamentos').select('*').eq('professor', u)], ['verificacoes_de_habilitacao', sb.from('prof_verificacoes').select('instrumento,tipo_documento,estado,motivo,criado,verificado_em').eq('professor', u)], ['candidatura_a_professor', sb.from('professores').select('*').eq('user_id', u)], ['material_privado', sb.from('material').select('*').eq('dono', u)], ['turmas_como_professor', sb.from('turmas').select('*').eq('professor', u)], ['turmas_como_aluno', sb.from('turma_alunos').select('*').eq('aluno', u)], ['entregas', sb.from('entregas').select('*').eq('aluno', u)], ['bloqueios', sb.from('bloqueios').select('*').eq('de', u)]];
+    var rr = await Promise.all(ex.map(function (e) { return Promise.resolve(e[1]).then(function (r) { return r; }, function () { return {}; }); }));
+    ex.forEach(function (e, i) { o[e[0]] = (rr[i] && rr[i].data) || []; });
     return o;
   };
 

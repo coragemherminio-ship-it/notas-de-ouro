@@ -304,7 +304,7 @@
       h = h.replace('{{OBRAS}}', '<table><tr><th>Obra</th><th>Autoria</th><th>Estado</th></tr>' + obras + '</table>');
     }
     h = h.replace(/<h2>(.*?)<\/h2>/g, function (m, t) { n++; toc.push('<li><a href="#" data-sec="s' + n + '">' + t.replace(/^\d+\.\s*/, '') + '</a></li>'); return '<h2 id="s' + n + '">' + t + '</h2>'; });
-    view.innerHTML = '<div class="stack legal"><a class="back" href="#legal">‹ Informação legal</a><div><span class="kicker">Informação legal</span><h1>' + L.titulo + '</h1></div><p class="small" style="margin:0">Última atualização: 29 de novembro de 2026</p>' +
+    view.innerHTML = '<div class="stack legal"><a class="back" href="#legal">‹ Informação legal</a><div><span class="kicker">Informação legal</span><h1>' + L.titulo + '</h1></div><p class="small" style="margin:0">Última atualização: 4 de dezembro de 2026</p>' +
       '<div class="resumo"><b>Em resumo:</b> ' + L.resumo + '</div>' + (toc.length > 2 ? '<div class="toc"><b>Neste documento</b><ol>' + toc.join('') + '</ol></div>' : '') + h + '</div>';
     $$('[data-sec]').forEach(function (a) { a.onclick = function (e) { e.preventDefault(); var t = document.getElementById(a.dataset.sec); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }; });
   }

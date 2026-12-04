@@ -65,7 +65,7 @@ def escreve(url, titulo, desc, h1, corpo, app, ld=None, prio='0.6', migalhas=Non
          '<title>%s</title><meta name="description" content="%s"><link rel="canonical" href="%s%s"><meta name="robots" content="index,follow,max-image-preview:large">'
          '<meta property="og:type" content="website"><meta property="og:site_name" content="Saxovyon"><meta property="og:locale" content="pt_PT">'
          '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s%s">'
-         '<meta property="og:image" content="%s/img/capa.jpg?v=8"><meta name="theme-color" content="#0D0905"><link rel="icon" href="/img/icon-192.png?v=227">%s%s%s</head>'
+         '<meta property="og:image" content="%s/img/capa.jpg?v=8"><meta name="theme-color" content="#0D0905"><link rel="icon" href="/img/icon-192.png?v=228">%s%s%s</head>'
          '<body><main>%s<h1>%s</h1>%s%s<hr><footer>%s<p class="nv"><a href="/">Saxovyon</a> · aprender música de graça, em português.</p></footer></main></body></html>') % (
         E(titulo), E(desc), SITE, url, E(titulo), E(desc), SITE, url, SITE, CSS, ldh, redir, bc, E(h1), corpo, cta, rod)
     open(pasta + '/index.html', 'w', encoding='utf-8').write(h)
@@ -91,7 +91,7 @@ for chave, ls in D['curso'].items():
             elif t == 'passos': partes.append('<ol>%s</ol>' % ''.join('<li>%s</li>' % limpa(y) for y in bl['x']))
             elif t == 'dica': partes.append('<p class="dica">%s</p>' % limpa(bl['x']))
             elif t == 'quiz': partes.append('<p><b>Pergunta:</b> %s <i>%s</i></p>' % (E(texto(bl.get('q', ''))), E(texto(bl.get('e', '')))))
-        desc = texto(l.get('obj') or l.get('sub') or l['titulo'])[:155]
+        desc = ('%s (%s). %s' % (l['titulo'].rstrip('.:?!'), nome.lower(), texto(l.get('obj') or l.get('sub') or l['titulo'])))[:155]
         prev = ('/licoes/%s/' % ls[i - 1]['id'], ls[i - 1]['titulo']) if i else None
         nxt = ('/licoes/%s/' % ls[i + 1]['id'], ls[i + 1]['titulo']) if i + 1 < len(ls) else None
         nav = '<p class="nv">' + (' ← <a href="%s">%s</a>' % (prev[0], E(prev[1])) if prev else '') + (' → <a href="%s">%s</a>' % (nxt[0], E(nxt[1])) if nxt else '') + '</p>'

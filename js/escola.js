@@ -4,7 +4,7 @@
   var A = window.NDO, N = window.Nuvem; if (!A || !N) return;
   var view = A.view, esc = A.esc;
   function dh(x) { try { return new Date(x).toLocaleString('pt-PT', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } }
-  function erro(e) { var t = (e && e.message) || ''; return /relation|does not exist|schema cache|function/i.test(t) ? 'Esta parte ainda não está ativa no servidor.' : t || 'Algo correu mal.'; }
+  function erro(e) { var t = (e && e.message) || ''; if (/duplicate|unique/i.test(t)) return 'Já enviaste um pedido a este professor.'; return /relation|does not exist|schema cache|function/i.test(t) ? 'Esta parte ainda não está ativa no servidor.' : t || 'Algo correu mal.'; }
   function precisa() { view.innerHTML = '<div class="stack"><div class="tip">Para usares a escola <a href="#entrar">entra ou cria conta</a> (é grátis).</div></div>'; }
   function estrelas(n) { n = Math.round(n || 0); return '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n); }
   var EST = { pendente: 'À espera de resposta', aceite: 'Aceite', recusado: 'Recusado', cancelado: 'Cancelado' };
