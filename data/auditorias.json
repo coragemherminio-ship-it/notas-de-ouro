@@ -654,5 +654,18 @@
   "pend": [
    "Perfil completo com 'O meu material' (pastas, enviar aos alunos)"
   ]
+ },
+ {
+  "d": "2026-12-04",
+  "t": "O meu material",
+  "v": "v216",
+  "ok": [
+   "Página 'O meu material' (privada): partituras, documentos, áudio e vídeo, por pastas, guardar no perfil ou no aparelho",
+   "Enviar um ficheiro a alunos com ligação que expira (1 a 168 horas)",
+   "Cartões 'O meu material' e 'As minhas gravações' no perfil e no menu"
+  ],
+  "pend": [
+   "Funções de professor: lista de alunos e tarefas com entrega de gravações"
+  ]
  }
 ]
