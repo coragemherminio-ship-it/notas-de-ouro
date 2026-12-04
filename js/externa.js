@@ -112,6 +112,7 @@
     };
     lista();
   }
+  window.NDO_EXT = { mostra: mostra, tipoDe: tipoDe };
   window.NDO_ROTAS = window.NDO_ROTAS || {}; window.NDO_ROTAS.externa = pg;
   window.NDO_NAV = window.NDO_NAV || {}; window.NDO_NAV.externa = '';
   if (/^#externa(\/|$)/.test(location.hash)) A.route();

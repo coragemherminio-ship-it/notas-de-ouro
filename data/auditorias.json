@@ -643,5 +643,16 @@
   "pend": [
    "Perfil completo e sala de vídeo com misturador e partitura"
   ]
+ },
+ {
+  "d": "2026-12-04",
+  "t": "Sala de vídeo completa",
+  "v": "v215",
+  "ok": [
+   "Na sala: botão Misturador (abre sem sair da sala), Partitura (PDF, foto ou ABC, só no teu ecrã) e Gravar-me (privado, guardar no perfil ou no aparelho)"
+  ],
+  "pend": [
+   "Perfil completo com 'O meu material' (pastas, enviar aos alunos)"
+  ]
  }
 ]

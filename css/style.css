@@ -916,3 +916,5 @@ body.mxd-min #view{padding-bottom:150px}
 .gvit{padding:12px 0;border-top:1px solid #3A2A12;display:grid;gap:8px}.gvit:first-child{border-top:0}
 .gvh{display:flex;flex-direction:column;gap:2px}.gvh b{font-size:18px}
 .gvp:empty{display:none}
+.p2p-extra:empty{display:none}.p2p-extra{margin-top:10px}.p2p-barra{flex-wrap:wrap}
+.p2p-part .pv{max-height:60vh;overflow:auto}

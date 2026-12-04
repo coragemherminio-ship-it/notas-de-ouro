@@ -127,8 +127,35 @@
     box.innerHTML = ''; box.className = 'sala-vd sala-p2p';
     var grelha = document.createElement('div'); grelha.className = 'p2p-grelha'; box.appendChild(grelha);
     var barra = document.createElement('div'); barra.className = 'p2p-barra';
-    barra.innerHTML = '<button class="btn g sm" type="button" data-a="mic">Silenciar</button><button class="btn g sm" type="button" data-a="cam">Desligar câmara</button><button class="btn sm" type="button" data-a="sai">Sair</button>';
+    barra.innerHTML = '<button class="btn g sm" type="button" data-a="mic">Silenciar</button><button class="btn g sm" type="button" data-a="cam">Desligar câmara</button><button class="btn g sm" type="button" data-a="mix">Misturador</button><button class="btn g sm" type="button" data-a="part">Partitura</button><button class="btn g sm" type="button" data-a="grav">Gravar-me</button><button class="btn sm" type="button" data-a="sai">Sair</button>';
     box.appendChild(barra);
+    var extra = document.createElement('div'); extra.className = 'p2p-extra stack'; box.appendChild(extra);
+    var rec = null, recC = null, recT0 = 0;
+    function painelPartitura() {
+      if (extra.querySelector('.p2p-part')) { extra.querySelector('.p2p-part').remove(); return; }
+      var d = document.createElement('div'); d.className = 'p2p-part card';
+      d.innerHTML = '<h3 style="margin:0">Partitura</h3><p class="muted small" style="margin:0">Fica só no teu ecrã. Os outros não a veem, a não ser que a abram também.</p><input type="file" id="pf" accept="application/pdf,image/*,.abc,.txt" class="sr-only"><label for="pf" class="btn full" role="button" tabindex="0">Escolher ficheiro (PDF, foto ou ABC)</label><div class="pv"></div>' +
+        '<div class="row" style="flex-wrap:wrap"><a class="btn g sm" href="#mix" data-no="1" id="pm">Partituras do site</a><button type="button" class="btn g sm" id="pc">Fechar</button></div>';
+      extra.appendChild(d);
+      d.querySelector('#pc').onclick = function () { d.remove(); };
+      d.querySelector('#pm').onclick = function (ev) { ev.preventDefault(); window.open('#songs', '_blank', 'noopener'); };
+      d.querySelector('#pf').onchange = function () { var f = this.files && this.files[0]; if (f && window.NDO_EXT) window.NDO_EXT.mostra(f, f.name, d.querySelector('.pv'), 'Só neste ecrã'); };
+    }
+    function gravaMim(b) {
+      if (rec) { try { rec.stop(); } catch (x) {} return; }
+      if (!window.MediaRecorder) { aviso($('#msg'), 'Este navegador não grava áudio.'); return; }
+      var as = new MediaStream(stream.getAudioTracks()), tipo = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'].filter(function (t) { return MediaRecorder.isTypeSupported(t); })[0] || '';
+      recC = []; rec = new MediaRecorder(as, tipo ? { mimeType: tipo } : undefined); recT0 = Date.now();
+      rec.ondataavailable = function (ev) { if (ev.data && ev.data.size) recC.push(ev.data); };
+      rec.onstop = function () {
+        var bl = new Blob(recC, { type: rec.mimeType || 'audio/webm' }), ext = /mp4/.test(bl.type) ? 'm4a' : /ogg/.test(bl.type) ? 'ogg' : 'webm', du = (Date.now() - recT0) / 1000;
+        rec = null; b.textContent = 'Gravar-me';
+        var ui = extra.querySelector('.p2p-grav') || document.createElement('div'); ui.className = 'p2p-grav card'; extra.appendChild(ui);
+        if (window.NDO_GRAV) window.NDO_GRAV.guardarUI(ui, bl, ext, du, location.hash);
+      };
+      rec.start(); b.textContent = '■ Parar de gravar';
+      var av = extra.querySelector('.p2p-grav'); if (av) av.remove();
+    }
     function tile(id, n, st, local) {
       var t = tiles[id]; if (!t) { t = tiles[id] = document.createElement('div'); t.className = 'p2p-tile'; t.innerHTML = '<video autoplay playsinline></video><span class="p2p-nome"></span>'; grelha.appendChild(t); }
       var v = t.querySelector('video'); if (st && v.srcObject !== st) v.srcObject = st; if (local) v.muted = true;
@@ -183,7 +210,10 @@
     barra.onclick = function (ev) {
       var b = ev.target.closest('button'); if (!b) return;
       var a = b.dataset.a;
-      if (a === 'sai') return terminar(null);
+      if (a === 'sai') { if (rec) { try { rec.stop(); } catch (x) {} } return terminar(null); }
+      if (a === 'mix') { if (window.NDO_MIXDOCK) window.NDO_MIXDOCK.abre({ bpm: 80, comp: '4/4' }); return; }
+      if (a === 'part') return painelPartitura();
+      if (a === 'grav') return gravaMim(b);
       var tipo = a === 'mic' ? stream.getAudioTracks() : stream.getVideoTracks();
       if (!tipo.length) return;
       var lig = !tipo[0].enabled; tipo.forEach(function (tr) { tr.enabled = lig; });
