@@ -576,5 +576,14 @@
    "Rodapé: ligações para todas as páginas recolhidas atrás de um botão dourado 'Explorar o Saxovyon' (continuam na página para o Google)"
   ],
   "pend": []
+ },
+ {
+  "d": "2026-12-04",
+  "t": "Frase 'antes Notas de Ouro' retirada do rodapé",
+  "v": "v209",
+  "ok": [
+   "Frase retirada do rodapé da página principal e das páginas estáticas"
+  ],
+  "pend": []
  }
 ]
