@@ -836,5 +836,17 @@
    "Várias notas juntas sem distorção"
   ],
   "pend": []
+ },
+ {
+  "d": "2026-12-04",
+  "t": "Piano e violino: a nota dura enquanto o dedo está em cima",
+  "v": "v231",
+  "ok": [
+   "Piano: a tecla toca enquanto o dedo está nela e pára ao levantar",
+   "Piano: deslizar o dedo pelas teclas toca cada tecla por onde passa",
+   "Violino: a nota dura enquanto o dedo está na corda (como o arco) e muda ao deslizar",
+   "Setas para andar no teclado do piano"
+  ],
+  "pend": []
  }
 ]

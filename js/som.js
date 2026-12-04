@@ -60,6 +60,50 @@
     });
   }
 
+
+  // nota que dura enquanto o dedo (ou o arco) estiver em cima. opts.loop: repete o trecho estável da amostra (violino, sax).
+  // Devolve { parar(seg) }: ao largar, o som baixa e pára.
+  function segurar(voz, midi, opts) {
+    opts = opts || {};
+    var h = { parado: false, seg: [], tim: null }, vol = opts.vol == null ? 0.85 : opts.vol;
+    var m = amostraMaisProxima(voz, midi);
+    function fim(o, t, rel) { try { o.g.gain.cancelScheduledValues(t); o.g.gain.setValueAtTime(Math.max(o.g.gain.value, 0.0001), t); o.g.gain.linearRampToValueAtTime(0.0001, t + rel); o.s.stop(t + rel + 0.03); } catch (e) {} }
+    carregar(voz, m).then(function (buf) {
+      if (h.parado) return;
+      var c = ac(), pr = Math.pow(2, (midi - m) / 12);
+      if (!buf) {
+        var o = c.createOscillator(), g = c.createGain(), t0 = c.currentTime;
+        o.type = 'triangle'; o.frequency.value = 440 * Math.pow(2, (midi - 69) / 12);
+        g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(0.25, t0 + 0.04); o.connect(g); g.connect(saida()); o.start(t0); h.seg.push({ s: o, g: g }); return;
+      }
+      var DUR = buf.duration, LS = Math.min(0.8, DUR * 0.25), OV = 0.2;
+      function seg(offset, t, atq) {
+        var s = c.createBufferSource(), g = c.createGain();
+        s.buffer = buf; s.playbackRate.value = pr;
+        g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + atq);
+        s.connect(g); g.connect(saida()); s.start(t, offset);
+        var o = { s: s, g: g, fim: t + (DUR - offset) / pr }; h.seg.push(o); atual.push(s); return o;
+      }
+      var t = c.currentTime, cur = seg(0, t, 0.03);
+      if (!opts.loop) return;
+      (function prox() {
+        var cc = ac(), tn = cur.fim - OV, esp = (tn - cc.currentTime - 0.08) * 1000;
+        h.tim = setTimeout(function () {
+          if (h.parado) return;
+          var ant = cur; cur = seg(LS, tn, OV);
+          ant.g.gain.setValueAtTime(vol, tn); ant.g.gain.linearRampToValueAtTime(0.0001, tn + OV); try { ant.s.stop(tn + OV + 0.03); } catch (e) {}
+          h.seg = h.seg.filter(function (x) { return x !== ant; }); prox();
+        }, Math.max(0, esp));
+      })();
+    });
+    h.parar = function (rel) {
+      if (h.parado) return; h.parado = true; clearTimeout(h.tim); rel = rel == null ? 0.15 : rel;
+      var c = ctx; if (!c) return; var t = c.currentTime;
+      h.seg.forEach(function (o) { fim(o, t, rel); }); h.seg = [];
+    };
+    return h;
+  }
+
   // toca uma sequência de notas [{m, d}] (d em segundos)
   function sequencia(voz, notas) {
     parar();
@@ -113,5 +157,5 @@
     }
   }
 
-  window.Som = { saida: saida, bateria: bateria, tocar: tocar, sequencia: sequencia, parar: parar, ctx: ac, nomeNota: nomeNota, carregar: carregar, base: BASE };
+  window.Som = { segurar: segurar, saida: saida, bateria: bateria, tocar: tocar, sequencia: sequencia, parar: parar, ctx: ac, nomeNota: nomeNota, carregar: carregar, base: BASE };
 })();
