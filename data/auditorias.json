@@ -786,5 +786,15 @@
    "Correr supabase/pagamentos-admin.sql no Supabase",
    "Confirmar que MFA TOTP está ligado no Supabase"
   ]
+ },
+ {
+  "d": "2026-12-04",
+  "t": "Menu público sem páginas pessoais",
+  "v": "v227",
+  "ok": [
+   "Retiradas do menu lateral (público) as páginas pessoais: gravações, material, turmas, aulas, correio, redes, painel do professor e partitura minha",
+   "Passam a estar só no Perfil, acessíveis depois de entrar"
+  ],
+  "pend": []
  }
 ]

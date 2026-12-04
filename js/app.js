@@ -516,6 +516,7 @@
         (window.NDO_TURMAS ? window.NDO_TURMAS.cartao() : '') +
         (window.NDO_MATERIAL_PG ? window.NDO_MATERIAL_PG.cartao() : '') +
         (window.NDO_GRAV ? window.NDO_GRAV.cartao() : '') +
+        '<a class="card" href="#externa" style="text-decoration:none;color:inherit"><h3>Partitura minha (PDF ou foto)</h3><span class="muted">Abre uma partitura tua para estudar. Fica só no teu aparelho.</span></a>' +
         '<div class="card"><h3>Treino</h3><span class="muted">Ler notas: ' + tl.ok + ' de ' + tl.total + ' · Ouvido: ' + to.ok + ' de ' + to.total + '</span></div>' +
         '<div class="card"><h3>Estudei hoje</h3><span class="muted">Acrescenta o tempo que praticaste com o instrumento.</span><div class="row"><button class="btn ghost" data-min="5">+5 min</button><button class="btn ghost" data-min="10">+10</button><button class="btn ghost" data-min="15">+15</button><button class="btn ghost" data-min="-5">−5</button></div></div>';
     }
