@@ -953,5 +953,17 @@
   "pend": [
    "Traduzir os restantes textos (mais longos) para os 7 idiomas"
   ]
+ },
+ {
+  "d": "2026-12-05",
+  "t": "Tradução estática do site (3.ª fase)",
+  "v": "v240",
+  "ok": [
+   "Cerca de 6100 textos do site já traduzidos para en, es, fr, de, it, ru e zh sem usar o Gemini",
+   "Os textos ainda por traduzir continuam a funcionar pelo método anterior"
+  ],
+  "pend": [
+   "Traduzir os restantes textos (mais longos) para os 7 idiomas"
+  ]
  }
 ]
