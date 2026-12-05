@@ -36,7 +36,7 @@
     var B = window.NDO_BRACO; if (!B) return '';
     var g = '<image href="img/viola-braco.jpg" x="380" y="0" width="360" height="1300"/>', j, n;
     [1, 2, 3, 4, 5, 7, 9, 12].forEach(function (k) { g += '<text x="388" y="' + (((GF[k - 1] + GF[k]) / 2) + 5).toFixed(0) + '" class="vdd">traste ' + k + '</text>'; });
-    for (n = 1; n <= 3; n++) { var yc = (GF[n - 1] + GF[n]) / 2; for (j = 0; j < 6; j++) g += '<g class="vv"><circle cx="' + gx(j, yc).toFixed(1) + '" cy="' + yc.toFixed(1) + '" r="10"/><text x="' + gx(j, yc).toFixed(1) + '" y="' + (yc + 3.5).toFixed(1) + '" text-anchor="middle">' + nm(GS[j][1] + n) + '</text></g>'; }
+    for (n = 1; n <= 12; n++) { var yc = (GF[n - 1] + GF[n]) / 2; for (j = 0; j < 6; j++) g += '<g class="vv"><circle cx="' + gx(j, yc).toFixed(1) + '" cy="' + yc.toFixed(1) + '" r="10"/><text x="' + gx(j, yc).toFixed(1) + '" y="' + (yc + 3.5).toFixed(1) + '" text-anchor="middle">' + nm(GS[j][1] + n) + '</text></g>'; }
     g += '<circle id="vtap" r="15" class="vtap" cx="-50" cy="-50"/>';
     for (j = 0; j < 6; j++) g += '<text x="' + (gx(j, 60) - 8).toFixed(1) + '" y="70" class="vcn">' + GS[j][0] + '</text>';
     g += '<rect x="380" y="0" width="360" height="1290" fill="transparent"/>';
@@ -66,7 +66,7 @@
   function guitarra() {
     var g = '<image href="img/guitarra-portuguesa-braco.jpg" x="0" y="0" width="1097" height="1434"/>', j, n;
     [1, 2, 3, 5, 7, 9, 12].forEach(function (k) { g += '<text x="' + (gpx(0, (GPF[k - 1] + GPF[k]) / 2) - 62).toFixed(0) + '" y="' + (((GPF[k - 1] + GPF[k]) / 2) + 5).toFixed(0) + '" class="vdd" text-anchor="end">traste ' + k + '</text>'; });
-    for (n = 1; n <= 3; n++) { var yc = (GPF[n - 1] + GPF[n]) / 2; for (j = 0; j < 6; j++) g += '<g class="vv"><circle cx="' + gpx(j, yc).toFixed(1) + '" cy="' + yc.toFixed(1) + '" r="13"/><text x="' + gpx(j, yc).toFixed(1) + '" y="' + (yc + 4).toFixed(1) + '" text-anchor="middle">' + nm(GP[j][1] + n) + '</text></g>'; }
+    for (n = 1; n <= 12; n++) { var yc = (GPF[n - 1] + GPF[n]) / 2; for (j = 0; j < 6; j++) g += '<g class="vv"><circle cx="' + gpx(j, yc).toFixed(1) + '" cy="' + yc.toFixed(1) + '" r="13"/><text x="' + gpx(j, yc).toFixed(1) + '" y="' + (yc + 4).toFixed(1) + '" text-anchor="middle">' + nm(GP[j][1] + n) + '</text></g>'; }
     g += '<circle id="vtap" r="18" class="vtap" cx="-50" cy="-50"/>';
     for (j = 0; j < 6; j++) g += '<text x="' + (gpx(j, 500) - 9).toFixed(1) + '" y="492" class="vcn">' + GP[j][0] + '</text>';
     g += '<rect x="340" y="0" width="420" height="1434" fill="transparent"/>';
@@ -93,11 +93,11 @@
   function vy(n) { return VY0 + VL * (1 - Math.pow(2, -n / 12)); }
   function violino() {
     var g = '<image href="img/violino-braco.jpg" x="340" y="400" width="400" height="1360"/>', j, n;
-    [2, 4, 5, 7].forEach(function (k) {
+    for (var k = 1; k <= VMAX; k++) (function (k) {
       var y = vy(k);
-      g += '<text x="346" y="' + (y + 5) + '" class="vdd">dedo ' + VDED[k] + '</text>';
+      if (VDED[k]) g += '<text x="346" y="' + (y + 5) + '" class="vdd">dedo ' + VDED[k] + '</text>';
       for (j = 0; j < 4; j++) g += '<g class="vv" data-vm="' + (VS[j][1] + k) + '" data-vs="' + j + '"><circle cx="' + vx(j, y).toFixed(1) + '" cy="' + y.toFixed(1) + '" r="11"/><text x="' + vx(j, y).toFixed(1) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="middle">' + nm(VS[j][1] + k) + '</text></g>';
-    });
+    })(k);
     g += '<circle id="vtap" r="16" class="vtap" cx="-50" cy="-50"/>';
     for (j = 0; j < 4; j++) g += '<text x="' + (vx(j, 462) - 9).toFixed(1) + '" y="458" class="vcn">' + VS[j][0] + '</text>';
     g += '<rect x="340" y="400" width="400" height="1300" fill="transparent" class="vhit"/>';
@@ -203,6 +203,16 @@
     box.innerHTML = SAX.map(function (r, i) { return '<button type="button" class="chip" data-vnota="' + i + '">' + nm(r[0]) + (r[0] % 12 === 0 ? ' ' + (Math.floor(r[0] / 12) - 1) : '') + '</button>'; }).join('');
   }
 
+  // Manter o dedo carregado não pode abrir o menu «Transferir imagem».
+  document.addEventListener('contextmenu', function (e) { if (e.target.closest && e.target.closest('.vi')) e.preventDefault(); });
+  document.addEventListener('dragstart', function (e) { if (e.target.closest && e.target.closest('.vi')) e.preventDefault(); });
+  function precarrega(r) {
+    [].forEach.call((r || document).querySelectorAll('.vi:not([data-pre])'), function (c) {
+      var v = c.querySelector('.vgt') ? 'viola' : c.querySelector('.vgg') ? 'guitarra' : c.querySelector('.vsv') ? 'violino' : c.querySelector('.tcl') ? 'piano' : null;
+      if (!v) return; c.setAttribute('data-pre', '1');
+      try { window.Som.precarregar(v); } catch (x) {}
+    });
+  }
   var tmEsc = null;
   document.addEventListener('pointerdown', function (e) {
     var t = e.target; if (!t.closest) return;
@@ -260,6 +270,7 @@
   });
 
   function inicia(r) {
+    precarrega(r);
     [].forEach.call((r || document).querySelectorAll('.vi-wrap[data-vc]:not([data-ok])'), function (w) {
       w.setAttribute('data-ok', '1');
       var key = w.querySelector('.k[data-n="' + w.getAttribute('data-vc') + '"]'); if (!key) return;

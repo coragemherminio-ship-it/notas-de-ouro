@@ -875,5 +875,19 @@
   "pend": [
    "Piano, viola clássica e saxofones ainda têm poucas obras originais próprias"
   ]
+ },
+ {
+  "d": "2026-12-05",
+  "t": "Instrumentos virtuais: todas as notas marcadas e sem menu de imagem",
+  "v": "v234",
+  "ok": [
+   "Manter o dedo carregado já não abre o menu «Transferir imagem» (violino, viola, guitarra portuguesa, saxofone, bateria)",
+   "Violino com as 76 notas marcadas (todos os meios-tons nas 4 cordas), viola e guitarra portuguesa com 72 (12 trastes em todas as cordas)",
+   "Os sons de cada instrumento carregam todos logo à entrada, por isso a primeira vez que se toca uma nota não fica muda",
+   "Se o dedo sai antes de o som carregar, ouve-se um toque curto em vez de silêncio"
+  ],
+  "pend": [
+   "Testado com toques simulados (todas as notas tocaram); falta confirmar num telemóvel real"
+  ]
  }
 ]

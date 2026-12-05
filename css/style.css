@@ -921,3 +921,7 @@ body.mxd-min #view{padding-bottom:150px}
 
 .vgg,.vgt,.vsv,.vbt,.vsx,.vbt [data-pad],.vsx .vk{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 .vi-wrap .tcl,.vi-wrap .tcl .k,.vsv,.vsv *{touch-action:none}.vi-wrap{padding-bottom:18px}.vi-wrap .tcl .k.on{filter:brightness(.82)}
+/* instrumentos virtuais: sem menu de imagem ao manter o dedo carregado */
+.vi img,.vi svg image,.vi svg{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+.vi img,.vi svg image{pointer-events:none}
+.vi .vv text,.vi .vdd,.vi .vcn{pointer-events:none}

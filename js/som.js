@@ -35,6 +35,15 @@
     return Math.max(f[0], Math.min(f[1], midi));
   }
 
+  // carrega já todas as notas de um instrumento, para a primeira vez que se toca não haver espera nem silêncio
+  var pre = {};
+  function precarregar(voz) {
+    var k = chave(voz); if (pre[k]) return pre[k];
+    var f = FAIXA[k], lista = [], i; for (i = f[0]; i <= f[1]; i++) lista.push(i);
+    function lote(n) { if (n >= lista.length) return Promise.resolve(); return Promise.all(lista.slice(n, n + 6).map(function (m) { return carregar(k, m); })).then(function () { return lote(n + 6); }); }
+    return (pre[k] = lote(0));
+  }
+
   function parar() { atual.forEach(function (n) { try { n.stop(); } catch (e) {} }); atual = []; }
 
   function sintetica(freq, seg) {
@@ -69,8 +78,11 @@
     var m = amostraMaisProxima(voz, midi);
     function fim(o, t, rel) { try { o.g.gain.cancelScheduledValues(t); o.g.gain.setValueAtTime(Math.max(o.g.gain.value, 0.0001), t); o.g.gain.linearRampToValueAtTime(0.0001, t + rel); o.s.stop(t + rel + 0.03); } catch (e) {} }
     carregar(voz, m).then(function (buf) {
-      if (h.parado) return;
       var c = ac(), pr = Math.pow(2, (midi - m) / 12);
+      if (h.parado) {   // o dedo já saiu antes de o som carregar: toca um toque curto em vez de ficar mudo
+        if (buf) { var s0 = c.createBufferSource(), g0 = c.createGain(), t0 = c.currentTime; s0.buffer = buf; s0.playbackRate.value = pr; g0.gain.setValueAtTime(0.0001, t0); g0.gain.linearRampToValueAtTime(vol, t0 + 0.02); g0.gain.linearRampToValueAtTime(0.0001, t0 + 0.7); s0.connect(g0); g0.connect(saida()); s0.start(t0); s0.stop(t0 + 0.75); }
+        return;
+      }
       if (!buf) {
         var o = c.createOscillator(), g = c.createGain(), t0 = c.currentTime;
         o.type = 'triangle'; o.frequency.value = 440 * Math.pow(2, (midi - 69) / 12);
@@ -157,5 +169,5 @@
     }
   }
 
-  window.Som = { segurar: segurar, saida: saida, bateria: bateria, tocar: tocar, sequencia: sequencia, parar: parar, ctx: ac, nomeNota: nomeNota, carregar: carregar, base: BASE };
+  window.Som = { precarregar: precarregar, segurar: segurar, saida: saida, bateria: bateria, tocar: tocar, sequencia: sequencia, parar: parar, ctx: ac, nomeNota: nomeNota, carregar: carregar, base: BASE };
 })();
