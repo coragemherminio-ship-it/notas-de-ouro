@@ -954,3 +954,4 @@ body.mxd-min #view{padding-bottom:150px}
   .vsx-area .vsx-box{flex:0 0 auto;width:min(100%,max(140px,calc((100svh - 330px) * .37)))}
   .vsx-area .vsx-lado{flex:0 1 300px}
 }
+.p2p-shared .pv,.p2p-mat .pv{max-height:70vh;overflow:auto}.p2p-shared{border:2px solid var(--gold,#c9a54a)}

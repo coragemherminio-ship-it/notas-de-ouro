@@ -26,7 +26,7 @@
 
   function mostra(blob, nome, caixa, aviso) {
     var t = tipoDe({ name: nome, type: blob.type });
-    if (urlAtual) { try { URL.revokeObjectURL(urlAtual); } catch (e) {} urlAtual = null; }
+    if (caixa._u) { try { URL.revokeObjectURL(caixa._u); } catch (e) {} caixa._u = null; }
     caixa.innerHTML = '';
     if (t === 'nao') { caixa.innerHTML = '<div class="tip">Ainda não lemos este formato (MusicXML ou MIDI). Pede a quem enviou que exporte em <b>PDF</b> ou tira uma <b>fotografia</b> da partitura.</div>'; return Promise.resolve(false); }
     if (t === 'desc') { caixa.innerHTML = '<div class="tip">Formato não reconhecido. Usa PDF, fotografia (JPG, PNG) ou texto ABC.</div>'; return Promise.resolve(false); }
@@ -34,7 +34,7 @@
     var barra = '<div class="exbar"><b data-i18n-skip>' + esc(nome) + '</b>' + (aviso ? '<span class="muted small">' + aviso + '</span>' : '') + '</div>';
     caixa.appendChild(cart);
     if (t === 'img') {
-      urlAtual = URL.createObjectURL(blob);
+      caixa._u = urlAtual = URL.createObjectURL(blob);
       cart.innerHTML = barra + '<div class="eximg"><img alt="Partitura" src="' + urlAtual + '"></div><p class="muted small" style="margin:6px 0 0">Toca na imagem para ampliar ou reduzir.</p>';
       var im = cart.querySelector('img'); im.onclick = function () { im.classList.toggle('grande'); };
       return Promise.resolve(true);
