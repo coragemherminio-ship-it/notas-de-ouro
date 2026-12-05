@@ -990,5 +990,20 @@
    "Revisão por falantes nativos das traduções (feitas com IA)",
    "Confirmar no PC e no telemóvel a altura dos instrumentos"
   ]
+ },
+ {
+  "d": "2026-12-05",
+  "t": "Correção: tradução do site (8 idiomas)",
+  "v": "v246",
+  "ok": [
+   "Corrigimos a indicação anterior (v242), que dava a tradução por completa sem verificação: ainda havia textos em português",
+   "Traduzidos mais cerca de 2200 textos (avisos legais, aulas, ajuda, agenda e outros) e a página de erro 404, nos 7 idiomas",
+   "Verificado no site, idioma a idioma, em 66 páginas por idioma (fr, de, zh, ru): sem texto em português visível",
+   "A tarefa automática de tradução passou a juntar o que já existe antes de gravar, para nunca apagar traduções"
+  ],
+  "pend": [
+   "Verificar en, es e it página a página",
+   "Revisão por falantes nativos (traduções feitas com IA)"
+  ]
  }
 ]
