@@ -929,5 +929,17 @@
    "Confirmado: com Soprar seguro, tocar noutra chave muda a nota"
   ],
   "pend": []
+ },
+ {
+  "d": "2026-12-05",
+  "t": "Tradução estática do site (1.ª fase)",
+  "v": "v238",
+  "ok": [
+   "Ficheiros de tradução i18n/*.json alargados: cerca de 2700 textos já traduzidos para en, es, fr, de, it, ru e zh sem usar o Gemini",
+   "Os textos ainda por traduzir continuam a funcionar pelo método anterior até as próximas fases"
+  ],
+  "pend": [
+   "Traduzir os restantes textos mais longos do site para os 7 idiomas"
+  ]
  }
 ]
