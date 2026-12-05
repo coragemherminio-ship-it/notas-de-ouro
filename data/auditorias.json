@@ -965,5 +965,18 @@
   "pend": [
    "Traduzir os restantes textos (mais longos) para os 7 idiomas"
   ]
+ },
+ {
+  "d": "2026-12-05",
+  "t": "Instrumentos virtuais mais baixos e tradução (≈9230 textos)",
+  "v": "v241",
+  "ok": [
+   "Violino, viola, guitarra portuguesa e saxofone (PC) e violino e viola (telemóvel) ajustam a altura ao ecrã, para ver todas as notas sem subir e descer a página",
+   "Cerca de 9230 textos do site já traduzidos para os 7 idiomas"
+  ],
+  "pend": [
+   "Traduzir os últimos ≈540 textos",
+   "Confirmar no PC e no telemóvel a altura dos instrumentos"
+  ]
  }
 ]

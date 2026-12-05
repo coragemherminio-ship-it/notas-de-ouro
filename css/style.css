@@ -941,3 +941,16 @@ body.mxd-min #view{padding-bottom:150px}
 .vsx-sop{min-height:132px;font-size:16px;line-height:1.3;padding:10px 6px;white-space:normal}
 .vsx-lev{white-space:normal;padding:12px 6px}
 .vi button,.vi .vsx-nota,.vi .vsx-lado,.vi svg,.vi svg text{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+
+/* v241 · instrumentos virtuais mais baixos: ficam inteiros no ecrã, sem subir e descer a página */
+.vsv-box:has(.vgt){max-width:min(300px,100%,max(150px,calc((100svh - 270px) * .279)))}
+.vsv-box:has(.vgg){max-width:min(300px,100%,max(150px,calc((100svh - 270px) * .293)))}
+.vsv-box:has(.vsv:not(.vgt):not(.vgg)){max-width:min(300px,100%,max(150px,calc((100svh - 270px) * .308)))}
+@media (min-width:900px){
+  .vsv-box:has(.vgt){max-width:min(300px,100%,max(150px,calc((100svh - 230px) * .279)))}
+  .vsv-box:has(.vgg){max-width:min(300px,100%,max(150px,calc((100svh - 230px) * .293)))}
+  .vsv-box:has(.vsv:not(.vgt):not(.vgg)){max-width:min(300px,100%,max(150px,calc((100svh - 230px) * .308)))}
+  .vsx-area{justify-content:center}
+  .vsx-area .vsx-box{flex:0 0 auto;width:min(100%,max(140px,calc((100svh - 330px) * .37)))}
+  .vsx-area .vsx-lado{flex:0 1 300px}
+}
