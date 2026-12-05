@@ -928,3 +928,5 @@ body.mxd-min #view{padding-bottom:150px}
 .vi .vv text,.vi .vdd,.vi .vcn{pointer-events:none}
 .vgg,.vgt{touch-action:pan-y !important}
 .vgg *,.vgt *{touch-action:pan-y !important}
+.vsx .vk,[data-vblow]{touch-action:none}
+[data-vblow].on{filter:brightness(.85)}

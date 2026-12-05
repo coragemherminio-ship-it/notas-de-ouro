@@ -143,7 +143,7 @@
     try { if (h.nota) h.nota.parar(rel == null ? (h.tipo === 'piano' ? 0.28 : 0.12) : rel); } catch (x) {}
     if (h.el) h.el.classList.remove('on'); if (h.marca) h.marca.remove();
   }
-  function largaTudo() { Object.keys(HOLD).forEach(function (id) { largaHold(id, 0.08); }); }
+  function largaTudo() { Object.keys(HOLD).forEach(function (id) { largaHold(id, 0.08); }); try { saxSoltaTudo(); } catch (x) {} }
   function pianoNota(h, k) {
     if (h.nota) h.nota.parar(0.28); if (h.el) h.el.classList.remove('on');
     h.el = k; if (!k) { h.nota = null; return; }
@@ -183,7 +183,7 @@
       var nt = violinoNota(h.svg, e); if (nt.m !== h.m) violinoNotaHold(h, nt);
     }
   });
-  ['pointerup', 'pointercancel'].forEach(function (ev) { document.addEventListener(ev, function (e) { delete STRUM[e.pointerId]; largaHold(e.pointerId); }); });
+  ['pointerup', 'pointercancel'].forEach(function (ev) { document.addEventListener(ev, function (e) { delete STRUM[e.pointerId]; saxSolta(e.pointerId); largaHold(e.pointerId); }); });
   window.addEventListener('blur', largaTudo); window.addEventListener('hashchange', largaTudo);
   document.addEventListener('visibilitychange', function () { if (document.hidden) largaTudo(); });
 
@@ -197,12 +197,12 @@
     g += '<text x="252" y="400" class="vsl">mão</text><text x="252" y="414" class="vsl">esquerda</text><text x="252" y="560" class="vsl">mão</text><text x="252" y="574" class="vsl">direita</text><text x="256" y="212" class="vsl">oitava</text>';
     var svg = '<svg class="vsx" viewBox="240 170 200 540" role="group" aria-label="Saxofone virtual">' + g + '</svg>';
     var voz = saxVoz();
-    return cartao('Saxofone virtual', 'Carrega nas chaves do saxofone para as "tapar", como se pusesses os dedos. Os números 1, 2 e 3 de cima são a mão esquerda, os de baixo a direita, e o "O" é a chave da oitava. Depois carrega em Soprar para ouvir.',
+    return cartao('Saxofone virtual', 'Carrega nas chaves do saxofone para as "tapar", como se pusesses os dedos. Os números 1, 2 e 3 de cima são a mão esquerda, os de baixo a direita, e o "O" é a chave da oitava. Enquanto manténs o dedo numa chave, ou em Soprar, a nota soa. Muda os dedos para mudar de nota.',
       '<div class="seg sm vsx-tipo" role="group" aria-label="Tipo de saxofone"><button type="button" data-vsv="alto" aria-pressed="' + (voz === 'alto') + '">Alto</button><button type="button" data-vsv="tenor" aria-pressed="' + (voz === 'tenor') + '">Tenor</button></div>' +
       '<div class="vsx-box">' + svg + '</div>' +
       '<div class="vsx-nota" aria-live="polite"><b>—</b><span>Tapa os dedos e sopra.</span></div>' +
       '<div class="vsx-extra" hidden></div>' +
-      '<div style="text-align:center;margin-top:8px"><button type="button" class="btn gold" data-vblow="1">🎷 Soprar</button> <button type="button" class="btn ghost sm" data-vclear="1">Levantar os dedos</button></div>' +
+      '<div style="text-align:center;margin-top:8px"><button type="button" class="btn gold" data-vblow="1">🎷 Segura para soprar</button> <button type="button" class="btn ghost sm" data-vclear="1">Levantar os dedos</button></div>' +
       '<details class="vsx-lista" open><summary>Ou escolhe a nota</summary><div class="chips" id="vsx-chips"></div></details>',
       'Os círculos estão sobre a fotografia de forma aproximada: servem para treinar o dedilhado, não são um diagrama técnico. A nota mostrada é a que lês na pauta; o som que sai é mais grave (alto: sexta maior; tenor: nona maior), como nos saxofones a sério.');
   }
@@ -214,17 +214,21 @@
   function saxCard(el) { return el.closest('.vi'); }
   function saxLer(c) {
     var d = [0, 1, 2, 3, 4, 5, 6].map(function (i) { var k = c.querySelector('.vk[data-vi="' + i + '"]'); return k && k.classList.contains('on') ? 1 : 0; });
-    var SAX = window.NDO_SAXDATA || [], cand = SAX.filter(function (r) { return r[1].join() === d.join(); });
-    return { d: d, cand: cand };
+    var SAX = window.NDO_SAXDATA || [], cand = SAX.filter(function (r) { return r[1].join() === d.join(); }), aprox = false;
+    if (!cand.length && SAX.length) {   // combinação que não existe no saxofone: usa a mais parecida, para nunca ficar mudo
+      var best = 99; SAX.forEach(function (r) { var k = 0; for (var i = 0; i < 7; i++) if (r[1][i] !== d[i]) k++; r._d = k; if (k < best) best = k; });
+      cand = SAX.filter(function (r) { return r._d === best; }); aprox = true;
+    }
+    return { d: d, cand: cand, aprox: aprox };
   }
   function saxMostra(c, sel, toque) {
     var r = saxLer(c), el = c.querySelector('.vsx-nota'), ex = c.querySelector('.vsx-extra'), voz = c.getAttribute('data-voz') || saxVoz(), pick = null;
-    if (!r.cand.length) { el.innerHTML = '<b>—</b><span>Esta posição não dá uma nota certa. Experimenta outra.</span>'; ex.hidden = true; c.removeAttribute('data-vm'); return; }
+    if (!r.cand.length) { el.innerHTML = '<b>—</b><span>Sem dados do saxofone.</span>'; ex.hidden = true; c.removeAttribute('data-vm'); return; }
     if (sel != null && r.cand[sel]) pick = r.cand[sel]; else pick = r.cand.filter(function (x) { return !x[2]; })[0] || r.cand[0];
     c.setAttribute('data-vm', pick[0]);
     var snd = pick[0] + TR[voz];
     var dd = r.d, esq = [1, 2, 3].filter(function (i) { return dd[i]; }).join(', ') || '—', dir = [4, 5, 6].filter(function (i) { return dd[i]; }).map(function (i) { return i - 3; }).join(', ') || '—';
-    el.innerHTML = '<b>' + nm(pick[0]) + '</b><span>Mão esquerda: ' + esq + ' · mão direita: ' + dir + (dd[0] ? ' · oitava' : '') + '.<br>Lês <b>' + nm(pick[0]) + '</b> na pauta e sai um <b>' + nb(snd) + '</b>.' + (pick[2] ? ' ' + esc(pick[2]) + '.' : '') + '</span>';
+    el.innerHTML = '<b>' + nm(pick[0]) + '</b><span>Mão esquerda: ' + esq + ' · mão direita: ' + dir + (dd[0] ? ' · oitava' : '') + '.<br>Lês <b>' + nm(pick[0]) + '</b> na pauta e sai um <b>' + nb(snd) + '</b>.' + (pick[2] ? ' ' + esc(pick[2]) + '.' : '') + (r.aprox ? '<br><i>Esta combinação de dedos não existe no saxofone: ouves a posição mais parecida.</i>' : '') + '</span>';
     var extras = r.cand.filter(function (x) { return x[2]; });
     if (r.cand.length > 1) {
       ex.hidden = false;
@@ -244,11 +248,28 @@
   document.addEventListener('dragstart', function (e) { if (e.target.closest && e.target.closest('.vi')) e.preventDefault(); });
   function precarrega(r) {
     [].forEach.call((r || document).querySelectorAll('.vi:not([data-pre])'), function (c) {
+      if (c.querySelector('.vsx')) { c.setAttribute('data-pre', '1'); try { window.Som.precarregar(saxVoz()); } catch (x) {} return; }
       var v = c.querySelector('.vgt') ? 'viola' : c.querySelector('.vgg') ? 'guitarra' : c.querySelector('.vsv') ? 'violino' : c.querySelector('.tcl') ? 'piano' : null;
       if (!v) return; c.setAttribute('data-pre', '1');
       try { window.Som.precarregar(v); } catch (x) {}
     });
   }
+  /* saxofone: a nota soa enquanto tens o dedo numa chave ou em «Soprar»; mudar os dedos muda a nota sem parar o sopro */
+  var SAXH = {};
+  function saxParaNota(c, rel) { if (c._sn) { try { c._sn.parar(rel == null ? 0.12 : rel); } catch (x) {} c._sn = null; } }
+  function saxSoa(c) {
+    saxParaNota(c, 0.05);
+    var m = +c.getAttribute('data-vm'); if (!m) return;
+    var voz = c.getAttribute('data-voz') || saxVoz();
+    try { c._sn = window.Som.segurar(voz, m + TR[voz], { loop: true, vol: 0.85 }); } catch (x) {}
+  }
+  function saxSolta(id) {
+    var c = SAXH[id]; if (!c) return; delete SAXH[id];
+    var resta = Object.keys(SAXH).some(function (k) { return SAXH[k] === c; });
+    if (!resta) saxParaNota(c, 0.18);
+    if (c.querySelector('[data-vblow]')) c.querySelector('[data-vblow]').classList.remove('on');
+  }
+  function saxSoltaTudo() { Object.keys(SAXH).forEach(saxSolta); }
   var tmEsc = null;
   document.addEventListener('pointerdown', function (e) {
     var t = e.target; if (!t.closest) return;
@@ -265,10 +286,10 @@
     var k = t.closest('.vsx .vk');
     if (k) {
       e.preventDefault(); var c = saxCard(k); k.classList.toggle('on'); k.setAttribute('aria-pressed', String(k.classList.contains('on')));
-      saxMostra(c, null, false); clearTimeout(c._tm); c._tm = setTimeout(function () { try { window.Som.parar(); } catch (x) {} saxMostra(c, null, true); }, 70); return;
+      saxMostra(c, null, false); SAXH[e.pointerId] = c; saxSoa(c); return;
     }
     var b = t.closest('[data-vblow]');
-    if (b) { var c2 = saxCard(b), m = +c2.getAttribute('data-vm'); if (m) toca(c2.getAttribute('data-voz') || saxVoz(), m + TR[c2.getAttribute('data-voz') || saxVoz()], 3); }
+    if (b) { e.preventDefault(); var c2 = saxCard(b); b.classList.add('on'); saxMostra(c2, null, false); SAXH[e.pointerId] = c2; saxSoa(c2); }
   });
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Enter' && e.key !== ' ') return;
@@ -298,6 +319,7 @@
     if (vs) {
       var c4 = vs.closest('.vi'), voz = vs.getAttribute('data-vsv'); c4.setAttribute('data-voz', voz);
       [].forEach.call(c4.querySelectorAll('[data-vsv]'), function (b) { b.setAttribute('aria-pressed', String(b === vs)); });
+      try { window.Som.precarregar(voz); } catch (x) {}
       try { localStorage.setItem('sax', JSON.stringify(voz)); if (window.NDO && window.NDO.setSax) window.NDO.setSax(voz); } catch (x) {}
       saxMostra(c4, null, true); return;
     }

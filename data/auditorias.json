@@ -903,5 +903,20 @@
    "Acordes calculados pelas notas da afinação de Lisboa; vale a pena um guitarrista português confirmar as posições",
    "Testado com toques simulados; falta confirmar num telemóvel real"
   ]
+ },
+ {
+  "d": "2026-12-05",
+  "t": "Saxofone virtual: a nota soa enquanto se segura",
+  "v": "v236",
+  "ok": [
+   "Tocar numa chave faz soar a nota enquanto o dedo estiver em cima; as chaves ficam tapadas até se tocar outra vez",
+   "«Soprar» passa a ser um botão que se segura: soa enquanto está carregado, e mudar os dedos muda a nota",
+   "Combinações de dedos que não existem no saxofone já não ficam mudas: ouve-se a posição mais parecida e o texto avisa",
+   "Fim do atraso de 70 ms e do corte que fazia as notas falharem às vezes; os sons do saxofone carregam logo à entrada"
+  ],
+  "pend": [
+   "O botão Soprar fica longe das chaves no ecrã do telemóvel, por isso mudar dedos enquanto se sopra é difícil; as chaves já soam sozinhas ao tocar",
+   "O som é de amostras de saxofone real, mas o dedilhado é um treino aproximado; falta o Paulo confirmar"
+  ]
  }
 ]
