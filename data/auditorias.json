@@ -918,5 +918,16 @@
    "O botão Soprar fica longe das chaves no ecrã do telemóvel, por isso mudar dedos enquanto se sopra é difícil; as chaves já soam sozinhas ao tocar",
    "O som é de amostras de saxofone real, mas o dedilhado é um treino aproximado; falta o Paulo confirmar"
   ]
+ },
+ {
+  "d": "2026-12-05",
+  "t": "Saxofone: botões ao lado da imagem",
+  "v": "v237",
+  "ok": [
+   "Imagem do saxofone, botão Soprar e botão Levantar os dedos ficam lado a lado e visíveis ao mesmo tempo; a coluna dos botões acompanha o deslizar do ecrã",
+   "Segurar os botões já não seleciona texto nem abre o menu de copiar",
+   "Confirmado: com Soprar seguro, tocar noutra chave muda a nota"
+  ],
+  "pend": []
  }
 ]

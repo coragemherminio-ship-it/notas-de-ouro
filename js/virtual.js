@@ -199,10 +199,11 @@
     var voz = saxVoz();
     return cartao('Saxofone virtual', 'Carrega nas chaves do saxofone para as "tapar", como se pusesses os dedos. Os números 1, 2 e 3 de cima são a mão esquerda, os de baixo a direita, e o "O" é a chave da oitava. Enquanto manténs o dedo numa chave, ou em Soprar, a nota soa. Muda os dedos para mudar de nota.',
       '<div class="seg sm vsx-tipo" role="group" aria-label="Tipo de saxofone"><button type="button" data-vsv="alto" aria-pressed="' + (voz === 'alto') + '">Alto</button><button type="button" data-vsv="tenor" aria-pressed="' + (voz === 'tenor') + '">Tenor</button></div>' +
-      '<div class="vsx-box">' + svg + '</div>' +
+      '<div class="vsx-area"><div class="vsx-box">' + svg + '</div><div class="vsx-lado">' +
       '<div class="vsx-nota" aria-live="polite"><b>—</b><span>Tapa os dedos e sopra.</span></div>' +
+      '<button type="button" class="btn gold vsx-sop" data-vblow="1">🎷<br>Segura para soprar</button>' +
+      '<button type="button" class="btn ghost sm vsx-lev" data-vclear="1">Levantar os dedos</button></div></div>' +
       '<div class="vsx-extra" hidden></div>' +
-      '<div style="text-align:center;margin-top:8px"><button type="button" class="btn gold" data-vblow="1">🎷 Segura para soprar</button> <button type="button" class="btn ghost sm" data-vclear="1">Levantar os dedos</button></div>' +
       '<details class="vsx-lista" open><summary>Ou escolhe a nota</summary><div class="chips" id="vsx-chips"></div></details>',
       'Os círculos estão sobre a fotografia de forma aproximada: servem para treinar o dedilhado, não são um diagrama técnico. A nota mostrada é a que lês na pauta; o som que sai é mais grave (alto: sexta maior; tenor: nona maior), como nos saxofones a sério.');
   }
@@ -245,6 +246,7 @@
 
   // Manter o dedo carregado não pode abrir o menu «Transferir imagem».
   document.addEventListener('contextmenu', function (e) { if (e.target.closest && e.target.closest('.vi')) e.preventDefault(); });
+  document.addEventListener('selectstart', function (e) { var t = e.target && e.target.nodeType === 1 ? e.target : e.target && e.target.parentNode; if (t && t.closest && t.closest('.vi button, .vi svg, .vsx-lado')) e.preventDefault(); });
   document.addEventListener('dragstart', function (e) { if (e.target.closest && e.target.closest('.vi')) e.preventDefault(); });
   function precarrega(r) {
     [].forEach.call((r || document).querySelectorAll('.vi:not([data-pre])'), function (c) {
