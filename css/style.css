@@ -827,7 +827,7 @@ body.ouvindo main{padding-bottom:210px}
 }
 /* v184 · bateria virtual maior no computador */
 .vbt-box{width:100%}
-@media (min-width:900px){.vbt-box{max-width:min(780px,100%,calc(100svh - 170px))}}
+@media (min-width:900px){.vbt-box{max-width:min(780px,100%,max(300px,calc((100svh - 200px) * .86)))}}
 
 .explorar{max-width:760px;margin:24px auto 0;padding:0 18px;font-size:13px;line-height:2;color:#B9A97F;text-align:center}.explorar a{color:#E5C26A}
 /* v206: logótipo mais pequeno no cabeçalho e na página inicial */
