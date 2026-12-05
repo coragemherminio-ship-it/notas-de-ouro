@@ -41,6 +41,11 @@ async function lote(lang, arr) {
   }
   return null;
 }
+function grava(f, atual) {
+  // junta com a versão que já está no servidor (as traduções manuais ganham) para nunca apagar o trabalho de outros
+  if (process.env.CI) { try { execSync('git fetch -q origin main', { stdio: 'ignore' }); const r = JSON.parse(execSync('git show origin/main:' + f, { maxBuffer: 1 << 28 }).toString()); Object.assign(atual, r); } catch (e) { console.log('merge: ' + e.message); } }
+  fs.writeFileSync(f, JSON.stringify(atual));
+}
 (async () => {
   for (const lang of Object.keys(LINGUAS)) {
     const f = 'i18n/' + lang + '.json';
@@ -54,9 +59,9 @@ async function lote(lang, arr) {
       if (!KEY && out && out.some(x => !x)) { await espera(15000); const re = arr.filter((t, k) => !out[k]); const o2 = await lote(lang, re); let q = 0; if (o2) out = out.map((x, k) => x || o2[q++] || null); }
       if (out) arr.forEach((t, k) => { if (typeof out[k] === 'string' && out[k].trim()) atual[t] = out[k].trim(); });
       i += n; await espera(6500);
-      if ((++lotes) % 8 === 0) { fs.writeFileSync(f, JSON.stringify(atual)); guardaGit(lang); }
+      if ((++lotes) % 8 === 0) { grava(f, atual); guardaGit(lang); }
     }
-    fs.writeFileSync(f, JSON.stringify(atual)); guardaGit(lang);
+    grava(f, atual); guardaGit(lang);
     if (ocupados >= 14) break;
   }
 })();
