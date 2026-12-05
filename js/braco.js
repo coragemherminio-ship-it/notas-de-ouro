@@ -60,7 +60,7 @@
   document.addEventListener('pointerdown', function (e) {
     var k = e.target.closest && e.target.closest('.bcl .k');
     if (k) { k.classList.add('on'); setTimeout(function () { k.classList.remove('on'); }, 300); toca(+k.getAttribute('data-n')); return; }
-    var a = e.target.closest && e.target.closest('.acd');
+    var a = e.target.closest && e.target.closest('.acd:not(.gpd)');
     if (a) { a.classList.add('on'); setTimeout(function () { a.classList.remove('on'); }, 700); a.getAttribute('data-ac').split(',').forEach(function (m, i) { setTimeout(function () { toca(+m, 3); }, i * 60); }); }
   });
   var tm = null;

@@ -41,14 +41,15 @@
     for (j = 0; j < 6; j++) g += '<text x="' + (gx(j, 60) - 8).toFixed(1) + '" y="70" class="vcn">' + GS[j][0] + '</text>';
     g += '<rect x="380" y="0" width="360" height="1290" fill="transparent"/>';
     var svg = '<svg class="vsv vgt" viewBox="380 0 360 1290" role="group" aria-label="Viola: toca nas cordas">' + g + '</svg>';
-    return cartao('Viola virtual', 'A viola clássica vista de frente, com os trastes verdadeiros. Toca numa corda: no topo (junto aos nomes) sai a corda solta; quanto mais abaixo tocares, mais trastes subes e mais aguda é a nota. A corda da esquerda é a mais grave.',
+    return cartao('Viola virtual', 'A viola clássica vista de frente, com os trastes verdadeiros. Passa o dedo por todas as cordas para as tocares seguidas, como num rasgueado. Ou toca numa corda: no topo (junto aos nomes) sai a corda solta; quanto mais abaixo tocares, mais trastes subes e mais aguda é a nota. A corda da esquerda é a mais grave.',
       '<button type="button" class="btn gold sm" data-vstrum="1">▶ Tocar as 6 cordas ao ar</button><div class="vsv-box">' + svg + '</div><div class="vsx-nota vv-nota" aria-live="polite"><b>—</b><span>Toca numa corda.</span></div>' +
       '<h4 style="margin:12px 0 4px">Acordes para experimentar</h4>' + B.acordes(ACORDES, 'Carrega num acorde para o ouvir, nota a nota.'), 'Sons da viola: FluidR3_GM (CC BY 3.0).');
   }
-  function violaToca(svg, e) {
+  function violaToca(svg, e, jf) {
     var r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal;
     var X = vb.x + (e.clientX - r.left) * vb.width / r.width, Y = vb.y + (e.clientY - r.top) * vb.height / r.height;
     var j, best = 0, bd = 1e9; for (j = 0; j < 6; j++) { var d = Math.abs(gx(j, Y) - X); if (d < bd) { bd = d; best = j; } }
+    if (jf != null) best = jf;
     var n = 0; if (Y >= GF[0] - 125 + 10) { n = 12; for (var k = 1; k <= 12; k++) if (Y < GF[k]) { n = k; break; } } 
     if (Y < 115) n = 0;
     var yy = n ? (GF[n - 1] + GF[n]) / 2 : 70, m = GS[best][1] + n, t = marca(svg);
@@ -63,6 +64,19 @@
   var GP = [['Ré', 62, 50], ['Lá', 57, 45], ['Si', 59, 47], ['Mi', 64, 0], ['Lá', 69, 0], ['Si', 71, 0]];
   var GPF = [500, 576, 654, 725, 794, 858, 918, 975, 1029, 1079, 1127, 1174, 1217];
   function gpx(j, y) { var L = 457 - (y - 500) * 0.0225, R = 640 + (y - 500) * 0.0256; return L + (R - L) * (0.09 + j * 0.164); }
+  var GPAC = [['Lá menor', [2, 0, 1, 0, 0, 1]], ['Mi menor', [2, 2, 0, 3, 2, 0]], ['Si menor', [0, 2, 0, 2, 2, 0]], ['Sol', [0, 2, 0, 3, 2, 0]], ['Ré', [0, 0, 3, 2, 0, 3]], ['Lá', [2, 0, 2, 0, 0, 2]], ['Ré menor', [0, 0, 3, 1, 0, 3]], ['Si com sétima', [1, 0, 0, 2, 0, 0]]];
+  function gpAcorde(nomeA, frets) {
+    var W = 17, DY = 17, X0 = 18, Y0 = 26, w = X0 * 2 + W * 5, n = 4, H = Y0 + DY * n + 8, i, g = '<text x="' + (w / 2) + '" y="12" text-anchor="middle" class="an" data-i18n-skip>' + nomeA + '</text>';
+    for (i = 0; i < 6; i++) g += '<line x1="' + (X0 + i * W) + '" y1="' + Y0 + '" x2="' + (X0 + i * W) + '" y2="' + (Y0 + DY * n) + '" class="st2"/>';
+    for (i = 0; i <= n; i++) g += '<line x1="' + X0 + '" y1="' + (Y0 + i * DY) + '" x2="' + (X0 + 5 * W) + '" y2="' + (Y0 + i * DY) + '" class="' + (i === 0 ? 'nut' : 'fr') + '"/>';
+    frets.forEach(function (f, k) {
+      var x = X0 + k * W;
+      if (f < 0) g += '<text x="' + x + '" y="' + (Y0 - 5) + '" text-anchor="middle" class="xo">×</text>';
+      else if (f === 0) g += '<circle cx="' + x + '" cy="' + (Y0 - 8) + '" r="3.4" class="oo"/>';
+      else g += '<circle cx="' + x + '" cy="' + (Y0 + (f - 0.5) * DY) + '" r="6.6" class="pt2"/>';
+    });
+    return '<button type="button" class="acd gpd" data-gp="' + frets.join(',') + '" aria-label="Acorde de ' + nomeA + '"><svg viewBox="0 0 ' + w + ' ' + H + '" width="100%" role="img" aria-label="' + nomeA + '">' + g + '</svg></button>';
+  }
   function guitarra() {
     var g = '<image href="img/guitarra-portuguesa-braco.jpg" x="0" y="0" width="1097" height="1434"/>', j, n;
     [1, 2, 3, 5, 7, 9, 12].forEach(function (k) { g += '<text x="' + (gpx(0, (GPF[k - 1] + GPF[k]) / 2) - 62).toFixed(0) + '" y="' + (((GPF[k - 1] + GPF[k]) / 2) + 5).toFixed(0) + '" class="vdd" text-anchor="end">traste ' + k + '</text>'; });
@@ -71,14 +85,16 @@
     for (j = 0; j < 6; j++) g += '<text x="' + (gpx(j, 500) - 9).toFixed(1) + '" y="492" class="vcn">' + GP[j][0] + '</text>';
     g += '<rect x="340" y="0" width="420" height="1434" fill="transparent"/>';
     var svg = '<svg class="vsv vgg" viewBox="340 0 420 1434" role="group" aria-label="Guitarra portuguesa: toca nas ordens">' + g + '</svg>';
-    return cartao('Guitarra portuguesa virtual', 'O braço da guitarra portuguesa, visto de frente, com os trastes verdadeiros. Cada ordem é um par de cordas e toca-se como se fosse uma só. Toca no topo (junto aos nomes) para ouvir a ordem solta e, quanto mais abaixo tocares, mais trastes subes e mais aguda é a nota. A ordem da esquerda é a mais grave.',
-      '<button type="button" class="btn gold sm" data-vgp="1">▶ Tocar as 6 ordens soltas</button><div class="vsv-box">' + svg + '</div><div class="vsx-nota vv-nota" aria-live="polite"><b>—</b><span>Toca numa ordem.</span></div>',
+    return cartao('Guitarra portuguesa virtual', 'O braço da guitarra portuguesa, visto de frente, com os trastes verdadeiros. Cada ordem é um par de cordas e toca-se como se fosse uma só. Passa o dedo por todas as ordens para as tocares seguidas, como num rasgueado. Toca no topo (junto aos nomes) para ouvir a ordem solta e, quanto mais abaixo tocares, mais trastes subes e mais aguda é a nota. A ordem da esquerda é a mais grave.',
+      '<button type="button" class="btn gold sm" data-vgp="1">▶ Tocar as 6 ordens soltas</button><div class="vsv-box">' + svg + '</div><div class="vsx-nota vv-nota" aria-live="polite"><b>—</b><span>Toca numa ordem.</span></div>' +
+      '<h4 style="margin:12px 0 4px">Acordes para experimentar</h4><figure class="fig acw"><div class="acg">' + GPAC.map(function (a) { return gpAcorde(a[0], a[1]); }).join('') + '</div><figcaption>Carrega num acorde para o ouvir, ordem a ordem. Os diagramas vão da 6.ª ordem (à esquerda) à 1.ª (à direita).</figcaption></figure>',
       'Afinação de Lisboa (Ré, Lá, Si, Mi, Lá, Si). Sons: guitarra de aço do FluidR3_GM (CC BY 3.0), que é só uma aproximação ao som da guitarra portuguesa.');
   }
-  function guitarraToca(svg, e) {
+  function guitarraToca(svg, e, jf) {
     var r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal;
     var X = vb.x + (e.clientX - r.left) * vb.width / r.width, Y = vb.y + (e.clientY - r.top) * vb.height / r.height;
     var j, best = 0, bd = 1e9; for (j = 0; j < 6; j++) { var d = Math.abs(gpx(j, Math.max(Y, 500)) - X); if (d < bd) { bd = d; best = j; } }
+    if (jf != null) best = jf;
     var n = 0; if (Y >= GPF[0]) { n = 12; for (var k = 1; k <= 12; k++) if (Y < GPF[k]) { n = k; break; } }
     var yy = n ? (GPF[n - 1] + GPF[n]) / 2 : 488, m = GP[best][1] + n, t = marca(svg);
     t.setAttribute('cx', gpx(best, yy).toFixed(1)); t.setAttribute('cy', yy.toFixed(1)); t.classList.add('on'); setTimeout(function () { t.remove(); }, 600);
@@ -138,7 +154,27 @@
     h.m = nt.m; try { h.nota = window.Som.segurar('violino', nt.m, { loop: true, vol: 0.8 }); } catch (x) { h.nota = null; }
     violinoMostra(h.svg, nt, h.marca);
   }
+  /* viola e guitarra portuguesa: passar o dedo pelas cordas toca-as todas, uma a seguir à outra (rasgueado) */
+  var STRUM = {};
+  function cordaDe(svg, e, gg) {
+    var r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal;
+    var X = vb.x + (e.clientX - r.left) * vb.width / r.width, Y = vb.y + (e.clientY - r.top) * vb.height / r.height, j, best = 0, bd = 1e9;
+    for (j = 0; j < 6; j++) { var d = Math.abs((gg ? gpx(j, Math.max(Y, 500)) : gx(j, Y)) - X); if (d < bd) { bd = d; best = j; } }
+    return best;
+  }
   document.addEventListener('pointermove', function (e) {
+    var sg = STRUM[e.pointerId];
+    if (sg) {
+      var b = cordaDe(sg.svg, e, sg.gg);
+      if (b !== sg.j) {
+        var passo = b > sg.j ? 1 : -1, k = 0, ev = { clientX: e.clientX, clientY: e.clientY };
+        for (var q = sg.j + passo; ; q += passo) {
+          (function (q, k) { setTimeout(function () { try { if (sg.gg) guitarraToca(sg.svg, ev, q); else violaToca(sg.svg, ev, q); } catch (x) {} }, k * 16); })(q, k++);
+          if (q === b) break;
+        }
+        sg.j = b;
+      }
+    }
     var h = HOLD[e.pointerId]; if (!h) return;
     if (h.tipo === 'piano') {
       var el = document.elementFromPoint(e.clientX, e.clientY), k = el && el.closest ? el.closest('.vi-wrap .tcl .k') : null;
@@ -147,7 +183,7 @@
       var nt = violinoNota(h.svg, e); if (nt.m !== h.m) violinoNotaHold(h, nt);
     }
   });
-  ['pointerup', 'pointercancel'].forEach(function (ev) { document.addEventListener(ev, function (e) { largaHold(e.pointerId); }); });
+  ['pointerup', 'pointercancel'].forEach(function (ev) { document.addEventListener(ev, function (e) { delete STRUM[e.pointerId]; largaHold(e.pointerId); }); });
   window.addEventListener('blur', largaTudo); window.addEventListener('hashchange', largaTudo);
   document.addEventListener('visibilitychange', function () { if (document.hidden) largaTudo(); });
 
@@ -217,9 +253,11 @@
   document.addEventListener('pointerdown', function (e) {
     var t = e.target; if (!t.closest) return;
     var vp = t.closest('.vgg');
-    if (vp) { guitarraToca(vp, e); return; }
+    if (vp) { guitarraToca(vp, e); STRUM[e.pointerId] = { svg: vp, gg: true, j: cordaDe(vp, e, true) }; return; }
     var vg = t.closest('.vgt');
-    if (vg) { violaToca(vg, e); return; }
+    if (vg) { violaToca(vg, e); STRUM[e.pointerId] = { svg: vg, gg: false, j: cordaDe(vg, e, false) }; return; }
+    var ga = t.closest('.gpd');
+    if (ga) { ga.classList.add('on'); setTimeout(function () { ga.classList.remove('on'); }, 700); ga.getAttribute('data-gp').split(',').forEach(function (f, i) { f = +f; if (f < 0) return; setTimeout(function () { toca('guitarra', GP[i][1] + f, 3); if (GP[i][2]) toca('guitarra', GP[i][2] + f, 3); }, i * 55); }); return; }
     var vh = t.closest('.vsv');
     if (vh) { e.preventDefault(); largaHold(e.pointerId, 0.05); var hv = HOLD[e.pointerId] = { tipo: 'violino', svg: vh, marca: marca(vh) }; violinoNotaHold(hv, violinoNota(vh, e)); return; }
     var kp = t.closest('.vi-wrap .tcl .k');

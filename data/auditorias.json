@@ -889,5 +889,19 @@
   "pend": [
    "Testado com toques simulados (todas as notas tocaram); falta confirmar num telemóvel real"
   ]
+ },
+ {
+  "d": "2026-12-05",
+  "t": "Viola e guitarra portuguesa: rasgueado e acordes",
+  "v": "v235",
+  "ok": [
+   "Passar o dedo por todas as cordas da viola e das ordens da guitarra portuguesa toca-as seguidas, nos dois sentidos, como num rasgueado",
+   "Guitarra portuguesa passa a ter «Acordes para experimentar» (8 acordes com diagrama: Lá menor, Mi menor, Si menor, Sol, Ré, Lá, Ré menor, Si com sétima)",
+   "Textos explicam o rasgueado"
+  ],
+  "pend": [
+   "Acordes calculados pelas notas da afinação de Lisboa; vale a pena um guitarrista português confirmar as posições",
+   "Testado com toques simulados; falta confirmar num telemóvel real"
+  ]
  }
 ]
