@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Gera as páginas estáticas do Saxovyon (para o Google) a partir dos dados reais do site.
 Uso: (servidor local na porta 8099)  python3 scripts/seo-gerar.py
-Cria: licoes/, musicas/, obras/, compositores/, páginas-hub, páginas de instrumento e sitemap.xml.
+Cria: licoes/, musicas/, obras/, compositores/, páginas-hub, páginas de instrumento e sitemap-novo.xml.
 Cada página tem texto próprio e um botão que abre a parte certa da aplicação."""
 import json, re, os, shutil, html, datetime, unicodedata
 from playwright.sync_api import sync_playwright
@@ -227,6 +227,6 @@ for k, (nome, pasta) in INST.items():
 
 # ---------- 10. sitemap ----------
 urls = [('/', '1.0')] + sorted(set(paginas), key=lambda x: x[0])
-open('sitemap.xml', 'w', encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(
+open('sitemap-novo.xml', 'w', encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(
     '<url><loc>%s%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>' % (SITE, u, HOJE, pr) for u, pr in urls) + '</urlset>')
 print(len(urls), 'URLs no mapa do site')

@@ -3,5 +3,4 @@ Allow: /
 Disallow: /admin/
 Disallow: /pdf/
 Disallow: /audio/
-Sitemap: https://saxovyon.com/sitemap.xml
 Sitemap: https://saxovyon.com/sitemap-novo.xml
