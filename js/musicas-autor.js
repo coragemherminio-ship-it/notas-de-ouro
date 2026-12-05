@@ -23,7 +23,7 @@
       if (!L.length) return '';
       return '<section class="card mautor"><img src="img/capa-musicas.jpg" alt="Violino dourado com o nome Hermínio Coragem" style="width:100%;border-radius:12px;display:block;margin-bottom:10px" loading="lazy">' +
         '<span class="kicker">Fixado</span><h3>Músicas originais de Hermínio Coragem</h3>' +
-        '<p class="muted small" style="margin:0 0 8px">Quatro canções com letra e música de Hermínio Coragem, criadas com apoio de inteligência artificial. Descarrega as partituras em PDF (rascunhos automáticos, para afinar de ouvido) e ouve as músicas no Estúdio. © Hermínio Coragem. Todos os direitos reservados.</p>' +
+        '<p class="muted small" style="margin:0 0 8px">Duas canções com letra e música de Hermínio Coragem, criadas com apoio de inteligência artificial. Descarrega as partituras em PDF (rascunhos automáticos, para afinar de ouvido) e ouve as músicas no Estúdio. © Hermínio Coragem. Todos os direitos reservados.</p>' +
         L.map(function (m) { return '<div style="margin:8px 0"><b data-i18n-skip>' + esc(m.t) + '</b>' + pdfs(m.id) + '</div>'; }).join('') +
         '<a class="btn full" href="#estudio">Ouvir e ver as letras no Estúdio</a></section>';
     });
