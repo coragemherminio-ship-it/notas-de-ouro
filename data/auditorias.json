@@ -978,5 +978,17 @@
    "Traduzir os últimos ≈540 textos",
    "Confirmar no PC e no telemóvel a altura dos instrumentos"
   ]
+ },
+ {
+  "d": "2026-12-05",
+  "t": "Tradução completa do site (8 idiomas)",
+  "v": "v242",
+  "ok": [
+   "Todos os 9780 textos do site estão agora traduzidos para os 7 idiomas (en, es, fr, de, it, ru, zh), sem textos por traduzir"
+  ],
+  "pend": [
+   "Revisão por falantes nativos das traduções (feitas com IA)",
+   "Confirmar no PC e no telemóvel a altura dos instrumentos"
+  ]
  }
 ]
