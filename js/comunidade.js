@@ -33,8 +33,8 @@
 
   // ---------- entrar / criar conta ----------
   var modo = 'entrar';
-  function volta() {
-    try { var v = JSON.parse(localStorage.getItem('volta') || 'null'); localStorage.removeItem('volta'); if (v && /^(#sala\/[0-9a-f-]{36}|#lesson\/[\w-]+|#topico\/\d+|#estudio|#forum|#professores)$/.test(v.h) && Date.now() - v.t < 7200000) return v.h; } catch (e) {}
+  function volta(ver) {
+    try { var v = JSON.parse(localStorage.getItem('volta') || 'null'); if (!ver) localStorage.removeItem('volta'); if (v && /^(#sala\/[0-9a-f-]{36}|#lesson\/[\w-]+|#topico\/\d+|#estudio|#forum|#professores)$/.test(v.h) && Date.now() - v.t < 7200000) return v.h; } catch (e) {}
     return null;
   }
   async function pgEntrar() {
@@ -60,7 +60,7 @@
       var em = $('#em').value.trim(), pw = $('#pw').value;
       if (!/^\S+@\S+\.\S+$/.test(em)) return aviso(msg, 'Escreve um email válido.');
       if (pw.length < 8) return aviso(msg, 'A palavra-passe tem de ter pelo menos 8 caracteres.');
-      var b = $('#go'); b.disabled = true;
+      var b = $('#go'); b.disabled = true; var alvo = volta(true);
       try {
         if (cria) {
           var nm = $('#nm').value.trim();
@@ -69,7 +69,7 @@
           var r = await N.registar(em, pw, nm, $('#in').value);
           if (r.precisaConta !== false && r.precisaConfirmar) { aviso(msg, 'Conta criada. Enviámos uma mensagem para ' + em + '. Abre-a e toca na ligação para confirmar. Verifica também o spam.', true); b.disabled = false; return; }
         } else { await N.entrar(em, pw); if (window.NDO_2FA) await window.NDO_2FA.exigir(document.getElementById('view')); }
-        location.hash = volta() || '#profile';
+        volta(); location.hash = alvo || volta(true) || '#profile';
       } catch (e) { aviso(msg, N.msg(e)); b.disabled = false; }
     };
     var esq = $('#esq');

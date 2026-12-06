@@ -955,3 +955,15 @@ body.mxd-min #view{padding-bottom:150px}
   .vsx-area .vsx-lado{flex:0 1 300px}
 }
 .p2p-shared .pv,.p2p-mat .pv{max-height:70vh;overflow:auto}.p2p-shared{border:2px solid var(--gold,#c9a54a)}
+
+/* sala de vídeo: sessão persistente, aviso para voltar e partilha a partir das partituras */
+#vc[hidden],#vd[hidden],.p2p-extra [hidden],.salapart [hidden]{display:none!important}
+.sala-vd.sala-p2p{height:auto;min-height:0;overflow:visible}
+#sala-guarda{position:fixed;left:-10000px;top:0;width:480px;pointer-events:none}
+#sala-pill{position:fixed;left:8px;right:76px;bottom:76px;z-index:60;background:#14100a;border:2px solid var(--gold,#c9a54a);border-radius:14px;padding:8px 10px;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+#sala-pill[hidden]{display:none}
+#sala-pill .sp-t{flex:1 1 100%;font-size:.85rem;color:#f3e6c0;overflow-wrap:anywhere}
+#sala-pill .sp-n{flex:1 1 100%;font-size:.8rem;color:var(--gold,#c9a54a)}
+#sala-pill.novo{animation:spn 1s ease-in-out 3}
+@keyframes spn{50%{box-shadow:0 0 0 4px rgba(201,165,74,.6)}}
+.salapart{display:flex;flex-direction:column;gap:6px;margin-top:8px}

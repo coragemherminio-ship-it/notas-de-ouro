@@ -71,7 +71,7 @@
     if (r.error) throw r.error;
     return { precisaConfirmar: !r.data.session };
   };
-  N.entrar = async function (email, senha) { var r = await sb.auth.signInWithPassword({ email: email, password: senha }); if (r.error) throw r.error; };
+  N.entrar = async function (email, senha) { var r = await sb.auth.signInWithPassword({ email: email, password: senha }); if (r.error) throw r.error; if (r.data && r.data.session) { N.sessao = r.data.session; try { await carregarPerfil(); } catch (e) {} avisa(); } };
   N.sair = async function () { await sb.auth.signOut(); };
   N.recuperar = async function (email) { var r = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + '/' }); if (r.error) throw r.error; };
   N.novaSenha = async function (senha) { var r = await sb.auth.updateUser({ password: senha }); if (r.error) throw r.error; };
@@ -122,7 +122,7 @@
       setTimeout(async function () {
         N.sessao = s;
         if (ev === 'PASSWORD_RECOVERY') { location.hash = '#nova-senha'; }
-        if (s) { await carregarPerfil(); sincronizar(); } else { N.perfil = null; avisa(); }
+        if (s) { await carregarPerfil(); avisa(); sincronizar(); } else { N.perfil = null; avisa(); }
       }, 0);
     });
     if (N.dentro()) sincronizar(); else avisa();
